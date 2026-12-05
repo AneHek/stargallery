@@ -49,6 +49,7 @@ npm run preview
 1. `astro.config.mjs` 中 `site` 为站点域名、`base` 为部署子路径（当前为 `/Wiki/stargallery_geewonii`），用于生成 canonical / hreflang 与资源 URL。
 2. 执行 `npm run build`，确认 `dist/` 生成成功（预期 27 个内容页 + 1 个 404 页 = 28 个 HTML）。
 3. 将 `dist/` 整个目录部署到静态托管平台；图片与字体路径由 `assetPath()` 自动补上 `base`，数据文件中的 `/images/...` 保持以 `/` 开头即可。
+4. GitHub Pages 必须把 `dist/.nojekyll` 放到**发布源的根目录**（例如 `Wiki` 仓库根目录），否则 Jekyll 会忽略 `_astro/` 导致 CSS/JS 404；若部署到子目录，`dist/.nojekyll` 也需复制到站点根目录。
 
 ---
 
