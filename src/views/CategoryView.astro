@@ -7,6 +7,7 @@ import type { Locale, TimelineCategory } from '../lib/constants';
 import { CATEGORY_META, PLATFORM_LABEL } from '../lib/constants';
 import { createT } from '../i18n';
 import { extractTags, getCategoryItems, groupByDate } from '../lib/data';
+import { assetPath } from '../lib/paths';
 import type { GalleryPayload } from '../scripts/types';
 
 interface Props {
@@ -50,7 +51,7 @@ const initialGroups = 2;
       <h1>
         <img
           class="category-view__icon"
-          src={CATEGORY_META[category].icon}
+          src={assetPath(CATEGORY_META[category].icon)}
           alt=""
           width="28"
           height="28"

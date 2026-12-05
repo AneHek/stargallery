@@ -3,6 +3,7 @@ import { createT } from '../i18n';
 import type { Locale } from '../lib/constants';
 import { pickText } from '../lib/i18n-content';
 import profile from '../data/profile.json';
+import { assetPath } from '../lib/paths';
 
 interface Props {
   lang: Locale;
@@ -31,7 +32,7 @@ const celebrityName = pickText(profile.name, lang);
           <img src={image} alt={celebrityName} fetchpriority="high" referrerpolicy="no-referrer" />
         ) : (
           <img
-            src="/images/thumbs/placeholder.svg"
+            src={assetPath('/images/thumbs/placeholder.svg')}
             data-src={image}
             alt={celebrityName}
             loading="lazy"

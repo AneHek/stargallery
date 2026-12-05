@@ -8,6 +8,7 @@ import {
   type TimelineCategory,
 } from './constants';
 import { pickText, type LocalizedString } from './i18n-content';
+import { assetPath } from './paths';
 
 /** 传给客户端的轻量条目结构 */
 export interface ClientItem {
@@ -121,9 +122,9 @@ function serialize(item: RawItem, category: Category, lang: Locale): ClientItem 
     month: date.getUTCMonth() + 1,
     type: item.type,
     platform: item.platform,
-    thumbnail: item.thumbnail,
+    thumbnail: assetPath(item.thumbnail),
     tags: item.tags ?? [],
-    images: item.type === 'image' ? item.images : undefined,
+    images: item.type === 'image' ? item.images.map(assetPath) : undefined,
     embedUrl: item.type === 'video' ? item.embedUrl : undefined,
     sourceUrl: item.sourceUrl,
     description: item.description ? pickText(item.description, lang) : undefined,
@@ -160,9 +161,9 @@ export async function getWorksItems(lang: Locale): Promise<{
         kind: 'film-tv',
         title: pickText(item.title, lang),
         roleName: pickText(item.roleName, lang),
-        characterPhoto: item.characterPhoto,
-        poster: item.poster,
-        behindScenes: item.behindScenes ?? [],
+        characterPhoto: assetPath(item.characterPhoto),
+        poster: item.poster.map(assetPath),
+        behindScenes: (item.behindScenes ?? []).map(assetPath),
         date,
       });
     } else {
@@ -170,7 +171,7 @@ export async function getWorksItems(lang: Locale): Promise<{
         id: item.id,
         kind: 'variety',
         title: pickText(item.title, lang),
-        cover: item.cover,
+        cover: assetPath(item.cover),
         date,
       });
     }

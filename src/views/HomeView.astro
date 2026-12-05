@@ -6,7 +6,7 @@ import profile from '../data/profile.json';
 import type { Locale } from '../lib/constants';
 import { createT } from '../i18n';
 import { pickText, type LocalizedString } from '../lib/i18n-content';
-import { localizedPath } from '../lib/paths';
+import { assetPath, localizedPath } from '../lib/paths';
 
 interface Props {
   lang: Locale;
@@ -29,6 +29,7 @@ interface ProfileData {
 const { lang } = Astro.props;
 const t = createT(lang);
 const data = profile as ProfileData;
+const heroImages = data.heroImages.map(assetPath);
 const celebrityName = pickText(data.name, lang);
 const heading = pickText(data.label, lang);
 const fields = data.fields.map((field) => ({
@@ -37,10 +38,10 @@ const fields = data.fields.map((field) => ({
 }));
 ---
 
-<Base lang={lang} isHome preloadImage={data.heroImages[0]}>
+<Base lang={lang} isHome preloadImage={heroImages[0]}>
   <div class="home-view">
     <section class="home-screen home-screen--first" data-hero>
-      <HeroCarousel {lang} images={data.heroImages} />
+      <HeroCarousel {lang} images={heroImages} />
       <HeroName {lang} />
     </section>
 
@@ -49,8 +50,8 @@ const fields = data.fields.map((field) => ({
       <div class="home-second__card">
         <div class="home-second__visual">
           <img
-            src="/images/thumbs/placeholder.svg"
-            data-src={data.heroImages[1] ?? data.heroImages[0]}
+            src={assetPath('/images/thumbs/placeholder.svg')}
+            data-src={heroImages[1] ?? heroImages[0]}
             alt={celebrityName}
             loading="lazy"
           />
