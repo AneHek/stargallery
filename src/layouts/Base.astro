@@ -13,9 +13,11 @@ interface Props {
   title?: string;
   description?: string;
   preloadImage?: string;
+  /** 除首图外还需要预加载的图片（如轮播第二张） */
+  preloadImages?: string[];
 }
 
-const { lang, isHome = false, title, description, preloadImage } = Astro.props;
+const { lang, isHome = false, title, description, preloadImage, preloadImages = [] } = Astro.props;
 const dict = getDict(lang);
 const pathname = Astro.url.pathname;
 const alternates = getAlternateLinks(pathname);
@@ -36,6 +38,7 @@ const alternateUrls = Object.fromEntries(
       canonical={toAbsolute(pathname)}
       alternates={alternateUrls}
       image={preloadImage}
+      {preloadImages}
     />
   </head>
   <body class:list={[lang, isHome ? 'page-home' : 'page-inner']}>

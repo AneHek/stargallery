@@ -9,9 +9,11 @@ interface Props {
   canonical: string;
   alternates: Record<Locale, string>;
   image?: string;
+  /** 除首图外需要预加载的图片 */
+  preloadImages?: string[];
 }
 
-const { lang, title, description, canonical, alternates, image } = Astro.props;
+const { lang, title, description, canonical, alternates, image, preloadImages = [] } = Astro.props;
 const localeMap: Record<Locale, string> = {
   zh: 'zh_CN',
   en: 'en_US',
@@ -34,3 +36,4 @@ const localeMap: Record<Locale, string> = {
 {LOCALES.map((loc) => <link rel="alternate" hreflang={loc} href={alternates[loc]} />)}
 <link rel="alternate" hreflang="x-default" href={alternates.zh} />
 {image && <link rel="preload" as="image" href={image} />}
+{preloadImages.map((src) => <link rel="preload" as="image" href={src} />)}

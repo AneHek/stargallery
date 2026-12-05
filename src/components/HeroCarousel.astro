@@ -28,10 +28,19 @@ const celebrityName = pickText(profile.name, lang);
         data-slide
         aria-hidden={index === 0 ? 'false' : 'true'}
       >
-        {index === 0 ? (
-          <img src={image} alt={celebrityName} fetchpriority="high" referrerpolicy="no-referrer" />
+        {/* 前两张直接加载真实大图，其余用占位图 + 懒加载 */}
+        {index < 2 ? (
+          <img
+            class="hero-carousel__image loaded"
+            src={image}
+            alt={celebrityName}
+            loading="eager"
+            fetchpriority={index === 0 ? 'high' : 'auto'}
+            referrerpolicy="no-referrer"
+          />
         ) : (
           <img
+            class="hero-carousel__image"
             src={assetPath('/images/thumbs/placeholder.svg')}
             data-src={image}
             alt={celebrityName}
@@ -100,6 +109,14 @@ const celebrityName = pickText(profile.name, lang);
     height: 100%;
     max-width: none;
     flex-shrink: 0;
+    /* 懒加载图片在真实图加载完成前保持透明，避免闪占位 SVG */
+    opacity: 0;
+    transition: opacity 300ms ease;
+  }
+
+  .hero-carousel__slide img.loaded,
+  .hero-carousel__slide img.error {
+    opacity: 1;
   }
 
   /* 初始态与弹窗箭头一致：仅半透明箭头，无圆形描边、无白底 */

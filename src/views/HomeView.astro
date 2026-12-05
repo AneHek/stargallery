@@ -38,7 +38,8 @@ const fields = data.fields.map((field) => ({
 }));
 ---
 
-<Base lang={lang} isHome preloadImage={heroImages[0]}>
+{/* 首图与轮播第二张都提前预加载，避免切换时先闪占位图 */}
+<Base lang={lang} isHome preloadImage={heroImages[0]} preloadImages={heroImages.slice(1, 2)}>
   <div class="home-view">
     <section class="home-screen home-screen--first" data-hero>
       <HeroCarousel {lang} images={heroImages} />
@@ -141,7 +142,9 @@ const fields = data.fields.map((field) => ({
     transition: transform 700ms ease, opacity 700ms ease;
   }
 
-  .home-screen--second.is-active .home-second__visual img {
+  /* 仅在真实图片加载完成后再淡入，避免先显示占位 SVG */
+  .home-screen--second.is-active .home-second__visual img.loaded,
+  .home-screen--second.is-active .home-second__visual img.error {
     opacity: 1;
     transform: translateX(0);
   }
@@ -234,7 +237,8 @@ const fields = data.fields.map((field) => ({
       transform: translateY(12px);
     }
 
-    .home-screen--second.is-active .home-second__visual img {
+    .home-screen--second.is-active .home-second__visual img.loaded,
+    .home-screen--second.is-active .home-second__visual img.error {
       transform: translateY(0);
     }
 
