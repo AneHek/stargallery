@@ -1,0 +1,507 @@
+/* 书名专用自托管拉丁子集（Syne 700，14KB ≤ 30KB 预算）；仅书脊书名使用，正文零 Web Font */
+@font-face {
+  font-family: 'BookTitle Display';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/book-title-syne-700.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF,
+    U+FFFD;
+}
+
+:root {
+  /* v4.0 浅色简约色板（锁定：组件内禁止硬编码色值，一律引用变量） */
+  --color-bg: #FAFAFA;
+  --color-surface: #FFFFFF;
+  --color-text: #1A1A1A;
+  --color-text-muted: #6B6B6B;
+  --color-border: #E5E5E5;
+  --color-accent: #CC4A13;
+  --color-accent-soft: #FFF1E9;
+
+  /* 导航栏高度：所有满屏区块用 calc(100vh - var(--header-height)) */
+  --header-height: 64px;
+
+  --font-sans: system-ui, -apple-system, 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
+  /* 书名专用展示字体栈：自托管拉丁子集优先，中文回退系统艺术字体 */
+  --font-display: 'BookTitle Display', 'STKaiti', 'KaiTi', '楷体', serif;
+
+  --line-height-base: 1.6;
+  --radius-card: 6px;
+  --radius-pill: 999px;
+  /* 卡片悬浮描边：恢复使用强调橙 */
+  --color-border-hover: var(--color-accent);
+
+  /* 允许的透明度变体 */
+  --overlay: rgba(26, 26, 26, 0.55);
+  --surface-glass: rgba(255, 255, 255, 0.92);
+  --shadow-card: 0 1px 2px rgba(26, 26, 26, 0.06);
+  --shadow-overlay: 0 24px 80px rgba(26, 26, 26, 0.18);
+}
+
+@media (max-width: 768px) {
+  :root {
+    --header-height: 56px;
+  }
+}
+
+html[lang='en'] {
+  --line-height-base: 1.55;
+}
+
+html[lang='ko'] {
+  --line-height-base: 1.75;
+  letter-spacing: -0.01em;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--color-bg);
+  color: var(--color-text);
+  scroll-behavior: smooth;
+  /* 整页隐藏滚动条（滚动能力保留） */
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  line-height: var(--line-height-base);
+  -webkit-font-smoothing: antialiased;
+}
+
+body.modal-open,
+body.drawer-open {
+  overflow: hidden;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: 0;
+  background: transparent;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+::focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.shell {
+  width: min(1280px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.site-footer {
+  border-top: 1px solid var(--color-border);
+  padding: 16px 0;
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+/* ── 单行媒体列表（分类页）：显式列数 + nth-child 限制，严格只显示一行 ── */
+.card-grid {
+  --cols: 2;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr);
+  gap: 16px;
+}
+
+/* 每个断点都要「显式显示前 N 个 + 隐藏第 N+1 个及之后」，否则窄断点的隐藏规则会一直生效 */
+.card-grid__cell:nth-child(n + 3) {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .card-grid {
+    --cols: 3;
+  }
+
+  .card-grid__cell:nth-child(-n + 3) {
+    display: block;
+  }
+
+  .card-grid__cell:nth-child(n + 4) {
+    display: none;
+  }
+}
+
+@media (min-width: 1200px) {
+  .card-grid {
+    --cols: 4;
+  }
+
+  .card-grid__cell:nth-child(-n + 4) {
+    display: block;
+  }
+
+  .card-grid__cell:nth-child(n + 5) {
+    display: none;
+  }
+}
+
+@media (min-width: 1440px) {
+  .card-grid {
+    --cols: 5;
+  }
+
+  .card-grid__cell:nth-child(-n + 5) {
+    display: block;
+  }
+
+  .card-grid__cell:nth-child(n + 6) {
+    display: none;
+  }
+}
+
+/* 「查看所有」展开或筛选生效时取消 nth-child 限制，允许多行 */
+.date-group.is-expanded .card-grid {
+  grid-template-rows: none;
+  grid-auto-rows: max-content;
+}
+
+.date-group.is-expanded .card-grid__cell,
+body.is-filtering .card-grid__cell {
+  display: block;
+}
+
+/* 分组内待加载条目：未展开时隐藏；展开后由哨兵分批解锁
+   （选择器优先级需高于上面的展开 / 筛选规则） */
+body .card-grid .card-grid__cell.is-pending {
+  display: none;
+}
+
+body.is-filtering .card-grid .card-grid__cell.is-pending {
+  display: block;
+}
+
+/* ── 分类页分组级懒加载：初始只显示前 N 个日期分组，滚动到哨兵时继续加载 ── */
+body .category-view__groups .date-group.is-lazy {
+  display: none;
+}
+
+/* 筛选 / 搜索生效时需展示全部分组，否则隐藏分组内的匹配项不可见 */
+body.is-filtering .category-view__groups .date-group.is-lazy {
+  display: block;
+}
+
+/* ── 弹窗（骨架由客户端填充，样式集中在全局以避免 scoped 属性丢失） ── */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--overlay);
+}
+
+/* 宽窗口（≥1024px）：描述在右侧；窄窗口：描述在媒体下方 */
+.modal__dialog {
+  position: relative;
+  width: min(1180px, 100%);
+  max-height: calc(100dvh - 48px);
+  overflow: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  grid-template-areas:
+    'tabs aside'
+    'media aside';
+  gap: 16px 12px;
+  padding: 28px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-overlay);
+}
+
+/* 分页 tab 位于媒体区上方、媒体框外部 */
+.modal__tabs {
+  grid-area: tabs;
+  display: flex;
+  gap: 8px;
+}
+
+.modal__tab {
+  padding: 6px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+  transition: color 180ms ease, background 180ms ease, border-color 180ms ease;
+}
+
+.modal__tab[aria-selected='true'] {
+  border-color: var(--color-accent);
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+/* 媒体区：内部包含计数（右上角）与左右箭头（上下居中）；无背景、无边框 */
+.modal__stage {
+  grid-area: media;
+  position: relative;
+  min-height: 320px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.modal__media {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  display: grid;
+  place-items: center;
+}
+
+.modal__media img,
+.modal__media iframe {
+  width: 100%;
+  height: 100%;
+  max-height: 62vh;
+  object-fit: contain;
+  border: 0;
+}
+
+/* 计数：透明背景；仅多于 1 张时显示（由脚本控制 hidden） */
+.modal__counter {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  padding: 4px 10px;
+  color: var(--color-text);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 箭头初始态：只有半透明箭头，无圆形描边、无不透明白底 */
+.modal__control {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  transform: translateY(-50%);
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.85);
+  filter: drop-shadow(0 1px 2px rgba(26, 26, 26, 0.35));
+  transition: background 200ms ease, border-color 200ms ease, color 200ms ease,
+    opacity 200ms ease;
+}
+
+.modal__control--prev {
+  left: 12px;
+}
+
+.modal__control--next {
+  right: 12px;
+}
+
+/* hover / focus 才显示完整按钮样式（44×44 圆形、半透明底 + 1px 描边） */
+.modal__control:hover:not(:disabled),
+.modal__control:focus-visible {
+  background: rgba(255, 255, 255, 0.78);
+  border-color: var(--color-border);
+  color: var(--color-text);
+  filter: none;
+}
+
+.modal__aside {
+  grid-area: aside;
+  min-width: 0;
+  padding-left: 12px;
+  border-left: 1px solid var(--color-border);
+}
+
+.modal__title {
+  margin: 0 0 12px;
+  font-size: 1.4rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.modal__meta {
+  margin: 0 0 16px;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+.modal__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.modal__tag {
+  padding: 4px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  color: var(--color-accent);
+  font-size: 0.75rem;
+}
+
+.modal__description {
+  margin: 0 0 16px;
+  color: var(--color-text-muted);
+}
+
+.modal__source {
+  display: inline-block;
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--color-accent);
+  color: var(--color-accent);
+  font-size: 0.85rem;
+}
+
+.modal__close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 3;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-text);
+  transition: border-color 180ms ease, color 180ms ease;
+}
+
+.modal__close:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.modal__empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+@media (max-width: 1023px) {
+  .modal {
+    padding: 16px;
+  }
+
+  .modal__dialog {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'tabs'
+      'media'
+      'aside';
+    max-height: calc(100dvh - 32px);
+    padding: 20px;
+  }
+
+  .modal__aside {
+    padding: 16px 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .modal__stage {
+    min-height: 260px;
+  }
+}
+
+@media (max-width: 768px) {
+  .shell {
+    width: calc(100% - 32px);
+  }
+
+  .modal__dialog {
+    gap: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

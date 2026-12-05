@@ -1,0 +1,167 @@
+{
+  "$ref": "#/definitions/works",
+  "definitions": {
+    "works": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9-]+$",
+                    "errorMessage": {
+                      "pattern": "id 只能用小写字母/数字/连字符"
+                    }
+                  },
+                  "kind": {
+                    "type": "string",
+                    "const": "film-tv"
+                  },
+                  "title": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "zh": {
+                            "type": "string"
+                          },
+                          "en": {
+                            "type": "string"
+                          },
+                          "ko": {
+                            "type": "string"
+                          }
+                        },
+                        "additionalProperties": false
+                      }
+                    ]
+                  },
+                  "roleName": {
+                    "$ref": "#/definitions/works/properties/items/items/anyOf/0/properties/title"
+                  },
+                  "characterPhoto": {
+                    "type": "string",
+                    "pattern": "^\\/",
+                    "errorMessage": {
+                      "pattern": "本地图片路径需以 / 开头"
+                    }
+                  },
+                  "poster": {
+                    "type": "array",
+                    "items": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/definitions/works/properties/items/items/anyOf/0/properties/characterPhoto"
+                        },
+                        {
+                          "type": "string",
+                          "format": "uri"
+                        }
+                      ]
+                    },
+                    "minItems": 1
+                  },
+                  "behindScenes": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/definitions/works/properties/items/items/anyOf/0/properties/poster/items"
+                    },
+                    "default": []
+                  },
+                  "date": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      {
+                        "type": "string",
+                        "format": "date"
+                      },
+                      {
+                        "type": "integer",
+                        "format": "unix-time"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "id",
+                  "kind",
+                  "title",
+                  "roleName",
+                  "characterPhoto",
+                  "poster",
+                  "date"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9-]+$",
+                    "errorMessage": {
+                      "pattern": "id 只能用小写字母/数字/连字符"
+                    }
+                  },
+                  "kind": {
+                    "type": "string",
+                    "const": "variety"
+                  },
+                  "title": {
+                    "$ref": "#/definitions/works/properties/items/items/anyOf/0/properties/title"
+                  },
+                  "cover": {
+                    "$ref": "#/definitions/works/properties/items/items/anyOf/0/properties/characterPhoto"
+                  },
+                  "date": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      {
+                        "type": "string",
+                        "format": "date"
+                      },
+                      {
+                        "type": "integer",
+                        "format": "unix-time"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "id",
+                  "kind",
+                  "title",
+                  "cover",
+                  "date"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          }
+        },
+        "$schema": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "items"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

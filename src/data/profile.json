@@ -1,0 +1,63 @@
+{
+  "_comment": "明星个人信息：\n  name         明星名 {zh,en,ko}（Header / 抽屉 / 首屏海报大字）\n  label        区块标题 {zh,en,ko}\n  heroImages[] 首页首屏轮播大图：可本地 /images/... 或 https:// 外链（首屏图建议 preload 保障 LCP）\n  fields[]     个人信息行数组，每项含 label{zh,en,ko} 与 value{zh,en,ko}\n外链规则：仅 heroImages[] 可填 https 外链；本地路径必须以 / 开头且文件真实存在于 public/ 下。",
+  "name": {
+    "zh": "金智媛",
+    "en": "Kim JiWon",
+    "ko": "김지원"
+  },
+  "label": { "zh": "个人档案", "en": "Profile", "ko": "프로필" },
+  "heroImages": [
+    "/images/hero/1.webp",
+    "/images/hero/2.webp",
+    "/images/hero/3.webp",
+    "/images/hero/4.webp",
+    "/images/hero/5.jpg",
+    "/images/hero/6.webp",
+    "/images/hero/7.webp",
+    "/images/hero/8.webp",
+    "/images/hero/9.webp",
+    "/images/hero/10.webp"
+  ],
+  "fields": [
+    {
+      "label": { "zh": "姓名", "en": "Name", "ko": "이름" },
+      "value": {
+        "zh": "金智媛",
+        "en": "Kim JiWon",
+        "ko": "김지원"
+      }
+    },
+    {
+      "label": { "zh": "出生日期", "en": "Birth date", "ko": "생년월일" },
+      "value": {
+        "zh": "1990年1月1日",
+        "en": "Jan 1, 1990",
+        "ko": "1990년 1월 1일"
+      }
+    },
+    {
+      "label": { "zh": "国籍 / 地区", "en": "Nationality / Region", "ko": "국적 / 지역" },
+      "value": { "zh": "中国", "en": "China", "ko": "중국" }
+    },
+    {
+      "label": { "zh": "职业", "en": "Occupation", "ko": "직업" },
+      "value": { "zh": "演员 / 歌手", "en": "Actor / Singer", "ko": "배우 / 가수" }
+    },
+    {
+      "label": { "zh": "代表作品", "en": "Representative works", "ko": "대표작" },
+      "value": {
+        "zh": "长风渡 · 大侦探",
+        "en": "Melody of Golden Age · The Detective",
+        "ko": "장풍도 · 대탐정"
+      }
+    },
+    {
+      "label": { "zh": "个人标签", "en": "Keywords", "ko": "키워드" },
+      "value": {
+        "zh": "光影 · 舞台 · 日常",
+        "en": "Light · Stage · Daily",
+        "ko": "빛 · 무대 · 일상"
+      }
+    }
+  ]
+}

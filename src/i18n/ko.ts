@@ -1,0 +1,80 @@
+export default {
+  site: {
+    title: '스타 갤러리',
+    tagline: '빛나는 모든 순간을 기록합니다',
+    // 明星名字不再放字典：统一从 src/data/profile.json 的 name 字段读取
+    collection: '개인 빛과 그림자 컬렉션',
+  },
+  nav: {
+    menu: '내비게이션 메뉴 열기',
+    closeMenu: '내비게이션 메뉴 닫기',
+    home: '홈',
+    works: '작품',
+    events: '행사',
+    magazine: '화보',
+    fanmeeting: '팬미팅',
+    airport: '공항',
+    candid: '직캠·목격',
+    daily: '일상',
+    tags: '태그',
+    all: '전체',
+  },
+  home: {
+    scrollHint: '아래로 스크롤',
+    archiveLabel: '빛과 그림자 컬렉션',
+    prev: '이전 이미지',
+    next: '다음 이미지',
+    goTo: '{n}번 이미지',
+    slide: '{current} / {total}',
+  },
+  works: {
+    filmTv: '드라마 / 영화',
+    variety: '예능',
+    // v4.0：角色名直接展示，不再拼接前缀
+    role: '',
+    poster: '포스터',
+    behindScenes: '비하인드',
+    detail: '작품 상세',
+  },
+  category: {
+    viewAll: '전체 보기',
+    collapse: '접기',
+    loading: '불러오는 중…',
+    end: '전체 불러옴',
+  },
+  filter: {
+    label: '태그 필터',
+    clear: '필터 초기화',
+    selected: '태그 {n}개 선택됨',
+    resultCount: '총 {total}건 · {shown}건 표시',
+    empty: '조건에 맞는 항목이 없습니다. 태그를 줄여보세요.',
+    searchPlaceholder: '제목, 태그 검색…',
+  },
+  card: {
+    video: '영상',
+    image: '사진',
+    photoCount: '{n}장',
+    play: '재생',
+  },
+  modal: {
+    close: '닫기',
+    viewSource: '원본 보기',
+    prev: '이전',
+    next: '다음',
+    counter: '{current} / {total}',
+  },
+  time: {
+    yearSuffix: '년',
+    monthSuffix: '월',
+  },
+  lang: {
+    switch: '언어',
+    zh: '中文',
+    en: 'English',
+    ko: '한국어',
+  },
+  error: {
+    notFound: '페이지를 찾을 수 없습니다',
+    backHome: '홈으로 돌아가기',
+  },
+};

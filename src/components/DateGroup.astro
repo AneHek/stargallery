@@ -1,0 +1,121 @@
+---
+import type { Locale } from '../lib/constants';
+import type { DateGroupData } from '../lib/data';
+import { formatFullDate } from '../lib/date';
+import { createT } from '../i18n';
+import CardGrid from './CardGrid.astro';
+
+interface Props {
+  group: DateGroupData;
+  lang: Locale;
+  tagLabels: Record<string, string>;
+  initialVisible?: number;
+  /** 是否为「待滚动加载」的分组（初始隐藏，由 lazy-groups.ts 滚动解锁） */
+  lazy?: boolean;
+}
+
+const { group, lang, tagLabels, initialVisible = 5, lazy = false } = Astro.props;
+const t = createT(lang);
+---
+
+<section
+  class:list={['date-group', { 'is-lazy': lazy }]}
+  data-group
+  data-lazy-group
+  data-group-key={group.key}
+>
+  <header class="date-group__header">
+    <h2 class="date-group__title">
+      <span class="date-group__date">{formatFullDate(group.date, lang)}</span>
+      <span class="date-group__name">{group.title}</span>
+    </h2>
+    <button
+      class="date-group__toggle"
+      type="button"
+      data-group-toggle
+      data-view-all={t('category.viewAll')}
+      data-collapse={t('category.collapse')}
+      aria-expanded="false"
+    >
+      {t('category.viewAll')}
+    </button>
+  </header>
+
+  {/* 过渡期间 overflow 始终 hidden；展开后使用页面级滚动，不出现容器滚动条 */}
+  <div class="date-group__viewport" data-group-viewport>
+    <CardGrid items={group.items} {tagLabels} {lang} {initialVisible} />
+  </div>
+
+  <div class="date-group__sentinel" data-sentinel hidden>{t('category.loading')}</div>
+  <p class="date-group__end" data-group-end hidden>{t('category.end')}</p>
+</section>
+
+<style>
+  .date-group {
+    padding: 24px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+  }
+
+  .date-group__header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 18px;
+  }
+
+  .date-group__title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 12px;
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .date-group__date {
+    color: var(--color-accent);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .date-group__name {
+    color: var(--color-text);
+  }
+
+  .date-group__toggle {
+    flex: none;
+    padding: 6px 14px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    color: var(--color-text-muted);
+    font-size: 0.8rem;
+    transition: color 180ms ease, border-color 180ms ease;
+  }
+
+  .date-group__toggle:hover {
+    border-color: var(--color-border-hover);
+    color: var(--color-accent);
+  }
+
+  /* 全程 overflow: hidden，避免「查看所有」过渡时滚动条闪现 */
+  .date-group__viewport {
+    overflow: hidden;
+  }
+
+  .date-group__sentinel,
+  .date-group__end {
+    margin: 16px 0 0;
+    color: var(--color-text-muted);
+    font-size: 0.78rem;
+    text-align: center;
+  }
+
+  @media (max-width: 768px) {
+    .date-group {
+      padding: 16px;
+    }
+  }
+</style>

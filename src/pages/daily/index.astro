@@ -1,0 +1,8 @@
+---
+import CategoryView from '../../views/CategoryView.astro';
+
+const lang = 'zh';
+const category = 'daily' as const;
+---
+
+<CategoryView {lang} {category} />

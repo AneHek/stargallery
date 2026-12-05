@@ -1,0 +1,21 @@
+{
+  "_comment": "标签注册表：key 为稳定 slug（内容 JSON 的 tags[] 引用它），value 为 {zh,en,ko} 三语显示名。\n本文件无图片字段，不涉及外链。slug 发布后不要随意修改，否则已有内容与 URL hash 筛选会失效。",
+  "private-outfit": { "zh": "私服", "en": "Casual", "ko": "사복" },
+  "sunglasses": { "zh": "墨镜", "en": "Sunglasses", "ko": "선글라스" },
+  "uniform": { "zh": "校服", "en": "Uniform", "ko": "교복" },
+  "red-carpet": { "zh": "红毯", "en": "Red Carpet", "ko": "레드카펫" },
+  "gown": { "zh": "礼服", "en": "Gown", "ko": "드레스" },
+  "suit": { "zh": "西装", "en": "Suit", "ko": "수트" },
+  "cover": { "zh": "封面", "en": "Cover", "ko": "표지" },
+  "period-drama": { "zh": "古装", "en": "Period Drama", "ko": "사극" },
+  "variety": { "zh": "综艺", "en": "Variety Show", "ko": "예능" },
+  "ponytail": { "zh": "马尾", "en": "Ponytail", "ko": "포니테일" },
+  "stage": { "zh": "舞台", "en": "Stage", "ko": "무대" },
+  "interview": { "zh": "采访", "en": "Interview", "ko": "인터뷰" },
+  "airport-look": { "zh": "机场造型", "en": "Airport Look", "ko": "공항 패션" },
+  "fan-interaction": { "zh": "粉丝互动", "en": "Fan Interaction", "ko": "팬 소통" },
+  "magazine-shoot": { "zh": "杂志拍摄", "en": "Magazine Shoot", "ko": "화보 촬영" },
+  "behind-scenes": { "zh": "幕后", "en": "Behind the Scenes", "ko": "비하인드" },
+  "street": { "zh": "街头", "en": "Street", "ko": "거리" },
+  "studio": { "zh": "工作室", "en": "Studio", "ko": "작업실" }
+}

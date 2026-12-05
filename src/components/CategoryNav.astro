@@ -1,0 +1,60 @@
+---
+import type { Locale } from '../lib/constants';
+import { CATEGORIES } from '../lib/constants';
+import { createT } from '../i18n';
+import { localizedPath, pathWithoutLang } from '../lib/paths';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = createT(lang);
+const barePath = pathWithoutLang(Astro.url.pathname);
+const items = [
+  { path: '/', label: t('nav.home') },
+  ...CATEGORIES.map((category) => ({
+    path: `/${category}/`,
+    label: t(`nav.${category}`),
+  })),
+];
+---
+
+<nav class="category-nav" aria-label={t('nav.all')}>
+  {items.map((item) => (
+    <a
+      class="category-nav__link"
+      class:list={{ 'is-active': barePath === item.path }}
+      href={localizedPath(lang, item.path)}
+      aria-current={barePath === item.path ? 'page' : undefined}
+      data-drawer-link
+    >
+      {item.label}
+    </a>
+  ))}
+</nav>
+
+<style>
+  .category-nav {
+    display: grid;
+    gap: 4px;
+  }
+
+  .category-nav__link {
+    padding: 10px 12px;
+    border-radius: var(--radius-card);
+    color: var(--color-text-muted);
+    font-size: 0.95rem;
+    transition: color 180ms ease, background 180ms ease;
+  }
+
+  .category-nav__link:hover {
+    color: var(--color-accent);
+  }
+
+  .category-nav__link.is-active {
+    background: var(--color-accent-soft);
+    color: var(--color-accent);
+    font-weight: 600;
+  }
+</style>

@@ -1,0 +1,54 @@
+---
+import '../styles/global.css';
+import type { Locale } from '../lib/constants';
+import { LOCALES } from '../lib/constants';
+import { getDict } from '../i18n';
+import { getAlternateLinks } from '../lib/paths';
+import Header from '../components/Header.astro';
+import SeoHead from '../components/SeoHead.astro';
+
+interface Props {
+  lang: Locale;
+  isHome?: boolean;
+  title?: string;
+  description?: string;
+  preloadImage?: string;
+}
+
+const { lang, isHome = false, title, description, preloadImage } = Astro.props;
+const dict = getDict(lang);
+const pathname = Astro.url.pathname;
+const alternates = getAlternateLinks(pathname);
+const origin = Astro.site ?? new URL(Astro.url.origin);
+const toAbsolute = (path: string): string => new URL(path, origin).href;
+const alternateUrls = Object.fromEntries(
+  LOCALES.map((loc) => [loc, toAbsolute(alternates[loc])]),
+) as Record<Locale, string>;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <SeoHead
+      {lang}
+      title={title ? `${title} · ${dict.site.title}` : dict.site.title}
+      description={description ?? dict.site.tagline}
+      canonical={toAbsolute(pathname)}
+      alternates={alternateUrls}
+      image={preloadImage}
+    />
+  </head>
+  <body class:list={[lang, isHome ? 'page-home' : 'page-inner']}>
+    <Header {lang} />
+    <main><slot /></main>
+    <footer class="site-footer"><div class="shell">{dict.site.tagline}</div></footer>
+
+    <script>
+      import { initLazyLoad } from '../scripts/lazyload';
+      import { initLangSwitch } from '../scripts/lang-switch';
+
+      initLazyLoad();
+      initLangSwitch();
+    </script>
+  </body>
+</html>

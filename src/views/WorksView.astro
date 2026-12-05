@@ -1,0 +1,153 @@
+---
+import Base from '../layouts/Base.astro';
+import SpineCard from '../components/SpineCard.astro';
+import VarietyGrid from '../components/VarietyGrid.astro';
+import Modal from '../components/Modal.astro';
+import type { Locale } from '../lib/constants';
+import { createT } from '../i18n';
+import { getWorksItems } from '../lib/data';
+import type { WorksPayload } from '../scripts/types';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = createT(lang);
+const { filmTv, variety } = await getWorksItems(lang);
+const payload: WorksPayload = {
+  locale: lang,
+  items: [
+    ...filmTv.map((item) => ({
+      id: item.id,
+      kind: item.kind,
+      title: item.title,
+      roleName: item.roleName,
+      poster: item.poster,
+      behindScenes: item.behindScenes,
+      date: item.date,
+    })),
+    ...variety.map((item) => ({
+      id: item.id,
+      kind: item.kind,
+      title: item.title,
+      poster: [item.cover],
+      behindScenes: [],
+      date: item.date,
+    })),
+  ],
+  i18n: {
+    counter: t('modal.counter'),
+    viewSource: t('modal.viewSource'),
+    close: t('modal.close'),
+    prev: t('modal.prev'),
+    next: t('modal.next'),
+    poster: t('works.poster'),
+    behindScenes: t('works.behindScenes'),
+    detail: t('works.detail'),
+  },
+};
+const serialized = JSON.stringify(payload).replace(/</g, '\\u003c');
+---
+
+<Base lang={lang} title={t('nav.works')}>
+  <div class="works-view">
+    <section class="works-section" aria-labelledby="film-tv-heading">
+      <div class="works-section__head shell">
+        <h2 id="film-tv-heading">{t('works.filmTv')}</h2>
+      </div>
+      <div class="works-section__content">
+        <div class="spine-rail">
+          {filmTv.map((item) => <SpineCard {item} {lang} />)}
+        </div>
+      </div>
+    </section>
+
+    <section class="works-section" aria-labelledby="variety-heading">
+      <div class="works-section__head shell">
+        <h2 id="variety-heading">{t('works.variety')}</h2>
+      </div>
+      <div class="works-section__content works-section__content--variety">
+        <div class="shell">
+          <VarietyGrid items={variety} {lang} />
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <Modal {lang} />
+
+  <script type="application/json" id="works-payload" set:html={serialized}></script>
+  <script>
+    import { initWorksModal } from '../scripts/works-modal';
+    import type { WorksPayload } from '../scripts/types';
+
+    const node = document.getElementById('works-payload');
+    if (node?.textContent) {
+      initWorksModal(JSON.parse(node.textContent) as WorksPayload);
+    }
+  </script>
+</Base>
+
+<style>
+  .works-section {
+    min-height: calc(100vh - var(--header-height));
+    display: flex;
+    flex-direction: column;
+    padding-block: 48px 24px;
+  }
+
+  @supports (min-height: 100dvh) {
+    .works-section {
+      min-height: calc(100dvh - var(--header-height));
+    }
+  }
+
+  .works-section__head h2 {
+    margin: 0;
+    color: var(--color-text);
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+  }
+
+  .works-section__content {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    align-items: stretch;
+    margin-top: 28px;
+  }
+
+  .spine-rail {
+    width: 100%;
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    padding: 0 0 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  /* 两侧弹性空白：书本不足一行时整体居中，溢出时收缩为 0 保证可横向滚动 */
+  .spine-rail::before,
+  .spine-rail::after {
+    content: '';
+    flex: 1 1 auto;
+  }
+
+  .spine-rail::-webkit-scrollbar {
+    display: none;
+  }
+
+  .works-section__content--variety {
+    align-items: start;
+  }
+
+  @media (max-width: 768px) {
+    .works-section {
+      padding-block: 32px 24px;
+    }
+  }
+</style>

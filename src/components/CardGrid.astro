@@ -1,0 +1,27 @@
+---
+import type { ClientItem } from '../lib/data';
+import type { Locale } from '../lib/constants';
+import Card from './Card.astro';
+
+interface Props {
+  items: ClientItem[];
+  tagLabels: Record<string, string>;
+  lang: Locale;
+  /** 首行最多可显示的列数（5），其余条目进入待加载队列，由「查看所有」分批解锁 */
+  initialVisible?: number;
+}
+
+const { items, tagLabels, lang, initialVisible = 5 } = Astro.props;
+---
+
+{/* 单行媒体列表：列数与 nth-child 限制定义在 global.css 的 .card-grid */}
+<div class="card-grid" data-group-grid>
+  {items.map((item, index) => (
+    <div
+      class:list={['card-grid__cell', { 'is-pending': index >= initialVisible }]}
+      data-group-cell
+    >
+      <Card {item} {tagLabels} {lang} />
+    </div>
+  ))}
+</div>

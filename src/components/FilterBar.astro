@@ -1,0 +1,113 @@
+---
+import type { TagInfo } from '../lib/data';
+import Stats from './Stats.astro';
+
+interface Props {
+  t: (path: string, vars?: Record<string, string | number>) => string;
+  tags: TagInfo[];
+  total: number;
+}
+
+const { t, tags, total } = Astro.props;
+---
+
+<section class="filter-bar" data-filter-bar aria-label={t('filter.label')}>
+  <div class="filter-bar__top">
+    <label class="filter-bar__search">
+      <span class="sr-only">{t('filter.searchPlaceholder')}</span>
+      <input
+        type="search"
+        data-search-input
+        autocomplete="off"
+        placeholder={t('filter.searchPlaceholder')}
+      />
+    </label>
+    <button class="filter-bar__clear" type="button" data-filter-clear disabled>
+      {t('filter.clear')}
+    </button>
+  </div>
+
+  <div class="filter-bar__tags" role="group" aria-label={t('filter.label')}>
+    {tags.map((tag) => (
+      <button
+        class="filter-bar__tag"
+        type="button"
+        data-tag={tag.slug}
+        data-label={tag.label}
+        aria-pressed="false"
+      >
+        {tag.label}
+      </button>
+    ))}
+  </div>
+
+  <Stats {t} {total} shown={total} />
+  <p class="filter-bar__empty" data-filter-empty hidden>{t('filter.empty')}</p>
+</section>
+
+<style>
+  .filter-bar {
+    display: grid;
+    gap: 16px;
+    padding: 18px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+  }
+
+  .filter-bar__top {
+    display: flex;
+    gap: 12px;
+  }
+
+  .filter-bar__search {
+    flex: 1 1 auto;
+  }
+
+  .filter-bar__search input {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background: var(--color-bg);
+  }
+
+  .filter-bar__search input::placeholder {
+    color: var(--color-text-muted);
+  }
+
+  .filter-bar__clear {
+    flex: none;
+    padding: 8px 16px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    color: var(--color-accent);
+  }
+
+  .filter-bar__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .filter-bar__tag {
+    padding: 6px 14px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    color: var(--color-text-muted);
+    font-size: 0.82rem;
+    transition: color 180ms ease, border-color 180ms ease, background 180ms ease;
+  }
+
+  .filter-bar__tag.is-active {
+    border-color: var(--color-accent);
+    background: var(--color-accent-soft);
+    color: var(--color-accent);
+    font-weight: 600;
+  }
+
+  .filter-bar__empty {
+    margin: 0;
+    color: var(--color-text-muted);
+  }
+</style>

@@ -1,0 +1,80 @@
+export default {
+  site: {
+    title: '明星个人光影档案馆',
+    tagline: '记录每一个闪光的瞬间',
+    // 明星名字不再放字典：统一从 src/data/profile.json 的 name 字段读取
+    collection: '个人光影收藏馆',
+  },
+  nav: {
+    menu: '打开导航菜单',
+    closeMenu: '关闭导航菜单',
+    home: '首页',
+    works: '作品',
+    events: '活动',
+    magazine: '杂志',
+    fanmeeting: '粉丝见面会',
+    airport: '机场照',
+    candid: '路人照',
+    daily: '日常照',
+    tags: '标签',
+    all: '全部',
+  },
+  home: {
+    scrollHint: '向下滚动',
+    archiveLabel: '光影收藏馆',
+    prev: '上一张',
+    next: '下一张',
+    goTo: '第 {n} 张',
+    slide: '{current} / {total}',
+  },
+  works: {
+    filmTv: '电视剧 / 电影',
+    variety: '综艺',
+    // v4.0：角色名直接展示，不再拼接「饰演 / 扮演」前缀
+    role: '',
+    poster: '海报',
+    behindScenes: '花絮',
+    detail: '作品详情',
+  },
+  category: {
+    viewAll: '查看所有',
+    collapse: '收起',
+    loading: '加载中…',
+    end: '已加载全部',
+  },
+  filter: {
+    label: '标签筛选',
+    clear: '清除筛选',
+    selected: '已选 {n} 个标签',
+    resultCount: '共 {total} 条 · 筛选后 {shown} 条',
+    empty: '没有符合条件的收藏，试试减少标签',
+    searchPlaceholder: '搜索标题、标签…',
+  },
+  card: {
+    video: '视频',
+    image: '图片',
+    photoCount: '{n} 张',
+    play: '播放',
+  },
+  modal: {
+    close: '关闭',
+    viewSource: '查看原始来源',
+    prev: '上一张',
+    next: '下一张',
+    counter: '{current} / {total}',
+  },
+  time: {
+    yearSuffix: '年',
+    monthSuffix: '月',
+  },
+  lang: {
+    switch: '语言',
+    zh: '中文',
+    en: 'English',
+    ko: '한국어',
+  },
+  error: {
+    notFound: '页面不存在',
+    backHome: '返回首页',
+  },
+};

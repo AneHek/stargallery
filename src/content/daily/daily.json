@@ -1,0 +1,87 @@
+{
+  "_comment": "字段说明：\n  id          唯一标识（小写字母/数字/连字符，全站唯一）\n  title       标题：字符串视为中文，或 {zh,en,ko} 多语对象\n  date        日期 YYYY-MM-DD，用于排序与分组\n  platform    来源平台：bilibili/weibo/douyin/youtube/other\n  type        video（视频）| image（图片）\n  thumbnail   缩略图：可本地 /images/... 或 https:// 外链\n  images[]    大图数组：可本地或 https 外链（仅 type=image 必填）\n  tags[]      标签 slug 数组，须在 src/data/tags.json 注册\n  description 描述：字符串或 {zh,en,ko}\n  sourceUrl   原始来源链接（非图片，允许 http/https）\n  embedUrl    视频嵌入播放器地址（仅 type=video）\n  duration    视频时长 如 03:25\n  featured    是否精选（布尔值）\n外链规则：仅 thumbnail 与 images[] 可填 https 外链；本地路径必须以 / 开头且文件真实存在于 public/ 下。",
+  "items": [
+    {
+      "id": "daily-20240918-studio",
+      "title": {
+        "zh": "工作室日常",
+        "en": "A day at the studio",
+        "ko": "작업실 일상"
+      },
+      "date": "2024-09-18",
+      "platform": "weibo",
+      "type": "image",
+      "thumbnail": "/images/thumbs/placeholder.svg",
+      "images": [
+        "/images/full/placeholder-01.svg",
+        "/images/full/placeholder-02.svg"
+      ],
+      "tags": [
+        "studio",
+        "private-outfit"
+      ],
+      "description": {
+        "zh": "排练间隙的随手记录",
+        "en": "A candid note between rehearsals",
+        "ko": "연습 사이의 짧은 기록"
+      },
+      "featured": true
+    },
+    {
+      "id": "daily-20240828-travel",
+      "title": {
+        "zh": "旅行随拍",
+        "en": "Travel snapshots",
+        "ko": "여행 스냅"
+      },
+      "date": "2024-08-28",
+      "platform": "douyin",
+      "type": "video",
+      "thumbnail": "/images/thumbs/placeholder.svg",
+      "embedUrl": "https://player.bilibili.com/player.html?bvid=BV1xx411c7mJ",
+      "duration": "03:06",
+      "tags": [
+        "street",
+        "sunglasses"
+      ],
+      "sourceUrl": "https://www.douyin.com/video/xxxx",
+      "featured": false
+    },
+    {
+      "id": "daily-20240712-reading",
+      "title": "读书片刻（暂未翻译）",
+      "date": "2024-07-12",
+      "platform": "weibo",
+      "type": "image",
+      "thumbnail": "/images/thumbs/placeholder.svg",
+      "images": [
+        "/images/full/placeholder-02.svg"
+      ],
+      "tags": [
+        "studio",
+        "private-outfit"
+      ],
+      "featured": false
+    },
+    {
+      "id": "daily-20231030-coffee",
+      "title": {
+        "zh": "咖啡时间",
+        "en": "Coffee break",
+        "ko": "커피 타임"
+      },
+      "date": "2023-10-30",
+      "platform": "weibo",
+      "type": "image",
+      "thumbnail": "/images/thumbs/placeholder.svg",
+      "images": [
+        "/images/full/placeholder-01.svg"
+      ],
+      "tags": [
+        "private-outfit",
+        "street"
+      ],
+      "featured": false
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+---
+import type { Locale } from '../lib/constants';
+import { LOCALES } from '../lib/constants';
+
+interface Props {
+  lang: Locale;
+  title: string;
+  description: string;
+  canonical: string;
+  alternates: Record<Locale, string>;
+  image?: string;
+}
+
+const { lang, title, description, canonical, alternates, image } = Astro.props;
+const localeMap: Record<Locale, string> = {
+  zh: 'zh_CN',
+  en: 'en_US',
+  ko: 'ko_KR',
+};
+---
+
+<title>{title}</title>
+<link rel="icon" href="data:," />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content={description} />
+<meta property="og:type" content="website" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:locale" content={localeMap[lang]} />
+<meta property="og:url" content={canonical} />
+{image && <meta property="og:image" content={new URL(image, canonical).href} />}
+<link rel="canonical" href={canonical} />
+{LOCALES.map((loc) => <link rel="alternate" hreflang={loc} href={alternates[loc]} />)}
+<link rel="alternate" hreflang="x-default" href={alternates.zh} />
+{image && <link rel="preload" as="image" href={image} />}

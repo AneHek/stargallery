@@ -1,0 +1,100 @@
+---
+import Base from '../layouts/Base.astro';
+import type { Locale } from '../lib/constants';
+import { createT } from '../i18n';
+import { getAllTags } from '../lib/data';
+import { localizedPath } from '../lib/paths';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = createT(lang);
+const tags = await getAllTags(lang);
+---
+
+<Base lang={lang} title={t('nav.tags')}>
+  <div class="tags-view shell">
+    <header class="tags-view__header">
+      <h1>{t('nav.tags')}</h1>
+      <p>{t('filter.label')}</p>
+    </header>
+
+    <div class="tags-view__list">
+      {tags.map((tag) => (
+        <a
+          class="tags-view__item"
+          href={`${localizedPath(lang, `/${tag.category}/`)}#tags=${encodeURIComponent(tag.slug)}`}
+          aria-label={tag.label}
+        >
+          <span class="tags-view__label">{tag.label}</span>
+          <span class="tags-view__count">{tag.count}</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</Base>
+
+<style>
+  .tags-view {
+    display: grid;
+    gap: 28px;
+    padding-block: 0 24px;
+  }
+
+  .tags-view__header {
+    margin-top: 24px;
+  }
+
+  .tags-view__header h1 {
+    margin: 0 0 8px;
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  .tags-view__header p {
+    margin: 0;
+    color: var(--color-text-muted);
+  }
+
+  .tags-view__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 12px;
+  }
+
+  .tags-view__item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 18px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
+    transition: border-color 180ms ease, box-shadow 180ms ease;
+  }
+
+  .tags-view__item:hover {
+    border-color: var(--color-border-hover);
+    box-shadow: var(--shadow-card);
+  }
+
+  @media (max-width: 768px) {
+    .tags-view__header {
+      margin-top: 16px;
+    }
+  }
+
+  .tags-view__label {
+    color: var(--color-text);
+  }
+
+  .tags-view__count {
+    color: var(--color-accent);
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
+  }
+</style>

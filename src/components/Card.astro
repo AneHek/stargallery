@@ -1,0 +1,122 @@
+---
+import type { ClientItem } from '../lib/data';
+import type { Locale } from '../lib/constants';
+import { createT } from '../i18n';
+
+interface Props {
+  item: ClientItem;
+  tagLabels: Record<string, string>;
+  lang: Locale;
+}
+
+const { item, tagLabels, lang } = Astro.props;
+const t = createT(lang);
+const searchText = [
+  item.title,
+  item.description ?? '',
+  ...item.tags,
+  ...item.tags.map((slug) => tagLabels[slug] ?? ''),
+]
+  .join(' ')
+  .toLocaleLowerCase();
+---
+
+<button
+  class="media-card"
+  type="button"
+  data-item-id={item.id}
+  data-tags={item.tags.join(',')}
+  data-search={searchText}
+  aria-label={item.title}
+>
+  <span class="media-card__media">
+    <img
+      src="/images/thumbs/placeholder.svg"
+      data-src={item.thumbnail}
+      alt={item.title}
+      loading="lazy"
+      referrerpolicy="no-referrer"
+    />
+    <span class="media-card__type">
+      {item.type === 'video' ? t('card.video') : t('card.image')}
+    </span>
+    {item.type === 'video' && item.duration && (
+      <span class="media-card__badge">{item.duration}</span>
+    )}
+    {item.type === 'image' && (item.images?.length ?? 0) > 1 && (
+      <span class="media-card__badge">
+        {t('card.photoCount', { n: item.images?.length ?? 1 })}
+      </span>
+    )}
+  </span>
+  <span class="media-card__title line-clamp-2">{item.title}</span>
+</button>
+
+<style>
+  .media-card {
+    display: grid;
+    gap: 10px;
+    width: 100%;
+    padding: 0;
+    text-align: left;
+    transition: color 180ms ease;
+  }
+
+  .media-card__media {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background: var(--color-bg);
+    transition: border-color 180ms ease;
+  }
+
+  /* hover：仅改描边色，不上浮 */
+  .media-card:hover .media-card__media {
+    border-color: var(--color-border-hover);
+  }
+
+  .media-card__media img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 180ms ease;
+  }
+
+  .media-card__media img.loaded,
+  .media-card__media img:not([data-src]) {
+    opacity: 1;
+  }
+
+  .media-card__type {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    padding: 2px 8px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background: var(--surface-glass);
+    color: var(--color-accent);
+    font-size: 0.7rem;
+  }
+
+  .media-card__badge {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    padding: 2px 8px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background: var(--surface-glass);
+    color: var(--color-text-muted);
+    font-size: 0.7rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .media-card__title {
+    color: var(--color-text);
+    font-size: 0.88rem;
+  }
+</style>

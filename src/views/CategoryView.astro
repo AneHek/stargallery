@@ -1,0 +1,157 @@
+---
+import Base from '../layouts/Base.astro';
+import FilterBar from '../components/FilterBar.astro';
+import DateGroup from '../components/DateGroup.astro';
+import Modal from '../components/Modal.astro';
+import type { Locale, TimelineCategory } from '../lib/constants';
+import { CATEGORY_META, PLATFORM_LABEL } from '../lib/constants';
+import { createT } from '../i18n';
+import { extractTags, getCategoryItems, groupByDate } from '../lib/data';
+import type { GalleryPayload } from '../scripts/types';
+
+interface Props {
+  lang: Locale;
+  category: TimelineCategory;
+}
+
+const { lang, category } = Astro.props;
+const t = createT(lang);
+const items = await getCategoryItems(category, lang);
+const groups = groupByDate(items);
+const tags = extractTags(items, lang);
+const tagLabels = Object.fromEntries(tags.map((tag) => [tag.slug, tag.label]));
+const platformLabels = Object.fromEntries(
+  Object.entries(PLATFORM_LABEL).map(([slug, labels]) => [slug, labels[lang]]),
+);
+const payload: GalleryPayload = {
+  locale: lang,
+  items,
+  i18n: {
+    resultCount: t('filter.resultCount'),
+    empty: t('filter.empty'),
+    counter: t('modal.counter'),
+    viewSource: t('modal.viewSource'),
+    close: t('modal.close'),
+    prev: t('modal.prev'),
+    next: t('modal.next'),
+  },
+  tagLabels,
+  platformLabels,
+};
+const serialized = JSON.stringify(payload).replace(/</g, '\\u003c');
+const title = CATEGORY_META[category].label[lang];
+/** 首屏只渲染前 N 个日期分组，其余分组滚动到哨兵时再加载 */
+const initialGroups = 2;
+---
+
+<Base lang={lang} title={title}>
+  <div class="category-view shell">
+    <header class="category-view__header">
+      <h1>
+        <img
+          class="category-view__icon"
+          src={CATEGORY_META[category].icon}
+          alt=""
+          width="28"
+          height="28"
+          aria-hidden="true"
+        />
+        {title}
+      </h1>
+    </header>
+
+    <FilterBar {t} {tags} total={items.length} />
+
+    {groups.length ? (
+      <div class="category-view__groups" data-groups>
+        {groups.map((group, index) => (
+          <DateGroup {group} {lang} {tagLabels} lazy={index >= initialGroups} />
+        ))}
+      </div>
+    ) : (
+      <p class="category-view__empty">{t('filter.empty')}</p>
+    )}
+
+    {/* 分组级懒加载哨兵：滚动进入视窗时继续加载后续日期分组 */}
+    <div class="category-view__sentinel" data-groups-sentinel hidden>{t('category.loading')}</div>
+    <p class="category-view__end" data-groups-end hidden>{t('category.end')}</p>
+  </div>
+
+  <Modal {lang} />
+
+  <script type="application/json" id="gallery-payload" set:html={serialized}></script>
+  <script>
+    import { initFilter } from '../scripts/filter';
+    import { initModal } from '../scripts/modal';
+    import { initDateGroups } from '../scripts/date-group';
+    import { initLazyGroups } from '../scripts/lazy-groups';
+    import type { GalleryPayload } from '../scripts/types';
+
+    const node = document.getElementById('gallery-payload');
+    if (node?.textContent) {
+      const payload = JSON.parse(node.textContent) as GalleryPayload;
+      initFilter(payload);
+      initModal(payload);
+    }
+    initDateGroups();
+    initLazyGroups();
+  </script>
+</Base>
+
+<style>
+  .category-view {
+    display: grid;
+    gap: 24px;
+    padding-block: 0 24px;
+  }
+
+  /* 页标题紧贴 Header 下方：24px（移动端 16px），不占满整屏 */
+  .category-view__header {
+    margin-top: 24px;
+  }
+
+  .category-view__header h1 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    color: var(--color-text);
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  .category-view__icon {
+    flex: none;
+    width: 28px;
+    height: 28px;
+  }
+
+  .category-view__groups {
+    display: grid;
+    gap: 24px;
+  }
+
+  .category-view__empty {
+    margin: 0;
+    padding: 32px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    color: var(--color-text-muted);
+    text-align: center;
+  }
+
+  .category-view__sentinel,
+  .category-view__end {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: 0.78rem;
+    text-align: center;
+  }
+
+  @media (max-width: 768px) {
+    .category-view__header {
+      margin-top: 16px;
+    }
+  }
+</style>

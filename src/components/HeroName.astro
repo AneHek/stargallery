@@ -1,0 +1,78 @@
+---
+import { createT } from '../i18n';
+import type { Locale } from '../lib/constants';
+import { pickText } from '../lib/i18n-content';
+import profile from '../data/profile.json';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = createT(lang);
+const celebrityName = pickText(profile.name, lang);
+---
+
+<div class="hero-name" data-hero-name>
+  <span class="hero-name__line"></span>
+  <h1 class="hero-name__text">{celebrityName}</h1>
+  <span class="hero-name__line"></span>
+  <p class="hero-name__tagline">{t('home.archiveLabel')}</p>
+</div>
+
+<style>
+  .hero-name {
+    position: absolute;
+    top: 64%;
+    left: 50%;
+    z-index: 3;
+    width: min(90vw, 800px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    pointer-events: none;
+    transition: opacity 240ms ease, transform 240ms ease;
+  }
+
+  .hero-name__line {
+    width: min(240px, 40vw);
+    height: 1px;
+    background: var(--color-accent);
+    opacity: 0.8;
+  }
+
+  .hero-name__text {
+    margin: 0;
+    font-size: clamp(2.4rem, 7vw, 5.4rem);
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    line-height: 1.2;
+    text-shadow: 0 2px 24px rgba(255, 255, 255, 0.6);
+  }
+
+  .hero-name__tagline {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: 0.85rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+  }
+
+  :global(body.is-scrolled) .hero-name {
+    opacity: 0;
+    transform: translate(-50%, -65%);
+  }
+
+  @media (max-width: 768px) {
+    .hero-name__line {
+      width: min(160px, 32vw);
+    }
+
+    .hero-name__text {
+      font-size: clamp(1.9rem, 9vw, 3rem);
+    }
+  }
+</style>

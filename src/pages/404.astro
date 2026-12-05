@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import type { Locale } from '../lib/constants';
+import { LOCALES } from '../lib/constants';
+import { createT, getDict } from '../i18n';
+import { localizedPath } from '../lib/paths';
+
+const lang: Locale = 'zh';
+const t = createT(lang);
+---
+
+<Base {lang} title={t('error.notFound')}>
+  <div class="not-found shell">
+    <div class="not-found__grid">
+      {LOCALES.map((loc) => (
+        <section class="not-found__item">
+          <h1>{getDict(loc).error.notFound}</h1>
+          <a href={localizedPath(loc, '/')}>{getDict(loc).error.backHome}</a>
+        </section>
+      ))}
+    </div>
+  </div>
+</Base>
+
+<style>
+  .not-found {
+    min-height: calc(100vh - var(--header-height));
+    display: grid;
+    place-items: center;
+    padding-block: 24px;
+  }
+
+  .not-found__grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .not-found__item {
+    display: grid;
+    gap: 16px;
+    padding: 32px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+    text-align: center;
+  }
+
+  .not-found__item h1 {
+    margin: 0;
+    font-size: 1.4rem;
+    font-weight: 700;
+  }
+
+  .not-found__item a {
+    color: var(--color-accent);
+    font-size: 0.9rem;
+  }
+
+  @media (max-width: 768px) {
+    .not-found__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

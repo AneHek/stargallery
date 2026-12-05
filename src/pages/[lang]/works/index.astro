@@ -1,0 +1,13 @@
+---
+import WorksView from '../../../views/WorksView.astro';
+import { NON_DEFAULT_LOCALES } from '../../../lib/constants';
+
+/** 仅生成 en / ko，避免与无前缀中文路由冲突 */
+export function getStaticPaths() {
+  return NON_DEFAULT_LOCALES.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as 'en' | 'ko';
+---
+
+<WorksView {lang} />

@@ -1,0 +1,258 @@
+---
+import Base from '../layouts/Base.astro';
+import HeroCarousel from '../components/HeroCarousel.astro';
+import HeroName from '../components/HeroName.astro';
+import profile from '../data/profile.json';
+import type { Locale } from '../lib/constants';
+import { createT } from '../i18n';
+import { pickText, type LocalizedString } from '../lib/i18n-content';
+import { localizedPath } from '../lib/paths';
+
+interface Props {
+  lang: Locale;
+}
+
+interface ProfileField {
+  label: LocalizedString;
+  value: LocalizedString;
+}
+
+interface ProfileData {
+  /** 明星名字（三语）：Header / 抽屉 / 首屏海报字统一读取此处 */
+  name: LocalizedString;
+  /** 区块标题（三语），与字段一并放在 profile.json，避免与 i18n 字典重复 */
+  label: LocalizedString;
+  heroImages: string[];
+  fields: ProfileField[];
+}
+
+const { lang } = Astro.props;
+const t = createT(lang);
+const data = profile as ProfileData;
+const celebrityName = pickText(data.name, lang);
+const heading = pickText(data.label, lang);
+const fields = data.fields.map((field) => ({
+  label: pickText(field.label, lang),
+  value: pickText(field.value, lang),
+}));
+---
+
+<Base lang={lang} isHome preloadImage={data.heroImages[0]}>
+  <div class="home-view">
+    <section class="home-screen home-screen--first" data-hero>
+      <HeroCarousel {lang} images={data.heroImages} />
+      <HeroName {lang} />
+    </section>
+
+    <section class="home-screen home-screen--second" data-second-screen>
+      {/* 第二屏为一张卡片：图片区与信息区共用背景与边框，中间以斜线分隔 */}
+      <div class="home-second__card">
+        <div class="home-second__visual">
+          <img
+            src="/images/thumbs/placeholder.svg"
+            data-src={data.heroImages[1] ?? data.heroImages[0]}
+            alt={celebrityName}
+            loading="lazy"
+          />
+        </div>
+
+        <div class="home-second__info">
+          <h2 class="home-second__heading">{heading}</h2>
+          {fields.map((field, index) => (
+            <p
+              class="home-second__line"
+              data-reveal-line
+              style={`--stagger: ${index * 120}ms`}
+            >
+              <span class="home-second__label">{field.label}</span>
+              <span class="home-second__value">{field.value}</span>
+            </p>
+          ))}
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    import { initCarousel } from '../scripts/carousel';
+    import { initHomeScroll } from '../scripts/home-scroll';
+
+    const carousel = document.querySelector<HTMLElement>('[data-carousel]');
+    if (carousel) initCarousel(carousel);
+    initHomeScroll();
+  </script>
+</Base>
+
+<style>
+  .home-screen {
+    position: relative;
+    min-height: calc(100vh - var(--header-height));
+    overflow: hidden;
+  }
+
+  @supports (min-height: 100dvh) {
+    .home-screen {
+      min-height: calc(100dvh - var(--header-height));
+    }
+  }
+
+  .home-screen--first {
+    background: var(--color-bg);
+  }
+
+  .home-screen--second {
+    display: grid;
+    place-items: center;
+    padding-block: 32px;
+  }
+
+  /* 卡片整体加大：宽度突破 shell，高度接近视口，滚动一小段即可看到完整内容 */
+  .home-second__card {
+    position: relative;
+    width: min(1440px, calc(100% - 48px));
+    min-height: min(72vh, 680px);
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    overflow: hidden;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+  }
+
+  /* 图片区向信息区延伸 64px，再用 clip-path 切出斜边 */
+  .home-second__visual {
+    position: relative;
+    min-height: 0;
+    margin-right: -64px;
+    background: var(--color-bg);
+    clip-path: polygon(0 0, 100% 0, calc(100% - 64px) 100%, 0 100%);
+  }
+
+  /* 图片脱离网格文档流，避免其固有高度撑高卡片；由卡片高度决定图片高度 */
+  .home-second__visual img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transform: translateX(30vw);
+    transition: transform 700ms ease, opacity 700ms ease;
+  }
+
+  .home-screen--second.is-active .home-second__visual img {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .home-second__info {
+    position: relative;
+    display: grid;
+    gap: 20px;
+    align-content: center;
+    padding: 40px 40px 40px 64px;
+  }
+
+  /* 斜线分隔：与 clip-path 斜边重合，无留白缝隙、无额外边框 */
+  .home-second__info::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 64px;
+    background: linear-gradient(
+      to bottom right,
+      transparent calc(50% - 0.5px),
+      var(--color-border) calc(50% - 0.5px),
+      var(--color-border) calc(50% + 0.5px),
+      transparent calc(50% + 0.5px)
+    );
+  }
+
+  .home-second__heading {
+    margin: 0 0 8px;
+    color: var(--color-accent);
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+  }
+
+  .home-second__line {
+    margin: 0;
+    display: grid;
+    grid-template-columns: 110px minmax(0, 1fr);
+    gap: 12px;
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 600ms ease, transform 600ms ease;
+    transition-delay: var(--stagger, 0ms);
+  }
+
+  .home-second__line.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .home-second__label {
+    color: var(--color-text-muted);
+    font-size: 0.82rem;
+  }
+
+  .home-second__value {
+    color: var(--color-text);
+  }
+
+  .home-second__link {
+    justify-self: start;
+    margin-top: 12px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--color-accent);
+    color: var(--color-accent);
+    font-size: 0.9rem;
+  }
+
+  @media (max-width: 768px) {
+    /* 移动端：图片在上、信息在下，斜线转为水平分隔，位移动画降级为纵向淡入 */
+    .home-second__card {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .home-second__visual {
+      min-height: 42vh;
+      margin-right: 0;
+      clip-path: none;
+    }
+
+    .home-second__card {
+      width: calc(100% - 32px);
+      min-height: 0;
+    }
+
+    .home-second__visual img {
+      transform: translateY(12px);
+    }
+
+    .home-screen--second.is-active .home-second__visual img {
+      transform: translateY(0);
+    }
+
+    .home-second__info {
+      padding: 24px;
+    }
+
+    .home-second__info::before {
+      top: 0;
+      right: 0;
+      bottom: auto;
+      width: auto;
+      height: 1px;
+      background: var(--color-border);
+    }
+
+    .home-second__line {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2px;
+    }
+  }
+</style>

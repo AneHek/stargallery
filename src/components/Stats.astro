@@ -1,0 +1,22 @@
+---
+interface Props {
+  t: (path: string, vars?: Record<string, string | number>) => string;
+  total: number;
+  shown: number;
+}
+
+const { t, total, shown } = Astro.props;
+---
+
+<p class="stats" data-filter-status aria-live="polite">
+  {t('filter.resultCount', { total, shown })}
+</p>
+
+<style>
+  .stats {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
+  }
+</style>

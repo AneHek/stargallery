@@ -1,0 +1,113 @@
+{
+  "_comment": "作品专用 schema：\n  kind             film-tv（影视，书脊卡片）| variety（综艺，网格卡片）\n  id               唯一标识（小写字母/数字/连字符）\n  title            作品 / 综艺名称：字符串或 {zh,en,ko}\n  roleName         角色名：字符串或 {zh,en,ko}（仅 film-tv）\n  characterPhoto   角色照：仅本地 /images/...（书脊背景，禁止 https 外链）\n  poster[]         海报数组：可本地或 https 外链，支持多张（仅 film-tv）\n  behindScenes[]   花絮数组：可本地或 https 外链，空数组不显示该分页（仅 film-tv）\n  cover            综艺封面：仅本地 /images/...（禁止 https 外链，仅 variety）\n  date             日期 YYYY-MM-DD，仅用于排序\n外链规则：仅 poster[] 与 behindScenes[] 可填 https 外链；本地路径必须以 / 开头且文件真实存在于 public/ 下。",
+  "items": [
+    {
+      "id": "works-changfengdu",
+      "kind": "film-tv",
+      "title": {
+        "zh": "长风渡",
+        "en": "Melody of Golden Age",
+        "ko": "장풍도"
+      },
+      "roleName": {
+        "zh": "顾九思",
+        "en": "Gu Jiusi",
+        "ko": "구구사"
+      },
+      "characterPhoto": "/images/works/role.svg",
+      "poster": ["/images/works/poster.svg"],
+      "behindScenes": [
+        "/images/full/placeholder-01.svg",
+        "/images/full/placeholder-02.svg"
+      ],
+      "date": "2023-06-15"
+    },
+    {
+      "id": "works-ancient-moon",
+      "kind": "film-tv",
+      "title": {
+        "zh": "明月照归途",
+        "en": "Moonlit Road",
+        "ko": "달빛 귀로"
+      },
+      "roleName": {
+        "zh": "沈砚",
+        "en": "Shen Yan",
+        "ko": "심연"
+      },
+      "characterPhoto": "/images/works/role.svg",
+      "poster": ["/images/works/poster.svg"],
+      "behindScenes": [],
+      "date": "2024-03-08"
+    },
+    {
+      "id": "works-city-lights",
+      "kind": "film-tv",
+      "title": {
+        "zh": "城市星光",
+        "en": "City Lights",
+        "ko": "도시의 별빛"
+      },
+      "roleName": {
+        "zh": "陆星",
+        "en": "Lu Xing",
+        "ko": "루싱"
+      },
+      "characterPhoto": "/images/works/role.svg",
+      "poster": ["/images/works/poster.svg"],
+      "behindScenes": [
+        "/images/full/placeholder-02.svg"
+      ],
+      "date": "2022-11-02"
+    },
+    {
+      "id": "works-spring-road",
+      "kind": "film-tv",
+      "title": {
+        "zh": "春日长路",
+        "en": "Spring Road",
+        "ko": "봄의 길"
+      },
+      "roleName": "春日长路角色（暂未翻译）",
+      "characterPhoto": "/images/works/role.svg",
+      "poster": ["/images/works/poster.svg"],
+      "behindScenes": [
+        "/images/full/placeholder-01.svg"
+      ],
+      "date": "2021-05-20"
+    },
+    {
+      "id": "works-variety-detective",
+      "kind": "variety",
+      "title": {
+        "zh": "大侦探",
+        "en": "The Detective",
+        "ko": "대탐정"
+      },
+      "cover": "/images/works/variety.svg",
+      "date": "2024-01-19"
+    },
+    {
+      "id": "works-variety-summer",
+      "kind": "variety",
+      "title": {
+        "zh": "夏日运动会",
+        "en": "Summer Games",
+        "ko": "여름 운동회"
+      },
+      "cover": "/images/works/variety.svg",
+      "date": "2023-07-22"
+    },
+    {
+      "id": "works-variety-table",
+      "kind": "variety",
+      "title": {
+        "zh": "一桌好戏",
+        "en": "A Table of Stories",
+        "ko": "이야기 한 상"
+      },
+      "cover": "/images/works/variety.svg",
+      "date": "2022-09-10"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+---
+import type { Locale } from '../lib/constants';
+import { LOCALES } from '../lib/constants';
+import { getDict } from '../i18n';
+import { localizedPath } from '../lib/paths';
+
+interface Props {
+  lang: Locale;
+  barePath: string;
+}
+
+const { lang, barePath } = Astro.props;
+const dict = getDict(lang);
+---
+
+<nav class="lang-switcher" aria-label={dict.lang.switch}>
+  {LOCALES.map((loc) => (
+    <a
+      href={localizedPath(loc, barePath)}
+      hreflang={loc}
+      class:list={['lang-switcher__item', { 'is-active': loc === lang }]}
+      data-lang-switch={loc}
+      data-bare-path={barePath}
+    >
+      {dict.lang[loc]}
+    </a>
+  ))}
+</nav>
+
+<style>
+  .lang-switcher {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
+  }
+
+  .lang-switcher__item {
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    color: var(--color-text-muted);
+    font-size: 0.76rem;
+    line-height: 1.2;
+    white-space: nowrap;
+    transition: color 180ms ease, background 180ms ease;
+  }
+
+  .lang-switcher__item.is-active {
+    background: var(--color-accent-soft);
+    color: var(--color-accent);
+    font-weight: 600;
+  }
+</style>

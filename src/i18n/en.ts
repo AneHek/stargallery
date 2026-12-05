@@ -1,0 +1,80 @@
+export default {
+  site: {
+    title: 'Star Gallery',
+    tagline: 'Every shining moment, archived.',
+    // 明星名字不再放字典：统一从 src/data/profile.json 的 name 字段读取
+    collection: 'Personal Light & Shadow Collection',
+  },
+  nav: {
+    menu: 'Open navigation menu',
+    closeMenu: 'Close navigation menu',
+    home: 'Home',
+    works: 'Works',
+    events: 'Events',
+    magazine: 'Magazine',
+    fanmeeting: 'Fan Meeting',
+    airport: 'Airport',
+    candid: 'Candid',
+    daily: 'Daily',
+    tags: 'Tags',
+    all: 'All',
+  },
+  home: {
+    scrollHint: 'Scroll down',
+    archiveLabel: 'Light & Shadow Collection',
+    prev: 'Previous image',
+    next: 'Next image',
+    goTo: 'Go to image {n}',
+    slide: '{current} / {total}',
+  },
+  works: {
+    filmTv: 'TV / Film',
+    variety: 'Variety',
+    // v4.0：角色名直接展示，不再拼接前缀
+    role: '',
+    poster: 'Poster',
+    behindScenes: 'Behind the Scenes',
+    detail: 'Work details',
+  },
+  category: {
+    viewAll: 'View all',
+    collapse: 'Collapse',
+    loading: 'Loading…',
+    end: 'All loaded',
+  },
+  filter: {
+    label: 'Filter by tags',
+    clear: 'Clear filters',
+    selected: '{n} tags selected',
+    resultCount: '{total} items · {shown} shown',
+    empty: 'No matches. Try removing some tags.',
+    searchPlaceholder: 'Search titles, tags…',
+  },
+  card: {
+    video: 'Video',
+    image: 'Photo',
+    photoCount: '{n} photos',
+    play: 'Play',
+  },
+  modal: {
+    close: 'Close',
+    viewSource: 'View original source',
+    prev: 'Previous',
+    next: 'Next',
+    counter: '{current} / {total}',
+  },
+  time: {
+    yearSuffix: '',
+    monthSuffix: '',
+  },
+  lang: {
+    switch: 'Language',
+    zh: '中文',
+    en: 'English',
+    ko: '한국어',
+  },
+  error: {
+    notFound: 'Page not found',
+    backHome: 'Back to home',
+  },
+};

@@ -1,0 +1,179 @@
+---
+import type { Locale } from '../lib/constants';
+import { createT } from '../i18n';
+import { pickText } from '../lib/i18n-content';
+import { localizedPath } from '../lib/paths';
+import profile from '../data/profile.json';
+import CategoryNav from './CategoryNav.astro';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = createT(lang);
+// 明星名字统一从 profile.json 读取（i18n 字典不再维护 celebrityName）
+const celebrityName = pickText(profile.name, lang);
+---
+
+<div class="drawer" id="site-drawer" data-drawer aria-hidden="true">
+  <div class="drawer__overlay" data-drawer-overlay></div>
+
+  <nav
+    class="drawer__panel"
+    data-drawer-panel
+    aria-label={t('nav.menu')}
+  >
+    <div class="drawer__head">
+      <div class="drawer__heading">
+        <span class="drawer__title">{celebrityName}</span>
+        <span class="drawer__collection">{t('site.collection')}</span>
+      </div>
+      <button
+        class="drawer__close"
+        type="button"
+        data-drawer-close
+        aria-label={t('nav.closeMenu')}
+      >
+        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M6 6L18 18M18 6L6 18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+          />
+        </svg>
+      </button>
+    </div>
+
+    <CategoryNav {lang} />
+
+    <a class="drawer__tags" href={localizedPath(lang, '/tags/')}>
+      {t('nav.tags')}
+    </a>
+  </nav>
+</div>
+
+<style>
+  .drawer {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    /* 关闭后不可聚焦；延迟到滑出动画结束再隐藏 */
+    visibility: hidden;
+    transition: visibility 0s linear 240ms;
+  }
+
+  .drawer.is-open {
+    visibility: visible;
+    transition-delay: 0s;
+  }
+
+  .drawer__overlay {
+    position: absolute;
+    inset: 0;
+    background: var(--overlay);
+    opacity: 0;
+    transition: opacity 240ms ease;
+  }
+
+  .drawer.is-open .drawer__overlay {
+    opacity: 1;
+  }
+
+  .drawer__panel {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 280px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 20px 24px 32px;
+    overflow-y: auto;
+    background: var(--color-surface);
+    border-right: 1px solid var(--color-border);
+    transform: translateX(-100%);
+    transition: transform 240ms ease;
+    scrollbar-width: none;
+  }
+
+  .drawer__panel::-webkit-scrollbar {
+    display: none;
+  }
+
+  .drawer.is-open .drawer__panel {
+    transform: translateX(0);
+  }
+
+  .drawer__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 40px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .drawer__heading {
+    min-width: 0;
+    display: grid;
+    gap: 2px;
+  }
+
+  .drawer__title {
+    overflow: hidden;
+    color: var(--color-accent);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  /* 副标题「个人光影收藏馆」放在抽屉头部，位于明星名下方 */
+  .drawer__collection {
+    overflow: hidden;
+    color: var(--color-text-muted);
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .drawer__close {
+    flex: none;
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    color: var(--color-text);
+    transition: color 180ms ease;
+  }
+
+  .drawer__close:hover {
+    color: var(--color-accent);
+  }
+
+  .drawer__tags {
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+    font-size: 0.92rem;
+    transition: color 180ms ease;
+  }
+
+  .drawer__tags:hover {
+    color: var(--color-accent);
+  }
+
+  @media (max-width: 768px) {
+    .drawer__panel {
+      width: min(80vw, 320px);
+    }
+  }
+</style>

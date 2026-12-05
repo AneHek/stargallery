@@ -1,0 +1,88 @@
+{
+  "_comment": "字段说明：\n  id          唯一标识（小写字母/数字/连字符，全站唯一）\n  title       标题：字符串视为中文，或 {zh,en,ko} 多语对象\n  date        日期 YYYY-MM-DD，用于排序与分组\n  platform    来源平台：bilibili/weibo/douyin/youtube/other\n  type        video（视频）| image（图片）\n  thumbnail   缩略图：可本地 /images/... 或 https:// 外链\n  images[]    大图数组：可本地或 https 外链（仅 type=image 必填）\n  tags[]      标签 slug 数组，须在 src/data/tags.json 注册\n  description 描述：字符串或 {zh,en,ko}\n  sourceUrl   原始来源链接（非图片，允许 http/https）\n  embedUrl    视频嵌入播放器地址（仅 type=video）\n  duration    视频时长 如 03:25\n  featured    是否精选（布尔值）\n外链规则：仅 thumbnail 与 images[] 可填 https 外链；本地路径必须以 / 开头且文件真实存在于 public/ 下。",
+  "items": [
+    {
+      "id": "airport-20240920-departure",
+      "title": {
+        "zh": "出发机场造型",
+        "en": "Airport Departure Look",
+        "ko": "출국 공항 패션"
+      },
+      "date": "2024-09-20",
+      "platform": "weibo",
+      "type": "image",
+      "thumbnail": "/images/thumbs/placeholder.svg",
+      "images": [
+        "/images/full/placeholder-01.svg",
+        "/images/full/placeholder-02.svg"
+      ],
+      "tags": [
+        "airport-look",
+        "sunglasses",
+        "suit"
+      ],
+      "description": {
+        "zh": "深色西装与墨镜",
+        "en": "Dark suit with sunglasses",
+        "ko": "짙은 수트와 선글라스"
+      },
+      "featured": true
+    },
+    {
+      "id": "airport-20240815-arrival",
+      "title": {
+        "zh": "抵达机场",
+        "en": "Airport Arrival",
+        "ko": "입국 공항"
+      },
+      "date": "2024-08-15",
+      "platform": "douyin",
+      "type": "video",
+      "thumbnail": "/images/thumbs/placeholder.svg",
+      "embedUrl": "https://player.bilibili.com/player.html?bvid=BV1xx411c7mG",
+      "duration": "01:32",
+      "tags": [
+        "airport-look",
+        "private-outfit"
+      ],
+      "sourceUrl": "https://www.douyin.com/video/xxxx",
+      "featured": false
+    },
+    {
+      "id": "airport-20240603-casual",
+      "title": "机场私服（暂未翻译）",
+      "date": "2024-06-03",
+      "platform": "weibo",
+      "type": "image",
+      "thumbnail": "/images/thumbs/placeholder.svg",
+      "images": [
+        "/images/full/placeholder-02.svg"
+      ],
+      "tags": [
+        "private-outfit",
+        "sunglasses"
+      ],
+      "featured": false
+    },
+    {
+      "id": "airport-20231211-night",
+      "title": {
+        "zh": "夜间抵港",
+        "en": "Late-night Arrival",
+        "ko": "심야 입국"
+      },
+      "date": "2023-12-11",
+      "platform": "weibo",
+      "type": "image",
+      "thumbnail": "/images/thumbs/placeholder.svg",
+      "images": [
+        "/images/full/placeholder-01.svg"
+      ],
+      "tags": [
+        "airport-look",
+        "suit"
+      ],
+      "featured": false
+    }
+  ]
+}

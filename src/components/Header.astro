@@ -1,0 +1,146 @@
+---
+import type { Locale } from '../lib/constants';
+import { createT } from '../i18n';
+import { pickText } from '../lib/i18n-content';
+import { localizedPath, pathWithoutLang } from '../lib/paths';
+import profile from '../data/profile.json';
+import DrawerNav from './DrawerNav.astro';
+import LangSwitcher from './LangSwitcher.astro';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = createT(lang);
+const barePath = pathWithoutLang(Astro.url.pathname);
+// 明星名字统一从 profile.json 读取（i18n 字典不再维护 celebrityName）
+const celebrityName = pickText(profile.name, lang);
+---
+
+<header class="site-header">
+  <button
+    class="header-menu"
+    type="button"
+    data-drawer-open
+    aria-label={t('nav.menu')}
+    aria-expanded="false"
+    aria-controls="site-drawer"
+  >
+    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        d="M4 7H20M4 12H20M4 17H20"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+      />
+    </svg>
+  </button>
+
+  {/* 名字相对窗口真居中：left:50% + translateX(-50%)，不受左右按钮影响 */}
+  <a class="header-name" href={localizedPath(lang, '/')} data-header-name>
+    <span class="header-name__text">{celebrityName}</span>
+    <span class="header-name__sub">{t('site.collection')}</span>
+  </a>
+
+  <div class="header-lang">
+    <LangSwitcher {lang} {barePath} />
+  </div>
+</header>
+
+<DrawerNav {lang} />
+
+<script>
+  import { initDrawerNav } from '../scripts/drawer-nav';
+
+  initDrawerNav();
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    height: var(--header-height);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px solid var(--color-border);
+    background: var(--surface-glass);
+    backdrop-filter: blur(10px);
+  }
+
+  /* 左右按钮绝对定位，距窗口边缘 50px */
+  .header-menu {
+    position: absolute;
+    left: 50px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    color: var(--color-text);
+    transition: color 180ms ease;
+  }
+
+  .header-menu:hover {
+    color: var(--color-accent);
+  }
+
+  .header-lang {
+    position: absolute;
+    right: 50px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .header-name {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    max-width: min(60vw, 480px);
+    display: grid;
+    justify-items: center;
+    gap: 2px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-align: center;
+  }
+
+  .header-name__text {
+    overflow: hidden;
+    max-width: 100%;
+    color: var(--color-accent);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-overflow: ellipsis;
+  }
+
+  .header-name__sub {
+    overflow: hidden;
+    max-width: 100%;
+    color: var(--color-text-muted);
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+    text-overflow: ellipsis;
+  }
+
+  /* 首页不显示 Header 名字（首屏海报大字保留）；内页持续显示 */
+  :global(body.page-home) .header-name {
+    display: none;
+  }
+
+  @media (max-width: 768px) {
+    .header-menu {
+      left: 16px;
+    }
+
+    .header-lang {
+      right: 16px;
+    }
+  }
+</style>
