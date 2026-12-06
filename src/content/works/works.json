@@ -1,5 +1,5 @@
 {
-  "_comment": "作品专用 schema：\n  kind             film-tv（影视，书脊卡片）| variety（综艺，网格卡片）\n  id               唯一标识（小写字母/数字/连字符）\n  title            作品 / 综艺名称：字符串或 {zh,en,ko}\n  roleName         角色名：字符串或 {zh,en,ko}（仅 film-tv）\n  characterPhoto   角色照：仅本地 /images/...（书脊背景，禁止 https 外链）\n  poster[]         海报数组：可本地或 https 外链，支持多张（仅 film-tv）\n  behindScenes[]   花絮数组：可本地或 https 外链，空数组不显示该分页（仅 film-tv）\n  cover            综艺封面：仅本地 /images/...（禁止 https 外链，仅 variety）\n  date             日期 YYYY-MM-DD，仅用于排序\n外链规则：仅 poster[] 与 behindScenes[] 可填 https 外链；本地路径必须以 / 开头且文件真实存在于 public/ 下。",
+  "_comment": "作品专用 schema：\n  kind             film-tv（影视，书脊卡片）| variety（综艺，网格卡片）\n  id               唯一标识（小写字母/数字/连字符）\n  title            作品 / 综艺名称：字符串或 {zh,en,ko}\n  roleName         角色名：字符串或 {zh,en,ko}（仅 film-tv）\n  characterPhoto   方案一底部角色照：仅本地 /images/...（禁止 https 外链）\n  backgroundColor  方案一背景纯色：3/6 位 hex，如 #7A1F1F；可与 backgroundImage 同时填，照片覆盖纯色\n  backgroundImage  方案一背景照片：仅本地 /images/...（禁止 https 外链）\n  spineImage       书脊直接图：填了即走方案二，仅本地 /images/...（禁止 https 外链）；未填走方案一\n  poster[]         海报数组：可本地或 https 外链，支持多张（仅 film-tv）\n  behindScenes[]   花絮数组：可本地或 https 外链，空数组不显示该分页（仅 film-tv）\n  cover            综艺封面：仅本地 /images/...（禁止 https 外链，仅 variety）\n  date             日期 YYYY-MM-DD，用于排序；方案一取年份显示在卡片顶部\n外链规则：仅 poster[] 与 behindScenes[] 可填 https 外链；书脊相关图片字段只允许本地 /images/...，且文件真实存在于 public/ 下。",
   "items": [
     {
       "id": "works-changfengdu",
@@ -15,6 +15,7 @@
         "ko": "구구사"
       },
       "characterPhoto": "/images/works/role.svg",
+      "spineImage": "/images/works/02.png",
       "poster": ["/images/works/poster.svg"],
       "behindScenes": [
         "/images/full/placeholder-01.svg",
@@ -36,6 +37,7 @@
         "ko": "심연"
       },
       "characterPhoto": "/images/works/role.svg",
+      "spineImage": "/images/works/01.png",
       "poster": ["/images/works/poster.svg"],
       "behindScenes": [],
       "date": "2024-03-08"
@@ -54,6 +56,7 @@
         "ko": "루싱"
       },
       "characterPhoto": "/images/works/role.svg",
+      "spineImage": "/images/works/03.png",
       "poster": ["/images/works/poster.svg"],
       "behindScenes": [
         "/images/full/placeholder-02.svg"

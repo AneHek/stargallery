@@ -10,134 +10,207 @@ interface Props {
 
 const { item, lang } = Astro.props;
 const t = createT(lang);
+const year = item.date.slice(0, 4);
+const isImageMode = Boolean(item.spineImage);
+const backgroundStyle = item.backgroundColor ? `--spine-bg: ${item.backgroundColor};` : undefined;
 ---
 
 <button
-  class="spine-card"
+  class={`spine-card ${isImageMode ? 'spine-card--image' : 'spine-card--composed'}`}
   type="button"
   data-works-id={item.id}
   aria-label={`${item.title} · ${t('works.detail')}`}
+  style={backgroundStyle}
 >
-  {/* 左半约 50%：作品名（艺术字体 + 加粗） */}
-  <span class="spine-card__title" lang={lang}>
-    <span class="spine-card__title-text">{item.title}</span>
-  </span>
+  {
+    isImageMode ? (
+      <img class="spine-card__image" src={item.spineImage} alt={item.title} decoding="async" />
+    ) : (
+      <>
+        {/* z0：背景色 / 背景图 */}
+        <span class="spine-card__bg" data-bg={item.backgroundImage} aria-hidden="true"></span>
 
-  {/* 右半：角色照作为背景（右下对齐），角色名叠加其上方 */}
-  <span class="spine-card__body">
-    <span class="spine-card__photo" data-bg={item.characterPhoto} aria-hidden="true"></span>
-    <span class="spine-card__role" lang={lang}>
-      <span class="spine-card__role-text">{item.roleName}</span>
-    </span>
-  </span>
+        {/* z1：底部角色照，宽度撑满容器并保持比例 */}
+        <img
+          class="spine-card__photo"
+          data-src={item.characterPhoto}
+          alt=""
+          aria-hidden="true"
+          decoding="async"
+        />
+
+        {/* z2：年份 + 横排小字角色名，决定卡片宽度并紧贴顶部 */}
+        <span class="spine-card__head">
+          <span class="spine-card__year">{year}</span>
+          <span class="spine-card__role" lang={lang}>
+            <span class="spine-card__role-text">{item.roleName}</span>
+          </span>
+        </span>
+
+        {/* z2：中部作品名，中/韩竖排，英文右旋 90° */}
+        <span class="spine-card__title" lang={lang}>
+          <span class="spine-card__title-text">{item.title}</span>
+        </span>
+      </>
+    )
+  }
 </button>
 
 <style>
   .spine-card {
     position: relative;
-    padding:0;
-    flex: 0 0 200px;
+    display: block;
     height: 100%;
-    min-height: 420px;
-    display: flex;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
     overflow: hidden;
-    scroll-snap-align: start;
-    border: 1px solid var(--color-border);
     border-radius: 0;
-    background: var(--color-surface);
+    background: none;
+    color: var(--color-text);
+    font: inherit;
     text-align: left;
-    transition: border-color 180ms ease, box-shadow 180ms ease;
+    scroll-snap-align: start;
+    cursor: pointer;
+    transform-origin: center;
+    transition: transform 180ms ease;
   }
 
-  /* 卡片间 gap: 0，相邻书脊只保留 1px 描边 */
-  .spine-card + .spine-card {
+  /* 悬浮时以中心轻微放大，不改变布局高度 */
+  .spine-card:hover {
+    z-index: 1;
+    transform: scale(1.01);
+  }
+
+  /* 方案一：宽度由年份决定，只比年份宽一点 */
+  .spine-card--composed {
+    flex: 0 0 auto;
+    width: calc(4.4ch + 12px);
+    padding: 0 5px;
+    border: 1px solid var(--color-border);
+    font-size: 1.45rem;
+    font-variant-numeric: tabular-nums;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+  }
+
+  .spine-card--composed + .spine-card--composed {
     margin-left: -1px;
   }
 
-  /* hover：改描边色 + 极轻阴影，不上浮；提升层级避免右侧描边被相邻卡片覆盖 */
-  .spine-card:hover {
-    z-index: 1;
+  .spine-card--composed:hover {
     border-color: var(--color-border-hover);
     box-shadow: var(--shadow-card);
   }
 
-  /* 左半约 50%：作品名；左右之间不画分隔线 */
-  .spine-card__title {
-    position: relative;
-    flex: none;
-    width: 50%;
-    height: 100%;
-    container-type: inline-size;
+  /* z0：背景色兜底，背景图由 data-bg 懒加载后覆盖 */
+  .spine-card__bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-color: var(--spine-bg, var(--color-surface));
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
   }
 
-  /* 字号取标题区宽度的 80%，使竖排 / 旋转后的书名几乎占满宽度 */
+  /* z1：角色照贴底，宽度撑满容器且保持比例 */
+  .spine-card__photo {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+
+  /* z2：年份与角色名同属顶部文字层，在流内撑出卡片宽度 */
+  .spine-card__head {
+    position: relative;
+    z-index: 2;
+    display: block;
+    padding-top: 4px;
+    text-align: center;
+  }
+
+  .spine-card__year {
+    display: block;
+    color: var(--color-text);
+    font-size: 1em;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  /* 角色名所有语言统一横排、紧贴年份，字号更小 */
+  .spine-card__role {
+    display: block;
+    max-width: 100%;
+    margin-top: 2px;
+    overflow: hidden;
+    color: var(--color-text);
+    white-space: nowrap;
+  }
+
+  .spine-card__role-text {
+    display: block;
+    font-size: 0.42em;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  /* z2：作品名居中，字宽略小于容器内容宽度 */
+  .spine-card__title {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+  }
+
   .spine-card__title-text {
     position: absolute;
     inset: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    white-space: nowrap;
     color: var(--color-text);
     font-family: var(--font-display);
-    font-size: min(80cqw, 5.5rem);
+    font-size: min(2.3em, 3.4rem);
     font-weight: 700;
-    letter-spacing: 0.08em;
-  }
-
-  .spine-card__body {
-    position: relative;
-    flex: 1 1 auto;
-    min-width: 0;
-    container-type: inline-size;
-  }
-
-  /* 角色照作为背景：右下对齐，高度约占容器 60% */
-  .spine-card__photo {
-    position: absolute;
-    inset: 0;
-    background-position: right bottom;
-    background-size: auto 60%;
-    background-repeat: no-repeat;
-  }
-
-  /* 角色名：距卡片顶部 6% 卡片高度（动态）、水平居中、无「饰演」前缀 */
-  .spine-card__role {
-    position: absolute;
-    top: 6%;
-    left: 50%;
-    transform: translateX(-50%);
-  }
-
-  /* 角色名：加粗，字号取右半宽度的 50% 左右 */
-  .spine-card__role-text {
-    display: block;
+    letter-spacing: 0.04em;
     white-space: nowrap;
-    color: var(--color-text);
-    font-size: min(50cqw, 2.4rem);
-    font-weight: 700;
   }
 
-  /* 中文 / 韩文：竖排 */
+  /* 方案二：直接图，宽度随图片比例自适应，左右各留 1px */
+  .spine-card--image {
+    flex: 0 0 auto;
+    padding: 0 1px;
+    border: 0;
+  }
+
+  .spine-card__image {
+    display: block;
+    width: auto;
+    max-width: none;
+    height: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+
+  /* 作品名：中/韩竖排，英文右旋 90°；角色名不受影响 */
   .spine-card__title:lang(zh) .spine-card__title-text,
-  .spine-card__title:lang(ko) .spine-card__title-text,
-  .spine-card__role:lang(zh) .spine-card__role-text,
-  .spine-card__role:lang(ko) .spine-card__role-text {
+  .spine-card__title:lang(ko) .spine-card__title-text {
     writing-mode: vertical-rl;
   }
 
-  /* 英文：横排后右旋 90°，从上到下读；全站方向统一 */
-  .spine-card__title:lang(en) .spine-card__title-text,
-  .spine-card__role:lang(en) .spine-card__role-text {
+  .spine-card__title:lang(en) .spine-card__title-text {
     writing-mode: horizontal-tb;
     transform: rotate(90deg);
     transform-origin: center;
-  }
-
-  @media (max-width: 768px) {
-    .spine-card {
-      flex-basis: 60vw;
-      min-height: 360px;
-    }
   }
 </style>

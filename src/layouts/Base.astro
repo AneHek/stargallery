@@ -23,6 +23,7 @@ const pathname = Astro.url.pathname;
 const alternates = getAlternateLinks(pathname);
 const origin = Astro.site ?? new URL(Astro.url.origin);
 const toAbsolute = (path: string): string => new URL(path, origin).href;
+const fontUrl = `${import.meta.env.BASE_URL}fonts/book-title-syne-700.woff2`;
 const alternateUrls = Object.fromEntries(
   LOCALES.map((loc) => [loc, toAbsolute(alternates[loc])]),
 ) as Record<Locale, string>;
@@ -40,6 +41,16 @@ const alternateUrls = Object.fromEntries(
       image={preloadImage}
       {preloadImages}
     />
+    <style is:inline set:html={`@font-face {
+  font-family: 'BookTitle Display';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('${fontUrl}') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}`}
+    ></style>
   </head>
   <body class:list={[lang, isHome ? 'page-home' : 'page-inner']}>
     <Header {lang} />

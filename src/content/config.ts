@@ -19,6 +19,11 @@ const localOrRemoteImage = z.union([
   z.string().url().refine((url) => url.startsWith('https://'), '外链需为 https'),
 ]);
 
+/** 书脊背景纯色：只接受 3/6 位 hex，避免注入任意 CSS 值 */
+const cssColor = z
+  .string()
+  .regex(/^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/, '背景纯色需为 3/6 位 hex');
+
 const baseFields = {
   id: z.string().regex(/^[a-z0-9-]+$/, 'id 只能用小写字母/数字/连字符'),
   title: localizedString,
@@ -58,6 +63,9 @@ const worksFilmTv = z.object({
   poster: z.array(localOrRemoteImage).min(1),
   behindScenes: z.array(localOrRemoteImage).default([]),
   date: z.coerce.date(),
+  backgroundColor: cssColor.optional(),
+  backgroundImage: localImagePath.optional(),
+  spineImage: localImagePath.optional(),
 });
 
 /** 作品专用：综艺（网格卡片） */

@@ -91,6 +91,19 @@
                         "format": "unix-time"
                       }
                     ]
+                  },
+                  "backgroundColor": {
+                    "type": "string",
+                    "pattern": "^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+                    "errorMessage": {
+                      "pattern": "背景纯色需为 3/6 位 hex"
+                    }
+                  },
+                  "backgroundImage": {
+                    "$ref": "#/definitions/works/properties/items/items/anyOf/0/properties/characterPhoto"
+                  },
+                  "spineImage": {
+                    "$ref": "#/definitions/works/properties/items/items/anyOf/0/properties/characterPhoto"
                   }
                 },
                 "required": [

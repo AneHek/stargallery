@@ -38,6 +38,9 @@ export interface WorksFilmTvItem {
   poster: string[];
   behindScenes: string[];
   date: string;
+  backgroundColor?: string;
+  backgroundImage?: string;
+  spineImage?: string;
 }
 
 export interface WorksVarietyItem {
@@ -92,6 +95,9 @@ interface RawWorksFilmTv {
   poster: string[];
   behindScenes?: string[];
   date: Date | string;
+  backgroundColor?: string;
+  backgroundImage?: string;
+  spineImage?: string;
 }
 
 interface RawWorksVariety {
@@ -165,6 +171,9 @@ export async function getWorksItems(lang: Locale): Promise<{
         poster: item.poster.map(assetPath),
         behindScenes: (item.behindScenes ?? []).map(assetPath),
         date,
+        ...(item.backgroundColor ? { backgroundColor: item.backgroundColor } : {}),
+        ...(item.backgroundImage ? { backgroundImage: assetPath(item.backgroundImage) } : {}),
+        ...(item.spineImage ? { spineImage: assetPath(item.spineImage) } : {}),
       });
     } else {
       variety.push({

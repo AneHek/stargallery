@@ -91,6 +91,17 @@ function checkImage(path, label, field, { allowRemote = false } = {}) {
   }
 }
 
+/**
+ * 校验书脊背景纯色：只接受 3/6 位 hex，避免注入任意 CSS 值
+ * @param {string} value 背景色配置
+ * @param {string} label 条目定位信息
+ */
+function checkSpineColor(value, label) {
+  if (typeof value !== 'string' || !/^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(value)) {
+    errors.push(`${label} 的 backgroundColor 需为 3/6 位 hex：${value}`);
+  }
+}
+
 /** 收集多语字段缺失情况，仅输出警告 */
 function checkTranslation(value, label, field) {
   if (typeof value === 'string') {
@@ -149,6 +160,12 @@ works.forEach((item, index) => {
     else checkTranslation(item.roleName, label, 'roleName');
     if (!item.characterPhoto) errors.push(`${label} 缺少 characterPhoto`);
     else checkImage(item.characterPhoto, label, 'characterPhoto');
+    if (item.backgroundColor) checkSpineColor(item.backgroundColor, label);
+    if (item.backgroundImage) checkImage(item.backgroundImage, label, 'backgroundImage');
+    if (item.spineImage) checkImage(item.spineImage, label, 'spineImage');
+    if (item.spineImage && (item.backgroundColor || item.backgroundImage)) {
+      warnings.push(`${label} 已配置 spineImage，backgroundColor/backgroundImage 在书脊上被忽略`);
+    }
     if (!Array.isArray(item.poster) || item.poster.length === 0) {
       errors.push(`${label} 缺少 poster（须为非空数组）`);
     } else {
