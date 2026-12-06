@@ -1,5 +1,8 @@
 {
-  "_comment": "标签注册表：key 为稳定 slug（内容 JSON 的 tags[] 引用它），value 为 {zh,en,ko} 三语显示名。\n本文件无图片字段，不涉及外链。slug 发布后不要随意修改，否则已有内容与 URL hash 筛选会失效。",
+  "_comment": [
+    "标签注册表：key 为稳定 slug（内容 JSON 的 tags[] 引用它），value 为 {zh,en,ko} 三语显示名。",
+    "本文件无图片字段，不涉及外链。slug 发布后不要随意修改，否则已有内容与 URL hash 筛选会失效。"
+  ],
   "private-outfit": { "zh": "私服", "en": "Casual", "ko": "사복" },
   "sunglasses": { "zh": "墨镜", "en": "Sunglasses", "ko": "선글라스" },
   "uniform": { "zh": "校服", "en": "Uniform", "ko": "교복" },

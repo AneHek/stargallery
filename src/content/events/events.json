@@ -1,5 +1,21 @@
 {
-  "_comment": "字段说明：\n  id          唯一标识（小写字母/数字/连字符，全站唯一）\n  title       标题：字符串视为中文，或 {zh,en,ko} 多语对象\n  date        日期 YYYY-MM-DD，用于排序与分组\n  platform    来源平台：bilibili/weibo/douyin/youtube/other\n  type        video（视频）| image（图片）\n  thumbnail   缩略图：可本地 /images/... 或 https:// 外链\n  images[]    大图数组：可本地或 https 外链（仅 type=image 必填）\n  tags[]      标签 slug 数组，须在 src/data/tags.json 注册\n  description 描述：字符串或 {zh,en,ko}\n  sourceUrl   原始来源链接（非图片，允许 http/https）\n  embedUrl    视频嵌入播放器地址（仅 type=video）\n  duration    视频时长 如 03:25\n  featured    是否精选（布尔值）\n外链规则：仅 thumbnail 与 images[] 可填 https 外链；本地路径必须以 / 开头且文件真实存在于 public/ 下。",
+  "_comment": [
+    "字段说明：",
+    "  id          唯一标识（小写字母/数字/连字符，全站唯一）",
+    "  title       标题：字符串视为中文，或 {zh,en,ko} 多语对象",
+    "  date        日期 YYYY-MM-DD，用于排序与分组",
+    "  platform    来源平台：bilibili/weibo/douyin/youtube/other",
+    "  type        video（视频）| image（图片）",
+    "  thumbnail   缩略图：可本地 /images/... 或 https:// 外链",
+    "  images[]    大图数组：可本地或 https 外链（仅 type=image 必填）",
+    "  tags[]      标签 slug 数组，须在 src/data/tags.json 注册",
+    "  description 描述：字符串或 {zh,en,ko}",
+    "  sourceUrl   原始来源链接（非图片，允许 http/https）",
+    "  embedUrl    视频嵌入播放器地址（仅 type=video）",
+    "  duration    视频时长 如 03:25",
+    "  featured    是否精选（布尔值）",
+    "外链规则：仅 thumbnail 与 images[] 可填 https 外链；本地路径必须以 / 开头且文件真实存在于 public/ 下。"
+  ],
   "items": [
     {
       "id": "events-20240912-award",

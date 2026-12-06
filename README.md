@@ -100,13 +100,15 @@ scripts/                       数据校验与翻译覆盖率脚本
 
 ### 步骤 3：编辑对应分类 JSON
 
-文件位置：`src/content/<分类slug>/<分类slug>.json`。顶层结构固定为 `_comment` + `items`，不要在 JSON 中写 `//` 注释。
+文件位置：`src/content/<分类slug>/<分类slug>.json`。顶层结构固定为 `_comment` + `items`；`_comment` 用字符串数组逐行书写说明，不要在 JSON 中写 `//` 注释。
 
 #### 普通分类（events / magazine / fanmeeting / airport / candid / daily 共用）
 
 ```json
 {
-  "_comment": "字段说明：thumbnail/images[] 可本地或 https 外链；tags[] 须在 tags.json 注册",
+  "_comment": [
+    "字段说明：thumbnail/images[] 可本地或 https 外链；tags[] 须在 tags.json 注册"
+  ],
   "items": [
     {
       "id": "candid-20250115-street",
@@ -147,7 +149,10 @@ scripts/                       数据校验与翻译覆盖率脚本
 
 ```json
 {
-  "_comment": "kind=film-tv: characterPhoto 仅本地；poster[]/behindScenes[] 可本地或 https 外链；kind=variety: cover 仅本地",
+  "_comment": [
+    "kind=film-tv: characterPhoto 仅本地；poster[]/behindScenes[] 可本地或 https 外链",
+    "kind=variety: cover 仅本地"
+  ],
   "items": [
     {
       "id": "works-changfengdu",
