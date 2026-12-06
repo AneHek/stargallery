@@ -1,4 +1,5 @@
 import { formatFullDate } from '../lib/date';
+import { bindMediaDoubleClick, exitMediaFullscreen } from './fullscreen';
 import type { ClientItem, GalleryPayload } from './types';
 
 interface Media {
@@ -25,6 +26,9 @@ export function initModal(payload: GalleryPayload): void {
     next: modal.querySelector<HTMLButtonElement>('[data-modal-next]'),
     empty: modal.querySelector<HTMLElement>('[data-modal-empty]'),
   };
+
+  // 媒体节点会被复用，双击事件只需在容器上绑定一次
+  bindMediaDoubleClick(refs.media);
 
   let current: ClientItem | undefined;
   let mediaIndex = 0;
@@ -66,7 +70,8 @@ export function initModal(payload: GalleryPayload): void {
       const frame = document.createElement('iframe');
       frame.src = active.url;
       frame.title = current.title;
-      frame.allow = 'autoplay; encrypted-media; picture-in-picture';
+      // fullscreen 权限确保内嵌播放器可自行进入全屏（双击由播放器处理）
+      frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
       frame.allowFullscreen = true;
       refs.media?.replaceChildren(frame);
       iframe = frame;
@@ -132,6 +137,7 @@ export function initModal(payload: GalleryPayload): void {
     if (modal.hidden) return;
     modal.hidden = true;
     document.body.classList.remove('modal-open');
+    exitMediaFullscreen();
     destroyIframe();
     refs.media?.replaceChildren();
     refs.close?.blur();

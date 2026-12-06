@@ -171,8 +171,36 @@ const serialized = JSON.stringify(payload).replace(/</g, '\\u003c');
     display: none;
   }
 
+  /* 卡片过多时在固定高度区块内独立滚动，不撑开区块也不产生横向滚动 */
   .works-section__content--variety {
     align-items: start;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-right: 4px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border) transparent;
+  }
+
+  .works-section__content--variety::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .works-section__content--variety::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .works-section__content--variety::-webkit-scrollbar-thumb {
+    background: var(--color-border);
+    border-radius: 3px;
+  }
+
+  .works-section__content--variety::-webkit-scrollbar-thumb:hover {
+    background: var(--color-text-muted);
+  }
+
+  .works-section__content--variety > .shell {
+    padding-bottom: 8px;
   }
 
   @media (max-width: 768px) {

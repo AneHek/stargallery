@@ -1,4 +1,5 @@
 import { formatFullDate } from '../lib/date';
+import { bindMediaDoubleClick, exitMediaFullscreen } from './fullscreen';
 import type { WorksPayload } from './types';
 
 interface TabGroup {
@@ -27,6 +28,9 @@ export function initWorksModal(payload: WorksPayload): void {
     tabs: modal.querySelector<HTMLElement>('[data-modal-tabs]'),
     empty: modal.querySelector<HTMLElement>('[data-modal-empty]'),
   };
+
+  // 媒体节点会被复用，双击事件只需在容器上绑定一次
+  bindMediaDoubleClick(refs.media);
 
   let currentId: string | undefined;
   let activeTab = 'poster';
@@ -134,6 +138,7 @@ export function initWorksModal(payload: WorksPayload): void {
     if (modal.hidden) return;
     modal.hidden = true;
     document.body.classList.remove('modal-open');
+    exitMediaFullscreen();
     refs.media?.replaceChildren();
     if (refs.tabs) refs.tabs.replaceChildren();
     refs.close?.blur();
