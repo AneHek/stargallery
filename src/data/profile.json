@@ -4,8 +4,10 @@
     "  name         明星名 {zh,en,ko}（Header / 抽屉 / 首屏海报大字）",
     "  label        区块标题 {zh,en,ko}",
     "  heroImages[] 首页首屏轮播大图：可本地 /images/... 或 https 外链（首屏图建议 preload 保障 LCP）",
-    "  fields[]    个人信息行数组，每项含 label{zh,en,ko} 与 value{zh,en,ko}",
-    "外链规则：仅 heroImages[] 可填 https 外链；本地路径必须以 / 开头且文件真实存在于 public/ 下。"
+    "  fields[]      个人信息行数组，每项含 label{zh,en,ko} 与 value{zh,en,ko}",
+    "  socialLinks[] 可选；每项 { source, url }：source 只能是 ig/weibo/facebook/threads/x/tiktok，",
+    "                url 必须是合法 http(s) 链接；图标固定为 /images/icons/<source>.svg（本地预置）",
+    "外链规则：heroImages[] 与 socialLinks[].url 可填 https 外链；本地图片路径必须以 / 开头且文件真实存在于 public/ 下。"
   ],
   "name": {
     "zh": "金智媛",
@@ -66,5 +68,13 @@
         "ko": "빛 · 무대 · 일상"
       }
     }
+  ],
+  "socialLinks": [
+    { "source": "ig", "url": "https://www.instagram.com/" },
+    { "source": "weibo", "url": "https://weibo.com/" },
+    { "source": "facebook", "url": "https://www.facebook.com/" },
+    { "source": "threads", "url": "https://www.facebook.com/" },
+    { "source": "tiktok", "url": "https://www.tiktok.com/" },
+    { "source": "x", "url": "https://www.x.com/" }
   ]
 }

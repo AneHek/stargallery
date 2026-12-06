@@ -13,6 +13,8 @@ const categories = [
   'daily',
 ];
 const timelineCategories = categories.filter((category) => category !== 'works');
+// 与 src/lib/constants.ts 的 SOCIAL_SOURCES 保持一致：Node 校验脚本无法直接导入 TS 常量
+const socialSources = ['ig', 'weibo', 'facebook', 'threads', 'x', 'tiktok'];
 const tags = JSON.parse(readFileSync(join(root, 'src/data/tags.json'), 'utf8'));
 
 const errors = [];
@@ -103,23 +105,54 @@ function checkSpineColor(value, label) {
 }
 
 /**
- * 校验原始链接：作品弹窗右侧链接需为合法 http(s) URL
+ * 校验原始链接：作品弹窗右侧链接与社交媒体链接均需为合法 http(s) URL
  * @param {string} value 原始链接
  * @param {string} label 条目定位信息
+ * @param {string} field 字段名，默认保持作品数据的 sourceUrl
  */
-function checkSourceUrl(value, label) {
+function checkSourceUrl(value, label, field = 'sourceUrl') {
   if (typeof value !== 'string') {
-    errors.push(`${label} 的 sourceUrl 必须是字符串：${value}`);
+    errors.push(`${label} 的 ${field} 必须是字符串：${value}`);
     return;
   }
   try {
     const url = new URL(value);
     if (!['http:', 'https:'].includes(url.protocol)) {
-      errors.push(`${label} 的 sourceUrl 必须是 http(s) URL：${value}`);
+      errors.push(`${label} 的 ${field} 必须是 http(s) URL：${value}`);
     }
   } catch {
-    errors.push(`${label} 的 sourceUrl 不是合法 URL：${value}`);
+    errors.push(`${label} 的 ${field} 不是合法 URL：${value}`);
   }
+}
+
+/**
+ * 校验首页社交媒体链接：来源枚举、链接合法性与本地图标文件是否齐全
+ * @param {Array} links profile.socialLinks
+ */
+function checkSocialLinks(links) {
+  if (links === undefined) return;
+  if (!Array.isArray(links)) {
+    errors.push('profile.socialLinks 必须是数组');
+    return;
+  }
+  const seen = new Set();
+  links.forEach((link, index) => {
+    const label = `profile.socialLinks[${index}]`;
+    if (!link || typeof link !== 'object') {
+      errors.push(`${label} 必须是包含 source 与 url 的对象`);
+      return;
+    }
+    if (!socialSources.includes(link.source)) {
+      errors.push(`${label} 的 source 不在枚举内：${link.source}（可选：${socialSources.join(' / ')}）`);
+    } else {
+      if (seen.has(link.source)) {
+        errors.push(`${label} 的 source 重复：${link.source}`);
+      }
+      seen.add(link.source);
+      checkImage(`/images/icons/${link.source}.svg`, label, 'source 对应图标');
+    }
+    checkSourceUrl(link.url, label, 'url');
+  });
 }
 
 /** 收集多语字段缺失情况，仅输出警告 */
@@ -216,6 +249,7 @@ try {
   heroImages.forEach((path, index) =>
     checkImage(path, 'profile', `heroImages[${index}]`, { allowRemote: true }),
   );
+  checkSocialLinks(profile.socialLinks);
 } catch (error) {
   errors.push(`profile.json 读取失败：${error.message}`);
 }

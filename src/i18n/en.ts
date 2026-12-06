@@ -22,6 +22,7 @@ export default {
   home: {
     scrollHint: 'Scroll down',
     archiveLabel: 'Light & Shadow Collection',
+    social: 'Social:',
     prev: 'Previous image',
     next: 'Next image',
     goTo: 'Go to image {n}',

@@ -3,10 +3,15 @@ import Base from '../layouts/Base.astro';
 import HeroCarousel from '../components/HeroCarousel.astro';
 import HeroName from '../components/HeroName.astro';
 import profile from '../data/profile.json';
-import type { Locale } from '../lib/constants';
+import {
+  SOCIAL_META,
+  SOCIAL_SOURCES,
+  type Locale,
+  type SocialSource,
+} from '../lib/constants';
 import { createT } from '../i18n';
 import { pickText, type LocalizedString } from '../lib/i18n-content';
-import { assetPath, localizedPath } from '../lib/paths';
+import { assetPath } from '../lib/paths';
 
 interface Props {
   lang: Locale;
@@ -17,6 +22,13 @@ interface ProfileField {
   value: LocalizedString;
 }
 
+interface ProfileSocialLink {
+  /** 来源枚举，决定图标文件与无障碍名称 */
+  source: SocialSource;
+  /** 社交媒体主页链接 */
+  url: string;
+}
+
 interface ProfileData {
   /** 明星名字（三语）：Header / 抽屉 / 首屏海报字统一读取此处 */
   name: LocalizedString;
@@ -24,6 +36,8 @@ interface ProfileData {
   label: LocalizedString;
   heroImages: string[];
   fields: ProfileField[];
+  /** 可选：社交媒体链接，来源只能是 SOCIAL_SOURCES 枚举 */
+  socialLinks?: ProfileSocialLink[];
 }
 
 const { lang } = Astro.props;
@@ -36,6 +50,19 @@ const fields = data.fields.map((field) => ({
   label: pickText(field.label, lang),
   value: pickText(field.value, lang),
 }));
+
+// 来源虽由类型约束，但 JSON 是静态导入，这里再做一次运行时兜底，避免手写 JSON 时漏过校验直接构建
+const socialLinks = (data.socialLinks ?? []).map((link) => {
+  if (!SOCIAL_SOURCES.includes(link.source)) {
+    throw new Error(`[profile.json] 未知的社交媒体来源：${link.source}`);
+  }
+  const meta = SOCIAL_META[link.source];
+  return {
+    url: link.url,
+    icon: assetPath(meta.icon),
+    label: pickText(meta.label, lang),
+  };
+});
 ---
 
 {/* 首图与轮播第二张都提前预加载，避免切换时先闪占位图 */}
@@ -70,6 +97,30 @@ const fields = data.fields.map((field) => ({
               <span class="home-second__value">{field.value}</span>
             </p>
           ))}
+
+          {socialLinks.length > 0 && (
+            <p
+              class="home-second__line home-second__social"
+              data-reveal-line
+              style={`--stagger: ${fields.length * 120}ms`}
+            >
+              <span class="home-second__label">{t('home.social')}</span>
+              <span class="home-second__social-links">
+                {socialLinks.map((link) => (
+                  <a
+                    class="home-second__social-link"
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={link.label}
+                    title={link.label}
+                  >
+                    <img src={link.icon} alt="" width="24" height="24" loading="lazy" />
+                  </a>
+                ))}
+              </span>
+            </p>
+          )}
         </div>
       </div>
     </section>
@@ -214,6 +265,37 @@ const fields = data.fields.map((field) => ({
 
   .home-second__value {
     color: var(--color-text);
+  }
+
+  /* 社交媒体行：链接内只放 SVG，不渲染按钮容器 */
+  .home-second__social-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .home-second__social-link {
+    display: inline-flex;
+    align-items: center;
+    opacity: 0.75;
+    transition: opacity 150ms ease;
+  }
+
+  .home-second__social-link:hover,
+  .home-second__social-link:focus-visible {
+    opacity: 1;
+  }
+
+  .home-second__social-link:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  .home-second__social-link img {
+    display: block;
+    width: 26px;
+    height: 26px;
   }
 
   .home-second__link {

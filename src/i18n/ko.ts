@@ -22,6 +22,7 @@ export default {
   home: {
     scrollHint: '아래로 스크롤',
     archiveLabel: '빛과 그림자 컬렉션',
+    social: '소셜 미디어:',
     prev: '이전 이미지',
     next: '다음 이미지',
     goTo: '{n}번 이미지',

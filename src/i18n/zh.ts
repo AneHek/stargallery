@@ -22,6 +22,7 @@ export default {
   home: {
     scrollHint: '向下滚动',
     archiveLabel: '光影收藏馆',
+    social: '社交媒体：',
     prev: '上一张',
     next: '下一张',
     goTo: '第 {n} 张',
