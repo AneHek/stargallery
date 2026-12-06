@@ -13,8 +13,16 @@ const categories = [
   'daily',
 ];
 const timelineCategories = categories.filter((category) => category !== 'works');
-// 与 src/lib/constants.ts 的 SOCIAL_SOURCES 保持一致：Node 校验脚本无法直接导入 TS 常量
+// 与 src/lib/constants.ts 的 SOCIAL_SOURCES / SOCIAL_META 保持一致：Node 校验脚本无法直接导入 TS 常量
 const socialSources = ['ig', 'weibo', 'facebook', 'threads', 'x', 'tiktok'];
+const socialIconPaths = {
+  ig: '/images/icons/ig.png',
+  weibo: '/images/icons/weibo.svg',
+  facebook: '/images/icons/facebook.svg',
+  threads: '/images/icons/threads.webp',
+  x: '/images/icons/x.svg',
+  tiktok: '/images/icons/tiktok.svg',
+};
 const tags = JSON.parse(readFileSync(join(root, 'src/data/tags.json'), 'utf8'));
 
 const errors = [];
@@ -149,7 +157,7 @@ function checkSocialLinks(links) {
         errors.push(`${label} 的 source 重复：${link.source}`);
       }
       seen.add(link.source);
-      checkImage(`/images/icons/${link.source}.svg`, label, 'source 对应图标');
+      checkImage(socialIconPaths[link.source], label, 'source 对应图标');
     }
     checkSourceUrl(link.url, label, 'url');
   });

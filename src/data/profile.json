@@ -6,7 +6,7 @@
     "  heroImages[] 首页首屏轮播大图：可本地 /images/... 或 https 外链（首屏图建议 preload 保障 LCP）",
     "  fields[]      个人信息行数组，每项含 label{zh,en,ko} 与 value{zh,en,ko}",
     "  socialLinks[] 可选；每项 { source, url }：source 只能是 ig/weibo/facebook/threads/x/tiktok，",
-    "                url 必须是合法 http(s) 链接；图标固定为 /images/icons/<source>.svg（本地预置）",
+    "                url 必须是合法 http(s) 链接；图标路径取 SOCIAL_META[source].icon（本地预置，扩展名以实际文件为准）",
     "外链规则：heroImages[] 与 socialLinks[].url 可填 https 外链；本地图片路径必须以 / 开头且文件真实存在于 public/ 下。"
   ],
   "name": {
@@ -14,7 +14,7 @@
     "en": "Kim JiWon",
     "ko": "김지원"
   },
-  "label": { "zh": "个人档案", "en": "Profile", "ko": "프로필" },
+  "label": { "zh": "金智媛个人档案", "en": "Kim JiWon Profile", "ko": "김지원 개인 프로필" },
   "heroImages": [
     "/images/hero/1.webp",
     "/images/hero/2.webp",
@@ -29,52 +29,69 @@
   ],
   "fields": [
     {
-      "label": { "zh": "姓名", "en": "Name", "ko": "이름" },
+      "label": { "zh": "昵称", "en": "Nickname", "ko": "닉네임" },
       "value": {
-        "zh": "金智媛",
-        "en": "Kim JiWon",
-        "ko": "김지원"
+        "zh": "缺宝 · diwon · 欧尼",
+        "en": "缺宝 · diwon · O'ni",
+        "ko": "缺宝 · diwon · 오니"
       }
     },
     {
       "label": { "zh": "出生日期", "en": "Birth date", "ko": "생년월일" },
       "value": {
-        "zh": "1990年1月1日",
-        "en": "Jan 1, 1990",
-        "ko": "1990년 1월 1일"
+        "zh": "1992年10月19日",
+        "en": "Oct 19, 1992",
+        "ko": "1992년 10월 19일"
       }
     },
     {
       "label": { "zh": "国籍 / 地区", "en": "Nationality / Region", "ko": "국적 / 지역" },
-      "value": { "zh": "中国", "en": "China", "ko": "중국" }
+      "value": { "zh": "韩国 / 首尔", "en": "Korea / Seoul", "ko": "한국 / 서울" }
     },
     {
-      "label": { "zh": "职业", "en": "Occupation", "ko": "직업" },
-      "value": { "zh": "演员 / 歌手", "en": "Actor / Singer", "ko": "배우 / 가수" }
+      "label": { "zh": "身高 / 体重 / 血型 / 生肖", "en": "Height / Weight / Blood type / Zodiac sign", "ko": "신장 / 체중 / 혈액형 / 생쥐" },
+      "value": { "zh": "164cm / 47kg / A型 / 猴", "en": "164cm / 47kg / A type / Monkey", "ko": "164cm / 47kg / A형 / 원숭이" }
     },
     {
-      "label": { "zh": "代表作品", "en": "Representative works", "ko": "대표작" },
+      "label": { "zh": "毕业院校", "en": "Graduate school", "ko": "졸업학교" },
+      "value": { "zh": "东国大学 · 11级戏剧电影系", "en": "Dongguk University · 11th Department of Drama and Film", "ko": "동국대학교 · 11학년 무대·영화학과" }
+    },
+    {
+      "label": { "zh": "喜好", "en": "Hobbies", "ko": "취미" },
       "value": {
-        "zh": "长风渡 · 大侦探",
-        "en": "Melody of Golden Age · The Detective",
-        "ko": "장풍도 · 대탐정"
+        "zh": "冬天 · 宅家 · 散步 · 听歌",
+        "en": "Winter · Home · Walking · Listening to music",
+        "ko": "동겨울 · 집에서 · 걷기 · 음악 듣기"
+      }
+    },
+    {
+      "label": { "zh": "喜爱之物", "en": "Favorite things", "ko": "좋아하는 것" },
+      "value": {
+        "zh": "玫瑰 · 奶油馅鲫鱼饼 · 香菜 · 菠萝披萨 · 巧克力 · 果冻",
+        "en": "Rose · Cream Cheese Tilapia Cake · Spinach · Pineapple Pizza · Chocolate · Jelly",
+        "ko": "로즈 · 생선 타이라피 케이크 · 시루스 · 파인애플 피자 · 초콜릿 · 젤리"
+      }
+    },
+    {
+      "label": { "zh": "厌恶之物", "en": "Hate things", "ko": "싫어하는 것" },
+      "value": {
+        "zh": "葡萄干 · 热咖啡",
+        "en": "Portion · Hot coffee",
+        "ko": "포트앤포리아 · 열대콜라"
       }
     },
     {
       "label": { "zh": "个人标签", "en": "Keywords", "ko": "키워드" },
       "value": {
-        "zh": "光影 · 舞台 · 日常",
-        "en": "Light · Stage · Daily",
-        "ko": "빛 · 무대 · 일상"
+        "zh": "I人 · 拖延症患者 · 左撇子",
+        "en": "INFP · Procrastinator · Left-handed",
+        "ko": "INFP · 프로크라스티네이터 · 왼쪽인신"
       }
     }
   ],
   "socialLinks": [
-    { "source": "ig", "url": "https://www.instagram.com/" },
-    { "source": "weibo", "url": "https://weibo.com/" },
-    { "source": "facebook", "url": "https://www.facebook.com/" },
-    { "source": "threads", "url": "https://www.facebook.com/" },
-    { "source": "tiktok", "url": "https://www.tiktok.com/" },
-    { "source": "x", "url": "https://www.x.com/" }
+    { "source": "ig", "url": "https://www.instagram.com/geewonii/" },
+    { "source": "weibo", "url": "https://weibo.com/n/%E9%87%91%E6%99%BA%E5%AA%9B_geewonii" },
+    { "source": "facebook", "url": "https://www.facebook.com/OfficialKimJiWon1" }
   ]
 }

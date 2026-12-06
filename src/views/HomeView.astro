@@ -86,41 +86,44 @@ const socialLinks = (data.socialLinks ?? []).map((link) => {
         </div>
 
         <div class="home-second__info">
-          <h2 class="home-second__heading">{heading}</h2>
-          {fields.map((field, index) => (
-            <p
-              class="home-second__line"
-              data-reveal-line
-              style={`--stagger: ${index * 120}ms`}
-            >
-              <span class="home-second__label">{field.label}</span>
-              <span class="home-second__value">{field.value}</span>
-            </p>
-          ))}
+          {/* 滚动放在内层，避免斜线分隔随内容一起滚走 */}
+          <div class="home-second__info-inner">
+            <h2 class="home-second__heading">{heading}</h2>
+            {fields.map((field, index) => (
+              <p
+                class="home-second__line"
+                data-reveal-line
+                style={`--stagger: ${index * 120}ms`}
+              >
+                <span class="home-second__label">{field.label}</span>
+                <span class="home-second__value">{field.value}</span>
+              </p>
+            ))}
 
-          {socialLinks.length > 0 && (
-            <p
-              class="home-second__line home-second__social"
-              data-reveal-line
-              style={`--stagger: ${fields.length * 120}ms`}
-            >
-              <span class="home-second__label">{t('home.social')}</span>
-              <span class="home-second__social-links">
-                {socialLinks.map((link) => (
-                  <a
-                    class="home-second__social-link"
-                    href={link.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={link.label}
-                    title={link.label}
-                  >
-                    <img src={link.icon} alt="" width="24" height="24" loading="lazy" />
-                  </a>
-                ))}
-              </span>
-            </p>
-          )}
+            {socialLinks.length > 0 && (
+              <p
+                class="home-second__line home-second__social"
+                data-reveal-line
+                style={`--stagger: ${fields.length * 120}ms`}
+              >
+                <span class="home-second__label">{t('home.social')}</span>
+                <span class="home-second__social-links">
+                  {socialLinks.map((link) => (
+                    <a
+                      class="home-second__social-link"
+                      href={link.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={link.label}
+                      title={link.label}
+                    >
+                      <img src={link.icon} alt="" width="24" height="24" loading="lazy" />
+                    </a>
+                  ))}
+                </span>
+              </p>
+            )}
+          </div>
         </div>
       </div>
     </section>
@@ -168,11 +171,13 @@ const socialLinks = (data.socialLinks ?? []).map((link) => {
     }
   }
 
-  /* 卡片整体加大：宽度突破 shell，高度接近视口，滚动一小段即可看到完整内容 */
+  /* 卡片设高度上限：内容再多也只让信息区滚动，不把整卡撑高 */
   .home-second__card {
     position: relative;
     width: min(1440px, calc(100% - 48px));
-    min-height: min(72vh, 680px);
+    height: min(72vh, 680px);
+    max-height: 100%;
+    min-height: 0;
     display: grid;
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
     overflow: hidden;
@@ -211,10 +216,39 @@ const socialLinks = (data.socialLinks ?? []).map((link) => {
 
   .home-second__info {
     position: relative;
+    min-height: 0;
     display: grid;
-    gap: 20px;
-    align-content: center;
     padding: 40px 40px 40px 64px;
+  }
+
+  /* 信息条目放在内层滚动：外层保留斜线分隔，滚动时分隔线不跟着移动 */
+  .home-second__info-inner {
+    min-height: 0;
+    display: grid;
+    gap: 12px;
+    align-content: center;
+    align-content: safe center;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border) transparent;
+  }
+
+  .home-second__info-inner::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .home-second__info-inner::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .home-second__info-inner::-webkit-scrollbar-thumb {
+    background: var(--color-border);
+    border-radius: 3px;
+  }
+
+  .home-second__info-inner::-webkit-scrollbar-thumb:hover {
+    background: var(--color-text-muted);
   }
 
   /* 斜线分隔：与 clip-path 斜边重合，无留白缝隙、无额外边框 */
@@ -310,18 +344,19 @@ const socialLinks = (data.socialLinks ?? []).map((link) => {
   @media (max-width: 768px) {
     /* 移动端：图片在上、信息在下，斜线转为水平分隔，位移动画降级为纵向淡入 */
     .home-second__card {
+      width: calc(100% - 32px);
+      height: 100%;
+      max-height: 100%;
+      min-height: 0;
       grid-template-columns: minmax(0, 1fr);
+      /* 图片轨道固定、剩余高度给信息区；height:auto 会让滚动层塌陷导致信息不可见 */
+      grid-template-rows: 42vh minmax(0, 1fr);
     }
 
     .home-second__visual {
-      min-height: 42vh;
+      min-height: 0;
       margin-right: 0;
       clip-path: none;
-    }
-
-    .home-second__card {
-      width: calc(100% - 32px);
-      min-height: 0;
     }
 
     .home-second__visual img {
