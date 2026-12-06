@@ -25,6 +25,8 @@ const payload: WorksPayload = {
       roleName: item.roleName,
       poster: item.poster,
       behindScenes: item.behindScenes,
+      description: item.description,
+      sourceUrl: item.sourceUrl,
       date: item.date,
     })),
     ...variety.map((item) => ({
@@ -33,6 +35,8 @@ const payload: WorksPayload = {
       title: item.title,
       poster: [item.cover],
       behindScenes: [],
+      description: item.description,
+      sourceUrl: item.sourceUrl,
       date: item.date,
     })),
   ],
@@ -63,7 +67,7 @@ const serialized = JSON.stringify(payload).replace(/</g, '\\u003c');
       </div>
     </section>
 
-    <section class="works-section" aria-labelledby="variety-heading">
+    <section class="works-section works-section--variety" aria-labelledby="variety-heading">
       <div class="works-section__head shell">
         <h2 id="variety-heading">{t('works.variety')}</h2>
       </div>
@@ -112,6 +116,18 @@ const serialized = JSON.stringify(payload).replace(/</g, '\\u003c');
   @supports (height: 100dvh) {
     .works-section:first-child {
       height: calc(100dvh - var(--header-height));
+    }
+  }
+
+  /* 综艺区块固定扣除导航栏与 footer，内容不足时仍保持完整区块高度 */
+  .works-section--variety {
+    height: calc(100vh - var(--header-height) - var(--footer-height));
+    min-height: 0;
+  }
+
+  @supports (height: 100dvh) {
+    .works-section--variety {
+      height: calc(100dvh - var(--header-height) - var(--footer-height));
     }
   }
 

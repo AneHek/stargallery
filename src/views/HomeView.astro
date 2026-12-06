@@ -88,24 +88,33 @@ const fields = data.fields.map((field) => ({
 <style>
   .home-screen {
     position: relative;
-    min-height: calc(100vh - var(--header-height));
     overflow: hidden;
   }
 
+  .home-screen--first {
+    min-height: calc(100vh - var(--header-height));
+    background: var(--color-bg);
+  }
+
   @supports (min-height: 100dvh) {
-    .home-screen {
+    .home-screen--first {
       min-height: calc(100dvh - var(--header-height));
     }
   }
 
-  .home-screen--first {
-    background: var(--color-bg);
-  }
-
+  /* 个人信息区块固定扣除导航栏与 footer：滚动到这里时 footer 能与内容同屏 */
   .home-screen--second {
+    height: calc(100vh - var(--header-height) - var(--footer-height));
+    min-height: 0;
     display: grid;
     place-items: center;
     padding-block: 32px;
+  }
+
+  @supports (height: 100dvh) {
+    .home-screen--second {
+      height: calc(100dvh - var(--header-height) - var(--footer-height));
+    }
   }
 
   /* 卡片整体加大：宽度突破 shell，高度接近视口，滚动一小段即可看到完整内容 */

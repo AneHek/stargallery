@@ -12,6 +12,8 @@
     "  poster[]         海报数组：可本地或 https 外链，支持多张（仅 film-tv）",
     "  behindScenes[]   花絮数组：可本地或 https 外链，空数组不显示该分页（仅 film-tv）",
     "  cover            综艺封面：仅本地 /images/...（禁止 https 外链，仅 variety）",
+    "  description      作品描述：字符串或 {zh,en,ko}，展示在弹窗右侧（film-tv / variety 均可配置）",
+    "  sourceUrl        原始链接：合法 URL，展示在弹窗右侧（film-tv / variety 均可配置）",
     "  date             日期 YYYY-MM-DD，用于排序；方案一取年份显示在卡片顶部",
     "外链规则：仅 poster[] 与 behindScenes[] 可填 https 外链；书脊相关图片字段只允许本地 /images/...，且文件真实存在于 public/ 下。"
   ],
@@ -36,6 +38,12 @@
         "/images/full/placeholder-01.svg",
         "/images/full/placeholder-02.svg"
       ],
+      "description": {
+        "zh": "改编自同名小说的古装剧，讲述顾九思与柳玉茹的成长故事",
+        "en": "A period drama adapted from the novel of the same name",
+        "ko": "동명 소설을 각색한 사극으로, 구구사와 유여의의 성장을 다룹니다"
+      },
+      "sourceUrl": "https://example.com/works/changfengdu",
       "date": "2023-06-15"
     },
     {
@@ -55,6 +63,12 @@
       "spineImage": "/images/works/01.png",
       "poster": ["/images/works/poster.svg"],
       "behindScenes": [],
+      "description": {
+        "zh": "书脊直接图方案示例作品，角色与作品信息由图片承载",
+        "en": "Demo work using a direct spine image, with role and title embedded in the image",
+        "ko": "역할과 작품 정보가 이미지에 담긴 직접 이미지 책등 예시 작품"
+      },
+      "sourceUrl": "https://example.com/works/moonlit-road",
       "date": "2024-03-08"
     },
     {
@@ -76,6 +90,12 @@
       "behindScenes": [
         "/images/full/placeholder-02.svg"
       ],
+      "description": {
+        "zh": "都市题材作品，以星光与城市夜景作为视觉线索",
+        "en": "An urban drama using starlight and night cityscapes as visual motifs",
+        "ko": "별빛과 도심 야경을 시각적 단서로 삼은 도시 드라마"
+      },
+      "sourceUrl": "https://example.com/works/city-lights",
       "date": "2022-11-02"
     },
     {
@@ -92,6 +112,12 @@
       "behindScenes": [
         "/images/full/placeholder-01.svg"
       ],
+      "description": {
+        "zh": "春日主题的年代作品，暂未补全英文与韩文角色名翻译",
+        "en": "A spring-themed period work; role name translations are still in progress",
+        "ko": "봄을 테마로 한 시대극이며, 역할명 번역은 아직 진행 중입니다"
+      },
+      "sourceUrl": "https://example.com/works/spring-road",
       "date": "2021-05-20"
     },
     {
@@ -103,6 +129,12 @@
         "ko": "대탐정"
       },
       "cover": "/images/works/variety.svg",
+      "description": {
+        "zh": "推理类综艺，嘉宾围绕案件线索展开讨论与推理",
+        "en": "A mystery variety show where guests discuss case clues and solve puzzles",
+        "ko": "사건 단서를 두고 이야기를 나누며 추리하는 예능"
+      },
+      "sourceUrl": "https://example.com/variety/detective",
       "date": "2024-01-19"
     },
     {
@@ -114,6 +146,12 @@
         "ko": "여름 운동회"
       },
       "cover": "/images/works/variety.svg",
+      "description": {
+        "zh": "夏季主题运动会，嘉宾分组完成趣味竞技挑战",
+        "en": "A summer sports event with team-based fun challenges",
+        "ko": "여름 테마 운동회에서 팀별로 재미있는 도전을 펼칩니다"
+      },
+      "sourceUrl": "https://example.com/variety/summer-games",
       "date": "2023-07-22"
     },
     {
@@ -125,6 +163,12 @@
         "ko": "이야기 한 상"
       },
       "cover": "/images/works/variety.svg",
+      "description": {
+        "zh": "围绕一桌好戏展开的轻松访谈与游戏环节",
+        "en": "A relaxed talk and game show built around a shared table",
+        "ko": "한 상을 둘러앉아 나누는 편안한 대화와 게임 예능"
+      },
+      "sourceUrl": "https://example.com/variety/table-of-stories",
       "date": "2022-09-10"
     }
   ]

@@ -105,8 +105,16 @@ export function initWorksModal(payload: WorksPayload): void {
     setText(refs.meta, [item.roleName, date].filter(Boolean).join(' · '));
 
     if (refs.tags) refs.tags.replaceChildren();
-    if (refs.description) refs.description.hidden = true;
-    if (refs.source) refs.source.hidden = true;
+    // 作品条目携带描述与原始链接时才填充右侧信息栏，避免未配置时显示空占位
+    if (refs.description) {
+      refs.description.hidden = !item.description;
+      setText(refs.description, item.description ?? '');
+    }
+    if (refs.source) {
+      refs.source.hidden = !item.sourceUrl;
+      refs.source.textContent = payload.i18n.viewSource;
+      if (item.sourceUrl) refs.source.href = item.sourceUrl;
+    }
     if (refs.prev) refs.prev.hidden = active.images.length < 2;
     if (refs.next) refs.next.hidden = active.images.length < 2;
   };

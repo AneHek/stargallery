@@ -76,6 +76,13 @@
                     },
                     "default": []
                   },
+                  "description": {
+                    "$ref": "#/definitions/works/properties/items/items/anyOf/0/properties/title"
+                  },
+                  "sourceUrl": {
+                    "type": "string",
+                    "format": "uri"
+                  },
                   "date": {
                     "anyOf": [
                       {
@@ -136,6 +143,13 @@
                   },
                   "cover": {
                     "$ref": "#/definitions/works/properties/items/items/anyOf/0/properties/characterPhoto"
+                  },
+                  "description": {
+                    "$ref": "#/definitions/works/properties/items/items/anyOf/0/properties/title"
+                  },
+                  "sourceUrl": {
+                    "type": "string",
+                    "format": "uri"
                   },
                   "date": {
                     "anyOf": [

@@ -62,6 +62,8 @@ const worksFilmTv = z.object({
   characterPhoto: localImagePath,
   poster: z.array(localOrRemoteImage).min(1),
   behindScenes: z.array(localOrRemoteImage).default([]),
+  description: localizedString.optional(),
+  sourceUrl: z.string().url().optional(),
   date: z.coerce.date(),
   backgroundColor: cssColor.optional(),
   backgroundImage: localImagePath.optional(),
@@ -74,6 +76,8 @@ const worksVariety = z.object({
   kind: z.literal('variety'),
   title: localizedString,
   cover: localImagePath,
+  description: localizedString.optional(),
+  sourceUrl: z.string().url().optional(),
   date: z.coerce.date(),
 });
 

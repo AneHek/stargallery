@@ -37,6 +37,8 @@ export interface WorksFilmTvItem {
   characterPhoto: string;
   poster: string[];
   behindScenes: string[];
+  description?: string;
+  sourceUrl?: string;
   date: string;
   backgroundColor?: string;
   backgroundImage?: string;
@@ -48,6 +50,8 @@ export interface WorksVarietyItem {
   kind: 'variety';
   title: string;
   cover: string;
+  description?: string;
+  sourceUrl?: string;
   date: string;
 }
 
@@ -94,6 +98,8 @@ interface RawWorksFilmTv {
   characterPhoto: string;
   poster: string[];
   behindScenes?: string[];
+  description?: LocalizedString;
+  sourceUrl?: string;
   date: Date | string;
   backgroundColor?: string;
   backgroundImage?: string;
@@ -105,6 +111,8 @@ interface RawWorksVariety {
   kind: 'variety';
   title: LocalizedString;
   cover: string;
+  description?: LocalizedString;
+  sourceUrl?: string;
   date: Date | string;
 }
 
@@ -170,6 +178,8 @@ export async function getWorksItems(lang: Locale): Promise<{
         characterPhoto: assetPath(item.characterPhoto),
         poster: item.poster.map(assetPath),
         behindScenes: (item.behindScenes ?? []).map(assetPath),
+        description: item.description ? pickText(item.description, lang) : undefined,
+        sourceUrl: item.sourceUrl,
         date,
         ...(item.backgroundColor ? { backgroundColor: item.backgroundColor } : {}),
         ...(item.backgroundImage ? { backgroundImage: assetPath(item.backgroundImage) } : {}),
@@ -181,6 +191,8 @@ export async function getWorksItems(lang: Locale): Promise<{
         kind: 'variety',
         title: pickText(item.title, lang),
         cover: assetPath(item.cover),
+        description: item.description ? pickText(item.description, lang) : undefined,
+        sourceUrl: item.sourceUrl,
         date,
       });
     }

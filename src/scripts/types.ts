@@ -27,6 +27,8 @@ export interface WorksModalItem {
   roleName?: string;
   poster: string[];
   behindScenes: string[];
+  description?: string;
+  sourceUrl?: string;
   date: string;
 }
 

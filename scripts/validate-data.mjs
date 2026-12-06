@@ -102,6 +102,26 @@ function checkSpineColor(value, label) {
   }
 }
 
+/**
+ * 校验原始链接：作品弹窗右侧链接需为合法 http(s) URL
+ * @param {string} value 原始链接
+ * @param {string} label 条目定位信息
+ */
+function checkSourceUrl(value, label) {
+  if (typeof value !== 'string') {
+    errors.push(`${label} 的 sourceUrl 必须是字符串：${value}`);
+    return;
+  }
+  try {
+    const url = new URL(value);
+    if (!['http:', 'https:'].includes(url.protocol)) {
+      errors.push(`${label} 的 sourceUrl 必须是 http(s) URL：${value}`);
+    }
+  } catch {
+    errors.push(`${label} 的 sourceUrl 不是合法 URL：${value}`);
+  }
+}
+
 /** 收集多语字段缺失情况，仅输出警告 */
 function checkTranslation(value, label, field) {
   if (typeof value === 'string') {
@@ -177,9 +197,13 @@ works.forEach((item, index) => {
     scenes.forEach((path, sceneIndex) =>
       checkImage(path, label, `behindScenes[${sceneIndex}]`, { allowRemote: true }),
     );
+    if (item.description) checkTranslation(item.description, label, 'description');
+    if (item.sourceUrl) checkSourceUrl(item.sourceUrl, label);
   } else if (item.kind === 'variety') {
     if (!item.cover) errors.push(`${label} 缺少 cover`);
     else checkImage(item.cover, label, 'cover');
+    if (item.description) checkTranslation(item.description, label, 'description');
+    if (item.sourceUrl) checkSourceUrl(item.sourceUrl, label);
   } else {
     errors.push(`${label} 的 kind 必须是 film-tv 或 variety`);
   }

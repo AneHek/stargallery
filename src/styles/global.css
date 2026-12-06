@@ -8,8 +8,10 @@
   --color-accent: #CC4A13;
   --color-accent-soft: #FFF1E9;
 
-  /* 导航栏高度：所有满屏区块用 calc(100vh - var(--header-height)) */
+  /* 导航栏高度：满屏区块用 calc(100vh - var(--header-height) [ - var(--footer-height)]) */
   --header-height: 64px;
+  /* footer 高度：0.8rem × 1.6 行高 + 12px × 2 padding + 1px 边框，供满屏区块扣除 */
+  --footer-height: calc(1.28rem + 25px);
 
   --font-sans: system-ui, -apple-system, 'PingFang SC', 'Hiragino Sans GB',
     'Microsoft YaHei', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
@@ -138,10 +140,14 @@ button:disabled {
 }
 
 .site-footer {
+  height: var(--footer-height);
+  display: flex;
+  align-items: center;
   border-top: 1px solid var(--color-border);
-  padding: 16px 0;
+  padding: 12px 0;
   color: var(--color-text-muted);
   font-size: 0.8rem;
+  line-height: 1.6;
   text-align: center;
 }
 
