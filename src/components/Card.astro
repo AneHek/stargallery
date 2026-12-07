@@ -1,6 +1,7 @@
 ---
 import type { ClientItem } from '../lib/data';
 import type { Locale } from '../lib/constants';
+import { formatFullDate } from '../lib/date';
 import { createT } from '../i18n';
 import { assetPath } from '../lib/paths';
 
@@ -8,10 +9,14 @@ interface Props {
   item: ClientItem;
   tagLabels: Record<string, string>;
   lang: Locale;
+  /** four 类活动页：只显示首图；grid 类（路人/日常）：显示日期+标题+首图 */
+  layout?: 'simple' | 'detail';
 }
 
-const { item, tagLabels, lang } = Astro.props;
+const { item, tagLabels, lang, layout = 'simple' } = Astro.props;
 const t = createT(lang);
+const first = item.media[0];
+const isVideo = first?.kind === 'video';
 const searchText = [
   item.title,
   item.description ?? '',
@@ -23,34 +28,41 @@ const searchText = [
 ---
 
 <button
-  class="media-card"
+  class:list={['media-card', { 'media-card--detail': layout === 'detail' }]}
   type="button"
-  data-item-id={item.id}
+  data-source-id={item.sourceId}
+  data-group-index={item.groupIndex}
   data-tags={item.tags.join(',')}
   data-search={searchText}
+  data-sort-key={item.sortKey}
   aria-label={item.title}
 >
   <span class="media-card__media">
     <img
+      class="media-card__img"
       src={assetPath('/images/thumbs/placeholder.svg')}
-      data-src={item.thumbnail}
+      data-src={item.thumbnail || assetPath('/images/placeholder-failed.webp')}
+      data-fallback={assetPath('/images/placeholder-failed.webp')}
       alt={item.title}
       loading="lazy"
       referrerpolicy="no-referrer"
     />
-    <span class="media-card__type">
-      {item.type === 'video' ? t('card.video') : t('card.image')}
-    </span>
-    {item.type === 'video' && item.duration && (
-      <span class="media-card__badge">{item.duration}</span>
+    {isVideo && <span class="media-card__type">{t('card.video')}</span>}
+    {isVideo && first?.duration && (
+      <span class="media-card__badge">{first.duration}</span>
     )}
-    {item.type === 'image' && (item.images?.length ?? 0) > 1 && (
+    {!isVideo && item.media.length > 1 && (
       <span class="media-card__badge">
-        {t('card.photoCount', { n: item.images?.length ?? 1 })}
+        {t('card.photoCount', { n: item.media.length })}
       </span>
     )}
   </span>
-  <span class="media-card__title line-clamp-2">{item.title}</span>
+  {layout === 'detail' && (
+    <>
+      <span class="media-card__date">{formatFullDate(item.date, lang)}</span>
+      <span class="media-card__title line-clamp-2">{item.title}</span>
+    </>
+  )}
 </button>
 
 <style>
@@ -71,15 +83,16 @@ const searchText = [
     border-radius: var(--radius-card);
     background: var(--color-bg);
     transition: border-color 180ms ease;
+    aspect-ratio: 16 / 10;
   }
 
-  /* hover：仅改描边色，不上浮 */
   .media-card:hover .media-card__media {
     border-color: var(--color-border-hover);
   }
 
   .media-card__media img {
     width: 100%;
+    height: 100%;
     aspect-ratio: 16 / 10;
     object-fit: cover;
     opacity: 0;
@@ -88,6 +101,11 @@ const searchText = [
 
   .media-card__media img.loaded,
   .media-card__media img:not([data-src]) {
+    opacity: 1;
+  }
+
+  /* 加载失败：显示三语占位图 */
+  .media-card__media img.error {
     opacity: 1;
   }
 
@@ -113,6 +131,12 @@ const searchText = [
     background: var(--surface-glass);
     color: var(--color-text-muted);
     font-size: 0.7rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .media-card__date {
+    color: var(--color-accent);
+    font-size: 0.76rem;
     font-variant-numeric: tabular-nums;
   }
 

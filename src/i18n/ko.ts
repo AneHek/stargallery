@@ -40,6 +40,7 @@ export default {
   category: {
     viewAll: '전체 보기',
     collapse: '접기',
+    loadMore: '더 보기',
     loading: '불러오는 중…',
     end: '전체 불러옴',
   },
@@ -60,9 +61,17 @@ export default {
   modal: {
     close: '닫기',
     viewSource: '원본 보기',
+    viewOnProvider: '원본에서 보기',
+    playVideo: '탭하여 재생',
+    videoFailed: '영상을 불러올 수 없습니다',
     prev: '이전',
     next: '다음',
     counter: '{current} / {total}',
+  },
+  sort: {
+    label: '정렬 순서',
+    newestFirst: '최신순',
+    oldestFirst: '오래된순',
   },
   time: {
     yearSuffix: '년',

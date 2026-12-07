@@ -24,6 +24,12 @@ export function initLazyLoad(root: ParentNode = document): void {
       () => {
         img.classList.add('error');
         img.removeAttribute('data-src');
+        // v5：失败统一显示三语占位图，避免死循环
+        const fallback = img.dataset.fallback;
+        if (fallback && img.src !== fallback) {
+          img.dataset.fallbackApplied = '1';
+          img.src = fallback;
+        }
       },
       { once: true },
     );

@@ -228,8 +228,8 @@ const socialLinks = (data.socialLinks ?? []).map((link) => {
     gap: 12px;
     align-content: center;
     align-content: safe center;
+    /* 仅定义滚动条样式；滚动由浏览器原生接管，内容未溢出时滚轮继续传给页面 */
     overflow-y: auto;
-    overscroll-behavior: contain;
     scrollbar-width: thin;
     scrollbar-color: var(--color-border) transparent;
   }

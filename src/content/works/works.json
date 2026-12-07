@@ -1,26 +1,27 @@
 {
   "_comment": [
-    "作品专用 schema：",
+    "作品专用 schema（v5）：",
     "  kind             film-tv（影视，书脊卡片）| variety（综艺，网格卡片）",
-    "  id               唯一标识（小写字母/数字/连字符）",
+    "  date             日期 YYYY-MM-DD 或 YYYY-MM，用于排序；方案一取年份显示在卡片顶部",
     "  title            作品 / 综艺名称：字符串或 {zh,en,ko}",
     "  roleName         角色名：字符串或 {zh,en,ko}（仅 film-tv）",
+    "  tags[]           标签 slug 数组，须在 src/data/tags.json 注册；可省略",
+    "  description      描述：字符串或 {zh,en,ko}，展示在弹窗右侧",
+    "  sourceUrl        原始链接 http(s)，展示在弹窗右侧",
+    "  poster[]         海报数组：全是图片，可本地或 https 外链（仅 film-tv）",
+    "  behindScenes[]   花絮数组：图片字符串或视频对象 {url,poster,embed,duration} 混排（仅 film-tv）",
     "  characterPhoto   方案一底部角色照：仅本地 /images/...（禁止 https 外链）",
-    "  backgroundColor  方案一背景纯色：3/6 位 hex，如 #7A1F1F；可与 backgroundImage 同时填，照片覆盖纯色",
-    "  backgroundImage  方案一背景照片：仅本地 /images/...（禁止 https 外链）",
-    "  spineImage       书脊直接图：填了即走方案二，仅本地 /images/...（禁止 https 外链）；未填走方案一",
-    "  poster[]         海报数组：可本地或 https 外链，支持多张（仅 film-tv）",
-    "  behindScenes[]   花絮数组：可本地或 https 外链，空数组不显示该分页（仅 film-tv）",
-    "  cover            综艺封面：仅本地 /images/...（禁止 https 外链，仅 variety）",
-    "  description      作品描述：字符串或 {zh,en,ko}，展示在弹窗右侧（film-tv / variety 均可配置）",
-    "  sourceUrl        原始链接：合法 URL，展示在弹窗右侧（film-tv / variety 均可配置）",
-    "  date             日期 YYYY-MM-DD，用于排序；方案一取年份显示在卡片顶部",
-    "外链规则：仅 poster[] 与 behindScenes[] 可填 https 外链；书脊相关图片字段只允许本地 /images/...，且文件真实存在于 public/ 下。"
+    "  backgroundColor  方案一背景纯色：3/6 位 hex",
+    "  backgroundImage  方案一背景照片：仅本地 /images/...",
+    "  spineImage       书脊直接图：填了即走方案二，仅本地 /images/...；未填走方案一",
+    "  cover            综艺封面：仅本地 /images/...（仅 variety）",
+    "弹窗分两组：海报（纯图片）/ 花絮（图片+视频混排），花絮为空不渲染该 tab；id 字段已移除。",
+    "外链规则：仅 poster[] 与 behindScenes[] 可填 https 外链；书脊相关图片字段只允许本地 /images/...。"
   ],
   "items": [
     {
-      "id": "works-doctor-x",
       "kind": "film-tv",
+      "date": "2026-10-09",
       "title": {
         "zh": "Doctor X：白色黑手党时代",
         "en": "Doctor X: The Age of the White Mafia",
@@ -31,8 +32,13 @@
         "en": "Gye Soo-jung",
         "ko": "계수정"
       },
-      "characterPhoto": "/images/works/role.svg",
-      "spineImage": "/images/works/01.png",
+      "tags": [],
+      "description": {
+        "zh": "改编自日本朝日电视台《派遣女医X／X医生：外科医生大门未知子》。天才派遣外科医生桂秀晶，人称「手术室疯狗」，职业生涯零失败、零妥协，只靠手术实力说话，一人颠覆腐败横行的大学医院阶级秩序，对抗不合理的现实与医疗权力体系，逐步揭开院内权力内斗与黑幕。相较米仓凉子版「大门未知子」的直接强势，金智媛版更木讷寡言，以沉默与固执的行为表达立场。",
+        "en": "Adapted from TV Asahi's Doctor-X: Surgeon Michiko Shiraki. Gye Soo-jung, a genius freelance surgeon nicknamed 'the mad dog of the operating room,' has never failed and never compromises. Dispatched to a corruption-ridden university hospital, she single-handedly upends its hierarchy and exposes the medical power structure. Compared with Ryoko Yonekura's blunt original, Kim Ji-won's version is taciturn, stating her stance through silence and stubborn action rather than words.",
+        "ko": "일본 TV아사히 〈닥터-X~외과의 다이몬 미치코~〉 리메이크. 실패도 타협도 없는 천재 파견 외과의 '계수정', 별명은 '수술실 미친개'. 부패한 대학병원의 위계를 홀로 무너뜨리며 의료 권력의 비리를 파헤친다. 요네쿠라 료코의 직설적인 원작과 달리, 김지원은 말수가 적고 침묵과 고집스러운 행동으로 자신의 입장을 드러낸다."
+      },
+      "sourceUrl": "https://www.highziumstudio.com/%EC%95%84%EC%B9%B4%EC%9D%B4%EB%B8%8C/behind-%EB%B3%B8%EB%B0%A9%EC%82%AC%EC%88%98-%EC%8B%A4%ED%8C%A8%ED%95%98%EC%A7%80-%EC%95%8A%EC%8A%B5%EB%8B%88%EB%8B%A4/",
       "poster": [
         "https://scontent-nrt6-1.cdninstagram.com/v/t39.30808-6/797857353_1071651108568352_5335015787487848457_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ig_cache_key=Mzk4MzQ1NDgxNjQyMDMwODUyNg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHIuMTA4MC5zZHIucmVndWxhcl9waG90by5DMy5BViJ9&_nc_ohc=ZclJMgfbe5wQ7kNvwFN-8eA&_nc_oc=AdpfgpFpXP6ZZMHEHOu_aQhismW_DHy7RL34c43vi7i0UOb3UXvxq9ZQ1AVtahon4Ic&_nc_zt=23&_nc_ht=scontent-nrt6-1.cdninstagram.com&_nc_gid=MnIvkvhnOSbeywmQSioliQ&_nc_ss=79789&_nc_ct=FQQ1Ciw8FQgVAiUEAAAA&oh=00_AQUurseVvTNKToAmzO0Er4WJewDbCxH0m4Fge_0KMX7F8A&oe=6B1AE656",
         "https://img2.sbs.co.kr/img/sbs_cms/WE/2026/09/16/zAR1789546141959-666-968.jpg",
@@ -61,17 +67,12 @@
         "https://www.highziumstudio.com/wp-content/uploads/2026/10/%EA%B9%80%EC%A7%80%EC%9B%9019-1280x853.jpg",
         "https://www.highziumstudio.com/wp-content/uploads/2026/10/%EA%B9%80%EC%A7%80%EC%9B%9020-853x1280.jpg"
       ],
-      "description": {
-        "zh": "改编自日本朝日电视台《派遣女医X／X医生：外科医生大门未知子》。天才派遣外科医生桂秀晶，人称「手术室疯狗」，职业生涯零失败、零妥协，只靠手术实力说话，一人颠覆腐败横行的大学医院阶级秩序，对抗不合理的现实与医疗权力体系，逐步揭开院内权力内斗与黑幕。相较米仓凉子版「大门未知子」的直接强势，金智媛版更木讷寡言，以沉默与固执的行为表达立场。",
-        "en": "Adapted from TV Asahi's Doctor-X: Surgeon Michiko Shiraki. Gye Soo-jung, a genius freelance surgeon nicknamed 'the mad dog of the operating room,' has never failed and never compromises. Dispatched to a corruption-ridden university hospital, she single-handedly upends its hierarchy and exposes the medical power structure. Compared with Ryoko Yonekura's blunt original, Kim Ji-won's version is taciturn, stating her stance through silence and stubborn action rather than words.",
-        "ko": "일본 TV아사히 〈닥터-X~외과의 다이몬 미치코~〉 리메이크. 실패도 타협도 없는 천재 파견 외과의 '계수정', 별명은 '수술실 미친개'. 부패한 대학병원의 위계를 홀로 무너뜨리며 의료 권력의 비리를 파헤친다. 요네쿠라 료코의 직설적인 원작과 달리, 김지원은 말수가 적고 침묵과 고집스러운 행동으로 자신의 입장을 드러낸다."
-      },
-      "sourceUrl": "https://www.highziumstudio.com/%EC%95%84%EC%B9%B4%EC%9D%B4%EB%B8%8C/behind-%EB%B3%B8%EB%B0%A9%EC%82%AC%EC%88%98-%EC%8B%A4%ED%8C%A8%ED%95%98%EC%A7%80-%EC%95%8A%EC%8A%B5%EB%8B%88%EB%8B%A4/",
-      "date": "2026-10-09"
+      "characterPhoto": "/images/works/role.svg",
+      "spineImage": "/images/works/01.png"
     },
     {
-      "id": "works-queen-of-tears",
       "kind": "film-tv",
+      "date": "2024-03-09",
       "title": {
         "zh": "眼泪女王",
         "en": "Queen of Tears",
@@ -82,8 +83,13 @@
         "en": "Hong Hae-in",
         "ko": "홍해인"
       },
-      "characterPhoto": "/images/works/role.svg",
-      "spineImage": "/images/works/02.png",
+      "tags": [],
+      "description": {
+        "zh": "韩国最大财阀 Queens 集团千金、皇后百货 CEO 洪海仁（金智媛 饰）与平凡出身的丈夫白贤宇（金秀贤 饰），从婚姻危机走向相互救赎。洪海仁高傲完美主义，以强势武装内心，面对绝症才逐渐展露脆弱。大结局收视率 24.9%，成为 tvN 史上收视最高剧集，令金智媛人气爆发、广告邀约不断。",
+        "en": "Hong Hae-in, third-generation chaebol heiress and CEO of Queens Department Store, and her humble-born husband Baek Hyun-woo (Kim Soo-hyun) move from marital crisis to mutual redemption. Proud and perfectionist, Hae-in armors herself with strength until illness exposes her vulnerability. The finale hit 24.9%, the highest-rated drama in tvN history, catapulting her to top-star status.",
+        "ko": "퀸즈 그룹 3세이자 퀸즈백화점 CEO '홍해인'(김지원)과 평범한 출신의 남편 백현우(김수현)가 결혼 위기에서 서로를 구원하는 이야기. 오만하고 완벽주의적인 해인은 병 앞에서 점차 약한 모습을 드러낸다. 최종회 시청률 24.9%로 tvN 역대 최고 시청률을 기록하며 톱스타 반열에 올랐다."
+      },
+      "sourceUrl": "https://tvn.cjenm.com/ko/queenoftears/poster/",
       "poster": [
         "https://poc-cf-image.cjenm.com/resize/459/public/pcms/photogroup/B120239784/kr/B120239784photogroup1708842937068.jpg?v=1742978883",
         "https://poc-cf-image.cjenm.com/resize/459/public/pcms/photogroup/B120239784/kr/B120239784photogroup1709100348175.jpg?v=1742978883",
@@ -122,17 +128,12 @@
         "https://www.highziumstudio.com/wp-content/uploads/2024/03/%EA%B9%80%EC%A7%80%EC%9B%90_5-2-1280x853.jpg",
         "https://www.highziumstudio.com/wp-content/uploads/2024/03/%EA%B9%80%EC%A7%80%EC%9B%90_4-2-855x1280.jpg"
       ],
-      "description": {
-        "zh": "韩国最大财阀 Queens 集团千金、皇后百货 CEO 洪海仁（金智媛 饰）与平凡出身的丈夫白贤宇（金秀贤 饰），从婚姻危机走向相互救赎。洪海仁高傲完美主义，以强势武装内心，面对绝症才逐渐展露脆弱。大结局收视率 24.9%，成为 tvN 史上收视最高剧集，令金智媛人气爆发、广告邀约不断。",
-        "en": "Hong Hae-in, third-generation chaebol heiress and CEO of Queens Department Store, and her humble-born husband Baek Hyun-woo (Kim Soo-hyun) move from marital crisis to mutual redemption. Proud and perfectionist, Hae-in armors herself with strength until illness exposes her vulnerability. The finale hit 24.9%, the highest-rated drama in tvN history, catapulting her to top-star status.",
-        "ko": "퀸즈 그룹 3세이자 퀸즈백화점 CEO '홍해인'(김지원)과 평범한 출신의 남편 백현우(김수현)가 결혼 위기에서 서로를 구원하는 이야기. 오만하고 완벽주의적인 해인은 병 앞에서 점차 약한 모습을 드러낸다. 최종회 시청률 24.9%로 tvN 역대 최고 시청률을 기록하며 톱스타 반열에 올랐다."
-      },
-      "sourceUrl": "https://tvn.cjenm.com/ko/queenoftears/poster/",
-      "date": "2024-03-09"
+      "characterPhoto": "/images/works/role.svg",
+      "spineImage": "/images/works/02.png"
     },
     {
-      "id": "works-my-liberation-notes",
       "kind": "film-tv",
+      "date": "2022-04-09",
       "title": {
         "zh": "我的解放日志",
         "en": "My Liberation Notes",
@@ -143,8 +144,13 @@
         "en": "Yeom Mi-jeong",
         "ko": "염미정"
       },
-      "characterPhoto": "/images/works/role.svg",
-      "spineImage": "/images/works/03.png",
+      "tags": [],
+      "description": {
+        "zh": "以平静克制的笔触描绘首尔近郊廉家三兄妹在日复一日的通勤与平淡生活中寻找自我出路。金智媛饰小女儿廉美贞，内敛敏感、对现实窒息却说不清原因，渴望被真心「崇拜」而非怜悯；几乎全素颜出镜，被视为其演技代表作。",
+        "en": "A quiet, restrained portrait of three siblings commuting from the Seoul suburbs, searching for a way out of numb daily life. As the youngest, Yeom Mi-jeong, she is introverted and sensitive, longing to be 'worshipped' rather than pitied — largely bare-faced on camera, and regarded as her acting showcase.",
+        "ko": "서울 근교 삼남매가 반복되는 출퇴근과 무미건조한 일상 속에서 자기 해방을 찾아가는 이야기. 막내 '염미정'은 내성적이고 섬세하며, 동정이 아닌 진정한 '추앙'을 갈망한다. 거의 민낯으로 출연해 연기력을 인정받은 대표작."
+      },
+      "sourceUrl": "https://tv.jtbc.co.kr/myliberationnotes",
       "poster": [
         "https://fs.jtbc.co.kr/prog/drama/myliberationnotes/Img/site/ProgInfo/202203300843564798.jpg",
         "https://photo.jtbc.co.kr/prog/drama/myliberationnotes/Img/20220523_150430_5431.jpg",
@@ -158,17 +164,12 @@
         "https://img2.doubanio.com/view/photo/l/public/p2887911581.webp",
         "https://img9.doubanio.com/view/photo/l/public/p2887911426.webp"
       ],
-      "description": {
-        "zh": "以平静克制的笔触描绘首尔近郊廉家三兄妹在日复一日的通勤与平淡生活中寻找自我出路。金智媛饰小女儿廉美贞，内敛敏感、对现实窒息却说不清原因，渴望被真心「崇拜」而非怜悯；几乎全素颜出镜，被视为其演技代表作。",
-        "en": "A quiet, restrained portrait of three siblings commuting from the Seoul suburbs, searching for a way out of numb daily life. As the youngest, Yeom Mi-jeong, she is introverted and sensitive, longing to be 'worshipped' rather than pitied — largely bare-faced on camera, and regarded as her acting showcase.",
-        "ko": "서울 근교 삼남매가 반복되는 출퇴근과 무미건조한 일상 속에서 자기 해방을 찾아가는 이야기. 막내 '염미정'은 내성적이고 섬세하며, 동정이 아닌 진정한 '추앙'을 갈망한다. 거의 민낯으로 출연해 연기력을 인정받은 대표작."
-      },
-      "sourceUrl":"https://tv.jtbc.co.kr/myliberationnotes",
-      "date": "2022-04-09"
+      "characterPhoto": "/images/works/role.svg",
+      "spineImage": "/images/works/03.png"
     },
     {
-      "id": "works-lovestruck-in-the-city",
       "kind": "film-tv",
+      "date": "2020-12-22",
       "title": {
         "zh": "都市男女的爱情法",
         "en": "Lovestruck in the City",
@@ -179,8 +180,12 @@
         "en": "Lee Eun-oh",
         "ko": "이은오"
       },
-      "characterPhoto": "/images/works/role.svg",
-      "spineImage": "/images/works/04.png",
+      "tags": [],
+      "description": {
+        "zh": "与池昌旭合作的浪漫爱情剧，采用访谈式叙事。金智媛饰随心所欲、性格冲动的营销代理公司代表李恩梧，在旅行中以「尹善雅」的身份生活并展开恋情。",
+        "en": "A romance with Ji Chang-wook told partly through mock-interview segments. She played Lee Eun-oh, a free-spirited, impulsive marketing-agency CEO who lives under the alias 'Yoon Seon-a' while traveling.",
+        "ko": "지창욱과 호흡을 맞춘 로맨스. 인터뷰 형식의 연출이 특징으로, 자유분방하고 충동적인 마케팅 대행사 대표 '이은오'(여행 중 '윤선아'로 생활하며 사랑을 시작한다) 역."
+      },
       "poster": [
         "https://image.tmdb.org/t/p/original/qT2Fk2irG7cSb0HXH4c7OurjbiU.jpg",
         "https://image.tmdb.org/t/p/original/cv9gYI0XyLfNJzqJjMEc5lTyxVG.jpg",
@@ -189,16 +194,12 @@
         "https://img2.doubanio.com/view/photo/l/public/p2633057731.webp",
         "https://img9.doubanio.com/view/photo/l/public/p2629706554.webp"
       ],
-      "description": {
-        "zh": "与池昌旭合作的浪漫爱情剧，采用访谈式叙事。金智媛饰随心所欲、性格冲动的营销代理公司代表李恩梧，在旅行中以「尹善雅」的身份生活并展开恋情。",
-        "en": "A romance with Ji Chang-wook told partly through mock-interview segments. She played Lee Eun-oh, a free-spirited, impulsive marketing-agency CEO who lives under the alias 'Yoon Seon-a' while traveling.",
-        "ko": "지창욱과 호흡을 맞춘 로맨스. 인터뷰 형식의 연출이 특징으로, 자유분방하고 충동적인 마케팅 대행사 대표 '이은오'(여행 중 '윤선아'로 생활하며 사랑을 시작한다) 역."
-      },
-      "date": "2020-12-22"
+      "characterPhoto": "/images/works/role.svg",
+      "spineImage": "/images/works/04.png"
     },
     {
-      "id": "works-arthdal-chronicles",
       "kind": "film-tv",
+      "date": "2019-06-01",
       "title": {
         "zh": "阿斯达年代记",
         "en": "Arthdal Chronicles",
@@ -209,8 +210,13 @@
         "en": "Tan-ya",
         "ko": "탄야"
       },
-      "characterPhoto": "/images/works/role.svg",
-      "spineImage": "/images/works/05.png",
+      "tags": [],
+      "description": {
+        "zh": "古代奇幻爱情／神话史诗。搭档宋仲基、张东健，饰演怀揣「蓝色彗星之息」而生的预言少女谭雅。",
+        "en": "An ancient fantasy epic. Alongside Song Joong-ki and Jang Dong-gun, she played Tan-ya, a prophesied girl born with the 'breath of the blue comet.'",
+        "ko": "고대 판타지 서사극. 송중기·장동건과 함께, 푸른 혜성의 기운을 타고난 예언의 소녀 '탄야' 역."
+      },
+      "sourceUrl": "https://tvn.cjenm.com/ko/arthdalchronicles",
       "poster": [
         "https://image.tmdb.org/t/p/original/xddXPRNbDO2M8O8mSJYj3JJHGlw.jpg",
         "https://image.tmdb.org/t/p/original/buQIXEBZet2f5cVDbuaOOozkJ8b.jpg",
@@ -218,22 +224,17 @@
         "https://poc-cf-image.cjenm.com/resize/1076/public/pcms/photogroup/B120193215/kr/B120193215_photogroup_1667984551225.png?v=1742978883",
         "https://poc-cf-image.cjenm.com/resize/1076/public/pcms/photogroup/B120193215/kr/B120193215_photogroup_1667984551224.jpg?v=1742978883",
         "https://poc-cf-image.cjenm.com/resize/1076/public/pcms/photogroup/B120193215/kr/B120193215_photogroup_1667984551207.jpg?v=1742978883",
-"https://poc-cf-image.cjenm.com/resize/1076/public/pcms/photogroup/B120193215/kr/B120193215_photogroup_1667984551139.jpg?v=1742978883",
-"https://poc-cf-image.cjenm.com/resize/1076/public/pcms/photogroup/B120193215/kr/B120193215_photogroup_1667984551137.jpg?v=1742978883",
-"https://poc-cf-image.cjenm.com/resize/1076/public/pcms/photogroup/B120193215/kr/B120193215_photogroup_1667984551138.jpg?v=1742978883",
-"https://poc-cf-image.cjenm.com/resize/1076/public/pcms/photogroup/B120193215/kr/B120193215_photogroup_1667984551140.jpg?v=1742978883"
+        "https://poc-cf-image.cjenm.com/resize/1076/public/pcms/photogroup/B120193215/kr/B120193215_photogroup_1667984551139.jpg?v=1742978883",
+        "https://poc-cf-image.cjenm.com/resize/1076/public/pcms/photogroup/B120193215/kr/B120193215_photogroup_1667984551137.jpg?v=1742978883",
+        "https://poc-cf-image.cjenm.com/resize/1076/public/pcms/photogroup/B120193215/kr/B120193215_photogroup_1667984551138.jpg?v=1742978883",
+        "https://poc-cf-image.cjenm.com/resize/1076/public/pcms/photogroup/B120193215/kr/B120193215_photogroup_1667984551140.jpg?v=1742978883"
       ],
-      "description": {
-        "zh": "古代奇幻爱情／神话史诗。搭档宋仲基、张东健，饰演怀揣「蓝色彗星之息」而生的预言少女谭雅。",
-        "en": "An ancient fantasy epic. Alongside Song Joong-ki and Jang Dong-gun, she played Tan-ya, a prophesied girl born with the 'breath of the blue comet.'",
-        "ko": "고대 판타지 서사극. 송중기·장동건과 함께, 푸른 혜성의 기운을 타고난 예언의 소녀 '탄야' 역."
-      },
-      "sourceUrl":"https://tvn.cjenm.com/ko/arthdalchronicles",
-      "date": "2019-06-01"
+      "characterPhoto": "/images/works/role.svg",
+      "spineImage": "/images/works/05.png"
     },
     {
-      "id": "works-fight-for-my-way",
       "kind": "film-tv",
+      "date": "2017-05-22",
       "title": {
         "zh": "三流之路",
         "en": "Fight for My Way",
@@ -244,8 +245,13 @@
         "en": "Choi Ae-ra",
         "ko": "최애라"
       },
-      "characterPhoto": "/images/works/role.svg",
-      "spineImage": "/images/works/06.png",
+      "tags": [],
+      "description": {
+        "zh": "金智媛首次担纲女主角的代表作之一，饰崔爱拉，讲述没有背景的年轻人追梦与恋爱的故事；其女主表现获观众认可，并在 2017 KBS 演技大赏上受关注。",
+        "en": "One of her breakout leading roles, as Choi Ae-ra — a story of ordinary young people chasing dreams and love without privilege. Her performance was widely praised (2017 KBS Drama Awards).",
+        "ko": "'최애라' 역을 맡은 첫 주연급 대표작. 배경 없는 청춘들의 꿈과 사랑을 그리며 호평을 받았다(2017 KBS 연기대상)."
+      },
+      "sourceUrl": "https://program.kbs.co.kr/2tv/drama/ssam/pc/index.html",
       "poster": [
         "https://padmin.static.kbs.co.kr/2017/12/20/1513747608364_82156.jpg",
         "https://padmin.static.kbs.co.kr/2017/12/20/1513747608755_82189.jpg",
@@ -255,17 +261,12 @@
         "https://image.tmdb.org/t/p/original/3pJr9vrNegI3l3GvGT4lfoCQ3Fo.jpg",
         "/images/works/fightformyway.awebp"
       ],
-      "description": {
-        "zh": "金智媛首次担纲女主角的代表作之一，饰崔爱拉，讲述没有背景的年轻人追梦与恋爱的故事；其女主表现获观众认可，并在 2017 KBS 演技大赏上受关注。",
-        "en": "One of her breakout leading roles, as Choi Ae-ra — a story of ordinary young people chasing dreams and love without privilege. Her performance was widely praised (2017 KBS Drama Awards).",
-        "ko": "'최애라' 역을 맡은 첫 주연급 대표작. 배경 없는 청춘들의 꿈과 사랑을 그리며 호평을 받았다(2017 KBS 연기대상)."
-      },
-      "sourceUrl":"https://program.kbs.co.kr/2tv/drama/ssam/pc/index.html",
-      "date": "2017-05-22"
+      "characterPhoto": "/images/works/role.svg",
+      "spineImage": "/images/works/06.png"
     },
     {
-      "id": "works-descendants-of-the-sun",
       "kind": "film-tv",
+      "date": "2016-02-24",
       "title": {
         "zh": "太阳的后裔",
         "en": "Descendants of the Sun",
@@ -276,22 +277,22 @@
         "en": "Yoon Myung-joo",
         "ko": "윤명주"
       },
-      "characterPhoto": "/images/works/role.svg",
-      "spineImage": "/images/works/07.png",
-      "poster": [
-        "https://image.tmdb.org/t/p/original/auunxE0RGbgDF486HW5ZXImakV8.jpg"
-      ],
+      "tags": [],
       "description": {
         "zh": "金恩淑编剧，战地背景下特种部队军官与医生的爱情。金智媛饰军医世家出身、性格直率的海外派遣部队军医尹明珠，与士官徐大英相爱却因身份悬殊屡受阻挠。与宋慧乔、宋仲基、晋久共同主演。凭此获第 5 届亚太之星最佳女配角奖、亚太明星颁奖典礼女子演技奖、亚洲明星盛典 Best Celebrity 奖。",
         "en": "Written by Kim Eun-sook; romance between special-forces officers and doctors in a war zone. Kim Ji-won played blunt, bold military doctor Yoon Myung-joo, whose love for Sergeant Seo Dae-young is repeatedly blocked by rank differences. Co-starring Song Hye-kyo, Song Joong-ki and Jin Goo. Won Best Supporting Actress at the 5th APAN Star Awards, plus acting and Best Celebrity honors.",
         "ko": "김은숙 작가 작품. 전쟁터를 배경으로 한 특수부대 군인과 의사의 사랑. 김지원은 군의관 집안 출신의 직설적인 파견 군의관 '윤명주' 역으로, 서대영 상사와의 신분 차이로 인한 갈등을 그렸다. 송혜교·송중기·진구와 공동 주연. 제5회 에이판 스타 어워즈 여자 조연상 등 수상."
       },
-      "sourceUrl":"https://program.kbs.co.kr/2tv/drama/sun/pc/index.html",
-      "date": "2016-02-24"
+      "sourceUrl": "https://program.kbs.co.kr/2tv/drama/sun/pc/index.html",
+      "poster": [
+        "https://image.tmdb.org/t/p/original/auunxE0RGbgDF486HW5ZXImakV8.jpg"
+      ],
+      "characterPhoto": "/images/works/role.svg",
+      "spineImage": "/images/works/07.png"
     },
     {
-      "id": "works-one-sunny-day",
       "kind": "film-tv",
+      "date": "2014-12-19",
       "title": {
         "zh": "好日子",
         "en": "One Sunny Day",
@@ -302,22 +303,22 @@
         "en": "Kim Ji-ho",
         "ko": "김지호"
       },
-      "characterPhoto": "/images/works/role.svg",
-      "spineImage": "/images/works/08.png",
-      "poster": [
-        "https://image.tmdb.org/t/p/original/qlNfOxGiKTkQ99XqzuMYYksCjty.jpg",
-        "https://image.tmdb.org/t/p/original/6WPvYx21HQEcZbCtNqChKUhHBn.jpg"
-      ],
+      "tags": [],
       "description": {
         "zh": "与苏志燮联袂主演，济州岛与首尔取景。失恋的演出策划人与丢失物品的旅行书籍编辑在济州岛民宿相遇，结伴勘景渐生情愫，历经误会后在首尔重逢、最终解开「同名误会」再续前缘。金智媛饰出版社编辑金芝昊。",
         "en": "A web drama co-starring So Ji-sub, shot in Jeju and Seoul. A heartbroken concert planner and a travel-book editor meet at a Jeju guesthouse, grow close while scouting locations, drift apart through misunderstandings, and reunite in Seoul. Kim Ji-won plays the editor Kim Ji-ho.",
         "ko": "소지섭과 공동 주연한 웹드라마. 제주도와 서울을 배경으로, 실연한 공연 기획자와 여행서 편집자가 게스트하우스에서 만나 사랑에 빠지고 오해와 재회를 겪는 이야기. 김지원은 편집자 '김지호' 역."
       },
-      "date": "2014-12-19"
+      "poster": [
+        "https://image.tmdb.org/t/p/original/qlNfOxGiKTkQ99XqzuMYYksCjty.jpg",
+        "https://image.tmdb.org/t/p/original/6WPvYx21HQEcZbCtNqChKUhHBn.jpg"
+      ],
+      "characterPhoto": "/images/works/role.svg",
+      "spineImage": "/images/works/08.png"
     },
     {
-      "id": "works-gab-dong",
       "kind": "film-tv",
+      "date": "2014-04-11",
       "title": {
         "zh": "岬童夷",
         "en": "Gab Dong",
@@ -328,32 +329,32 @@
         "en": "Ma Ji-wool",
         "ko": "마지욱"
       },
-      "characterPhoto": "/images/works/role.svg",
-      "spineImage": "/images/works/09.png",
-      "poster": [
-        "https://image.tmdb.org/t/p/original/bYJezYcA2AKdVrRnUOW3ZYZDVJq.jpg",
-        "https://image.tmdb.org/t/p/original/uZr67Zr8tkApy90kSrgNn1fl4dl.jpg",
-        "https://poc-cf-image.cjenm.com/resize/1076/public/pcms/photogroup/B120141898/kr/B120141898_photogroup_1667984563534.jpg?v=1742978883",
-        "https://poc-cf-image.cjenm.com/resize/1076/public/pcms/photogroup/B120141898/kr/B120141898_photogroup_1667984563533.jpg?v=1742978883",
-"https://poc-cf-image.cjenm.com/resize/1076/public/pcms/photogroup/B120141898/kr/B120141898_photogroup_1667984563469.jpg?v=1742978883",
-"https://poc-cf-image.cjenm.com/resize/1076/public/pcms/photogroup/B120141898/kr/B120141898_photogroup_1667984563468.jpg?v=1742978883",
-"https://poc-cf-image.cjenm.com/resize/1076/public/pcms/photogroup/B120141898/kr/B120141898_photogroup_1667984563467.jpg?v=1742978883",
-"https://poc-cf-image.cjenm.com/resize/1076/public/pcms/photogroup/B120141898/kr/B120141898_photogroup_1667984563546.jpg?v=1742978883",
-"https://poc-cf-image.cjenm.com/resize/1076/public/pcms/photogroup/B120141898/kr/B120141898_photogroup_1667984563650.jpg?v=1742978883",
-"https://poc-cf-image.cjenm.com/resize/1076/public/pcms/photogroup/B120141898/kr/B120141898_photogroup_1667984563663.jpg?v=1742978883",
-"https://poc-cf-image.cjenm.com/public/pcms/character/B120141898/kr/B120141898_character_1669718612776.png?v=1716957266"
-      ],
+      "tags": [],
       "description": {
         "zh": "以韩国悬案「华城连环杀人案」为原型的悬疑剧。金智媛饰演笔名 Mathilda 的网络漫画家马智郁。",
         "en": "A mystery thriller inspired by Korea's unsolved Hwaseong serial murders. She played webtoon artist Ma Ji-wool, pen name 'Mathilda.'",
         "ko": "화성 연쇄살인 사건을 모티브로 한 미스터리 스릴러. 필명 '마틸다'의 웹툰 작가 '마지욱' 역."
       },
-      "sourceUrl":"https://tvn.cjenm.com/ko/gabdong2/",
-      "date": "2014-04-11"
+      "sourceUrl": "https://tvn.cjenm.com/ko/gabdong2/",
+      "poster": [
+        "https://image.tmdb.org/t/p/original/bYJezYcA2AKdVrRnUOW3ZYZDVJq.jpg",
+        "https://image.tmdb.org/t/p/original/uZr67Zr8tkApy90kSrgNn1fl4dl.jpg",
+        "https://poc-cf-image.cjenm.com/resize/1076/public/pcms/photogroup/B120141898/kr/B120141898_photogroup_1667984563534.jpg?v=1742978883",
+        "https://poc-cf-image.cjenm.com/resize/1076/public/pcms/photogroup/B120141898/kr/B120141898_photogroup_1667984563533.jpg?v=1742978883",
+        "https://poc-cf-image.cjenm.com/resize/1076/public/pcms/photogroup/B120141898/kr/B120141898_photogroup_1667984563469.jpg?v=1742978883",
+        "https://poc-cf-image.cjenm.com/resize/1076/public/pcms/photogroup/B120141898/kr/B120141898_photogroup_1667984563468.jpg?v=1742978883",
+        "https://poc-cf-image.cjenm.com/resize/1076/public/pcms/photogroup/B120141898/kr/B120141898_photogroup_1667984563467.jpg?v=1742978883",
+        "https://poc-cf-image.cjenm.com/resize/1076/public/pcms/photogroup/B120141898/kr/B120141898_photogroup_1667984563546.jpg?v=1742978883",
+        "https://poc-cf-image.cjenm.com/resize/1076/public/pcms/photogroup/B120141898/kr/B120141898_photogroup_1667984563650.jpg?v=1742978883",
+        "https://poc-cf-image.cjenm.com/resize/1076/public/pcms/photogroup/B120141898/kr/B120141898_photogroup_1667984563663.jpg?v=1742978883",
+        "https://poc-cf-image.cjenm.com/public/pcms/character/B120141898/kr/B120141898_character_1669718612776.png?v=1716957266"
+      ],
+      "characterPhoto": "/images/works/role.svg",
+      "spineImage": "/images/works/09.png"
     },
     {
-      "id": "works-the-heirs",
       "kind": "film-tv",
+      "date": "2013-10-09",
       "title": {
         "zh": "继承者们",
         "en": "The Heirs",
@@ -364,24 +365,24 @@
         "en": "Yoo Rachel",
         "ko": "유라엘"
       },
-      "characterPhoto": "/images/works/role.svg",
-      "spineImage": "/images/works/10.png",
-      "poster": [
-        "https://img2.sbs.co.kr/img/sbs_cms/CH/2016/04/22/CH13348020_w666_h968.jpg",
-        "/images/works/theheirs1.jpg",
-        "https://image.tmdb.org/t/p/original/Auv6fAs31YSXL8ILP0DXJskECoB.jpg"
-      ],
+      "tags": [],
       "description": {
         "zh": "财阀高中生群像剧。金智媛饰演反派千金刘Rachel，凭此角崭露头角，成为其早期最具话题度的角色。",
         "en": "A drama about ultra-rich high-school heirs. Kim Ji-won broke out as the antagonistic heiress Yoo Rachel, one of her most talked-about early roles.",
         "ko": "재벌가 고등학생들의 이야기를 그린 드라마. 김지원은 악역 '유라엘' 역으로 주목받으며 존재감을 각인시켰다."
       },
-      "sourceUrl":"http://programs.sbs.co.kr/drama/theheirs/main",
-      "date": "2013-10-09"
+      "sourceUrl": "http://programs.sbs.co.kr/drama/theheirs/main",
+      "poster": [
+        "https://img2.sbs.co.kr/img/sbs_cms/CH/2016/04/22/CH13348020_w666_h968.jpg",
+        "/images/works/theheirs1.jpg",
+        "https://image.tmdb.org/t/p/original/Auv6fAs31YSXL8ILP0DXJskECoB.jpg"
+      ],
+      "characterPhoto": "/images/works/role.svg",
+      "spineImage": "/images/works/10.png"
     },
     {
-      "id": "works-to-the-beautiful-you",
       "kind": "film-tv",
+      "date": "2012-08-15",
       "title": {
         "zh": "致美丽的你",
         "en": "To the Beautiful You",
@@ -392,23 +393,23 @@
         "en": "Seol Hanna",
         "ko": "설한나"
       },
-      "characterPhoto": "/images/works/role.svg",
-      "spineImage": "/images/works/11.png",
-      "poster": [
-        "https://img2.sbs.co.kr/img/sbs_cms/CH/2016/10/31/CH69137472_w666_h968.jpg",
-        "https://image.tmdb.org/t/p/original/kltutuHuFMzvQ3LWbDFcOAebC12.jpg"
-      ],
+      "tags": [],
       "description": {
         "zh": "改编自日本中条比纱也漫画。因伤失忆的跳高金牌选手姜泰俊东山再起，与转学而来、女扮男装的美少年具在熙之间的浪漫故事。主演：崔雪莉、崔珉豪、李玹雨、金智媛、黄光熙。",
         "en": "Based on the Japanese manga Hanazakari no Kimitachi e. A high-jump gold medalist who lost his memory after an injury makes a comeback, alongside a girl disguised as a boy who transfers into his school. Cast: Sulli, Choi Minho, Lee Hyun-woo, Kim Ji-won, Hwang Kwanghee.",
         "ko": "일본 만화 원작. 부상으로 기억을 잃은 높이뛰기 금메달리스트 강태준의 재기와, 남장 여자 구재희와의 로맨스. 설리, 최민호, 이현우, 김지원, 황광희 출연."
       },
-      "sourceUrl":"https://programs.sbs.co.kr/drama/thelovelyone/main",
-      "date": "2012-08-15"
+      "sourceUrl": "https://programs.sbs.co.kr/drama/thelovelyone/main",
+      "poster": [
+        "https://img2.sbs.co.kr/img/sbs_cms/CH/2016/10/31/CH69137472_w666_h968.jpg",
+        "https://image.tmdb.org/t/p/original/kltutuHuFMzvQ3LWbDFcOAebC12.jpg"
+      ],
+      "characterPhoto": "/images/works/role.svg",
+      "spineImage": "/images/works/11.png"
     },
     {
-      "id": "works-whats-up",
       "kind": "film-tv",
+      "date": "2011-12-03",
       "title": {
         "zh": "What's Up",
         "en": "What's Up",
@@ -419,25 +420,25 @@
         "en": "Park Tae-yi",
         "ko": "박태희"
       },
-      "characterPhoto": "/images/works/role.svg",
-      "spineImage": "/images/works/12.png",
+      "tags": [],
+      "description": {
+        "zh": "青春校园音乐剧题材，讲述音乐剧专业学生们的梦想与爱情。主演包括林周焕、姜大声、金智媛、林珠银、曹政奭、李洙赫等。",
+        "en": "A youth campus drama about the dreams and romances of musical-theatre majors at a university. Cast: Lim Ju-hwan, Kang Dae-sung, Kim Ji-won, Im Ju-eun, Cho Jung-seok, Lee Soo-hyuk.",
+        "ko": "뮤지컬학과 학생들의 꿈과 사랑을 그린 청춘 캠퍼스 드라마. 임주환, 강대성, 김지원, 임주은, 조정석, 이수혁 등 출연."
+      },
+      "sourceUrl": "https://www.mbn.co.kr/pages/vod/programMain.php?progCode=520",
       "poster": [
         "https://image.tmdb.org/t/p/original/yF049cR0PJeZXttJv04raMbWXN.jpg",
         "/images/works/whatsup.jpg",
         "/images/works/whatsup2.webp",
         "/images/works/whatsup3.webp"
       ],
-      "description": {
-        "zh": "青春校园音乐剧题材，讲述音乐剧专业学生们的梦想与爱情。主演包括林周焕、姜大声、金智媛、林珠银、曹政奭、李洙赫等。",
-        "en": "A youth campus drama about the dreams and romances of musical-theatre majors at a university. Cast: Lim Ju-hwan, Kang Dae-sung, Kim Ji-won, Im Ju-eun, Cho Jung-seok, Lee Soo-hyuk.",
-        "ko": "뮤지컬학과 학생들의 꿈과 사랑을 그린 청춘 캠퍼스 드라마. 임주환, 강대성, 김지원, 임주은, 조정석, 이수혁 등 출연."
-      },
-      "sourceUrl":"https://www.mbn.co.kr/pages/vod/programMain.php?progCode=520",
-      "date": "2011-12-03"
+      "characterPhoto": "/images/works/role.svg",
+      "spineImage": "/images/works/12.png"
     },
     {
-      "id": "works-high-kick-3",
       "kind": "film-tv",
+      "date": "2011-09-19",
       "title": {
         "zh": "High Kick 3：短腿的反击",
         "en": "High Kick! 3: The Revenge of the Short-Legged",
@@ -448,154 +449,163 @@
         "en": "Kim Ji-won",
         "ko": "김지원"
       },
-      "characterPhoto": "/images/works/role.svg",
-      "spineImage": "/images/works/13.png",
-      "poster": [
-        "https://image.tmdb.org/t/p/original/236GtJHZEijVPVe692bueIUPE8.jpg",
-        "https://image.tmdb.org/t/p/original/dwF5XCBQa68wTgJEa3JDUrCrdHP.jpg",
-        "https://image.tmdb.org/t/p/original/rjdIcMStAfdDSnHrGE1X2lR6W81.jpg",
-        "https://imbbsfile.imbc.com/entertain07/highkick3_photo/201203/highkick3_photo120302112251entertain2.jpg"
-
-      ],
-      "behindScenes":[
-        "https://imbbsfile.imbc.com/entertain07/highkick3_photo/201203/highkick3_photo120330160538entertain4.jpg",
-        "https://imbbsfile.imbc.com/entertain07/highkick3_photo/201203/highkick3_photo120330160548entertain2.jpg",
-        "https://imbbsfile.imbc.com/entertain07/highkick3_photo/201203/highkick3_photo120330160557entertain0.jpg"
-      ],
+      "tags": [],
       "description": {
         "zh": "金智媛凭此情景喜剧进入大众视野，剧中角色与她本人同名「金智媛」，是其早期代表形象之一。",
         "en": "The sitcom that first brought her to public attention; she played a character sharing her own name, 'Kim Ji-won.'",
         "ko": "대중에게 처음 이름을 알린 시트콤으로, 극 중 본인 이름과 같은 '김지원' 역을 연기했다."
       },
-      "sourceUrl":"https://program.imbc.com/Photo/kick3?bbs_id=highkick3_photo",
-      "date": "2011-09-19"
+      "sourceUrl": "https://program.imbc.com/Photo/kick3?bbs_id=highkick3_photo",
+      "poster": [
+        "https://image.tmdb.org/t/p/original/236GtJHZEijVPVe692bueIUPE8.jpg",
+        "https://image.tmdb.org/t/p/original/dwF5XCBQa68wTgJEa3JDUrCrdHP.jpg",
+        "https://image.tmdb.org/t/p/original/rjdIcMStAfdDSnHrGE1X2lR6W81.jpg",
+        "https://imbbsfile.imbc.com/entertain07/highkick3_photo/201203/highkick3_photo120302112251entertain2.jpg"
+      ],
+      "behindScenes": [
+        "https://imbbsfile.imbc.com/entertain07/highkick3_photo/201203/highkick3_photo120330160538entertain4.jpg",
+        "https://imbbsfile.imbc.com/entertain07/highkick3_photo/201203/highkick3_photo120330160548entertain2.jpg",
+        "https://imbbsfile.imbc.com/entertain07/highkick3_photo/201203/highkick3_photo120330160557entertain0.jpg"
+      ],
+      "characterPhoto": "/images/works/role.svg",
+      "spineImage": "/images/works/13.png"
     },
     {
-      "id": "works-variety-every-night",
       "kind": "variety",
+      "date": "2011-03-21",
       "title": {
         "zh": "每天每夜",
         "ko": "밤이면 밤마다"
       },
-      "cover": "/images/works/Night_After_Night_Logo.jpg",
-      "description": "SBS 综艺节目，播出日期：2011-03-21、2011-03-28。金智媛出现的原始视频链接：http://programs.sbs.co.kr/enter/bambam/vod/55230/22000073741,http://programs.sbs.co.kr/enter/bambam/vod/55230/22000073742",
+      "tags": [],
+      "description": "SBS 综艺节目，播出日期：2011-03-21、2011-03-28。\n金智媛出现的原始视频链接：\nhttp://programs.sbs.co.kr/enter/bambam/vod/55230/22000073741,\nhttp://programs.sbs.co.kr/enter/bambam/vod/55230/22000073742",
       "sourceUrl": "https://www.bilibili.com/video/BV1cs411W7VZ/",
-      "date": "2011-03-21"
+      "behindScenes":[{"url":"https://www.bilibili.com/video/BV1cs411W7VZ/"}],
+      "cover": "/images/works/Night_After_Night_Logo.jpg"
     },
     {
-      "id": "works-variety-come-to-play",
       "kind": "variety",
+      "date": "2011-09-05",
       "title": {
         "zh": "来玩吧",
         "ko": "공감토크쇼놀러와"
       },
-      "cover": "/images/works/공감토크쇼놀러와.webp",
-      "description": "MBC 综艺节目，播出日期：2011-09-05。原始地址：https://m.imbc.com/Vod/VodPlay?progCode=1000789100000100000&broadcastID=1000789100365100000&type=Vod",
+      "tags": [],
+      "description": "MBC 综艺节目，播出日期：2011-09-05。\n原始地址：https://m.imbc.com/Vod/VodPlay?progCode=1000789100000100000&broadcastID=1000789100365100000&type=Vod",
+      "behindScenes":[{"url":"https://www.bilibili.com/video/BV18S4y1J7Dj/"}],
       "sourceUrl": "https://www.bilibili.com/video/BV18S4y1J7Dj/",
-      "date": "2011-09-05"
+      "cover": "/images/works/공감토크쇼놀러와.webp"
     },
     {
-      "id": "works-variety-strong-heart",
       "kind": "variety",
+      "date": "2012-08-21",
       "title": {
         "zh": "强心脏",
         "en": "Strong Heart",
         "ko": "강심장"
       },
-      "cover": "/images/works/강심장1.jpg",
-      "description": "SBS 综艺节目，播出日期：2012-08-21、2012-08-28。金智媛出现的原始视频链接：http://programs.sbs.co.kr/enter/strongheart/vod/55374/22000064392,http://programs.sbs.co.kr/enter/strongheart/vod/55374/22000064393",
+      "tags": [],
+      "description": "SBS 综艺节目，播出日期：2012-08-21、2012-08-28。\n金智媛出现的原始视频链接：\nhttp://programs.sbs.co.kr/enter/strongheart/vod/55374/22000064392,\nhttp://programs.sbs.co.kr/enter/strongheart/vod/55374/22000064393",
       "sourceUrl": "https://www.bilibili.com/video/BV1X54y1B7rm/",
-      "date": "2012-08-21"
+      "behindScenes":[{"url":"https://www.bilibili.com/video/BV1X54y1B7rm/"}],
+      "cover": "/images/works/강심장1.jpg"
     },
     {
-      "id": "works-variety-young-street",
       "kind": "variety",
+      "date": "2013-12-29",
       "title": {
         "zh": "K.Will的YoungStreet",
         "en": "K.Will's Young Street"
       },
-      "cover": "/images/works/kwill.png",
+      "tags": [],
       "description": "电台节目，播出日期：2013-12-29。",
       "sourceUrl": "https://v.qq.com/x/page/l0553xwn7uo.html",
-      "date": "2013-12-29"
+      "behindScenes":[{"url":"https://v.qq.com/x/page/l0553xwn7uo.html"}],
+      "cover": "/images/works/kwill.png"
     },
     {
-      "id": "works-variety-running-man",
       "kind": "variety",
+      "date": "2016-05-01",
       "title": {
         "zh": "Running Man",
         "en": "Running Man",
         "ko": "런닝맨"
       },
-      "cover": "/images/works/runningman.jpg",
-      "description": "SBS 综艺节目，播出日期：2016-05-01。金智媛出现的原始视频链接：http://programs.sbs.co.kr/enter/runningman/vod/55286/22000172641",
+      "tags": [],
+      "description": "SBS 综艺节目，播出日期：2016-05-01。\n金智媛出现的原始视频链接：\nhttp://programs.sbs.co.kr/enter/runningman/vod/55286/22000172641",
       "sourceUrl": "https://www.bilibili.com/video/BV1wg411M7ns/",
-      "date": "2016-05-01"
+      "behindScenes":[{"url":"https://www.bilibili.com/video/BV1wg411M7ns/"}],
+      "cover": "/images/works/runningman.jpg"
     },
     {
-      "id": "works-variety-goblin",
       "kind": "variety",
+      "date": "2018-01-28",
       "title": {
         "zh": "夜行鬼怪／夜猫子",
         "en": "Goblin",
         "ko": "밤도깨비"
       },
-      "cover": "/images/works/Jtbc_goblin.jpg",
-      "description": "JTBC 综艺节目，播出日期：2018-01-28、2018-02-04。金智媛出现的原始视频链接：https://tv.jtbc.co.kr/replay/pr10010491/pm10043758/ep20007176/view、https://tv.jtbc.co.kr/replay/pr10010491/pm10043758/ep20008152/view",
-      "sourceUrl": "https://www.bilibili.com/video/BV1Yg4y1b7WY?spm_id_from=333.788.videopod.sections",
-      "date": "2018-01-28"
+      "tags": [],
+      "description": "JTBC 综艺节目，播出日期：2018-01-28、2018-02-04。\n金智媛出现的原始视频链接：\nhttps://tv.jtbc.co.kr/replay/pr10010491/pm10043758/ep20007176/view、\nhttps://tv.jtbc.co.kr/replay/pr10010491/pm10043758/ep20008152/view",
+      "sourceUrl": "https://www.bilibili.com/video/BV1Yg4y1b7WY/",
+      "behindScenes":[{"url":"https://www.bilibili.com/video/BV1Yg4y1b7WY/"}],
+      "cover": "/images/works/Jtbc_goblin.jpg"
     },
     {
-      "id": "works-variety-salon-drip",
       "kind": "variety",
+      "date": "2024-03-29",
       "title": {
         "zh": "Salon Drip",
         "en": "Salon Drip",
         "ko": "살롱드립"
       },
-      "cover": "/images/works/salondrip.jpg",
-      "description": "YouTube 频道《Salon Drip》，播出日期：2024-03-29。频道链接：https://youtube.com/playlist?list=PLWk6nxHc-4qZHRavpwqLYxk9zUsJCobYv&si=K2vteWDq1icQb6nj",
+      "tags": [],
+      "description": "YouTube 频道《Salon Drip》，播出日期：2024-03-29。\n频道链接：https://youtube.com/playlist?list=PLWk6nxHc-4qZHRavpwqLYxk9zUsJCobYv&si=K2vteWDq1icQb6nj",
       "sourceUrl": "https://www.bilibili.com/video/BV1cD42177ev/",
-      "date": "2024-03-29"
+      "behindScenes":[{"url":"https://www.bilibili.com/video/BV1cD42177ev/"}],
+      "cover": "/images/works/salondrip.jpg"
     },
     {
-      "id": "works-variety-amazing-saturday",
       "kind": "variety",
+      "date": "2024-03-23",
       "title": {
         "zh": "惊人的星期六",
         "en": "Amazing Saturday",
         "ko": "놀라운 토요일"
       },
-      "cover": "/images/works/Amazing_Saturday_Poster.jpg",
-      "description": "tvN 综艺节目，播出日期：2024-03-23。官方地址：https://tvn.cjenm.com/ko/amazingsaturday/video/",
-      "sourceUrl": "https://www.bilibili.com/video/BV1Zt421G7rb?spm_id_from=333.788.videopod.sections/",
-      "date": "2024-03-23"
+      "tags": [],
+      "description": "tvN 综艺节目，播出日期：2024-03-23。\n官方地址：https://tvn.cjenm.com/ko/amazingsaturday/video/",
+      "sourceUrl": "https://www.bilibili.com/video/BV1Zt421G7rb/",
+      "behindScenes":[{"url":"https://www.bilibili.com/video/BV1Zt421G7rb/"}],
+      "cover": "/images/works/Amazing_Saturday_Poster.jpg"
     },
     {
-      "id": "works-variety-salon-drip-2",
       "kind": "variety",
+      "date": "2026-09-29",
       "title": {
         "zh": "Salon Drip 2",
         "en": "Salon Drip 2",
         "ko": "살롱드립2"
       },
-      "cover": "/images/works/salondrip.jpg",
-      "description": "YouTube 频道《Salon Drip 2》，播出日期：2026-09-29。频道链接：https://youtube.com/playlist?list=PLWk6nxHc-4qZHRavpwqLYxk9zUsJCobYv&si=K2vteWDq1icQb6nj",
+      "tags": [],
+      "description": "YouTube 频道《Salon Drip 2》，播出日期：2026-09-29。\n频道链接：https://youtube.com/playlist?list=PLWk6nxHc-4qZHRavpwqLYxk9zUsJCobYv&si=K2vteWDq1icQb6nj",
       "sourceUrl": "https://www.bilibili.com/video/BV1PsaH6EEpe/",
-      "date": "2026-09-29"
+      "behindScenes":[{"url":"https://www.bilibili.com/video/BV1PsaH6EEpe/"}],
+      "cover": "/images/works/salondrip.jpg"
     },
     {
-      "id": "works-variety-you-quiz-on-the-block",
       "kind": "variety",
+      "date": "2026-10-07",
       "title": {
         "zh": "刘QUIZ ON THE BLOCK",
         "en": "You Quiz on the Block",
         "ko": "유 퀴즈 온 더 블럭"
       },
-      "cover": "/images/works/You_Quiz_on_the_Block_POST.jpg",
-      "description": "tvN 综艺节目，播出日期：2026-10-07。官方地址：https://tvn.cjenm.com/ko/youquizontheblock/",
+      "tags": [],
+      "description": "tvN 综艺节目，播出日期：2026-10-07。\n官方地址：https://tvn.cjenm.com/ko/youquizontheblock/",
       "sourceUrl": "https://www.bilibili.com/video/BV13dHU61EN9/",
-      "date": "2026-10-07"
+      "behindScenes":[{"url":"https://www.bilibili.com/video/BV13dHU61EN9/"}],
+      "cover": "/images/works/You_Quiz_on_the_Block_POST.jpg"
     }
   ]
 }

@@ -4,10 +4,14 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "astro dev",
-    "build": "npm run validate && astro build",
+    "dev": "npm run build:chunks && astro dev",
+    "build": "npm run validate && npm run build:chunks && astro build",
     "preview": "astro preview",
     "validate": "node scripts/validate-data.mjs",
+    "build:chunks": "node scripts/build-chunks.mjs",
+    "migrate": "node scripts/migrate-data.mjs",
+    "editor": "node tools/editor-server.mjs",
+    "fetch-media": "node scripts/fetch-media.mjs",
     "check": "astro check",
     "i18n:report": "node scripts/i18n-coverage.mjs"
   },

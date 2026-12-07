@@ -3,17 +3,9 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const categories = [
-  'works',
-  'events',
-  'magazine',
-  'fanmeeting',
-  'airport',
-  'candid',
-  'daily',
-];
-const timelineCategories = categories.filter((category) => category !== 'works');
-// 与 src/lib/constants.ts 的 SOCIAL_SOURCES / SOCIAL_META 保持一致：Node 校验脚本无法直接导入 TS 常量
+const blockCategories = ['events', 'magazine', 'fanmeeting', 'airport'];
+const flatCategories = ['candid', 'daily'];
+// 与 src/lib/constants.ts 的 SOCIAL_SOURCES / SOCIAL_META 保持一致
 const socialSources = ['ig', 'weibo', 'facebook', 'threads', 'x', 'tiktok'];
 const socialIconPaths = {
   ig: '/images/icons/ig.png',
@@ -27,10 +19,10 @@ const tags = JSON.parse(readFileSync(join(root, 'src/data/tags.json'), 'utf8'));
 
 const errors = [];
 const warnings = [];
-const ids = new Map();
-let total = 0;
+let totalBlocks = 0;
+let blockSources = 0;
+let totalFlat = 0;
 
-/** 读取一个分类的 JSON 数据 */
 function loadCategory(category) {
   const path = join(root, 'src/content', category, `${category}.json`);
   try {
@@ -47,21 +39,8 @@ function loadCategory(category) {
   }
 }
 
-/** 校验 id 全局唯一 */
-function checkId(id, label) {
-  if (typeof id !== 'string' || !/^[a-z0-9-]+$/.test(id)) {
-    errors.push(`${label} 的 id 不符合规则：${id}`);
-    return;
-  }
-  if (ids.has(id)) {
-    errors.push(`重复 id：${id}（${ids.get(id)} 与 ${label}）`);
-    return;
-  }
-  ids.set(id, label);
-}
-
-/** 校验标签 slug 已在 tags.json 注册 */
 function checkTags(itemTags, label) {
+  if (itemTags === undefined) return;
   if (!Array.isArray(itemTags)) {
     errors.push(`${label} 的 tags 必须是数组`);
     return;
@@ -73,13 +52,6 @@ function checkTags(itemTags, label) {
   }
 }
 
-/**
- * 校验图片来源：可外链字段放行 https，其余要求 public/ 下文件真实存在
- * @param {string} path 图片路径或 URL
- * @param {string} label 条目定位信息
- * @param {string} field 字段名
- * @param {{ allowRemote?: boolean }} options 是否允许 https 外链
- */
 function checkImage(path, label, field, { allowRemote = false } = {}) {
   if (typeof path !== 'string') {
     errors.push(`${label} 的 ${field} 必须是字符串：${path}`);
@@ -101,23 +73,6 @@ function checkImage(path, label, field, { allowRemote = false } = {}) {
   }
 }
 
-/**
- * 校验书脊背景纯色：只接受 3/6 位 hex，避免注入任意 CSS 值
- * @param {string} value 背景色配置
- * @param {string} label 条目定位信息
- */
-function checkSpineColor(value, label) {
-  if (typeof value !== 'string' || !/^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(value)) {
-    errors.push(`${label} 的 backgroundColor 需为 3/6 位 hex：${value}`);
-  }
-}
-
-/**
- * 校验原始链接：作品弹窗右侧链接与社交媒体链接均需为合法 http(s) URL
- * @param {string} value 原始链接
- * @param {string} label 条目定位信息
- * @param {string} field 字段名，默认保持作品数据的 sourceUrl
- */
 function checkSourceUrl(value, label, field = 'sourceUrl') {
   if (typeof value !== 'string') {
     errors.push(`${label} 的 ${field} 必须是字符串：${value}`);
@@ -133,37 +88,47 @@ function checkSourceUrl(value, label, field = 'sourceUrl') {
   }
 }
 
-/**
- * 校验首页社交媒体链接：来源枚举、链接合法性与本地图标文件是否齐全
- * @param {Array} links profile.socialLinks
- */
-function checkSocialLinks(links) {
-  if (links === undefined) return;
-  if (!Array.isArray(links)) {
-    errors.push('profile.socialLinks 必须是数组');
+function checkDate(value, label) {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}(?:-\d{2})?$/.test(value)) {
+    errors.push(`${label} 的 date 需为 YYYY-MM-DD 或 YYYY-MM：${value}`);
     return;
   }
-  const seen = new Set();
-  links.forEach((link, index) => {
-    const label = `profile.socialLinks[${index}]`;
-    if (!link || typeof link !== 'object') {
-      errors.push(`${label} 必须是包含 source 与 url 的对象`);
+  const [year, month, day] = value.split('-').map(Number);
+  if (month < 1 || month > 12) errors.push(`${label} 的 date 月份非法：${value}`);
+  if (day !== undefined && (day < 1 || day > 31)) {
+    errors.push(`${label} 的 date 日期非法：${value}`);
+  }
+  if (year < 1900 || year > 2200) errors.push(`${label} 的 date 年份异常：${value}`);
+}
+
+/** 校验媒体数组：字符串图片 / 视频对象 */
+function checkMedia(media, label, field = 'media') {
+  if (!Array.isArray(media) || media.length === 0) {
+    errors.push(`${label} 的 ${field} 必须是非空数组`);
+    return;
+  }
+  media.forEach((entry, index) => {
+    const itemLabel = `${label} 的 ${field}[${index}]`;
+    if (typeof entry === 'string') {
+      checkImage(entry, itemLabel, '图片', { allowRemote: true });
       return;
     }
-    if (!socialSources.includes(link.source)) {
-      errors.push(`${label} 的 source 不在枚举内：${link.source}（可选：${socialSources.join(' / ')}）`);
-    } else {
-      if (seen.has(link.source)) {
-        errors.push(`${label} 的 source 重复：${link.source}`);
-      }
-      seen.add(link.source);
-      checkImage(socialIconPaths[link.source], label, 'source 对应图标');
+    if (!entry || typeof entry !== 'object' || Array.isArray(entry)) {
+      errors.push(`${itemLabel} 必须是图片字符串或视频对象`);
+      return;
     }
-    checkSourceUrl(link.url, label, 'url');
+    if (!entry.url) errors.push(`${itemLabel} 视频缺少 url（来源页）`);
+    else checkSourceUrl(entry.url, itemLabel, 'url');
+    if (entry.embed !== undefined) checkSourceUrl(entry.embed, itemLabel, 'embed');
+    if (entry.poster !== undefined) {
+      checkImage(entry.poster, itemLabel, 'poster', { allowRemote: true });
+    }
+    if (entry.duration !== undefined && typeof entry.duration !== 'string') {
+      errors.push(`${itemLabel} 的 duration 必须是字符串`);
+    }
   });
 }
 
-/** 收集多语字段缺失情况，仅输出警告 */
 function checkTranslation(value, label, field) {
   if (typeof value === 'string') {
     warnings.push(`${label} 的 ${field} 仅有中文回退值`);
@@ -178,66 +143,69 @@ function checkTranslation(value, label, field) {
   if (!value.ko) warnings.push(`${label} 的 ${field} 缺少 ko 值`);
 }
 
-for (const category of timelineCategories) {
-  const items = loadCategory(category);
-  total += items.length;
+/** 校验一个来源：sourceUrl / tags / description / media */
+function checkSource(source, label, countFlag) {
+  if (source.sourceUrl !== undefined) checkSourceUrl(source.sourceUrl, label);
+  checkTags(source.tags, label);
+  if (source.description) checkTranslation(source.description, label, 'description');
+  checkMedia(source.media, label);
+  if (countFlag === 'block') blockSources += 1;
+}
 
-  items.forEach((item, index) => {
-    const label = `${category}[${index}] ${item.id ?? '(missing id)'}`;
-    checkId(item.id, label);
-    checkTranslation(item.title, label, 'title');
-    if (item.description) checkTranslation(item.description, label, 'description');
-    checkTags(item.tags, label);
-    checkImage(item.thumbnail, label, 'thumbnail', { allowRemote: true });
-
-    if (item.type === 'image') {
-      if (!Array.isArray(item.images) || item.images.length === 0) {
-        errors.push(`${label} 是图片类，但 images 为空`);
-      } else {
-        item.images.forEach((path, imageIndex) =>
-          checkImage(path, label, `images[${imageIndex}]`, { allowRemote: true }),
-        );
-      }
-    } else if (item.type === 'video') {
-      if (!item.embedUrl && !item.sourceUrl) {
-        errors.push(`${label} 是视频类，但缺少 embedUrl 或 sourceUrl`);
-      }
-    } else {
-      errors.push(`${label} 的 type 必须是 video 或 image`);
+/** 四类：区块（date + title）+ sources[] */
+for (const category of blockCategories) {
+  const blocks = loadCategory(category);
+  totalBlocks += blocks.length;
+  blocks.forEach((block, bIndex) => {
+    const label = `${category}[${bIndex}]`;
+    checkDate(block.date, label);
+    checkTranslation(block.title, label, 'title');
+    if (!Array.isArray(block.sources) || block.sources.length === 0) {
+      errors.push(`${label} 的 sources 必须是非空数组`);
+      return;
     }
+    block.sources.forEach((source, sIndex) =>
+      checkSource(source, `${label}.sources[${sIndex}]`, 'block'),
+    );
   });
 }
 
-const works = loadCategory('works');
-total += works.length;
+/** 两类：扁平条目 */
+for (const category of flatCategories) {
+  const items = loadCategory(category);
+  totalFlat += items.length;
+  items.forEach((item, index) => {
+    const label = `${category}[${index}]`;
+    checkDate(item.date, label);
+    checkTranslation(item.title, label, 'title');
+    checkSource(item, label);
+  });
+}
 
+/** 作品条目 */
+const works = loadCategory('works');
+totalFlat += works.length;
 works.forEach((item, index) => {
-  const label = `works[${index}] ${item.id ?? '(missing id)'}`;
-  checkId(item.id, label);
+  const label = `works[${index}]`;
+  checkDate(item.date, label);
   checkTranslation(item.title, label, 'title');
+  checkTags(item.tags, label);
 
   if (item.kind === 'film-tv') {
     if (!item.roleName) errors.push(`${label} 缺少 roleName`);
     else checkTranslation(item.roleName, label, 'roleName');
     if (!item.characterPhoto) errors.push(`${label} 缺少 characterPhoto`);
     else checkImage(item.characterPhoto, label, 'characterPhoto');
-    if (item.backgroundColor) checkSpineColor(item.backgroundColor, label);
+    if (item.backgroundColor && !/^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(item.backgroundColor)) {
+      errors.push(`${label} 的 backgroundColor 需为 3/6 位 hex`);
+    }
     if (item.backgroundImage) checkImage(item.backgroundImage, label, 'backgroundImage');
     if (item.spineImage) checkImage(item.spineImage, label, 'spineImage');
     if (item.spineImage && (item.backgroundColor || item.backgroundImage)) {
       warnings.push(`${label} 已配置 spineImage，backgroundColor/backgroundImage 在书脊上被忽略`);
     }
-    if (!Array.isArray(item.poster) || item.poster.length === 0) {
-      errors.push(`${label} 缺少 poster（须为非空数组）`);
-    } else {
-      item.poster.forEach((path, posterIndex) =>
-        checkImage(path, label, `poster[${posterIndex}]`, { allowRemote: true }),
-      );
-    }
-    const scenes = item.behindScenes ?? [];
-    scenes.forEach((path, sceneIndex) =>
-      checkImage(path, label, `behindScenes[${sceneIndex}]`, { allowRemote: true }),
-    );
+    checkMedia([item.poster].flat(), label, 'poster');
+    if (item.behindScenes) checkMedia(item.behindScenes, label, 'behindScenes');
     if (item.description) checkTranslation(item.description, label, 'description');
     if (item.sourceUrl) checkSourceUrl(item.sourceUrl, label);
   } else if (item.kind === 'variety') {
@@ -250,14 +218,35 @@ works.forEach((item, index) => {
   }
 });
 
-/** profile.json 的 heroImages 为首页首屏轮播，可本地或 https 外链 */
+/** profile.json */
 try {
   const profile = JSON.parse(readFileSync(join(root, 'src/data/profile.json'), 'utf8'));
-  const heroImages = profile.heroImages ?? [];
-  heroImages.forEach((path, index) =>
+  (profile.heroImages ?? []).forEach((path, index) =>
     checkImage(path, 'profile', `heroImages[${index}]`, { allowRemote: true }),
   );
-  checkSocialLinks(profile.socialLinks);
+  const links = profile.socialLinks;
+  if (links !== undefined) {
+    if (!Array.isArray(links)) {
+      errors.push('profile.socialLinks 必须是数组');
+    } else {
+      const seen = new Set();
+      links.forEach((link, index) => {
+        const label = `profile.socialLinks[${index}]`;
+        if (!link || typeof link !== 'object') {
+          errors.push(`${label} 必须是包含 source 与 url 的对象`);
+          return;
+        }
+        if (!socialSources.includes(link.source)) {
+          errors.push(`${label} 的 source 不在枚举内：${link.source}`);
+        } else {
+          if (seen.has(link.source)) errors.push(`${label} 的 source 重复：${link.source}`);
+          seen.add(link.source);
+          checkImage(socialIconPaths[link.source], label, 'source 对应图标');
+        }
+        checkSourceUrl(link.url, label, 'url');
+      });
+    }
+  }
 } catch (error) {
   errors.push(`profile.json 读取失败：${error.message}`);
 }
@@ -268,7 +257,9 @@ if (errors.length) {
   process.exit(1);
 }
 
-console.log(`✅ 数据校验通过：${total} 条内容，${Object.keys(tags).length} 个标签。`);
+console.log(
+  `✅ 数据校验通过：${totalBlocks} 个区块 / ${blockSources} 个来源、${totalFlat} 条扁平/作品条目，${Object.keys(tags).length} 个标签。`,
+);
 if (warnings.length) {
   console.log(`⚠️  翻译提示 ${warnings.length} 项（已按回退链处理，不阻塞构建）：`);
   warnings.slice(0, 20).forEach((warning) => console.log(`  - ${warning}`));

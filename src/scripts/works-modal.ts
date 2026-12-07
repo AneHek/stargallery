@@ -1,14 +1,16 @@
 import { formatFullDate } from '../lib/date';
 import { bindMediaDoubleClick, exitMediaFullscreen } from './fullscreen';
-import type { WorksPayload } from './types';
+import type { MediaItem, WorksPayload } from './types';
+import { renderImage, renderVideo, type RenderedVideo } from './video-player';
 
 interface TabGroup {
   key: string;
   label: string;
-  images: string[];
+  /** 海报为图片字符串，花絮为图片/视频混排 */
+  media: MediaItem[];
 }
 
-/** 初始化作品详情弹窗：海报 / 花絮分页 */
+/** 初始化作品详情弹窗：海报 / 花絮分页（花絮支持视频混排） */
 export function initWorksModal(payload: WorksPayload): void {
   const modal = document.querySelector<HTMLElement>('[data-modal]');
   if (!modal) return;
@@ -29,26 +31,47 @@ export function initWorksModal(payload: WorksPayload): void {
     empty: modal.querySelector<HTMLElement>('[data-modal-empty]'),
   };
 
-  // 媒体节点会被复用，双击事件只需在容器上绑定一次
   bindMediaDoubleClick(refs.media);
 
-  let currentId: string | undefined;
+  let currentIndex: number | undefined;
   let activeTab = 'poster';
   let mediaIndex = 0;
   let lastTrigger: HTMLElement | null = null;
+  let renderedVideo: RenderedVideo | null = null;
 
-  /** 根据作品数据构建分页，花絮为空时不生成对应 tab */
-  const getTabs = (itemId: string): TabGroup[] => {
-    const item = payload.items.find((entry) => entry.id === itemId);
+  /**
+   * 根据作品数据构建分页：
+   * - 海报有内容 → 生成海报 tab
+   * - 花絮有内容 → 生成花絮 tab
+   * - 两者皆空 → 用 cover 作为海报 tab 兜底（综艺封面仍是可见内容）
+   */
+  const getTabs = (index: number): TabGroup[] => {
+    const item = payload.items.find((entry) => entry.index === index);
     if (!item) return [];
-    const tabs: TabGroup[] = [
-      { key: 'poster', label: payload.i18n.poster, images: item.poster },
-    ];
-    if (item.behindScenes.length) {
+    const toMedia = (entries: (string | MediaItem)[]): MediaItem[] =>
+      entries.map((entry) =>
+        typeof entry === 'string'
+          ? { kind: 'image', url: entry }
+          : entry,
+      );
+    const posterMedia = toMedia(item.poster);
+    const behindMedia = toMedia(item.behindScenes);
+    const tabs: TabGroup[] = [];
+    if (posterMedia.length) {
+      tabs.push({ key: 'poster', label: payload.i18n.poster, media: posterMedia });
+    }
+    if (behindMedia.length) {
       tabs.push({
         key: 'behind-scenes',
         label: payload.i18n.behindScenes,
-        images: item.behindScenes,
+        media: behindMedia,
+      });
+    }
+    if (!tabs.length && item.cover) {
+      tabs.push({
+        key: 'poster',
+        label: payload.i18n.poster,
+        media: [{ kind: 'image', url: item.cover }],
       });
     }
     return tabs;
@@ -56,6 +79,11 @@ export function initWorksModal(payload: WorksPayload): void {
 
   const setText = (element: HTMLElement | null, value: string): void => {
     if (element) element.textContent = value;
+  };
+
+  const destroyVideo = (): void => {
+    renderedVideo?.destroy();
+    renderedVideo = null;
   };
 
   const renderTabs = (tabs: TabGroup[]): void => {
@@ -75,41 +103,51 @@ export function initWorksModal(payload: WorksPayload): void {
   };
 
   const render = (): void => {
-    if (!currentId) return;
-    const item = payload.items.find((entry) => entry.id === currentId);
-    const tabs = getTabs(currentId);
+    if (currentIndex === undefined) return;
+    const item = payload.items.find((entry) => entry.index === currentIndex);
+    const tabs = getTabs(currentIndex);
     if (!item || !tabs.length) return;
 
+    destroyVideo();
     renderTabs(tabs);
     const active = tabs.find((tab) => tab.key === activeTab) ?? tabs[0];
     activeTab = active.key;
-    mediaIndex = Math.min(mediaIndex, active.images.length - 1);
+    mediaIndex = Math.min(mediaIndex, active.media.length - 1);
 
-    // 复用已有 <img> 只更新 src，避免切换分页 / 图片时重建节点造成闪烁
-    const existing = refs.media?.querySelector('img');
-    const img = existing ?? document.createElement('img');
-    img.src = active.images[mediaIndex];
-    img.alt = item.title;
-    img.loading = 'lazy';
-    img.referrerPolicy = 'no-referrer';
-    if (!existing) refs.media?.replaceChildren(img);
+    const current = active.media[mediaIndex];
+    if (current?.kind === 'video') {
+      renderedVideo = renderVideo(refs.media, current, item.title, {
+        playVideo: payload.i18n.playVideo,
+        videoFailed: payload.i18n.videoFailed,
+        viewOnProvider: payload.i18n.viewOnProvider,
+      });
+    } else if (current) {
+      renderImage(refs.media, current.url, item.title);
+    }
 
     if (refs.empty) refs.empty.hidden = true;
-    if (refs.counter) refs.counter.hidden = active.images.length < 2;
+    if (refs.counter) refs.counter.hidden = active.media.length < 2;
     setText(
       refs.counter,
       payload.i18n.counter
         .replace('{current}', String(mediaIndex + 1))
-        .replace('{total}', String(active.images.length)),
+        .replace('{total}', String(active.media.length)),
     );
     setText(refs.title, item.title);
 
     const date = formatFullDate(item.date, payload.locale);
-    // v4.0：角色名直接展示，不拼接「饰演 / 扮演」前缀
     setText(refs.meta, [item.roleName, date].filter(Boolean).join(' · '));
 
-    if (refs.tags) refs.tags.replaceChildren();
-    // 作品条目携带描述与原始链接时才填充右侧信息栏，避免未配置时显示空占位
+    if (refs.tags) {
+      const tags = item.tags.map((slug) => {
+        const tag = document.createElement('span');
+        tag.className = 'modal__tag';
+        tag.textContent = slug;
+        return tag;
+      });
+      refs.tags.replaceChildren(...tags);
+    }
+
     if (refs.description) {
       refs.description.hidden = !item.description;
       setText(refs.description, item.description ?? '');
@@ -119,12 +157,12 @@ export function initWorksModal(payload: WorksPayload): void {
       refs.source.textContent = payload.i18n.viewSource;
       if (item.sourceUrl) refs.source.href = item.sourceUrl;
     }
-    if (refs.prev) refs.prev.hidden = active.images.length < 2;
-    if (refs.next) refs.next.hidden = active.images.length < 2;
+    if (refs.prev) refs.prev.hidden = active.media.length < 2;
+    if (refs.next) refs.next.hidden = active.media.length < 2;
   };
 
-  const open = (itemId: string, trigger: HTMLElement): void => {
-    currentId = itemId;
+  const open = (index: number, trigger: HTMLElement): void => {
+    currentIndex = index;
     activeTab = 'poster';
     mediaIndex = 0;
     lastTrigger = trigger;
@@ -139,26 +177,30 @@ export function initWorksModal(payload: WorksPayload): void {
     modal.hidden = true;
     document.body.classList.remove('modal-open');
     exitMediaFullscreen();
+    destroyVideo();
     refs.media?.replaceChildren();
     if (refs.tabs) refs.tabs.replaceChildren();
     refs.close?.blur();
     lastTrigger?.focus();
     lastTrigger = null;
-    currentId = undefined;
+    currentIndex = undefined;
   };
 
   const switchMedia = (delta: number): void => {
-    if (!currentId) return;
-    const active = getTabs(currentId).find((tab) => tab.key === activeTab);
-    if (!active || active.images.length < 2) return;
-    mediaIndex = (mediaIndex + delta + active.images.length) % active.images.length;
+    if (currentIndex === undefined) return;
+    const active = getTabs(currentIndex).find((tab) => tab.key === activeTab);
+    if (!active || active.media.length < 2) return;
+    mediaIndex = (mediaIndex + delta + active.media.length) % active.media.length;
     render();
   };
 
+  // 以 index 定位（作品去 id 后按数组下标）
   document.addEventListener('click', (event) => {
     const target = event.target as HTMLElement;
-    const trigger = target.closest<HTMLElement>('[data-works-id]');
-    if (trigger?.dataset.worksId) open(trigger.dataset.worksId, trigger);
+    const trigger = target.closest<HTMLElement>('[data-works-index]');
+    if (trigger?.dataset.worksIndex !== undefined) {
+      open(Number(trigger.dataset.worksIndex), trigger);
+    }
   });
 
   refs.tabs?.addEventListener('click', (event) => {

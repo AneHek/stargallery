@@ -1,12 +1,11 @@
 # 明星个人光影档案馆（Star Gallery）
 
-纯静态多语言明星影像收藏站：无后端、无数据库、无用户系统。内容以 JSON 文件维护，通过 `npm run build` 生成静态 HTML 后部署到 GitHub Pages / Vercel / Netlify 等任意静态托管平台。
+纯静态多语言明星影像收藏站：无后端、无数据库、无用户系统。内容以 JSON 文件维护，经构建生成静态 HTML 后部署到 GitHub Pages / Vercel / Netlify 等任意静态托管平台。
 
 - 语言：简体中文（默认，无前缀）、English（`/en/`）、한국어（`/ko/`）
 - 分类：作品 `works`、活动 `events`、杂志 `magazine`、粉丝见面会 `fanmeeting`、机场照 `airport`、路人照 `candid`、日常照 `daily`
 - 技术：Astro 4（SSG）+ TypeScript strict + 原生 Scoped CSS + 自建轻量 i18n + Zod 校验
-
-> 本仓库内容将基于**金智媛**持续添加。若需改成其他明星，请自行删除现有金智媛相关内容（`src/data/profile.json` 中的个人信息与轮播图、`src/content/**/*.json` 中的数据条目，以及 `public/images/` 下对应图片），再按本 README 的流程添加新内容。
+- 当前内容以**金智媛**为主。若改用其他明星，请替换 `src/data/profile.json`、`src/content/**/*.json` 与 `public/images/` 下对应资源，再按本文件流程添加内容。
 
 ---
 
@@ -20,13 +19,12 @@
 ### 2. 安装与启动
 
 ```bash
-# 安装依赖
 npm install
 
-# 启动开发服务器（默认 http://localhost:4321）
+# 开发服务器：自动重建静态分片，默认 http://localhost:4321
 npm run dev
 
-# 构建（会先执行数据校验，输出到 dist/）
+# 构建：先校验数据、重建分片，再输出静态站点到 dist/
 npm run build
 
 # 本地预览构建产物
@@ -37,230 +35,303 @@ npm run preview
 
 | 命令 | 作用 |
 |---|---|
-| `npm run dev` | 开发服务器，改 JSON / 组件后热更新 |
-| `npm run validate` | 校验数据：id 唯一、标签已注册、本地图片存在、works 必填字段、视频来源等 |
-| `npm run i18n:report` | 输出三语翻译覆盖率与缺失清单 |
+| `npm run dev` | 开发服务器；改 JSON / 组件后热更新 |
+| `npm run validate` | 校验日期格式、视频对象、标签注册、本地图片存在、works 必填项、外链协议等 |
+| `npm run i18n:report` | 输出三语翻译覆盖率与缺失清单（缺失按回退链处理，不阻塞构建） |
 | `npm run check` | Astro / TypeScript 类型检查 |
-| `npm run build` | `validate` + `astro build`，产出 `dist/` |
+| `npm run build:chunks` | 生成静态 JSON 分片到 `public/data/`（`dev` / `build` 会自动执行） |
+| `npm run build` | `validate` + `build:chunks` + `astro build`，产出 `dist/` |
 | `npm run preview` | 预览 `dist/` |
+| `npm run editor` | 启动本地填写服务，浏览器打开 `http://localhost:4329` |
+| `npm run fetch-media` | 把外链图片下载为本地 WebP 并改写 JSON；先加 `-- --dry-run` 可只看预计改动 |
+| `npm run migrate` | 把旧版扁平的“四类”数据一次性迁移为显式区块结构（幂等，自动生成 `.bak`） |
 
 ### 4. 部署前检查
 
-1. `astro.config.mjs` 中 `site` 为站点域名、`base` 为部署子路径（当前为 `/Wiki/stargallery_geewonii`），用于生成 canonical / hreflang 与资源 URL。
-2. 执行 `npm run build`，确认 `dist/` 生成成功（预期 27 个内容页 + 1 个 404 页 = 28 个 HTML）。
-3. 将 `dist/` 整个目录部署到静态托管平台；图片与字体路径由 `assetPath()` 自动补上 `base`，数据文件中的 `/images/...` 保持以 `/` 开头即可。
-4. GitHub Pages 必须把 `dist/.nojekyll` 放到**发布源的根目录**（例如 `Wiki` 仓库根目录），否则 Jekyll 会忽略 `_astro/` 导致 CSS/JS 404；若部署到子目录，`dist/.nojekyll` 也需复制到站点根目录。
+1. `astro.config.mjs` 中 `site` 为站点域名，`base` 为部署子路径（当前为 `/Wiki/stargallery_geewonii`）；canonical / hreflang 与资源 URL 都依赖它。
+2. 执行 `npm run build`，确认 `dist/` 生成成功（当前数据为 28 个 HTML，随内容增长）。
+3. 将 `dist/` 整个目录部署到静态托管平台。数据文件里的本地图片路径仍以 `/` 开头，页面渲染时由 `assetPath()` 自动补上 `base`。
+4. `public/data/` 下的分片由构建生成，不要手工编辑；部署时确保一并上传。
+5. GitHub Pages 必须把 `dist/.nojekyll` 放到**发布源的根目录**（例如 `Wiki` 仓库根目录），否则 Jekyll 会忽略 `_astro/` 导致 CSS/JS 404；部署到子目录时同样要复制到站点根目录。
 
 ---
 
 ## 二、项目结构速览
 
 ```
-public/images/                 本地图片资源（thumbs/ 缩略图，full/ 大图，icons/ 分类图标）
-src/data/                      profile.json（明星信息/首页）与 tags.json（标签注册表）
-src/content/<slug>/<slug>.json 7 个分类的内容数据（Astro Content Collections）
-src/i18n/{zh,en,ko}.ts         UI 文案字典
-src/lib/                       常量、数据读取、多语回退、日期与路径工具
-src/views/                     真正的页面实现（只写一份）
-src/pages/                     薄路由壳；[lang]/ 只生成 en / ko
-src/components/                页头、抽屉、卡片、弹窗等组件
-src/scripts/                   原生 JS 交互（轮播、筛选、弹窗、懒加载等）
-scripts/                       数据校验与翻译覆盖率脚本
+public/
+  images/                      本地图片（thumbs/、full/、hero/、icons/、works/、remote/）
+  images/placeholder-failed.webp        图片失败占位图（三语）
+  images/placeholder-video-failed.webp  视频失败占位图（三语）
+  data/                        构建生成的分类分片（勿手改）
+src/
+  data/profile.json            明星信息与首页轮播
+  data/tags.json               标签注册表（slug → 三语 label）
+  content/<slug>/<slug>.json   7 个分类的内容数据
+  i18n/{zh,en,ko}.ts           UI 文案字典
+  lib/                         常量、数据读取、多语回退、日期与路径工具
+  views/                       页面实现（只写一份）
+  pages/                       薄路由壳；[lang]/ 只生成 en / ko
+  components/                  页头、抽屉、卡片、弹窗等组件
+  scripts/                     原生 TS 交互（筛选、排序、弹窗、视频、懒加载等）
+  styles/global.css            全局样式与断点
+scripts/                       数据校验、分片构建、迁移、外链本地化脚本
+tools/                         本地填写表单与服务
+astro.config.mjs               site / base / i18n 配置
 ```
 
 ---
 
-## 三、添加新内容
+## 三、内容数据
 
-### 步骤 1：准备图片
+### 3.1 通用规则
 
-- 本地图片放在 `public/` 下，路径以 `/` 开头，例如 `/images/thumbs/xxx.webp`、`/images/full/xxx-01.webp`。
-- 推荐 WebP：缩略图 ≤400px / ≤30KB，大图 ≤1200px / ≤200KB。
-- 部分字段允许直接使用 `https://` 外链，外链字段无需放本地文件；`http://` 和非 `/` 开头的相对路径一律不合法。
+- 每个分类 JSON 顶层固定为 `_comment` + `items`；`_comment` 用字符串数组写说明，不要在 JSON 里写 `//` 注释。
+- `title` / `description` / `roleName` 等多语字段：可以直接写中文字符串，或写 `{ "zh": "...", "en": "...", "ko": "..." }`；缺失语言按「当前语言 → 中文 → 首个非空值」回退。描述中的 `\n` 会渲染为换行。
+- `date` 支持 `YYYY-MM-DD` 与 `YYYY-MM`（如杂志月刊）；排序时 `YYYY-MM` 归一为当月 1 日，展示为「yyyy 年 m 月」。
+- 媒体统一走 `media` 数组，至少 1 项：
+  - 图片：直接写 URL 字符串，本地路径以 `/` 开头且文件真实存在于 `public/`，或填 `https://` 外链。
+  - 视频：写对象 `{ "url": "...", "poster": "...", "embed": "...", "duration": "03:25" }`。`url` 是来源页（用于匹配播放器与跳转原始来源），`poster` 是封面，`embed` 是手动指定的播放器地址（优先级最高），`duration` 是卡片角标。
+  - `media[0]` 自动作为卡片首图：图片取其 URL，视频取 `poster`；没有 poster 时用失败占位图。不再手填 `thumbnail` / `images` / `embedUrl`。
+- `tags` 数组只写 slug，且必须先在 `src/data/tags.json` 注册；否则 `npm run validate` 会报错。
+- `sourceUrl` 必须是合法 `http(s)` 地址；平台名由域名自动推导，不再单独存 `platform`。
+- 旧结构中的 `id` / `platform` / `type` / `featured` 已移除。
 
-| 字段 | 所在文件 | 本地路径 | https 外链 |
-|---|---|---|---|
-| `thumbnail` | 6 个分类 JSON | 支持 | 支持 |
-| `images[]` | 6 个分类 JSON | 支持 | 支持 |
-| `poster[]` | `works.json` (film-tv) | 支持 | 支持 |
-| `behindScenes[]` | `works.json` (film-tv) | 支持 | 支持 |
-| `heroImages[]` | `profile.json` | 支持 | 支持 |
-| `characterPhoto` | `works.json` (film-tv) | 支持 | **不支持** |
-| `cover` | `works.json` (variety) | 支持 | **不支持** |
+### 3.2 四类：活动 / 杂志 / 粉丝见面会 / 机场照
 
-### 步骤 2：注册新标签（如需要）
+`events`、`magazine`、`fanmeeting`、`airport` 使用**显式区块**结构：一个区块就是页面上一个「日期 + 标题」分组，标签与描述跟随区块内的每个来源。
 
-在 `src/data/tags.json` 中按 `slug → 三语 label` 追加，slug 一旦确定不要随意更改：
-
-```json
-"baseball-cap": { "zh": "棒球帽", "en": "Baseball Cap", "ko": "야구모자" }
-```
-
-内容 JSON 的 `tags` 数组只写 slug。未注册的 slug 会在 `npm run validate` 阶段报错。
-
-### 步骤 3：编辑对应分类 JSON
-
-文件位置：`src/content/<分类slug>/<分类slug>.json`。顶层结构固定为 `_comment` + `items`；`_comment` 用字符串数组逐行书写说明，不要在 JSON 中写 `//` 注释。
-
-#### 普通分类（events / magazine / fanmeeting / airport / candid / daily 共用）
+文件：`src/content/<分类>/<分类>.json`
 
 ```json
 {
-  "_comment": [
-    "字段说明：thumbnail/images[] 可本地或 https 外链；tags[] 须在 tags.json 注册"
-  ],
+  "_comment": ["区块只有 date 与 title，其余字段跟随 sources[]"],
   "items": [
     {
-      "id": "candid-20250115-street",
+      "date": "2024-10-01",
+      "title": { "zh": "十月集中活动记录", "en": "October activities", "ko": "10월 활동 기록" },
+      "sources": [
+        {
+          "sourceUrl": "https://weibo.com/xxxx",
+          "tags": ["stage"],
+          "description": { "zh": "第一行\n第二行" },
+          "media": [
+            "/images/full/events-01.webp",
+            { "url": "https://v.qq.com/x/page/l0553xwn7uo.html", "poster": "/images/thumbs/events-01.webp" }
+          ]
+        }
+      ]
+    }
+  ]
+}
+```
+
+| 字段 | 层级 | 必填 | 说明 |
+|---|---|---|---|
+| `date` | 区块 | 是 | `YYYY-MM-DD` 或 `YYYY-MM` |
+| `title` | 区块 | 是 | 多语字段；同区块所有来源共用 |
+| `sources[]` | 区块 | 是 | 至少 1 项；一个来源 = 页面上一个框 |
+| `sourceUrl` | 来源 | 否 | 弹窗「查看来源」跳转目标 |
+| `tags[]` | 来源 | 否 | 标签 slug，须已注册 |
+| `description` | 来源 | 否 | 多语描述，`\n` 换行 |
+| `media[]` | 来源 | 是 | 至少 1 项；图片字符串或视频对象混排 |
+
+页面上每个来源框只显示 `media[0]`；点击后弹窗展示该来源全部媒体并从信息栏跳来源。
+
+### 3.3 两类：路人照 / 日常照
+
+`candid`、`daily` 使用**扁平条目**结构，没有区块分组。
+
+```json
+{
+  "_comment": ["扁平条目：date / title / tags / description / sourceUrl / media"],
+  "items": [
+    {
+      "date": "2024-08-10",
       "title": { "zh": "街头路人照", "en": "Street candid", "ko": "길거리 목격샷" },
-      "date": "2025-01-15",
-      "platform": "weibo",
-      "type": "image",
-      "thumbnail": "/images/thumbs/candid-20250115.webp",
-      "images": ["/images/full/candid-20250115-01.webp"],
       "tags": ["private-outfit"],
       "description": { "zh": "街头随拍" },
       "sourceUrl": "https://weibo.com/xxxx",
-      "featured": false
+      "media": ["/images/full/candid-01.webp"]
     }
   ]
 }
 ```
 
-字段规则：
+字段与 3.1 的通用规则一致：`date`、`title`、`media` 必填，其余可选。卡片显示本地化日期、标题与首图。
 
-| 字段 | 说明 |
-|---|---|
-| `id` | 全局唯一，仅小写字母 / 数字 / 连字符，如 `candid-20250115-street` |
-| `title` | 多语字符串：可直接写中文字符串，或 `{ "zh": "...", "en": "...", "ko": "..." }` |
-| `date` | `YYYY-MM-DD`，用于排序与年月分组 |
-| `platform` | `bilibili` / `weibo` / `douyin` / `youtube` / `other` |
-| `type` | `image` 或 `video` |
-| `thumbnail` | 列表缩略图，本地路径或 https 外链 |
-| `images` | `type=image` 必填，数组，至少 1 张，本地路径或 https 外链 |
-| `embedUrl` | `type=video` 的可嵌入播放器地址（`embedUrl` 与 `sourceUrl` 至少有一个） |
-| `duration` | 视频时长，如 `"03:25"` |
-| `tags` | 标签 slug 数组，须在 `tags.json` 注册 |
-| `description` / `sourceUrl` / `featured` | 可选：描述（多语）、原始链接、是否精选 |
+### 3.4 作品
 
-#### 作品（`src/content/works/works.json`）
-
-作品有专用结构，按 `kind` 二选一，`poster` 是数组、可放多张海报：
+`src/content/works/works.json` 使用按 `kind` 区分的专用结构，弹窗固定分「海报」「花絮」两组：海报全为图片，花絮可图片与视频混排；花絮为空时不渲染该 tab。
 
 ```json
 {
-  "_comment": [
-    "kind=film-tv: characterPhoto 仅本地；poster[]/behindScenes[] 可本地或 https 外链",
-    "kind=variety: cover 仅本地"
-  ],
+  "_comment": ["film-tv 走书脊布局，variety 走网格布局"],
   "items": [
     {
-      "id": "works-changfengdu",
       "kind": "film-tv",
-      "title": { "zh": "长风渡", "en": "Melody of Golden Age", "ko": "장풍도" },
-      "roleName": { "zh": "顾九思", "en": "Gu Jiusi", "ko": "구구사" },
-      "characterPhoto": "/images/works/changfengdu-role.webp",
-      "poster": [
-        "/images/works/changfengdu-poster-01.webp",
-        "https://example.com/poster-02.webp"
+      "date": "2026-10-09",
+      "title": { "zh": "Doctor X", "en": "Doctor X", "ko": "닥터 X" },
+      "roleName": { "zh": "桂秀晶", "en": "Gye Soo-jung", "ko": "계수정" },
+      "tags": ["drama"],
+      "description": { "zh": "天才外科医生\n零失败、零妥协" },
+      "sourceUrl": "https://...",
+      "poster": ["/images/works/filmtv-poster.webp"],
+      "behindScenes": [
+        "/images/works/bts-01.webp",
+        { "url": "https://www.youtube.com/watch?v=xxxx", "poster": "/images/works/bts-02.webp" }
       ],
-      "behindScenes": ["/images/works/changfengdu-bts-01.webp"],
-      "date": "2023-06-15"
+      "characterPhoto": "/images/works/role.webp",
+      "backgroundColor": "#7A1F1F",
+      "backgroundImage": "/images/works/bg.webp",
+      "spineImage": "/images/works/spine.webp"
     },
     {
-      "id": "works-variety-datang",
       "kind": "variety",
+      "date": "2024-01-19",
       "title": { "zh": "大侦探", "en": "The Detective", "ko": "대탐정" },
-      "cover": "/images/works/variety-datang.webp",
-      "date": "2024-01-19"
+      "tags": ["variety"],
+      "cover": "/images/works/variety.webp",
+      "poster": [],
+      "behindScenes": [],
+      "description": { "zh": "推理综艺" },
+      "sourceUrl": "https://..."
     }
   ]
 }
 ```
 
-- `film-tv` 必填：`title`、`roleName`、`characterPhoto`（仅本地）、`poster[]`；`behindScenes[]` 为空时弹窗不显示「花絮」分页。
-- `variety` 必填：`title`、`cover`（仅本地）。
+- `film-tv` 必填：`kind`、`date`、`title`、`roleName`、`characterPhoto`（仅本地）、`poster`（至少 1 张）。
+- `variety` 必填：`kind`、`date`、`title`、`cover`（仅本地）。`poster` / `behindScenes` 可为空，两者皆空时点击用 `cover` 兜底展示海报。
+- `characterPhoto` / `backgroundImage` / `spineImage` / `cover` 只能是本地 `/images/...`；`poster` / `behindScenes` 可填 https 外链。
+- 书脊规则：填 `spineImage` 走直接图，否则用 `characterPhoto` + `backgroundColor` / `backgroundImage` 组合。
+- 影视与综艺都可带 `tags` / `description` / `sourceUrl`。
 
-### 步骤 4：修改首页信息（如需要）
+### 3.5 首页个人信息
 
-首页明星名、区块标题、首屏轮播与个人信息来自 `src/data/profile.json`，其中 `name`、`label`、各字段均为三语；`heroImages[]` 可本地或 https 外链。i18n 字典中不再维护明星名。
+`src/data/profile.json` 包含：
 
-### 步骤 5：补全翻译并校验
+- `name` / `label`：三语明星名与区块标题，Header、抽屉与首屏大字统一读取这里。
+- `heroImages[]`：首页轮播大图，本地或 https 外链；第一张会预加载以保障 LCP。
+- `fields[]`：每项 `{ label, value }`，均为三语对象。
+- `socialLinks[]`（可选）：每项 `{ "source": "ig", "url": "https://..." }`；`source` 只能是 `ig` / `weibo` / `facebook` / `threads` / `x` / `tiktok`，图标为项目内置资源。
 
-多语字段的回退链为：当前语言 → 中文 → 首个非空值。因此可以先只写中文，之后逐步补齐：
+---
+
+## 四、填写与迁移工具
+
+### 4.1 表单填写
+
+两种方式共用同一套校验规则：
+
+1. 直接用浏览器打开 `tools/editor.html`（零依赖）：选分类、填字段，生成 JSON 片段供复制或下载，再粘贴进对应数据文件。
+2. `npm run editor`：启动本地服务（默认 `http://localhost:4329`，可用 `EDITOR_PORT` 改端口），提交后校验并原子写回 `src/content/<slug>/<slug>.json`，避免中途失败损坏文件。
+
+表单支持：分类选择、`date`（含 `YYYY-MM`）、三语 `title` / `description`、`tags`、`sourceUrl`、动态增删的 `media` 行（图片地址 / 视频 `url`+`poster`+`embed`+`duration`）；作品分类额外提供 `poster[]` / `behindScenes[]` 与书脊字段。四类表单按「区块 → 来源」两层填写。
+
+### 4.2 旧数据迁移
+
+`npm run migrate` 会把旧版扁平的四类数据按 `date + title` 聚合为显式区块（仅用于一次性迁移），其余分类不动。脚本幂等、迁移前生成 `.bak`，已是新结构则跳过。迁移后不再依赖字符串匹配聚合。
+
+### 4.3 外链本地化（可选）
 
 ```bash
-npm run i18n:report   # 查看 en / ko 缺失清单
-npm run validate      # 校验 id、标签、图片、works 必填项等
-npm run dev           # 浏览器确认展示与筛选效果
-npm run build         # 最终构建
+npm run fetch-media -- --dry-run   # 仅输出预计改动量，不写文件
+npm run fetch-media                # 下载外链图片 → public/images/remote/<hash>.webp 并改写 JSON
 ```
 
-### 步骤 6：部署
-
-提交代码后由 CI/CD 或手动部署 `dist/` 即可；纯静态站点不需要运行任何服务进程。
+403 / 防盗链 / 超时的条目保留外链并输出警告清单；改写前自动为每个 JSON 生成 `.bak`（已存在则不覆盖）。这是构建前的一次性操作，产物仍是纯静态站。
 
 ---
 
-## 四、新增一种语言
+## 五、页面与交互
 
-以新增日语 `ja` 为例（中文仍为默认语言、无前缀；其他语言使用 `/ja/` 前缀）：
+### 5.1 分类页
 
-1. **路由配置**：`astro.config.mjs` 的 `i18n.locales` 加入 `'ja'`。
-2. **语言常量**：`src/lib/constants.ts`
-   - `LOCALES` 加入 `'ja'`；`NON_DEFAULT_LOCALES` 加入 `'ja'`。
-   - `CATEGORY_META` 每个分类的 `label` 增加 `ja`；`PLATFORM_LABEL` 每个平台的 label 增加 `ja`。
-3. **UI 字典**：复制 `src/i18n/zh.ts`（或 `en.ts`）为 `src/i18n/ja.ts` 并逐条翻译；在 `src/i18n/index.ts` 中导入 `ja` 并加入 `dicts`。各字典结构必须一致，TypeScript 会强制检查。
-4. **路径识别**：`src/lib/paths.ts` 中 `LANG_PREFIX` 正则改为 `/^\/(en|ko|ja)(?=\/|$)/`，否则语言前缀无法正确剥离。
-5. **日期本地化**：`src/lib/date.ts` 的 `LOCALE_MAP` 增加 `ja: 'ja-JP'`；`formatYear()` / `formatMonth()` 的后缀映射增加 `ja`（如 `ja: '年'` / `ja: '月'`）。
-6. **字体与行高**：按需在 `src/styles/global.css` 增加 `html[lang='ja']` 的字体栈与 `--line-height-base`。
-7. **标签注册表**：`src/data/tags.json` 中每个标签增加 `ja` 的显示名。
-8. **明星信息**：`src/data/profile.json` 中 `name`、`label`、`fields[].label`、`fields[].value` 增加 `ja`。
-9. **内容 Schema**：`src/content/config.ts` 的 `localizedString` 增加 `ja: z.string().optional()`，否则 Zod 会剥离新增语言字段。
-10. **内容数据**：`src/content/**/*.json` 的 `title`、`description`、`roleName` 逐步补 `ja`；未补字段自动回退中文，不会空白。
-11. **校验脚本**：
-    - `scripts/i18n-coverage.mjs` 的多语统计与标签检查循环加入 `'ja'`。
-    - `scripts/validate-data.mjs` 的 `checkTranslation()` 按需增加 `ja` 缺失提示。
-12. **薄路由壳类型**：`src/pages/[lang]/**/*.astro` 中的 `as 'en' | 'ko'` 改为包含 `'ja'`（推荐直接使用 `as Locale`）。`getStaticPaths()` 已读取 `NON_DEFAULT_LOCALES`，无需新建页面文件。
-13. **验证**：`npm run check && npm run i18n:report && npm run validate && npm run build`。
+- **排序**：顶部「最新在前 / 最早在前」默认倒序，切换时重排可见卡片本身（四类排分组卡片，两类排扁平卡片），不改数据源下标；排序后回到第一批并立即回到页面顶部（含筛选栏），状态写入 URL hash。相同日期按原顺序保持稳定。
+- **筛选与搜索**：标签多选 AND、搜索防抖，与排序共存；筛选生效时一次性展示全部匹配项，并隐藏加载控件与哨兵。
+- **四类活动**：按日期 + 标题分区块，区块标题只有日期与名称；区块内来源框只显示首图。分组内部初始严格最多一行，下方「加载更多」按钮**纯点击驱动**，按当前断点列数每次解锁一行，不随滚动展开；全部加载后显示「已加载全部 + 收起」，单行分组不显示任何控件。
+- **页面级加载**：四类滚动哨兵每次解锁 2 个分组；路人/日常首批 12 张，滚动哨兵按静态分片每次追加 12 张，加载期间显示骨架卡。分片由 `npm run build:chunks` 生成在 `public/data/`，单块 ≤30KB。滚动只负责“视窗内加载哪些分组 / 分片”，不参与卡片内部展开。
+- **路人 / 日常**：无日期分组，CSS Grid 排列（桌面 4 / 平板 3 / 手机 2 列），卡片显示日期、标题与首图，视频带角标。
 
-`LangSwitcher`、`SeoHead`、`Base.astro`、`404.astro` 会依据 `LOCALES` 自动生成语言入口与 hreflang，不需要逐个改。
+### 5.2 作品页
+
+影视用书脊横排、综艺用网格；点击进入弹窗，弹窗内切换「海报」「花絮」媒体，信息栏展示标题、日期、角色名、标签、三语描述与来源链接。
+
+### 5.3 弹窗与图片
+
+- 宽屏信息栏在右、窄屏在图下；左右箭头默认半透明、hover 显形；双击媒体进入全屏，关闭时移除 iframe 并退出全屏。
+- 描述保留 `\n` 换行，长文本独立滚动。
+- 图片使用 `data-src` + IntersectionObserver 懒加载，`referrerpolicy="no-referrer"`；容器固定 `aspect-ratio` 防布局抖动；加载失败显示 `public/images/placeholder-failed.webp`（三语「图片加载失败」）。
+
+### 5.4 视频加载
+
+按以下顺序逐级降级：
+
+1. 有 `embed` 直接使用；否则按来源页 `url` 匹配本地播放器规则生成 iframe。已支持 YouTube / Bilibili / Vimeo / 腾讯视频（`https://v.qq.com/x/page/<vid>.html` → `https://v.qq.com/iframe/player.html?vid=<vid>`）。
+2. 规则匹配失败且有 `poster` 时，先显示封面，点击后再尝试播放。
+3. 用 `<video src="url">` 直接尝试加载。
+4. 全部失败时只显示 `public/images/placeholder-video-failed.webp`（三语「视频加载失败，请查看原始来源」），不再渲染额外文字或跳转按钮。
+
+未匹配域名的地址静默进入第 2 步，不会报错。
+
+### 5.5 首页
+
+首页个人信息内容区只定义滚动条样式，滚动由浏览器原生处理：内容未溢出时滚轮继续滚动整页，不会在信息区被截断。
 
 ---
 
-## 五、新增一个分类
+## 六、新增一种语言
 
-以新增通用时间线分类 `interview`（采访）为例。若新分类沿用「日期分组 + 单行媒体列表」布局，可直接复用 `CategoryView`，无需另写页面实现。
+以新增日语 `ja` 为例（中文仍为默认、无前缀；其他语言使用 `/ja/` 前缀）：
 
-1. **确定 slug**：仅使用小写字母 / 数字 / 连字符，确定后不要更改。
-2. **内容数据**：新建 `src/content/interview/interview.json`，顶层为 `_comment` + `items`，结构可复制 `src/content/events/events.json`，按第三节的字段规则填写。
-3. **Content Collection**：`src/content/config.ts` 的 `collections` 加入：
+1. `astro.config.mjs` 的 `i18n.locales` 加入 `'ja'`。
+2. `src/lib/constants.ts`：`LOCALES`、`NON_DEFAULT_LOCALES` 加入 `'ja'`；`CATEGORY_META` 每个分类的 `label` 与 `PLATFORM_LABEL` 每个平台的 label 增加 `ja`。
+3. 复制 `src/i18n/zh.ts` 为 `src/i18n/ja.ts` 并逐条翻译；在 `src/i18n/index.ts` 导入并加入 `dicts`。各字典结构必须一致。
+4. `src/lib/paths.ts` 中 `LANG_PREFIX` 正则改为 `/^\/(en|ko|ja)(?=\/|$)/`。
+5. `src/lib/date.ts` 的 `LOCALE_MAP` 增加 `ja: 'ja-JP'`，年月后缀映射增加 `ja`。
+6. 按需在 `src/styles/global.css` 增加 `html[lang='ja']` 的字体栈与 `--line-height-base`。
+7. `src/data/tags.json` 每个标签增加 `ja` 显示名；`src/data/profile.json` 的 `name` / `label` / `fields[].label` / `fields[].value` 增加 `ja`。
+8. `src/content/config.ts` 的 `localizedString` 增加 `ja: z.string().optional()`，否则 Zod 会剥离新增字段。
+9. `src/content/**/*.json` 的 `title` / `description` / `roleName` 逐步补 `ja`，未补字段自动回退中文。
+10. `scripts/i18n-coverage.mjs` 与 `scripts/validate-data.mjs` 的语言循环按需加入 `'ja'`。
+11. `src/pages/[lang]/**/*.astro` 中的 `as 'en' | 'ko'` 改为包含 `'ja'`（推荐直接用 `as Locale`）。`getStaticPaths()` 已读取 `NON_DEFAULT_LOCALES`，无需新建页面文件。
+12. 验证：`npm run check && npm run i18n:report && npm run validate && npm run build`。
+
+`LangSwitcher`、`SeoHead`、`Base.astro`、`404.astro` 会依据 `LOCALES` 自动生成语言入口与 hreflang。
+
+---
+
+## 七、新增一个分类
+
+以新增通用时间线分类 `interview`（采访）为例，沿用「日期分组 + 首图卡」布局时可直接复用 `CategoryView`：
+
+1. 确定 slug（仅小写字母 / 数字 / 连字符），确定后不要更改。
+2. 新建 `src/content/interview/interview.json`，顶层为 `_comment` + `items`。用区块结构就复制 `src/content/events/events.json`，用扁平结构就复制 `src/content/candid/candid.json`。
+3. `src/content/config.ts` 的 `collections` 加入：
    ```ts
-   interview: defineCollection({ type: 'data', schema: listSchema }),
+   interview: defineCollection({ type: 'data', schema: blockListSchema }),
    ```
-4. **常量与元数据**：`src/lib/constants.ts`
-   - `CATEGORIES` 加入 `'interview'`（抽屉导航会自动出现该项）。
-   - `TIMELINE_CATEGORIES` 加入 `'interview'`（复用时间线布局时必须）。
-   - `CATEGORY_META` 增加 `interview` 的 `icon` 与三语 `label`。
-5. **分类图标**：新增 `public/images/icons/interview.svg`（24×24 线性 SVG）。
-6. **导航文案**：`src/i18n/zh.ts`、`en.ts`、`ko.ts`（以及后续新增语言字典）的 `nav` 段增加 `interview` 的翻译。
-7. **路由薄壳**：
-   - 新建 `src/pages/interview/index.astro`，复制 `events/index.astro`，将 `category` 改为 `'interview' as const`，`lang` 保持 `'zh'`。
-   - 新建 `src/pages/[lang]/interview/index.astro`，复制对应文件并改 `category`；`getStaticPaths()` 仍使用 `NON_DEFAULT_LOCALES`。
-8. **校验脚本**：`scripts/validate-data.mjs` 与 `scripts/i18n-coverage.mjs` 顶部的 `categories` 数组都加入 `'interview'`。
-9. **特殊情况**：若新分类不能使用时间线布局，则新建 `src/views/InterviewView.astro`，并把上述两个路由薄壳指向它。
-10. **验证**：`npm run check && npm run validate && npm run build`，确认 `dist/interview/`、`dist/en/interview/`、`dist/ko/interview/` 均已生成。
+   扁平结构则用 `flatListSchema`。
+4. `src/lib/constants.ts`：`CATEGORIES` 加入 `'interview'`；复用时间线布局时 `TIMELINE_CATEGORIES` 也要加入；`CATEGORY_META` 增加图标与三语名称。
+5. 新增 `public/images/icons/interview.svg`（24×24 线性 SVG）。
+6. `src/i18n/zh.ts` / `en.ts` / `ko.ts` 的 `nav` 段增加 `interview` 翻译。
+7. 路由薄壳：新建 `src/pages/interview/index.astro` 与 `src/pages/[lang]/interview/index.astro`，复制 `events` 对应文件并把 `category` 改为 `'interview'`，`getStaticPaths()` 保持使用 `NON_DEFAULT_LOCALES`。
+8. 同步脚本中的分类清单：`scripts/validate-data.mjs`、`scripts/i18n-coverage.mjs`、`scripts/build-chunks.mjs`（加入 `blockCategories` 或 `flatCategories`）、`tools/editor-server.mjs` 的 `CATEGORIES`。
+9. 若不能使用时间线布局，则新建 `src/views/InterviewView.astro` 并让路由薄壳指向它。
+10. 验证：`npm run check && npm run validate && npm run build`，确认 `dist/interview/`、`dist/en/interview/`、`dist/ko/interview/` 均已生成。
 
-> 作品 `works` 使用独立的书脊 + 综艺布局与 schema，新增类似「专用布局」分类时请同时参考 `src/content/config.ts` 中的 `worksSchema` 与 `src/views/WorksView.astro`。
+作品 `works` 使用独立的书脊 + 综艺布局与 schema；新增类似「专用布局」分类时请同时参考 `src/content/config.ts` 的 `worksSchema` 与 `src/views/WorksView.astro`。
 
 ---
 
-## 六、注意事项
+## 八、注意事项
 
 - **不要新增单条内容详情页**：单条内容通过弹窗查看，作品详情也是弹窗。
-- **结构化修改需先同步约束**：涉及架构、路由、视觉风格变更时，先在团队内部同步技术约束，再改代码。
-- **UI 文案统一走 i18n**：改按钮 / 提示语请同步修改所有语言字典（如 `src/i18n/zh.ts`、`en.ts`、`ko.ts`），各字典结构必须一致。
-- **分类 slug 确定后不要更改**：新增内容放进已有分类；新增分类见第五节。
+- **UI 文案统一走多语字典**：改按钮 / 提示语请同步修改所有语言字典，各字典结构必须一致。
+- **分类 slug 确定后不要更改**：新增内容放进已有分类；新增分类见第七节。
+- **路径约定**：所有 `public/` 资源在页面渲染时都必须经 `assetPath()` 加 `base` 前缀；数据文件里仍写以 `/` 开头的路径。
 - **性能预算**：单页 HTML ≤80KB、内嵌数据 JSON ≤40KB、首屏 JS ≤18KB（gzip）；正文不引入 Web Font，仅书名使用 1 个自托管子集字体。
+- **验收命令**：内容改动后至少执行 `npm run check`、`npm run validate`、`npm run build`，全部通过再部署。
 
-本 README 已涵盖日常新增内容与翻译补全所需的全部信息；字段定义、交互规则与维护流程均以本文件为准。
+本文件涵盖日常新增内容、翻译补全、分类扩展与部署所需的全部信息；字段定义与交互规则均以本文件为准。

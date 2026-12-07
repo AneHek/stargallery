@@ -7,174 +7,123 @@
         "items": {
           "type": "array",
           "items": {
-            "anyOf": [
-              {
-                "type": "object",
-                "properties": {
-                  "id": {
-                    "type": "string",
-                    "pattern": "^[a-z0-9-]+$",
-                    "errorMessage": {
-                      "pattern": "id 只能用小写字母/数字/连字符"
-                    }
+            "type": "object",
+            "properties": {
+              "date": {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}(?:-\\d{2})?$",
+                "errorMessage": {
+                  "pattern": "日期需为 YYYY-MM-DD 或 YYYY-MM"
+                }
+              },
+              "title": {
+                "anyOf": [
+                  {
+                    "type": "string"
                   },
-                  "title": {
-                    "anyOf": [
-                      {
+                  {
+                    "type": "object",
+                    "properties": {
+                      "zh": {
                         "type": "string"
                       },
-                      {
-                        "type": "object",
-                        "properties": {
-                          "zh": {
-                            "type": "string"
-                          },
-                          "en": {
-                            "type": "string"
-                          },
-                          "ko": {
-                            "type": "string"
-                          }
-                        },
-                        "additionalProperties": false
-                      }
-                    ]
-                  },
-                  "date": {
-                    "anyOf": [
-                      {
-                        "type": "string",
-                        "format": "date-time"
+                      "en": {
+                        "type": "string"
                       },
-                      {
-                        "type": "string",
-                        "format": "date"
-                      },
-                      {
-                        "type": "integer",
-                        "format": "unix-time"
+                      "ko": {
+                        "type": "string"
                       }
-                    ]
-                  },
-                  "platform": {
-                    "type": "string",
-                    "enum": [
-                      "bilibili",
-                      "weibo",
-                      "douyin",
-                      "youtube",
-                      "other"
-                    ]
-                  },
-                  "thumbnail": {
-                    "anyOf": [
-                      {
-                        "type": "string",
-                        "pattern": "^\\/",
-                        "errorMessage": {
-                          "pattern": "本地图片路径需以 / 开头"
-                        }
-                      },
-                      {
-                        "type": "string",
-                        "format": "uri"
-                      }
-                    ]
-                  },
-                  "tags": {
-                    "type": "array",
-                    "items": {
-                      "type": "string"
                     },
-                    "default": []
-                  },
-                  "description": {
-                    "$ref": "#/definitions/fanmeeting/properties/items/items/anyOf/0/properties/title"
-                  },
-                  "sourceUrl": {
-                    "type": "string",
-                    "format": "uri"
-                  },
-                  "featured": {
-                    "type": "boolean",
-                    "default": false
-                  },
-                  "type": {
-                    "type": "string",
-                    "const": "video"
-                  },
-                  "embedUrl": {
-                    "type": "string",
-                    "format": "uri"
-                  },
-                  "duration": {
-                    "type": "string"
+                    "additionalProperties": false
                   }
-                },
-                "required": [
-                  "id",
-                  "title",
-                  "date",
-                  "platform",
-                  "thumbnail",
-                  "type"
-                ],
-                "additionalProperties": false
+                ]
               },
-              {
-                "type": "object",
-                "properties": {
-                  "id": {
-                    "$ref": "#/definitions/fanmeeting/properties/items/items/anyOf/0/properties/id"
-                  },
-                  "title": {
-                    "$ref": "#/definitions/fanmeeting/properties/items/items/anyOf/0/properties/title"
-                  },
-                  "date": {
-                    "$ref": "#/definitions/fanmeeting/properties/items/items/anyOf/0/properties/date"
-                  },
-                  "platform": {
-                    "$ref": "#/definitions/fanmeeting/properties/items/items/anyOf/0/properties/platform"
-                  },
-                  "thumbnail": {
-                    "$ref": "#/definitions/fanmeeting/properties/items/items/anyOf/0/properties/thumbnail"
-                  },
-                  "tags": {
-                    "$ref": "#/definitions/fanmeeting/properties/items/items/anyOf/0/properties/tags"
-                  },
-                  "description": {
-                    "$ref": "#/definitions/fanmeeting/properties/items/items/anyOf/0/properties/description"
-                  },
-                  "sourceUrl": {
-                    "$ref": "#/definitions/fanmeeting/properties/items/items/anyOf/0/properties/sourceUrl"
-                  },
-                  "featured": {
-                    "$ref": "#/definitions/fanmeeting/properties/items/items/anyOf/0/properties/featured"
-                  },
-                  "type": {
-                    "type": "string",
-                    "const": "image"
-                  },
-                  "images": {
-                    "type": "array",
-                    "items": {
-                      "$ref": "#/definitions/fanmeeting/properties/items/items/anyOf/0/properties/thumbnail"
+              "sources": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "sourceUrl": {
+                      "type": "string",
+                      "format": "uri"
                     },
-                    "minItems": 1
-                  }
+                    "tags": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "default": []
+                    },
+                    "description": {
+                      "$ref": "#/definitions/fanmeeting/properties/items/items/properties/title"
+                    },
+                    "media": {
+                      "type": "array",
+                      "items": {
+                        "anyOf": [
+                          {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "pattern": "^\\/",
+                                "errorMessage": {
+                                  "pattern": "本地图片路径需以 / 开头"
+                                }
+                              },
+                              {
+                                "type": "string",
+                                "format": "uri"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "url": {
+                                "type": "string",
+                                "format": "uri"
+                              },
+                              "poster": {
+                                "$ref": "#/definitions/fanmeeting/properties/items/items/properties/sources/items/properties/media/items/anyOf/0"
+                              },
+                              "embed": {
+                                "type": "string",
+                                "format": "uri"
+                              },
+                              "duration": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "url"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      },
+                      "minItems": 1,
+                      "errorMessage": {
+                        "minItems": "来源 media 至少需 1 项"
+                      }
+                    }
+                  },
+                  "required": [
+                    "media"
+                  ],
+                  "additionalProperties": false
                 },
-                "required": [
-                  "id",
-                  "title",
-                  "date",
-                  "platform",
-                  "thumbnail",
-                  "type",
-                  "images"
-                ],
-                "additionalProperties": false
+                "minItems": 1,
+                "errorMessage": {
+                  "minItems": "区块至少需 1 个来源"
+                }
               }
-            ]
+            },
+            "required": [
+              "date",
+              "title",
+              "sources"
+            ],
+            "additionalProperties": false
           }
         },
         "$schema": {

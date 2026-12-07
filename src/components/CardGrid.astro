@@ -7,21 +7,72 @@ interface Props {
   items: ClientItem[];
   tagLabels: Record<string, string>;
   lang: Locale;
-  /** 首行最多可显示的列数（5），其余条目进入待加载队列，由「查看所有」分批解锁 */
+  /** 首行最多可显示的列数（已弃用：simple 布局的首行由 CSS nth-child 控制，多行由 date-group.ts 按当前列数解锁） */
   initialVisible?: number;
+  /** simple：四类活动页只显示首图（单行约束）；detail：路人/日常网格显示日期+标题+首图 */
+  layout?: 'simple' | 'detail';
+  /** detail 布局下的首批卡片数（页面级加载更多分片用） */
+  initialCount?: number;
 }
 
-const { items, tagLabels, lang, initialVisible = 5 } = Astro.props;
+const {
+  items,
+  tagLabels,
+  lang,
+  layout = 'simple',
+  initialCount = 12,
+} = Astro.props;
+/** simple 布局：不在 SSR 固定 pending（首行由 CSS 控制，其余由 JS 按当前列数解锁）；detail 布局：首批 initialCount 张，其余交给页面级加载 */
+const visibleLimit = layout === 'detail' ? initialCount : Number.POSITIVE_INFINITY;
 ---
 
-{/* 单行媒体列表：列数与 nth-child 限制定义在 global.css 的 .card-grid */}
-<div class="card-grid" data-group-grid>
+{/* 单行媒体列表列数与 nth-child 限制定义在 global.css；detail 布局走独立网格 */}
+<div
+  class:list={['media-grid', layout === 'simple' ? 'card-grid' : 'detail-grid']}
+  data-group-grid
+  data-layout={layout}
+>
   {items.map((item, index) => (
     <div
-      class:list={['card-grid__cell', { 'is-pending': index >= initialVisible }]}
+      class:list={[
+        'media-grid__cell',
+        'card-grid__cell',
+        { 'is-pending': index >= visibleLimit },
+      ]}
       data-group-cell
+      data-source-id={item.sourceId}
+      data-sort-key={item.sortKey}
     >
-      <Card {item} {tagLabels} {lang} />
+      <Card {item} {tagLabels} {lang} {layout} />
     </div>
   ))}
 </div>
+
+<style>
+  .media-grid {
+    display: grid;
+    gap: 16px;
+  }
+
+  .media-grid__cell {
+    min-width: 0;
+  }
+
+  /* detail 布局：路人/日常扁平网格（桌面 4 / 平板 3 / 手机 2） */
+  .detail-grid {
+    --cols: 2;
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  }
+
+  @media (min-width: 768px) {
+    .detail-grid {
+      --cols: 3;
+    }
+  }
+
+  @media (min-width: 1200px) {
+    .detail-grid {
+      --cols: 4;
+    }
+  }
+</style>

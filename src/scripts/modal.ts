@@ -1,11 +1,7 @@
 import { formatFullDate } from '../lib/date';
 import { bindMediaDoubleClick, exitMediaFullscreen } from './fullscreen';
-import type { ClientItem, GalleryPayload } from './types';
-
-interface Media {
-  kind: 'image' | 'video';
-  url: string;
-}
+import type { ClientItem, GalleryPayload, MediaItem } from './types';
+import { renderImage, renderVideo, type RenderedVideo } from './video-player';
 
 /** 初始化分类页通用媒体弹窗 */
 export function initModal(payload: GalleryPayload): void {
@@ -27,36 +23,26 @@ export function initModal(payload: GalleryPayload): void {
     empty: modal.querySelector<HTMLElement>('[data-modal-empty]'),
   };
 
-  // 媒体节点会被复用，双击事件只需在容器上绑定一次
   bindMediaDoubleClick(refs.media);
 
   let current: ClientItem | undefined;
   let mediaIndex = 0;
   let lastTrigger: HTMLElement | null = null;
-  let iframe: HTMLIFrameElement | null = null;
-
-  /** 将条目转换为当前弹窗可浏览的媒体列表 */
-  const getMedia = (item: ClientItem): Media[] => {
-    if (item.type === 'video') {
-      return item.embedUrl ? [{ kind: 'video', url: item.embedUrl }] : [];
-    }
-    return (item.images ?? []).map((url) => ({ kind: 'image', url }));
-  };
+  let renderedVideo: RenderedVideo | null = null;
 
   const setText = (element: HTMLElement | null, value: string): void => {
     if (element) element.textContent = value;
   };
 
-  const destroyIframe = (): void => {
-    iframe?.remove();
-    iframe = null;
+  const destroyVideo = (): void => {
+    renderedVideo?.destroy();
+    renderedVideo = null;
   };
 
   const render = (): void => {
     if (!current) return;
-    const media = getMedia(current);
-
-    destroyIframe();
+    const media = current.media;
+    destroyVideo();
     if (refs.empty) refs.empty.hidden = media.length > 0;
     if (!media.length) {
       refs.media?.replaceChildren();
@@ -64,26 +50,21 @@ export function initModal(payload: GalleryPayload): void {
     }
 
     mediaIndex = Math.min(mediaIndex, media.length - 1);
-    const active = media[mediaIndex];
+    const active: MediaItem = media[mediaIndex];
 
     if (active.kind === 'video') {
-      const frame = document.createElement('iframe');
-      frame.src = active.url;
-      frame.title = current.title;
-      // fullscreen 权限确保内嵌播放器可自行进入全屏（双击由播放器处理）
-      frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-      frame.allowFullscreen = true;
-      refs.media?.replaceChildren(frame);
-      iframe = frame;
+      renderedVideo = renderVideo(
+        refs.media,
+        active,
+        current.title,
+        {
+          playVideo: payload.i18n.playVideo,
+          videoFailed: payload.i18n.videoFailed,
+          viewOnProvider: payload.i18n.viewOnProvider,
+        },
+      );
     } else {
-      // 复用已有 <img> 只更新 src，避免切换媒体时重建节点造成闪烁
-      const existing = refs.media?.querySelector('img');
-      const img = existing ?? document.createElement('img');
-      img.src = active.url;
-      img.alt = current.title;
-      img.loading = 'lazy';
-      img.referrerPolicy = 'no-referrer';
-      if (!existing) refs.media?.replaceChildren(img);
+      renderImage(refs.media, active.url, current.title);
     }
 
     if (refs.counter) refs.counter.hidden = media.length < 2;
@@ -138,7 +119,7 @@ export function initModal(payload: GalleryPayload): void {
     modal.hidden = true;
     document.body.classList.remove('modal-open');
     exitMediaFullscreen();
-    destroyIframe();
+    destroyVideo();
     refs.media?.replaceChildren();
     refs.close?.blur();
     lastTrigger?.focus();
@@ -148,17 +129,19 @@ export function initModal(payload: GalleryPayload): void {
 
   const switchMedia = (delta: number): void => {
     if (!current) return;
-    const total = getMedia(current).length;
+    const total = current.media.length;
     if (total < 2) return;
     mediaIndex = (mediaIndex + delta + total) % total;
     render();
   };
 
+  // 弹窗用 sourceId 定位（四类=blockIndex-sourceIndex，两类=f-index；排序/筛选不改 ID）
   document.addEventListener('click', (event) => {
     const target = event.target as HTMLElement;
-    const trigger = target.closest<HTMLElement>('[data-item-id]');
+    const trigger = target.closest<HTMLElement>('[data-source-id]');
     if (!trigger) return;
-    const item = payload.items.find((entry) => entry.id === trigger.dataset.itemId);
+    const sourceId = trigger.dataset.sourceId;
+    const item = payload.items.find((entry) => entry.sourceId === sourceId);
     if (item) open(item, trigger);
   });
 

@@ -40,6 +40,7 @@ export default {
   category: {
     viewAll: 'View all',
     collapse: 'Collapse',
+    loadMore: 'Load more',
     loading: 'Loading…',
     end: 'All loaded',
   },
@@ -60,9 +61,17 @@ export default {
   modal: {
     close: 'Close',
     viewSource: 'View original source',
+    viewOnProvider: 'Open at original source',
+    playVideo: 'Tap to play',
+    videoFailed: 'Video failed to load',
     prev: 'Previous',
     next: 'Next',
     counter: '{current} / {total}',
+  },
+  sort: {
+    label: 'Sort order',
+    newestFirst: 'Newest first',
+    oldestFirst: 'Oldest first',
   },
   time: {
     yearSuffix: '',

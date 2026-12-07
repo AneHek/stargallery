@@ -1,101 +1,99 @@
 {
   "_comment": [
-    "字段说明：",
-    "  id          唯一标识（小写字母/数字/连字符，全站唯一）",
-    "  title       标题：字符串视为中文，或 {zh,en,ko} 多语对象",
-    "  date        日期 YYYY-MM-DD，用于排序与分组",
-    "  platform    来源平台：bilibili/weibo/douyin/youtube/other",
-    "  type        video（视频）| image（图片）",
-    "  thumbnail   缩略图：可本地 /images/... 或 https:// 外链",
-    "  images[]    大图数组：可本地或 https 外链（仅 type=image 必填）",
-    "  tags[]      标签 slug 数组，须在 src/data/tags.json 注册",
-    "  description 描述：字符串或 {zh,en,ko}",
-    "  sourceUrl   原始来源链接（非图片，允许 http/https）",
-    "  embedUrl    视频嵌入播放器地址（仅 type=video）",
-    "  duration    视频时长 如 03:25",
-    "  featured    是否精选（布尔值）",
-    "外链规则：仅 thumbnail 与 images[] 可填 https 外链；本地路径必须以 / 开头且文件真实存在于 public/ 下。"
+    "字段说明（v6 · 显式区块）：",
+    "  date            日期 YYYY-MM-DD 或 YYYY-MM，用于排序；区块只有日期与标题",
+    "  title           标题：字符串视为中文，或 {zh,en,ko} 三语对象（可只填部分语言，缺失回退中文）",
+    "  sources[]       来源数组（至少 1 项）：一个来源一个框",
+    "    sourceUrl     原始来源链接 http(s)，弹窗「查看来源」跳转目标；平台名由域名推导",
+    "    tags[]        标签 slug 数组，须在 src/data/tags.json 注册；跟随来源，可省略",
+    "    description   描述：字符串或 {zh,en,ko} 三语对象，\\n 渲染为换行；跟随来源，可省略",
+    "    media[]       媒体数组（至少 1 项）：字符串即图片直链；视频写对象 {url,poster,embed,duration}",
+    "                  url=来源页（规则匹配 ID + 跳来源），poster=封面，embed=手动播放器（优先），duration=时长",
+    "  首图推导：来源 media[0]（视频取 poster）；同区块多来源按数组原顺序展示，点击框看该来源全部媒体",
+    "外链规则：媒体字段可填 https 外链；本地路径必须以 / 开头且文件真实存在于 public/ 下。"
   ],
   "items": [
     {
-      "id": "fanmeeting-20240810-seoul",
+      "date": "2024-08-10",
       "title": {
         "zh": "首尔粉丝见面会",
         "en": "Seoul Fan Meeting",
         "ko": "서울 팬미팅"
       },
-      "date": "2024-08-10",
-      "platform": "weibo",
-      "type": "image",
-      "thumbnail": "/images/thumbs/placeholder.svg",
-      "images": [
-        "/images/full/placeholder-01.svg",
-        "/images/full/placeholder-02.svg"
-      ],
-      "tags": [
-        "fan-interaction",
-        "stage"
-      ],
-      "description": {
-        "zh": "现场互动环节"
-      },
-      "featured": true
+      "sources": [
+        {
+          "tags": [
+            "fan-interaction",
+            "stage"
+          ],
+          "description": {
+            "zh": "现场互动环节"
+          },
+          "media": [
+            "/images/full/placeholder-01.svg",
+            "/images/full/placeholder-02.svg"
+          ]
+        }
+      ]
     },
     {
-      "id": "fanmeeting-20240720-shanghai",
+      "date": "2024-07-20",
       "title": {
         "zh": "上海粉丝见面会",
         "en": "Shanghai Fan Meeting",
         "ko": "상하이 팬미팅"
       },
-      "date": "2024-07-20",
-      "platform": "douyin",
-      "type": "video",
-      "thumbnail": "/images/thumbs/placeholder.svg",
-      "embedUrl": "https://player.bilibili.com/player.html?bvid=BV1xx411c7mF",
-      "duration": "06:45",
-      "tags": [
-        "fan-interaction",
-        "ponytail"
-      ],
-      "sourceUrl": "https://www.douyin.com/video/xxxx",
-      "featured": false
+      "sources": [
+        {
+          "sourceUrl": "https://www.douyin.com/video/xxxx",
+          "tags": [
+            "fan-interaction",
+            "ponytail"
+          ],
+          "media": [
+            {
+              "url": "https://www.douyin.com/video/xxxx",
+              "embed": "https://player.bilibili.com/player.html?bvid=BV1xx411c7mF",
+              "poster": "/images/thumbs/placeholder.svg",
+              "duration": "06:45"
+            }
+          ]
+        }
+      ]
     },
     {
-      "id": "fanmeeting-20240501-beijing",
-      "title": "北京见面会问答（暂未翻译）",
       "date": "2024-05-01",
-      "platform": "weibo",
-      "type": "image",
-      "thumbnail": "/images/thumbs/placeholder.svg",
-      "images": [
-        "/images/full/placeholder-02.svg"
-      ],
-      "tags": [
-        "fan-interaction",
-        "interview"
-      ],
-      "featured": false
+      "title": "北京见面会问答（暂未翻译）",
+      "sources": [
+        {
+          "tags": [
+            "fan-interaction",
+            "interview"
+          ],
+          "media": [
+            "/images/full/placeholder-02.svg"
+          ]
+        }
+      ]
     },
     {
-      "id": "fanmeeting-20230916-busan",
+      "date": "2023-09-16",
       "title": {
         "zh": "釜山粉丝见面会",
         "en": "Busan Fan Meeting",
         "ko": "부산 팬미팅"
       },
-      "date": "2023-09-16",
-      "platform": "youtube",
-      "type": "image",
-      "thumbnail": "/images/thumbs/placeholder.svg",
-      "images": [
-        "/images/full/placeholder-01.svg"
-      ],
-      "tags": [
-        "fan-interaction",
-        "gown"
-      ],
-      "featured": false
+      "sources": [
+        {
+          "tags": [
+            "fan-interaction",
+            "gown"
+          ],
+          "media": [
+            "/images/full/placeholder-01.svg"
+          ]
+        }
+      ]
     }
   ]
 }

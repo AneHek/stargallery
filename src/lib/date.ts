@@ -6,9 +6,31 @@ const LOCALE_MAP: Record<Locale, string> = {
   ko: 'ko-KR',
 };
 
-/** 按语言输出完整日期；英文使用短月份以匹配设计文档 */
+/** 判断是否为「YYYY-MM」精度（无具体日） */
+export function isMonthPrecision(date: string): boolean {
+  return /^\d{4}-\d{2}$/.test(date);
+}
+
+/** 归一为排序键：YYYY-MM → YYYY-MM-01 */
+export function toSortKey(date: string): string {
+  return isMonthPrecision(date) ? `${date}-01` : date;
+}
+
+/**
+ * 按语言输出日期。
+ * - YYYY-MM：输出「yyyy 年 m 月」/「M yyyy」/「yyyy년 m월」
+ * - YYYY-MM-DD：输出完整日期（英文短月份）
+ */
 export function formatFullDate(date: Date | string, lang: Locale): string {
-  const value = typeof date === 'string' ? new Date(date) : date;
+  if (typeof date === 'string' && isMonthPrecision(date)) {
+    const [year, month] = date.split('-').map(Number);
+    if (lang === 'zh') return `${year} 年 ${month} 月`;
+    if (lang === 'ko') return `${year}년 ${month}월`;
+    return new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric' }).format(
+      new Date(year, month - 1, 1),
+    );
+  }
+  const value = typeof date === 'string' ? new Date(toSortKey(date)) : date;
   return new Intl.DateTimeFormat(LOCALE_MAP[lang], {
     year: 'numeric',
     month: lang === 'en' ? 'short' : 'long',

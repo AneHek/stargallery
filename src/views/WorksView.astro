@@ -19,10 +19,11 @@ const payload: WorksPayload = {
   locale: lang,
   items: [
     ...filmTv.map((item) => ({
-      id: item.id,
+      index: item.index,
       kind: item.kind,
       title: item.title,
       roleName: item.roleName,
+      tags: item.tags,
       poster: item.poster,
       behindScenes: item.behindScenes,
       description: item.description,
@@ -30,11 +31,13 @@ const payload: WorksPayload = {
       date: item.date,
     })),
     ...variety.map((item) => ({
-      id: item.id,
+      index: item.index,
       kind: item.kind,
       title: item.title,
-      poster: [item.cover],
-      behindScenes: [],
+      tags: item.tags,
+      cover: item.cover,
+      poster: item.poster,
+      behindScenes: item.behindScenes,
       description: item.description,
       sourceUrl: item.sourceUrl,
       date: item.date,
@@ -43,12 +46,18 @@ const payload: WorksPayload = {
   i18n: {
     counter: t('modal.counter'),
     viewSource: t('modal.viewSource'),
+    viewOnProvider: t('modal.viewOnProvider'),
     close: t('modal.close'),
     prev: t('modal.prev'),
     next: t('modal.next'),
     poster: t('works.poster'),
     behindScenes: t('works.behindScenes'),
     detail: t('works.detail'),
+    playVideo: t('modal.playVideo'),
+    videoFailed: t('modal.videoFailed'),
+    newestFirst: t('sort.newestFirst'),
+    oldestFirst: t('sort.oldestFirst'),
+    sortLabel: t('sort.label'),
   },
 };
 const serialized = JSON.stringify(payload).replace(/</g, '\\u003c');

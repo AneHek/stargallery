@@ -2,11 +2,17 @@
 import Base from '../layouts/Base.astro';
 import FilterBar from '../components/FilterBar.astro';
 import DateGroup from '../components/DateGroup.astro';
+import CardGrid from '../components/CardGrid.astro';
 import Modal from '../components/Modal.astro';
 import type { Locale, TimelineCategory } from '../lib/constants';
 import { CATEGORY_META, PLATFORM_LABEL } from '../lib/constants';
 import { createT } from '../i18n';
-import { extractTags, getCategoryItems, groupByDate } from '../lib/data';
+import {
+  extractTags,
+  getCategoryBlocks,
+  getCategoryItems,
+  type BlockData,
+} from '../lib/data';
 import { assetPath } from '../lib/paths';
 import type { GalleryPayload } from '../scripts/types';
 
@@ -18,12 +24,16 @@ interface Props {
 const { lang, category } = Astro.props;
 const t = createT(lang);
 const items = await getCategoryItems(category, lang);
-const groups = groupByDate(items);
+/** 四类：区块直接来自数据源（一等公民），不再靠 title 字符串聚合 */
+const blocks: BlockData[] = await getCategoryBlocks(category, lang);
 const tags = extractTags(items, lang);
 const tagLabels = Object.fromEntries(tags.map((tag) => [tag.slug, tag.label]));
 const platformLabels = Object.fromEntries(
   Object.entries(PLATFORM_LABEL).map(([slug, labels]) => [slug, labels[lang]]),
 );
+/** 四类活动走分组首图卡；两类日常走扁平网格 */
+const layout: 'grouped' | 'flat' =
+  category === 'candid' || category === 'daily' ? 'flat' : 'grouped';
 const payload: GalleryPayload = {
   locale: lang,
   items,
@@ -32,21 +42,29 @@ const payload: GalleryPayload = {
     empty: t('filter.empty'),
     counter: t('modal.counter'),
     viewSource: t('modal.viewSource'),
+    viewOnProvider: t('modal.viewOnProvider'),
+    playVideo: t('modal.playVideo'),
+    videoFailed: t('modal.videoFailed'),
     close: t('modal.close'),
     prev: t('modal.prev'),
     next: t('modal.next'),
+    newestFirst: t('sort.newestFirst'),
+    oldestFirst: t('sort.oldestFirst'),
+    sortLabel: t('sort.label'),
   },
   tagLabels,
   platformLabels,
+  layout,
 };
 const serialized = JSON.stringify(payload).replace(/</g, '\\u003c');
 const title = CATEGORY_META[category].label[lang];
-/** 首屏只渲染前 N 个日期分组，其余分组滚动到哨兵时再加载 */
+/** 分组首批 2 个；扁平首批 12 张 */
 const initialGroups = 2;
+const initialCards = 12;
 ---
 
 <Base lang={lang} title={title}>
-  <div class="category-view shell">
+  <div class="category-view shell" data-layout={layout}>
     <header class="category-view__header">
       <h1>
         <img
@@ -63,19 +81,33 @@ const initialGroups = 2;
 
     <FilterBar {t} {tags} total={items.length} />
 
-    {groups.length ? (
-      <div class="category-view__groups" data-groups>
-        {groups.map((group, index) => (
-          <DateGroup {group} {lang} {tagLabels} lazy={index >= initialGroups} />
-        ))}
+    {layout === 'grouped' ? (
+      blocks.length ? (
+        <div class="category-view__groups" data-groups>
+          {blocks.map((block, index) => (
+            <DateGroup group={block} {lang} {tagLabels} lazy={index >= initialGroups} />
+          ))}
+        </div>
+      ) : (
+        <p class="category-view__empty">{t('filter.empty')}</p>
+      )
+    ) : items.length ? (
+      <div class="category-view__flat" data-flat-grid data-category={category} data-lang={lang}>
+        <CardGrid
+          items={items}
+          {tagLabels}
+          {lang}
+          layout="detail"
+          initialCount={initialCards}
+        />
       </div>
     ) : (
       <p class="category-view__empty">{t('filter.empty')}</p>
     )}
 
-    {/* 分组级懒加载哨兵：滚动进入视窗时继续加载后续日期分组 */}
-    <div class="category-view__sentinel" data-groups-sentinel hidden>{t('category.loading')}</div>
-    <p class="category-view__end" data-groups-end hidden>{t('category.end')}</p>
+    {/* 页面级滚动哨兵：四类按分组、两类按分片，进入视窗时自动加载 */}
+    <div class="category-view__sentinel" data-page-sentinel hidden>{t('category.loading')}</div>
+    <p class="category-view__end" data-page-end hidden>{t('category.end')}</p>
   </div>
 
   <Modal {lang} />
@@ -106,7 +138,6 @@ const initialGroups = 2;
     padding-block: 0 24px;
   }
 
-  /* 页标题紧贴 Header 下方：24px（移动端 16px），不占满整屏 */
   .category-view__header {
     margin-top: 24px;
   }
@@ -133,6 +164,10 @@ const initialGroups = 2;
     gap: 24px;
   }
 
+  .category-view__flat {
+    min-height: 200px;
+  }
+
   .category-view__empty {
     margin: 0;
     padding: 32px;
@@ -145,9 +180,16 @@ const initialGroups = 2;
   .category-view__sentinel,
   .category-view__end {
     margin: 0;
+    padding-block: 12px;
     color: var(--color-text-muted);
     font-size: 0.78rem;
     text-align: center;
+  }
+
+  /* 筛选生效时已展示全部，隐藏滚动哨兵 */
+  body.is-filtering .category-view__sentinel,
+  body.is-filtering .category-view__end {
+    display: none;
   }
 
   @media (max-width: 768px) {

@@ -11,16 +11,16 @@
               {
                 "type": "object",
                 "properties": {
-                  "id": {
-                    "type": "string",
-                    "pattern": "^[a-z0-9-]+$",
-                    "errorMessage": {
-                      "pattern": "id 只能用小写字母/数字/连字符"
-                    }
-                  },
                   "kind": {
                     "type": "string",
                     "const": "film-tv"
+                  },
+                  "date": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}(?:-\\d{2})?$",
+                    "errorMessage": {
+                      "pattern": "日期需为 YYYY-MM-DD 或 YYYY-MM"
+                    }
                   },
                   "title": {
                     "anyOf": [
@@ -47,19 +47,30 @@
                   "roleName": {
                     "$ref": "#/definitions/works/properties/items/items/anyOf/0/properties/title"
                   },
-                  "characterPhoto": {
+                  "tags": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "default": []
+                  },
+                  "description": {
+                    "$ref": "#/definitions/works/properties/items/items/anyOf/0/properties/title"
+                  },
+                  "sourceUrl": {
                     "type": "string",
-                    "pattern": "^\\/",
-                    "errorMessage": {
-                      "pattern": "本地图片路径需以 / 开头"
-                    }
+                    "format": "uri"
                   },
                   "poster": {
                     "type": "array",
                     "items": {
                       "anyOf": [
                         {
-                          "$ref": "#/definitions/works/properties/items/items/anyOf/0/properties/characterPhoto"
+                          "type": "string",
+                          "pattern": "^\\/",
+                          "errorMessage": {
+                            "pattern": "本地图片路径需以 / 开头"
+                          }
                         },
                         {
                           "type": "string",
@@ -72,32 +83,39 @@
                   "behindScenes": {
                     "type": "array",
                     "items": {
-                      "$ref": "#/definitions/works/properties/items/items/anyOf/0/properties/poster/items"
+                      "anyOf": [
+                        {
+                          "$ref": "#/definitions/works/properties/items/items/anyOf/0/properties/poster/items"
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "url": {
+                              "type": "string",
+                              "format": "uri"
+                            },
+                            "poster": {
+                              "$ref": "#/definitions/works/properties/items/items/anyOf/0/properties/poster/items"
+                            },
+                            "embed": {
+                              "type": "string",
+                              "format": "uri"
+                            },
+                            "duration": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "url"
+                          ],
+                          "additionalProperties": false
+                        }
+                      ]
                     },
                     "default": []
                   },
-                  "description": {
-                    "$ref": "#/definitions/works/properties/items/items/anyOf/0/properties/title"
-                  },
-                  "sourceUrl": {
-                    "type": "string",
-                    "format": "uri"
-                  },
-                  "date": {
-                    "anyOf": [
-                      {
-                        "type": "string",
-                        "format": "date-time"
-                      },
-                      {
-                        "type": "string",
-                        "format": "date"
-                      },
-                      {
-                        "type": "integer",
-                        "format": "unix-time"
-                      }
-                    ]
+                  "characterPhoto": {
+                    "$ref": "#/definitions/works/properties/items/items/anyOf/0/properties/poster/items/anyOf/0"
                   },
                   "backgroundColor": {
                     "type": "string",
@@ -107,42 +125,58 @@
                     }
                   },
                   "backgroundImage": {
-                    "$ref": "#/definitions/works/properties/items/items/anyOf/0/properties/characterPhoto"
+                    "$ref": "#/definitions/works/properties/items/items/anyOf/0/properties/poster/items/anyOf/0"
                   },
                   "spineImage": {
-                    "$ref": "#/definitions/works/properties/items/items/anyOf/0/properties/characterPhoto"
+                    "$ref": "#/definitions/works/properties/items/items/anyOf/0/properties/poster/items/anyOf/0"
                   }
                 },
                 "required": [
-                  "id",
                   "kind",
+                  "date",
                   "title",
                   "roleName",
-                  "characterPhoto",
                   "poster",
-                  "date"
+                  "characterPhoto"
                 ],
                 "additionalProperties": false
               },
               {
                 "type": "object",
                 "properties": {
-                  "id": {
-                    "type": "string",
-                    "pattern": "^[a-z0-9-]+$",
-                    "errorMessage": {
-                      "pattern": "id 只能用小写字母/数字/连字符"
-                    }
-                  },
                   "kind": {
                     "type": "string",
                     "const": "variety"
                   },
+                  "date": {
+                    "$ref": "#/definitions/works/properties/items/items/anyOf/0/properties/date"
+                  },
                   "title": {
                     "$ref": "#/definitions/works/properties/items/items/anyOf/0/properties/title"
                   },
+                  "tags": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "default": []
+                  },
                   "cover": {
-                    "$ref": "#/definitions/works/properties/items/items/anyOf/0/properties/characterPhoto"
+                    "$ref": "#/definitions/works/properties/items/items/anyOf/0/properties/poster/items/anyOf/0"
+                  },
+                  "poster": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/definitions/works/properties/items/items/anyOf/0/properties/poster/items"
+                    },
+                    "default": []
+                  },
+                  "behindScenes": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/definitions/works/properties/items/items/anyOf/0/properties/behindScenes/items"
+                    },
+                    "default": []
                   },
                   "description": {
                     "$ref": "#/definitions/works/properties/items/items/anyOf/0/properties/title"
@@ -150,30 +184,13 @@
                   "sourceUrl": {
                     "type": "string",
                     "format": "uri"
-                  },
-                  "date": {
-                    "anyOf": [
-                      {
-                        "type": "string",
-                        "format": "date-time"
-                      },
-                      {
-                        "type": "string",
-                        "format": "date"
-                      },
-                      {
-                        "type": "integer",
-                        "format": "unix-time"
-                      }
-                    ]
                   }
                 },
                 "required": [
-                  "id",
                   "kind",
+                  "date",
                   "title",
-                  "cover",
-                  "date"
+                  "cover"
                 ],
                 "additionalProperties": false
               }

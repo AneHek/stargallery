@@ -1,106 +1,104 @@
 {
   "_comment": [
-    "字段说明：",
-    "  id          唯一标识（小写字母/数字/连字符，全站唯一）",
-    "  title       标题：字符串视为中文，或 {zh,en,ko} 多语对象",
-    "  date        日期 YYYY-MM-DD，用于排序与分组",
-    "  platform    来源平台：bilibili/weibo/douyin/youtube/other",
-    "  type        video（视频）| image（图片）",
-    "  thumbnail   缩略图：可本地 /images/... 或 https:// 外链",
-    "  images[]    大图数组：可本地或 https 外链（仅 type=image 必填）",
-    "  tags[]      标签 slug 数组，须在 src/data/tags.json 注册",
-    "  description 描述：字符串或 {zh,en,ko}",
-    "  sourceUrl   原始来源链接（非图片，允许 http/https）",
-    "  embedUrl    视频嵌入播放器地址（仅 type=video）",
-    "  duration    视频时长 如 03:25",
-    "  featured    是否精选（布尔值）",
-    "外链规则：仅 thumbnail 与 images[] 可填 https 外链；本地路径必须以 / 开头且文件真实存在于 public/ 下。"
+    "字段说明（v6 · 显式区块）：",
+    "  date            日期 YYYY-MM-DD 或 YYYY-MM，用于排序；区块只有日期与标题",
+    "  title           标题：字符串视为中文，或 {zh,en,ko} 三语对象（可只填部分语言，缺失回退中文）",
+    "  sources[]       来源数组（至少 1 项）：一个来源一个框",
+    "    sourceUrl     原始来源链接 http(s)，弹窗「查看来源」跳转目标；平台名由域名推导",
+    "    tags[]        标签 slug 数组，须在 src/data/tags.json 注册；跟随来源，可省略",
+    "    description   描述：字符串或 {zh,en,ko} 三语对象，\\n 渲染为换行；跟随来源，可省略",
+    "    media[]       媒体数组（至少 1 项）：字符串即图片直链；视频写对象 {url,poster,embed,duration}",
+    "                  url=来源页（规则匹配 ID + 跳来源），poster=封面，embed=手动播放器（优先），duration=时长",
+    "  首图推导：来源 media[0]（视频取 poster）；同区块多来源按数组原顺序展示，点击框看该来源全部媒体",
+    "外链规则：媒体字段可填 https 外链；本地路径必须以 / 开头且文件真实存在于 public/ 下。"
   ],
   "items": [
     {
-      "id": "magazine-20240901-cover",
+      "date": "2024-09-01",
       "title": {
         "zh": "秋季刊封面拍摄",
         "en": "Autumn Issue Cover Shoot",
         "ko": "가을호 표지 촬영"
       },
-      "date": "2024-09-01",
-      "platform": "weibo",
-      "type": "image",
-      "thumbnail": "/images/thumbs/placeholder.svg",
-      "images": [
-        "/images/full/placeholder-01.svg",
-        "/images/full/placeholder-02.svg"
-      ],
-      "tags": [
-        "cover",
-        "magazine-shoot",
-        "suit"
-      ],
-      "description": {
-        "zh": "西装封面大片",
-        "en": "Suit cover feature",
-        "ko": "수트 표지 화보"
-      },
-      "sourceUrl": "https://weibo.com/xxxx/magazine",
-      "featured": true
+      "sources": [
+        {
+          "sourceUrl": "https://weibo.com/xxxx/magazine",
+          "tags": [
+            "cover",
+            "magazine-shoot",
+            "suit"
+          ],
+          "description": {
+            "zh": "西装封面大片",
+            "en": "Suit cover feature",
+            "ko": "수트 표지 화보"
+          },
+          "media": [
+            "/images/full/placeholder-01.svg",
+            "/images/full/placeholder-02.svg"
+          ]
+        }
+      ]
     },
     {
-      "id": "magazine-20240614-suit",
+      "date": "2024-06-14",
       "title": {
         "zh": "六月刊内页",
         "en": "June Issue Spread",
         "ko": "6월호 내지"
       },
-      "date": "2024-06-14",
-      "platform": "weibo",
-      "type": "image",
-      "thumbnail": "/images/thumbs/placeholder.svg",
-      "images": [
-        "/images/full/placeholder-02.svg"
-      ],
-      "tags": [
-        "suit",
-        "magazine-shoot"
-      ],
-      "featured": false
+      "sources": [
+        {
+          "tags": [
+            "suit",
+            "magazine-shoot"
+          ],
+          "media": [
+            "/images/full/placeholder-02.svg"
+          ]
+        }
+      ]
     },
     {
-      "id": "magazine-20240208-bts",
-      "title": "拍摄幕后花絮（暂未翻译）",
       "date": "2024-02-08",
-      "platform": "douyin",
-      "type": "video",
-      "thumbnail": "/images/thumbs/placeholder.svg",
-      "embedUrl": "https://player.bilibili.com/player.html?bvid=BV1xx411c7mE",
-      "duration": "02:18",
-      "tags": [
-        "behind-scenes",
-        "magazine-shoot"
-      ],
-      "sourceUrl": "https://www.douyin.com/video/xxxx",
-      "featured": false
+      "title": "拍摄幕后花絮（暂未翻译）",
+      "sources": [
+        {
+          "sourceUrl": "https://www.douyin.com/video/xxxx",
+          "tags": [
+            "behind-scenes",
+            "magazine-shoot"
+          ],
+          "media": [
+            {
+              "url": "https://www.douyin.com/video/xxxx",
+              "embed": "https://player.bilibili.com/player.html?bvid=BV1xx411c7mE",
+              "poster": "/images/thumbs/placeholder.svg",
+              "duration": "02:18"
+            }
+          ]
+        }
+      ]
     },
     {
-      "id": "magazine-20231005-sunglasses",
+      "date": "2023-10-05",
       "title": {
         "zh": "街头画报",
         "en": "Street Editorial",
         "ko": "거리 화보"
       },
-      "date": "2023-10-05",
-      "platform": "weibo",
-      "type": "image",
-      "thumbnail": "/images/thumbs/placeholder.svg",
-      "images": [
-        "/images/full/placeholder-01.svg"
-      ],
-      "tags": [
-        "sunglasses",
-        "street",
-        "private-outfit"
-      ],
-      "featured": false
+      "sources": [
+        {
+          "tags": [
+            "sunglasses",
+            "street",
+            "private-outfit"
+          ],
+          "media": [
+            "/images/full/placeholder-01.svg"
+          ]
+        }
+      ]
     }
   ]
 }

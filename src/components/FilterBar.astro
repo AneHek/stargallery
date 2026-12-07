@@ -25,6 +25,20 @@ const { t, tags, total } = Astro.props;
     <button class="filter-bar__clear" type="button" data-filter-clear disabled>
       {t('filter.clear')}
     </button>
+    <div class="filter-bar__sort" role="group" aria-label={t('sort.label')}>
+      <button
+        class="filter-bar__sort-btn is-active"
+        type="button"
+        data-sort="desc"
+        aria-pressed="true"
+      >{t('sort.newestFirst')}</button>
+      <button
+        class="filter-bar__sort-btn"
+        type="button"
+        data-sort="asc"
+        aria-pressed="false"
+      >{t('sort.oldestFirst')}</button>
+    </div>
   </div>
 
   <div class="filter-bar__tags" role="group" aria-label={t('filter.label')}>
@@ -82,6 +96,34 @@ const { t, tags, total } = Astro.props;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-pill);
     color: var(--color-accent);
+  }
+
+  .filter-bar__sort {
+    flex: none;
+    display: flex;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    overflow: hidden;
+  }
+
+  .filter-bar__sort-btn {
+    padding: 8px 14px;
+    color: var(--color-text-muted);
+    font-size: 0.8rem;
+    white-space: nowrap;
+    transition: color 180ms ease, background 180ms ease;
+  }
+
+  .filter-bar__sort-btn.is-active {
+    background: var(--color-accent-soft);
+    color: var(--color-accent);
+    font-weight: 600;
+  }
+
+  @media (max-width: 640px) {
+    .filter-bar__top {
+      flex-wrap: wrap;
+    }
   }
 
   .filter-bar__tags {

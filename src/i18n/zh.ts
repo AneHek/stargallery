@@ -40,6 +40,7 @@ export default {
   category: {
     viewAll: '查看所有',
     collapse: '收起',
+    loadMore: '加载更多',
     loading: '加载中…',
     end: '已加载全部',
   },
@@ -60,9 +61,17 @@ export default {
   modal: {
     close: '关闭',
     viewSource: '查看原始来源',
+    viewOnProvider: '跳转原始来源查看',
+    playVideo: '点击播放',
+    videoFailed: '视频加载失败',
     prev: '上一张',
     next: '下一张',
     counter: '{current} / {total}',
+  },
+  sort: {
+    label: '排序方式',
+    newestFirst: '最新在前',
+    oldestFirst: '最早在前',
   },
   time: {
     yearSuffix: '年',
