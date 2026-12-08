@@ -9,6 +9,7 @@ import {
 } from './constants';
 import { pickText, type LocalizedString } from './i18n-content';
 import { assetPath } from './paths';
+import { isInstagramPost } from '../scripts/instagram-embed';
 
 /** 媒体项：图片直链或视频对象（已在服务端本地化） */
 export interface MediaItem {
@@ -213,7 +214,12 @@ function serializeMedia(raw: RawMedia): MediaItem {
 function deriveThumbnail(media: MediaItem[]): string {
   const first = media[0];
   if (!first) return '';
-  return first.kind === 'image' ? first.url : first.poster ?? '';
+  if (first.kind === 'video') return first.poster ?? '';
+  if (!isInstagramPost(first.url)) return first.url;
+  // IG 帖子链接不能作为 <img> 使用：优先取后面第一张普通图片，其次取视频封面
+  const image = media.find((item) => item.kind === 'image' && !isInstagramPost(item.url));
+  if (image) return image.url;
+  return media.find((item) => item.kind === 'video')?.poster ?? '';
 }
 
 /** 来源 → ClientItem（title/date 由调用方注入，来自所属区块） */

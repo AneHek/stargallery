@@ -160,8 +160,10 @@ button:disabled {
   gap: 16px;
 }
 
-/* 每个断点都要「显式显示前 N 个 + 隐藏第 N+1 个及之后」，否则窄断点的隐藏规则会一直生效 */
-.card-grid__cell:nth-child(n + 3) {
+/* 每个断点都要「显式显示前 N 个 + 隐藏第 N+1 个及之后」，否则窄断点的隐藏规则会一直生效
+   必须限定 .card-grid 直接子级：路人照 / 日常照的 detail-grid 单元格同样带 card-grid__cell 类，
+   不限定父级会把平铺网格也压成一行（v4.12 修复） */
+.card-grid > .card-grid__cell:nth-child(n + 3) {
   display: none;
 }
 
@@ -170,11 +172,11 @@ button:disabled {
     --cols: 3;
   }
 
-  .card-grid__cell:nth-child(-n + 3) {
+  .card-grid > .card-grid__cell:nth-child(-n + 3) {
     display: block;
   }
 
-  .card-grid__cell:nth-child(n + 4) {
+  .card-grid > .card-grid__cell:nth-child(n + 4) {
     display: none;
   }
 }
@@ -184,11 +186,11 @@ button:disabled {
     --cols: 4;
   }
 
-  .card-grid__cell:nth-child(-n + 4) {
+  .card-grid > .card-grid__cell:nth-child(-n + 4) {
     display: block;
   }
 
-  .card-grid__cell:nth-child(n + 5) {
+  .card-grid > .card-grid__cell:nth-child(n + 5) {
     display: none;
   }
 }
@@ -198,11 +200,11 @@ button:disabled {
     --cols: 5;
   }
 
-  .card-grid__cell:nth-child(-n + 5) {
+  .card-grid > .card-grid__cell:nth-child(-n + 5) {
     display: block;
   }
 
-  .card-grid__cell:nth-child(n + 6) {
+  .card-grid > .card-grid__cell:nth-child(n + 6) {
     display: none;
   }
 }
@@ -216,7 +218,7 @@ body.is-filtering .card-grid {
 }
 
 .card-grid.js-paged .card-grid__cell,
-body.is-filtering .card-grid__cell {
+body.is-filtering .card-grid > .card-grid__cell {
   display: block;
 }
 
@@ -227,6 +229,16 @@ body .card-grid .card-grid__cell.is-pending {
 }
 
 body.is-filtering .card-grid .card-grid__cell.is-pending {
+  display: block;
+}
+
+/* 路人照 / 日常照（detail-grid）：首屏只解锁到 100vh，其余卡片由页面级滚动哨兵逐行解锁；
+   筛选 / 搜索生效时一次性展示已渲染的全部条目 */
+body .detail-grid .card-grid__cell.is-pending {
+  display: none;
+}
+
+body.is-filtering .detail-grid .card-grid__cell.is-pending {
   display: block;
 }
 
@@ -319,12 +331,24 @@ body.is-filtering .category-view__groups .date-group.is-lazy {
   place-items: center;
 }
 
-.modal__media img,
-.modal__media iframe {
+/* 只约束直接子节点：IG 帖内嵌 iframe 的宽高由脚本与 embed 回填控制，不能被拉满 */
+.modal__media > img,
+.modal__media > iframe {
   width: 100%;
   height: 100%;
   max-height: 62vh;
   object-fit: contain;
+  border: 0;
+}
+
+/* Instagram 帖内嵌：外层宽度由脚本按切换按钮占用计算（内联 style），此处只做兜底 */
+.modal__ig {
+  max-width: 100%;
+  min-height: 180px;
+}
+
+.modal__ig-frame {
+  display: block;
   border: 0;
 }
 
@@ -547,45 +571,6 @@ body.is-filtering .category-view__groups .date-group.is-lazy {
 
   .modal__dialog {
     gap: 12px;
-  }
-}
-
-/* ── v5：分片加载骨架屏（固定比例，避免高度跳动） ── */
-.skeleton-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-  margin-top: 16px;
-}
-
-@media (min-width: 768px) {
-  .skeleton-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 1200px) {
-  .skeleton-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
-.skeleton-card {
-  aspect-ratio: 16 / 10;
-  border-radius: var(--radius-card);
-  background: linear-gradient(
-    100deg,
-    var(--color-surface) 20%,
-    var(--color-border) 40%,
-    var(--color-surface) 60%
-  );
-  background-size: 200% 100%;
-  animation: skeleton-shimmer 1.4s linear infinite;
-}
-
-@keyframes skeleton-shimmer {
-  to {
-    background-position: -200% 0;
   }
 }
 

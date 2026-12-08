@@ -1,93 +1,13 @@
-import { assetPath } from '../lib/paths';
-import type { ClientItem } from './types';
-
 /** 每次滚动解锁的日期分组数量 */
 const GROUP_BATCH = 2;
 
 /**
- * 分类页分组级滚动懒加载（由底部哨兵进入视窗驱动，无按钮）：
- *  - grouped（四类活动）：解锁后续分组（DOM show/hide）
- *  - flat（路人/日常）：fetch 静态 JSON 分片追加卡片 + 骨架屏
+ * 分类页滚动懒加载：
+ *  - grouped（四类活动）：底部哨兵 IntersectionObserver 解锁后续日期分组（DOM show/hide）
+ *  - flat（路人/日常）：首屏只解锁到 100vh，滚动到接近底部时逐行解锁已渲染卡片（数据已在 SSR DOM 内，不再 fetch）
  * 筛选 / 搜索生效时由 CSS 展示全部，哨兵隐藏。
- * 排序切换会重排分组，首批可见分组需按新顺序重设（gallery:groups-resorted）。
+ * 排序切换会重排卡片与分组，可见部分需按新顺序重设（gallery:groups-resorted）。
  */
-
-/** 生成骨架卡，避免分片加载期间高度跳动 */
-function createSkeleton(count: number): HTMLElement {
-  const wrap = document.createElement('div');
-  wrap.className = 'skeleton-grid';
-  wrap.dataset.skeleton = '';
-  for (let i = 0; i < count; i += 1) {
-    const card = document.createElement('div');
-    card.className = 'skeleton-card';
-    wrap.append(card);
-  }
-  return wrap;
-}
-
-/** 由已本地化的 ClientItem 创建卡片 DOM（结构与 Card.astro detail 布局一致） */
-function buildCard(item: ClientItem): HTMLElement {
-  const cell = document.createElement('div');
-  cell.className = 'media-grid__cell card-grid__cell';
-  cell.dataset.groupCell = '';
-  cell.dataset.sourceId = item.sourceId;
-  // 排序重排的是卡片外层容器，分片追加的卡片也必须带排序键
-  cell.dataset.sortKey = item.sortKey;
-
-  const button = document.createElement('button');
-  button.className = 'media-card media-card--detail';
-  button.type = 'button';
-  button.dataset.sourceId = item.sourceId;
-  button.dataset.tags = item.tags.join(',');
-  button.dataset.search = [item.title, item.description ?? '', ...item.tags]
-    .join(' ')
-    .toLocaleLowerCase();
-  button.dataset.sortKey = item.sortKey;
-  button.setAttribute('aria-label', item.title);
-
-  const media = document.createElement('span');
-  media.className = 'media-card__media';
-  const img = document.createElement('img');
-  img.className = 'media-card__img';
-  img.src = assetPath('/images/thumbs/placeholder.svg');
-  img.dataset.src = item.thumbnail || assetPath('/images/placeholder-failed.webp');
-  img.dataset.fallback = assetPath('/images/placeholder-failed.webp');
-  img.alt = item.title;
-  img.loading = 'lazy';
-  img.referrerPolicy = 'no-referrer';
-  media.append(img);
-  const first = item.media[0];
-  if (first?.kind === 'video') {
-    const type = document.createElement('span');
-    type.className = 'media-card__type';
-    type.textContent = '视频';
-    media.append(type);
-    if (first.duration) {
-      const badge = document.createElement('span');
-      badge.className = 'media-card__badge';
-      badge.textContent = first.duration;
-      media.append(badge);
-    }
-  } else if (item.media.length > 1) {
-    const badge = document.createElement('span');
-    badge.className = 'media-card__badge';
-    badge.textContent = `+${item.media.length}`;
-    media.append(badge);
-  }
-  button.append(media);
-
-  const date = document.createElement('span');
-  date.className = 'media-card__date';
-  date.textContent = item.date.replace(/^(\d{4})-(\d{2})(?:-(\d{2}))?$/, (_, y, m, d) =>
-    d ? `${y}-${m}-${d}` : `${y}-${m}`,
-  );
-  const title = document.createElement('span');
-  title.className = 'media-card__title line-clamp-2';
-  title.textContent = item.title;
-  button.append(date, title);
-  cell.append(button);
-  return cell;
-}
 
 /** 通用哨兵观察器：不支持 IO 时回退为「全部解锁」 */
 function observeSentinel(
@@ -117,12 +37,16 @@ function observeSentinel(
 function initGrouped(sentinel: HTMLElement | null, end: HTMLElement | null): void {
   const container = document.querySelector<HTMLElement>('[data-groups]');
   if (!container) return;
-  const groups = Array.from(container.querySelectorAll<HTMLElement>('[data-lazy-group]'));
-  if (!groups.length) return;
+  /** 全部日期分组：data-lazy-group 只标在 SSR 阶段被判定为懒加载的组上，
+      用它做集合会导致「首批」永远多于 GROUP_BATCH，故按 data-group 取全集 */
+  const allGroups = (): HTMLElement[] =>
+    Array.from(container.querySelectorAll<HTMLElement>('[data-group]'));
+  if (!allGroups().length) return;
 
   let observer: IntersectionObserver | undefined;
+  /** 待解锁分组：每次按当前 DOM 顺序读取，排序切换后仍正确 */
   const pending = (): HTMLElement[] =>
-    groups.filter((group) => group.classList.contains('is-lazy'));
+    allGroups().filter((group) => group.classList.contains('is-lazy'));
 
   const finish = (): void => {
     observer?.disconnect();
@@ -143,9 +67,7 @@ function initGrouped(sentinel: HTMLElement | null, end: HTMLElement | null): voi
    * 排序切换后旧日期可能排到前面，必须重新决定哪些分组处于懒加载状态。
    */
   const resetToFirstBatch = (): void => {
-    Array.from(container.querySelectorAll<HTMLElement>('[data-lazy-group]')).forEach(
-      (group, index) => group.classList.toggle('is-lazy', index >= GROUP_BATCH),
-    );
+    allGroups().forEach((group, index) => group.classList.toggle('is-lazy', index >= GROUP_BATCH));
     observer?.disconnect();
     observer = undefined;
     if (!pending().length) {
@@ -155,7 +77,7 @@ function initGrouped(sentinel: HTMLElement | null, end: HTMLElement | null): voi
     if (sentinel) sentinel.hidden = false;
     if (end) end.hidden = true;
     observer = observeSentinel(sentinel, revealNext, () => {
-      groups.forEach((group) => group.classList.remove('is-lazy'));
+      allGroups().forEach((group) => group.classList.remove('is-lazy'));
       finish();
     });
   };
@@ -164,80 +86,111 @@ function initGrouped(sentinel: HTMLElement | null, end: HTMLElement | null): voi
   document.addEventListener('gallery:groups-resorted', resetToFirstBatch);
 }
 
-/** flat 布局：哨兵滚动进入视窗时 fetch 静态分片并追加卡片 */
+/**
+ * flat 布局（路人照 / 日常照）：卡片在 SSR 时已全部内嵌进 DOM（超出首屏的带 is-pending），
+ * 这里只做「按视口高度逐行解锁」：
+ *  - 首屏只保留到 100vh 的整行，其余收起
+ *  - 滚动到接近底部时逐行解锁，直到全部展开后显示「已加载全部」
+ * 不再 fetch 静态分片：分片内容是 items.slice(12) 的副本，追加会造成重复卡片。
+ */
 function initFlat(sentinel: HTMLElement | null, end: HTMLElement | null): void {
   const grid = document.querySelector<HTMLElement>('[data-flat-grid]');
   if (!grid) return;
-  const category = grid.dataset.category;
-  const lang = grid.dataset.lang ?? 'zh';
-  if (!category) return;
   const container = grid.querySelector<HTMLElement>('[data-group-grid]');
   if (!container) return;
 
-  let chunk = 1;
-  let loading = false;
-  let finished = false;
-  let observer: IntersectionObserver | undefined;
+  /** 当前断点列数（CSS 定义在 .detail-grid 的 --cols） */
+  const currentCols = (): number => {
+    const raw = window.getComputedStyle(container).getPropertyValue('--cols').trim();
+    const value = Number.parseInt(raw, 10);
+    return Number.isFinite(value) && value > 0 ? value : 2;
+  };
 
-  const finish = (): void => {
-    finished = true;
-    observer?.disconnect();
-    observer = undefined;
+  /** 尚未解锁的卡片：按当前 DOM 顺序读取，排序切换后自动跟随新顺序 */
+  const pendingCells = (): HTMLElement[] =>
+    Array.from(container.querySelectorAll<HTMLElement>('[data-group-cell].is-pending'));
+
+  /** 解锁一行（按当前列数） */
+  const revealRow = (): boolean => {
+    const pending = pendingCells();
+    if (!pending.length) return false;
+    pending.slice(0, currentCols()).forEach((cell) => cell.classList.remove('is-pending'));
+    return true;
+  };
+
+  /**
+   * 逐行解锁直到网格底部达到目标高度。
+   * @param target 目标底边（相对视口）：首屏 100vh；滚动触发时留一屏缓冲，避免贴着底边一行一行地蹦
+   */
+  const fillTo = (target: number): void => {
+    let guard = 0;
+    while (container.getBoundingClientRect().bottom < target && revealRow()) {
+      guard += 1;
+      if (guard > 300) break; // 防御：列数异常时不至于死循环
+    }
+  };
+
+  /** 全部展开后隐藏哨兵、显示「已加载全部」 */
+  const settle = (): void => {
+    if (pendingCells().length) return;
     if (sentinel) sentinel.hidden = true;
     if (end) end.hidden = false;
   };
 
-  const loadNext = async (): Promise<void> => {
-    if (loading || finished) return;
-    loading = true;
-    if (sentinel) sentinel.hidden = true;
-    const skeleton = createSkeleton(12);
-    container.before(skeleton);
-    const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-    try {
-      const response = await fetch(`${base}/data/${category}-${lang}-${chunk}.json`);
-      if (!response.ok) {
-        finish();
-        return;
+  /**
+   * 首屏裁剪：按视口高度只保留到 100vh 的整行，其余转 is-pending 等待滚动解锁，
+   * 避免小窗口一次铺出远超一屏的内容。
+   */
+  const trimInitial = (): void => {
+    const cells = Array.from(container.querySelectorAll<HTMLElement>('[data-group-cell]'));
+    if (!cells.length) return;
+    const cols = currentCols();
+    const viewportBottom = window.innerHeight;
+    let cut = cells.length;
+    for (let i = 0; i < cells.length; i += 1) {
+      const isRowEnd = (i + 1) % cols === 0 || i === cells.length - 1;
+      // 该行底部已越过视口底部、且后面还有卡片 → 从下一行开始收起
+      if (isRowEnd && cells[i].getBoundingClientRect().bottom >= viewportBottom && i + 1 < cells.length) {
+        cut = i + 1;
+        break;
       }
-      const payloadChunk = (await response.json()) as { items: ClientItem[] };
-      const entries = payloadChunk.items ?? [];
-      if (!entries.length) {
-        finish();
-        return;
-      }
-      // payload.items 已全量内嵌（弹窗定位用），此处只延迟渲染 DOM
-      const fragment = document.createDocumentFragment();
-      entries.forEach((item) => fragment.append(buildCard(item)));
-      container.append(fragment);
-      chunk += 1;
-      skeleton.remove();
-      document.dispatchEvent(new CustomEvent('gallery:items-added'));
-      if (entries.length < 12) {
-        finish();
-      } else if (sentinel) {
-        sentinel.hidden = false; // 继续观察下一批
-      }
-    } catch {
-      finish();
-    } finally {
-      skeleton.remove();
-      loading = false;
     }
+    cells.forEach((cell, index) => cell.classList.toggle('is-pending', index >= cut));
   };
 
+  /** 哨兵是否接近视口底部（200px 预取，与 grouped 的 rootMargin 一致） */
+  const sentinelNear = (): boolean => {
+    if (!sentinel) return true;
+    return sentinel.getBoundingClientRect().top <= window.innerHeight + 200;
+  };
+
+  trimInitial();
   if (sentinel) sentinel.hidden = false;
   if (end) end.hidden = true;
-  observer = observeSentinel(
-    sentinel,
-    () => void loadNext(),
-    () => {
-      // 不支持 IO：拉取全部剩余分片
-      void (async () => {
-        while (!finished) await loadNext();
-      })();
-    },
-  );
+
+  /**
+   * 滚动事件 + rAF 节流驱动（不用 IntersectionObserver）：
+   * 解锁会改变布局，IO 在一次回调内不会因为「仍然可见」再次触发，
+   * 容易出现滚动到底却只多出一行的问题；滚动驱动天然幂等，不存在自激循环。
+   */
+  let ticking = false;
+  const onScroll = (): void => {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(() => {
+      ticking = false;
+      if (!sentinelNear()) return;
+      // 滚动触发时多补一屏，避免每次只冒出一行
+      fillTo(window.innerHeight * 2);
+      settle();
+    });
+  };
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  // 首屏补齐：条目少或断点列数大时，首批可能不足一屏（严格不超过 100vh）
+  fillTo(window.innerHeight);
+  settle();
 }
 
 export function initLazyGroups(): void {

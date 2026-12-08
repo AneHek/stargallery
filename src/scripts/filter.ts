@@ -10,9 +10,9 @@ export function initFilter(payload: GalleryPayload): void {
   const bar = document.querySelector<HTMLElement>('[data-filter-bar]');
   if (!bar) return;
 
-  const cards = Array.from(
-    document.querySelectorAll<HTMLElement>('[data-source-id]'),
-  );
+  // 展示单元取「卡片外层」：只有外层负责显隐（内层按钮隐藏会留下空格子）；
+  // 注意 [data-source-id] 内外两层都有，直接用会重复计数并因外层缺 tags 数据把整页隐藏
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-group-cell]'));
   const groups = Array.from(document.querySelectorAll<HTMLElement>('[data-group]'));
   const sortButtons = Array.from(
     bar.querySelectorAll<HTMLButtonElement>('[data-sort]'),
@@ -95,21 +95,23 @@ export function initFilter(payload: GalleryPayload): void {
     const filtering = selected.size > 0 || normalizedQuery.length > 0;
     document.body.classList.toggle('is-filtering', filtering);
 
-    cards.forEach((card) => {
-      const itemTags = (card.dataset.tags ?? '').split(',').filter(Boolean);
+    cards.forEach((cell) => {
+      // 标签 / 搜索文本挂在内层卡片按钮上
+      const source = cell.querySelector<HTMLElement>('[data-tags]') ?? cell;
+      const itemTags = (source.dataset.tags ?? '').split(',').filter(Boolean);
       const tagMatched = Array.from(selected).every((slug) => itemTags.includes(slug));
       const searchMatched =
         !normalizedQuery ||
-        (card.dataset.search ?? '').toLocaleLowerCase().includes(normalizedQuery);
+        (source.dataset.search ?? '').toLocaleLowerCase().includes(normalizedQuery);
       const visible = tagMatched && searchMatched;
-      card.hidden = !visible;
+      cell.hidden = !visible;
       if (visible) shown += 1;
     });
 
     groups.forEach((group) => {
       const hasVisibleCard = Array.from(
-        group.querySelectorAll<HTMLElement>('[data-source-id]'),
-      ).some((card) => !card.hidden);
+        group.querySelectorAll<HTMLElement>('[data-group-cell]'),
+      ).some((cell) => !cell.hidden);
       group.hidden = !hasVisibleCard;
     });
 

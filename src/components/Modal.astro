@@ -1,6 +1,7 @@
 ---
 import type { Locale } from '../lib/constants';
 import { createT } from '../i18n';
+import { assetPath } from '../lib/paths';
 
 interface Props {
   lang: Locale;
@@ -81,3 +82,6 @@ const t = createT(lang);
     </aside>
   </div>
 </div>
+
+{/* Instagram 官方 embed 自适应脚本：随弹窗组件一起加载，负责回填 IG 帖子 iframe 高度 */}
+<script is:inline src={assetPath('/scripts/embed-min.js')} defer></script>

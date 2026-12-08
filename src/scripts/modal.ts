@@ -1,5 +1,6 @@
 import { formatFullDate } from '../lib/date';
 import { bindMediaDoubleClick, exitMediaFullscreen } from './fullscreen';
+import { renderInstagramPost } from './instagram-embed';
 import type { ClientItem, GalleryPayload, MediaItem } from './types';
 import { renderImage, renderVideo, type RenderedVideo } from './video-player';
 
@@ -64,7 +65,12 @@ export function initModal(payload: GalleryPayload): void {
         },
       );
     } else {
-      renderImage(refs.media, active.url, current.title);
+      // 图片字段若是 IG 帖子链接，改渲染官方 embed；仅 1 项时无切换按钮、占满整宽
+      const isEmbed = renderInstagramPost(refs.media, active.url, {
+        fullWidth: media.length < 2,
+        title: current.title,
+      });
+      if (!isEmbed) renderImage(refs.media, active.url, current.title);
     }
 
     if (refs.counter) refs.counter.hidden = media.length < 2;

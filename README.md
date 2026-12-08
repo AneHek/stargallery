@@ -21,7 +21,7 @@
 ```bash
 npm install
 
-# 开发服务器：自动重建静态分片，默认 http://localhost:4321
+# 开发服务器：自动重建静态分片（页面已不依赖），默认 http://localhost:4321
 npm run dev
 
 # 构建：先校验数据、重建分片，再输出静态站点到 dist/
@@ -39,7 +39,7 @@ npm run preview
 | `npm run validate` | 校验日期格式、视频对象、标签注册、本地图片存在、works 必填项、外链协议等 |
 | `npm run i18n:report` | 输出三语翻译覆盖率与缺失清单（缺失按回退链处理，不阻塞构建） |
 | `npm run check` | Astro / TypeScript 类型检查 |
-| `npm run build:chunks` | 生成静态 JSON 分片到 `public/data/`（`dev` / `build` 会自动执行） |
+| `npm run build:chunks` | 生成静态 JSON 分片到 `public/data/`（`dev` / `build` 会自动执行；页面已不再 fetch，产物仅保留兼容） |
 | `npm run build` | `validate` + `build:chunks` + `astro build`，产出 `dist/` |
 | `npm run preview` | 预览 `dist/` |
 | `npm run editor` | 启动本地填写服务，浏览器打开 `http://localhost:4329` |
@@ -51,7 +51,7 @@ npm run preview
 1. `astro.config.mjs` 中 `site` 为站点域名，`base` 为部署子路径（当前为 `/Wiki/stargallery_geewonii`）；canonical / hreflang 与资源 URL 都依赖它。
 2. 执行 `npm run build`，确认 `dist/` 生成成功（当前数据为 28 个 HTML，随内容增长）。
 3. 将 `dist/` 整个目录部署到静态托管平台。数据文件里的本地图片路径仍以 `/` 开头，页面渲染时由 `assetPath()` 自动补上 `base`。
-4. `public/data/` 下的分片由构建生成，不要手工编辑；部署时确保一并上传。
+4. `public/data/` 下的分片由构建生成，不要手工编辑。当前页面加载不依赖这些文件（卡片已在 HTML 内嵌、按 100vh 逐行解锁），保留仅为兼容旧部署与后续可能的按需加载。
 5. GitHub Pages 必须把 `dist/.nojekyll` 放到**发布源的根目录**（例如 `Wiki` 仓库根目录），否则 Jekyll 会忽略 `_astro/` 导致 CSS/JS 404；部署到子目录时同样要复制到站点根目录。
 
 ---
@@ -63,7 +63,8 @@ public/
   images/                      本地图片（thumbs/、full/、hero/、icons/、works/、remote/）
   images/placeholder-failed.webp        图片失败占位图（三语）
   images/placeholder-video-failed.webp  视频失败占位图（三语）
-  data/                        构建生成的分类分片（勿手改）
+  data/                        构建生成的分类分片（勿手改；页面已不 fetch）
+  scripts/embed-min.js         Instagram 官方 embed 高度回填脚本（原样放置、勿手改；改动后先跑 node --check）
 src/
   data/profile.json            明星信息与首页轮播
   data/tags.json               标签注册表（slug → 三语 label）
@@ -91,6 +92,7 @@ astro.config.mjs               site / base / i18n 配置
 - `date` 支持 `YYYY-MM-DD` 与 `YYYY-MM`（如杂志月刊）；排序时 `YYYY-MM` 归一为当月 1 日，展示为「yyyy 年 m 月」。
 - 媒体统一走 `media` 数组，至少 1 项：
   - 图片：直接写 URL 字符串，本地路径以 `/` 开头且文件真实存在于 `public/`，或填 `https://` 外链。
+  - **Instagram 帖子**：图片位置直接填帖子链接 `https://www.instagram.com/p/<短码>/`（兼容 `/reel/`、`/tv/`），弹窗会自动换成官方 embed（`帖子地址 + embed/`）并裁剪顶部信息栏、自适应高度；卡片首图会跳过它取后面的普通图片。
   - 视频：写对象 `{ "url": "...", "poster": "...", "embed": "...", "duration": "03:25" }`。`url` 是来源页（用于匹配播放器与跳转原始来源），`poster` 是封面，`embed` 是手动指定的播放器地址（优先级最高），`duration` 是卡片角标。
   - `media[0]` 自动作为卡片首图：图片取其 URL，视频取 `poster`；没有 poster 时用失败占位图。不再手填 `thumbnail` / `images` / `embedUrl`。
 - `tags` 数组只写 slug，且必须先在 `src/data/tags.json` 注册；否则 `npm run validate` 会报错。
@@ -152,13 +154,16 @@ astro.config.mjs               site / base / i18n 配置
       "tags": ["private-outfit"],
       "description": { "zh": "街头随拍" },
       "sourceUrl": "https://weibo.com/xxxx",
-      "media": ["/images/full/candid-01.webp"]
+      "media": [
+        "/images/full/candid-01.webp",
+        "https://www.instagram.com/p/DgnLHaSE3IB/"
+      ]
     }
   ]
 }
 ```
 
-字段与 3.1 的通用规则一致：`date`、`title`、`media` 必填，其余可选。卡片显示本地化日期、标题与首图。
+字段与 3.1 的通用规则一致：`date`、`title`、`media` 必填，其余可选。卡片显示本地化日期、标题与首图（上例中首图取第一张本地图片，第二项 IG 帖子链接只在弹窗里生效）。
 
 ### 3.4 作品
 
@@ -251,7 +256,7 @@ npm run fetch-media                # 下载外链图片 → public/images/remote
 - **排序**：顶部「最新在前 / 最早在前」默认倒序，切换时重排可见卡片本身（四类排分组卡片，两类排扁平卡片），不改数据源下标；排序后回到第一批并立即回到页面顶部（含筛选栏），状态写入 URL hash。相同日期按原顺序保持稳定。
 - **筛选与搜索**：标签多选 AND、搜索防抖，与排序共存；筛选生效时一次性展示全部匹配项，并隐藏加载控件与哨兵。
 - **四类活动**：按日期 + 标题分区块，区块标题只有日期与名称；区块内来源框只显示首图。分组内部初始严格最多一行，下方「加载更多」按钮**纯点击驱动**，按当前断点列数每次解锁一行，不随滚动展开；全部加载后显示「已加载全部 + 收起」，单行分组不显示任何控件。
-- **页面级加载**：四类滚动哨兵每次解锁 2 个分组；路人/日常首批 12 张，滚动哨兵按静态分片每次追加 12 张，加载期间显示骨架卡。分片由 `npm run build:chunks` 生成在 `public/data/`，单块 ≤30KB。滚动只负责“视窗内加载哪些分组 / 分片”，不参与卡片内部展开。
+- **页面级加载**：四类滚动哨兵每次解锁 2 个分组；路人/日常的卡片在构建时全部内嵌，**首屏只解锁到 100vh 的整行**（实测 2 列 3 行 / 3 列 2 行 / 4 列 3 行），滚动到接近底部时逐行解锁并补一屏缓冲，全部展开后显示「已加载全部」。滚动只负责“视窗内加载哪些内容”，不参与卡片内部展开；筛选生效时不触发解锁，直接展示全部已渲染卡片。
 - **路人 / 日常**：无日期分组，CSS Grid 排列（桌面 4 / 平板 3 / 手机 2 列），卡片显示日期、标题与首图，视频带角标。
 
 ### 5.2 作品页
@@ -262,6 +267,7 @@ npm run fetch-media                # 下载外链图片 → public/images/remote
 
 - 宽屏信息栏在右、窄屏在图下；左右箭头默认半透明、hover 显形；双击媒体进入全屏，关闭时移除 iframe 并退出全屏。
 - 描述保留 `\n` 换行，长文本独立滚动。
+- **Instagram 帖子内嵌**：`media` 里的图片字段填帖子链接时，弹窗渲染官方 embed（外层 `width: calc(100% - 112px)`＝左右各 44px 切换按钮 + 各 12px 内距，单媒体时 100%；iframe `width:100%; margin-top:-54px` 裁掉顶部信息栏），高度由 `public/scripts/embed-min.js` 监听 `postMessage` 回填；该脚本仅在含弹窗的分类页与作品页加载。
 - 图片使用 `data-src` + IntersectionObserver 懒加载，`referrerpolicy="no-referrer"`；容器固定 `aspect-ratio` 防布局抖动；加载失败显示 `public/images/placeholder-failed.webp`（三语「图片加载失败」）。
 
 ### 5.4 视频加载
