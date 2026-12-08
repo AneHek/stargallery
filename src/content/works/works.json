@@ -476,10 +476,15 @@
       "date": "2011-03-21",
       "title": {
         "zh": "每天每夜",
+        "en": "Night After Night",
         "ko": "밤이면 밤마다"
       },
       "tags": [],
-      "description": "SBS 综艺节目，播出日期：2011-03-21、2011-03-28。\n金智媛出现的原始视频链接：\nhttp://programs.sbs.co.kr/enter/bambam/vod/55230/22000073741,\nhttp://programs.sbs.co.kr/enter/bambam/vod/55230/22000073742",
+      "description": {
+        "zh": "SBS 综艺节目，播出日期：2011-03-21、2011-03-28。\n金智媛出现的原始视频链接：\nhttp://programs.sbs.co.kr/enter/bambam/vod/55230/22000073741,\nhttp://programs.sbs.co.kr/enter/bambam/vod/55230/22000073742",
+        "en": "SBS variety show, aired on March 21 and 28, 2011.\nOriginal videos featuring Kim Ji-won:\nhttp://programs.sbs.co.kr/enter/bambam/vod/55230/22000073741,\nhttp://programs.sbs.co.kr/enter/bambam/vod/55230/22000073742",
+        "ko": "SBS 예능 프로그램, 방송일: 2011-03-21, 2011-03-28.\n김지원이 출연한 원본 영상 링크:\nhttp://programs.sbs.co.kr/enter/bambam/vod/55230/22000073741,\nhttp://programs.sbs.co.kr/enter/bambam/vod/55230/22000073742"
+      },
       "sourceUrl": "https://www.bilibili.com/video/BV1cs411W7VZ/",
       "behindScenes":[{"url":"https://www.bilibili.com/video/BV1cs411W7VZ/"}],
       "cover": "/images/works/Night_After_Night_Logo.jpg"
@@ -489,10 +494,15 @@
       "date": "2011-09-05",
       "title": {
         "zh": "来玩吧",
+        "en": "Come to Play",
         "ko": "공감토크쇼놀러와"
       },
       "tags": [],
-      "description": "MBC 综艺节目，播出日期：2011-09-05。\n原始地址：https://m.imbc.com/Vod/VodPlay?progCode=1000789100000100000&broadcastID=1000789100365100000&type=Vod",
+      "description": {
+        "zh": "MBC 综艺节目，播出日期：2011-09-05。\n原始地址：https://m.imbc.com/Vod/VodPlay?progCode=1000789100000100000&broadcastID=1000789100365100000&type=Vod",
+        "en": "MBC variety show, aired on September 5, 2011.\nOriginal link: https://m.imbc.com/Vod/VodPlay?progCode=1000789100000100000&broadcastID=1000789100365100000&type=Vod",
+        "ko": "MBC 예능 프로그램, 방송일: 2011-09-05.\n원본 주소: https://m.imbc.com/Vod/VodPlay?progCode=1000789100000100000&broadcastID=1000789100365100000&type=Vod"
+      },
       "behindScenes":[{"url":"https://www.bilibili.com/video/BV18S4y1J7Dj/"}],
       "sourceUrl": "https://www.bilibili.com/video/BV18S4y1J7Dj/",
       "cover": "/images/works/공감토크쇼놀러와.webp"
@@ -506,7 +516,11 @@
         "ko": "강심장"
       },
       "tags": [],
-      "description": "SBS 综艺节目，播出日期：2012-08-21、2012-08-28。\n金智媛出现的原始视频链接：\nhttp://programs.sbs.co.kr/enter/strongheart/vod/55374/22000064392,\nhttp://programs.sbs.co.kr/enter/strongheart/vod/55374/22000064393",
+      "description": {
+        "zh": "SBS 综艺节目，播出日期：2012-08-21、2012-08-28。\n金智媛出现的原始视频链接：\nhttp://programs.sbs.co.kr/enter/strongheart/vod/55374/22000064392,\nhttp://programs.sbs.co.kr/enter/strongheart/vod/55374/22000064393",
+        "en": "SBS variety show, aired on August 21 and 28, 2012.\nOriginal videos featuring Kim Ji-won:\nhttp://programs.sbs.co.kr/enter/strongheart/vod/55374/22000064392,\nhttp://programs.sbs.co.kr/enter/strongheart/vod/55374/22000064393",
+        "ko": "SBS 예능 프로그램, 방송일: 2012-08-21, 2012-08-28.\n김지원이 출연한 원본 영상 링크:\nhttp://programs.sbs.co.kr/enter/strongheart/vod/55374/22000064392,\nhttp://programs.sbs.co.kr/enter/strongheart/vod/55374/22000064393"
+      },
       "sourceUrl": "https://www.bilibili.com/video/BV1X54y1B7rm/",
       "behindScenes":[{"url":"https://www.bilibili.com/video/BV1X54y1B7rm/"}],
       "cover": "/images/works/강심장1.jpg"
@@ -516,10 +530,15 @@
       "date": "2013-12-29",
       "title": {
         "zh": "K.Will的YoungStreet",
-        "en": "K.Will's Young Street"
+        "en": "K.Will's Young Street",
+        "ko": "K.Will의 영스트리트"
       },
       "tags": [],
-      "description": "电台节目，播出日期：2013-12-29。",
+      "description": {
+        "zh": "电台节目，播出日期：2013-12-29。",
+        "en": "Radio program, aired on December 29, 2013.",
+        "ko": "라디오 프로그램, 방송일: 2013-12-29."
+      },
       "sourceUrl": "https://v.qq.com/x/page/l0553xwn7uo.html",
       "behindScenes":[{"url":"https://v.qq.com/x/page/l0553xwn7uo.html"}],
       "cover": "/images/works/kwill.png"
@@ -533,7 +552,11 @@
         "ko": "런닝맨"
       },
       "tags": [],
-      "description": "SBS 综艺节目，播出日期：2016-05-01。\n金智媛出现的原始视频链接：\nhttp://programs.sbs.co.kr/enter/runningman/vod/55286/22000172641",
+      "description": {
+        "zh": "SBS 综艺节目，播出日期：2016-05-01。\n金智媛出现的原始视频链接：\nhttp://programs.sbs.co.kr/enter/runningman/vod/55286/22000172641",
+        "en": "SBS variety show, aired on May 1, 2016.\nOriginal videos featuring Kim Ji-won:\nhttp://programs.sbs.co.kr/enter/runningman/vod/55286/22000172641",
+        "ko": "SBS 예능 프로그램, 방송일: 2016-05-01.\n김지원이 출연한 원본 영상 링크:\nhttp://programs.sbs.co.kr/enter/runningman/vod/55286/22000172641"
+      },
       "sourceUrl": "https://www.bilibili.com/video/BV1wg411M7ns/",
       "behindScenes":[{"url":"https://www.bilibili.com/video/BV1wg411M7ns/"}],
       "cover": "/images/works/runningman.jpg"
@@ -547,7 +570,11 @@
         "ko": "밤도깨비"
       },
       "tags": [],
-      "description": "JTBC 综艺节目，播出日期：2018-01-28、2018-02-04。\n金智媛出现的原始视频链接：\nhttps://tv.jtbc.co.kr/replay/pr10010491/pm10043758/ep20007176/view、\nhttps://tv.jtbc.co.kr/replay/pr10010491/pm10043758/ep20008152/view",
+      "description": {
+        "zh": "JTBC 综艺节目，播出日期：2018-01-28、2018-02-04。\n金智媛出现的原始视频链接：\nhttps://tv.jtbc.co.kr/replay/pr10010491/pm10043758/ep20007176/view、\nhttps://tv.jtbc.co.kr/replay/pr10010491/pm10043758/ep20008152/view",
+        "en": "JTBC variety show, aired on January 28 and February 4, 2018.\nOriginal videos featuring Kim Ji-won:\nhttps://tv.jtbc.co.kr/replay/pr10010491/pm10043758/ep20007176/view,\nhttps://tv.jtbc.co.kr/replay/pr10010491/pm10043758/ep20008152/view",
+        "ko": "JTBC 예능 프로그램, 방송일: 2018-01-28, 2018-02-04.\n김지원이 출연한 원본 영상 링크:\nhttps://tv.jtbc.co.kr/replay/pr10010491/pm10043758/ep20007176/view,\nhttps://tv.jtbc.co.kr/replay/pr10010491/pm10043758/ep20008152/view"
+      },
       "sourceUrl": "https://www.bilibili.com/video/BV1Yg4y1b7WY/",
       "behindScenes":[{"url":"https://www.bilibili.com/video/BV1Yg4y1b7WY/"}],
       "cover": "/images/works/Jtbc_goblin.jpg"
@@ -561,7 +588,11 @@
         "ko": "살롱드립"
       },
       "tags": [],
-      "description": "YouTube 频道《Salon Drip》，播出日期：2024-03-29。\n频道链接：https://youtube.com/playlist?list=PLWk6nxHc-4qZHRavpwqLYxk9zUsJCobYv&si=K2vteWDq1icQb6nj",
+      "description": {
+        "zh": "YouTube 频道《Salon Drip》，播出日期：2024-03-29。\n频道链接：https://youtube.com/playlist?list=PLWk6nxHc-4qZHRavpwqLYxk9zUsJCobYv&si=K2vteWDq1icQb6nj",
+        "en": "YouTube channel Salon Drip, aired on March 29, 2024.\nChannel link: https://youtube.com/playlist?list=PLWk6nxHc-4qZHRavpwqLYxk9zUsJCobYv&si=K2vteWDq1icQb6nj",
+        "ko": "유튜브 채널 〈Salon Drip〉, 방송일: 2024-03-29.\n채널 링크: https://youtube.com/playlist?list=PLWk6nxHc-4qZHRavpwqLYxk9zUsJCobYv&si=K2vteWDq1icQb6nj"
+      },
       "sourceUrl": "https://www.bilibili.com/video/BV1cD42177ev/",
       "behindScenes":[{"url":"https://www.bilibili.com/video/BV1cD42177ev/"}],
       "cover": "/images/works/salondrip.jpg"
@@ -575,7 +606,11 @@
         "ko": "놀라운 토요일"
       },
       "tags": [],
-      "description": "tvN 综艺节目，播出日期：2024-03-23。\n官方地址：https://tvn.cjenm.com/ko/amazingsaturday/video/",
+      "description": {
+        "zh": "tvN 综艺节目，播出日期：2024-03-23。\n官方地址：https://tvn.cjenm.com/ko/amazingsaturday/video/",
+        "en": "tvN variety show, aired on March 23, 2024.\nOfficial link: https://tvn.cjenm.com/ko/amazingsaturday/video/",
+        "ko": "tvN 예능 프로그램, 방송일: 2024-03-23.\n공식 주소: https://tvn.cjenm.com/ko/amazingsaturday/video/"
+      },
       "sourceUrl": "https://www.bilibili.com/video/BV1Zt421G7rb/",
       "behindScenes":[{"url":"https://www.bilibili.com/video/BV1Zt421G7rb/"}],
       "cover": "/images/works/Amazing_Saturday_Poster.jpg"
@@ -589,7 +624,11 @@
         "ko": "살롱드립2"
       },
       "tags": [],
-      "description": "YouTube 频道《Salon Drip 2》，播出日期：2026-09-29。\n频道链接：https://youtube.com/playlist?list=PLWk6nxHc-4qZHRavpwqLYxk9zUsJCobYv&si=K2vteWDq1icQb6nj",
+      "description": {
+        "zh": "YouTube 频道《Salon Drip 2》，播出日期：2026-09-29。\n频道链接：https://youtube.com/playlist?list=PLWk6nxHc-4qZHRavpwqLYxk9zUsJCobYv&si=K2vteWDq1icQb6nj",
+        "en": "YouTube channel Salon Drip 2, aired on September 29, 2026.\nChannel link: https://youtube.com/playlist?list=PLWk6nxHc-4qZHRavpwqLYxk9zUsJCobYv&si=K2vteWDq1icQb6nj",
+        "ko": "유튜브 채널 〈Salon Drip 2〉, 방송일: 2026-09-29.\n채널 링크: https://youtube.com/playlist?list=PLWk6nxHc-4qZHRavpwqLYxk9zUsJCobYv&si=K2vteWDq1icQb6nj"
+      },
       "sourceUrl": "https://www.bilibili.com/video/BV1PsaH6EEpe/",
       "behindScenes":[{"url":"https://www.bilibili.com/video/BV1PsaH6EEpe/"}],
       "cover": "/images/works/salondrip.jpg"
@@ -603,7 +642,11 @@
         "ko": "유 퀴즈 온 더 블럭"
       },
       "tags": [],
-      "description": "tvN 综艺节目，播出日期：2026-10-07。\n官方地址：https://tvn.cjenm.com/ko/youquizontheblock/",
+      "description": {
+        "zh": "tvN 综艺节目，播出日期：2026-10-07。\n官方地址：https://tvn.cjenm.com/ko/youquizontheblock/",
+        "en": "tvN variety show, aired on October 7, 2026.\nOfficial link: https://tvn.cjenm.com/ko/youquizontheblock/",
+        "ko": "tvN 예능 프로그램, 방송일: 2026-10-07.\n공식 주소: https://tvn.cjenm.com/ko/youquizontheblock/"
+      },
       "sourceUrl": "https://www.bilibili.com/video/BV13dHU61EN9/",
       "behindScenes":[{"url":"https://www.bilibili.com/video/BV13dHU61EN9/"}],
       "cover": "/images/works/You_Quiz_on_the_Block_POST.jpg"

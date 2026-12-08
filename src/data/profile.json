@@ -11,10 +11,10 @@
   ],
   "name": {
     "zh": "金智媛",
-    "en": "Kim JiWon",
+    "en": "Kim Ji-won",
     "ko": "김지원"
   },
-  "label": { "zh": "金智媛个人档案", "en": "Kim JiWon Profile", "ko": "김지원 개인 프로필" },
+  "label": { "zh": "金智媛个人档案", "en": "Kim Ji-won Profile", "ko": "김지원 개인 프로필" },
   "heroImages": [
     "/images/hero/1.webp",
     "/images/hero/2.webp",
@@ -32,8 +32,8 @@
       "label": { "zh": "昵称", "en": "Nickname", "ko": "닉네임" },
       "value": {
         "zh": "缺宝 · diwon · 欧尼",
-        "en": "缺宝 · diwon · O'ni",
-        "ko": "缺宝 · diwon · 오니"
+        "en": "缺宝 · diwon · Eonni",
+        "ko": "缺宝 · diwon · 언니"
       }
     },
     {
@@ -46,46 +46,46 @@
     },
     {
       "label": { "zh": "国籍 / 地区", "en": "Nationality / Region", "ko": "국적 / 지역" },
-      "value": { "zh": "韩国 / 首尔", "en": "Korea / Seoul", "ko": "한국 / 서울" }
+      "value": { "zh": "韩国 / 首尔", "en": "South Korea / Seoul", "ko": "한국 / 서울" }
     },
     {
-      "label": { "zh": "身高 / 体重 / 血型 / 生肖", "en": "Height / Weight / Blood type / Zodiac sign", "ko": "신장 / 체중 / 혈액형 / 생쥐" },
-      "value": { "zh": "164cm / 47kg / A型 / 猴", "en": "164cm / 47kg / A type / Monkey", "ko": "164cm / 47kg / A형 / 원숭이" }
+      "label": { "zh": "身高 / 体重 / 血型 / 生肖", "en": "Height / Weight / Blood type / Zodiac sign", "ko": "신장 / 체중 / 혈액형 / 띠" },
+      "value": { "zh": "164cm / 47kg / A型 / 猴", "en": "164cm / 47kg / Type A / Monkey", "ko": "164cm / 47kg / A형 / 원숭이" }
     },
     {
-      "label": { "zh": "毕业院校", "en": "Graduate school", "ko": "졸업학교" },
-      "value": { "zh": "东国大学 · 11级戏剧电影系", "en": "Dongguk University · 11th Department of Drama and Film", "ko": "동국대학교 · 11학년 무대·영화학과" }
+      "label": { "zh": "毕业院校", "en": "Alma mater", "ko": "출신 학교" },
+      "value": { "zh": "东国大学 · 11级戏剧电影系", "en": "Dongguk University · Department of Theater and Film, Class of 2011", "ko": "동국대학교 · 연극영화학과 11학번" }
     },
     {
       "label": { "zh": "喜好", "en": "Hobbies", "ko": "취미" },
       "value": {
         "zh": "冬天 · 宅家 · 散步 · 听歌",
-        "en": "Winter · Home · Walking · Listening to music",
-        "ko": "동겨울 · 집에서 · 걷기 · 음악 듣기"
+        "en": "Winter · Staying in · Walking · Listening to music",
+        "ko": "겨울 · 집콕 · 산책 · 음악 감상"
       }
     },
     {
       "label": { "zh": "喜爱之物", "en": "Favorite things", "ko": "좋아하는 것" },
       "value": {
         "zh": "玫瑰 · 奶油馅鲫鱼饼 · 香菜 · 菠萝披萨 · 巧克力 · 果冻",
-        "en": "Rose · Cream Cheese Tilapia Cake · Spinach · Pineapple Pizza · Chocolate · Jelly",
-        "ko": "로즈 · 생선 타이라피 케이크 · 시루스 · 파인애플 피자 · 초콜릿 · 젤리"
+        "en": "Rose · Cream-filled bungeoppang · Cilantro · Pineapple pizza · Chocolate · Jelly",
+        "ko": "장미 · 크림 붕어빵 · 고수 · 파인애플 피자 · 초콜릿 · 젤리"
       }
     },
     {
-      "label": { "zh": "厌恶之物", "en": "Hate things", "ko": "싫어하는 것" },
+      "label": { "zh": "厌恶之物", "en": "Dislikes", "ko": "싫어하는 것" },
       "value": {
         "zh": "葡萄干 · 热咖啡",
-        "en": "Portion · Hot coffee",
-        "ko": "포트앤포리아 · 열대콜라"
+        "en": "Raisins · Hot coffee",
+        "ko": "건포도 · 뜨거운 커피"
       }
     },
     {
       "label": { "zh": "个人标签", "en": "Keywords", "ko": "키워드" },
       "value": {
         "zh": "I人 · 拖延症患者 · 左撇子 · 姐姐控",
-        "en": "INFP · Procrastinator · Left-handed · Sisterly",
-        "ko": "INFP · 프로크라스티네이터 · 왼쪽인신 · 여동생 컨"
+        "en": "Introvert · Procrastinator · Left-handed · Older-sister fan",
+        "ko": "내향인 · 미루기쟁이 · 왼손잡이 · 언니 컨"
       }
     }
   ],

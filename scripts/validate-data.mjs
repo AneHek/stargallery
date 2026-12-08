@@ -3,6 +3,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const locales = ['zh', 'en', 'ko'];
 const blockCategories = ['events', 'magazine', 'fanmeeting', 'airport'];
 const flatCategories = ['candid', 'daily'];
 // 与 src/lib/constants.ts 的 SOCIAL_SOURCES / SOCIAL_META 保持一致
@@ -129,25 +130,31 @@ function checkMedia(media, label, field = 'media') {
   });
 }
 
-function checkTranslation(value, label, field) {
-  if (typeof value === 'string') {
-    warnings.push(`${label} 的 ${field} 仅有中文回退值`);
-    return;
-  }
-  if (!value || typeof value !== 'object') {
+/**
+ * 校验多语字段结构：允许纯字符串作为中文回退值，
+ * 对象只接受 zh/en/ko 字符串键；覆盖率缺失交由 i18n:report 统计。
+ */
+function checkLocalizedShape(value, label, field) {
+  if (typeof value === 'string') return;
+  if (!value || typeof value !== 'object' || Array.isArray(value)) {
     errors.push(`${label} 的 ${field} 必须是字符串或多语对象`);
     return;
   }
-  if (!value.zh) errors.push(`${label} 的 ${field} 缺少 zh 值`);
-  if (!value.en) warnings.push(`${label} 的 ${field} 缺少 en 值`);
-  if (!value.ko) warnings.push(`${label} 的 ${field} 缺少 ko 值`);
+
+  for (const [lang, text] of Object.entries(value)) {
+    if (!locales.includes(lang)) {
+      errors.push(`${label} 的 ${field} 含未知语言键：${lang}`);
+      continue;
+    }
+    if (typeof text !== 'string') errors.push(`${label} 的 ${field}.${lang} 必须是字符串`);
+  }
 }
 
 /** 校验一个来源：sourceUrl / tags / description / media */
 function checkSource(source, label, countFlag) {
   if (source.sourceUrl !== undefined) checkSourceUrl(source.sourceUrl, label);
   checkTags(source.tags, label);
-  if (source.description) checkTranslation(source.description, label, 'description');
+  if (source.description) checkLocalizedShape(source.description, label, 'description');
   checkMedia(source.media, label);
   if (countFlag === 'block') blockSources += 1;
 }
@@ -159,7 +166,7 @@ for (const category of blockCategories) {
   blocks.forEach((block, bIndex) => {
     const label = `${category}[${bIndex}]`;
     checkDate(block.date, label);
-    checkTranslation(block.title, label, 'title');
+    checkLocalizedShape(block.title, label, 'title');
     if (!Array.isArray(block.sources) || block.sources.length === 0) {
       errors.push(`${label} 的 sources 必须是非空数组`);
       return;
@@ -177,7 +184,7 @@ for (const category of flatCategories) {
   items.forEach((item, index) => {
     const label = `${category}[${index}]`;
     checkDate(item.date, label);
-    checkTranslation(item.title, label, 'title');
+    checkLocalizedShape(item.title, label, 'title');
     checkSource(item, label);
   });
 }
@@ -188,12 +195,12 @@ totalFlat += works.length;
 works.forEach((item, index) => {
   const label = `works[${index}]`;
   checkDate(item.date, label);
-  checkTranslation(item.title, label, 'title');
+  checkLocalizedShape(item.title, label, 'title');
   checkTags(item.tags, label);
 
   if (item.kind === 'film-tv') {
     if (!item.roleName) errors.push(`${label} 缺少 roleName`);
-    else checkTranslation(item.roleName, label, 'roleName');
+    else checkLocalizedShape(item.roleName, label, 'roleName');
     if (!item.characterPhoto) errors.push(`${label} 缺少 characterPhoto`);
     else checkImage(item.characterPhoto, label, 'characterPhoto');
     if (item.backgroundColor && !/^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(item.backgroundColor)) {
@@ -206,12 +213,12 @@ works.forEach((item, index) => {
     }
     checkMedia([item.poster].flat(), label, 'poster');
     if (item.behindScenes) checkMedia(item.behindScenes, label, 'behindScenes');
-    if (item.description) checkTranslation(item.description, label, 'description');
+    if (item.description) checkLocalizedShape(item.description, label, 'description');
     if (item.sourceUrl) checkSourceUrl(item.sourceUrl, label);
   } else if (item.kind === 'variety') {
     if (!item.cover) errors.push(`${label} 缺少 cover`);
     else checkImage(item.cover, label, 'cover');
-    if (item.description) checkTranslation(item.description, label, 'description');
+    if (item.description) checkLocalizedShape(item.description, label, 'description');
     if (item.sourceUrl) checkSourceUrl(item.sourceUrl, label);
   } else {
     errors.push(`${label} 的 kind 必须是 film-tv 或 variety`);
@@ -261,7 +268,7 @@ console.log(
   `✅ 数据校验通过：${totalBlocks} 个区块 / ${blockSources} 个来源、${totalFlat} 条扁平/作品条目，${Object.keys(tags).length} 个标签。`,
 );
 if (warnings.length) {
-  console.log(`⚠️  翻译提示 ${warnings.length} 项（已按回退链处理，不阻塞构建）：`);
+  console.log(`⚠️  提示 ${warnings.length} 项（不阻塞构建）：`);
   warnings.slice(0, 20).forEach((warning) => console.log(`  - ${warning}`));
   if (warnings.length > 20) console.log(`  - ……其余 ${warnings.length - 20} 项`);
 }
