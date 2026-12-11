@@ -96,14 +96,17 @@ export function initSpineRail(): void {
       // >6px 视为拖拽：立即到来的 click 要被吞掉；下一帧后失效，避免误伤后续点击
       if (maxDelta > 6) {
         suppressClick = true;
+        // click 在 pointerup 之后作为独立任务派发，0ms 会先于 click 执行，故给 300ms 窗口
         window.setTimeout(() => {
           suppressClick = false;
-        }, 0);
+        }, 300);
       }
     };
 
     track.addEventListener('pointerdown', (event) => {
       if (!dragQuery.matches || event.button !== 0) return;
+      // 不在这里 preventDefault：部分浏览器会连带吞掉后续 click，导致「点不开作品」。
+      // 原生拖图改用 img[draggable=false] + dragstart 拦截 + user-select:none 解决。
       dragging = true;
       activePointer = event.pointerId;
       startX = event.clientX;
@@ -118,11 +121,14 @@ export function initSpineRail(): void {
       window.addEventListener('blur', endDrag);
     });
 
-    // 按住卡片拖动时阻止浏览器把链接/图片拖成幽灵（超过阈值才拦截，纯点击不受影响）
+    // 兜底：无论位移多少，一律禁止原生 dragstart（链接/图片幽灵）。
+    // 卡片跳转走 click，不依赖原生拖拽，因此无条件拦截是安全的。
+    track.addEventListener('dragstart', (event) => event.preventDefault(), true);
+    // 触屏长按可能弹系统菜单，桌面拖拽时禁掉上下文菜单
     track.addEventListener(
-      'dragstart',
+      'contextmenu',
       (event) => {
-        if (maxDelta > 6) event.preventDefault();
+        if (dragging) event.preventDefault();
       },
       true,
     );

@@ -24,7 +24,13 @@ const backgroundStyle = item.backgroundColor ? `--spine-bg: ${item.backgroundCol
 >
   {
     isImageMode ? (
-      <img class="spine-card__image" src={item.spineImage} alt={item.title} decoding="async" />
+      <img
+        class="spine-card__image"
+        src={item.spineImage}
+        alt={item.title}
+        decoding="async"
+        draggable="false"
+      />
     ) : (
       <>
         {/* z0：背景色 / 背景图 */}
@@ -36,6 +42,7 @@ const backgroundStyle = item.backgroundColor ? `--spine-bg: ${item.backgroundCol
           data-src={item.characterPhoto}
           alt=""
           decoding="async"
+          draggable="false"
         />
 
         {/* z2：年份 + 横排小字角色名，决定卡片宽度并紧贴顶部 */}
@@ -72,7 +79,16 @@ const backgroundStyle = item.backgroundColor ? `--spine-bg: ${item.backgroundCol
     scroll-snap-align: start;
     cursor: pointer;
     transform-origin: center;
+    /* 书脊要支持按住拖拽横滚：禁止图片原生拖拽与文本选中，否则会变成「拖图片」 */
+    -webkit-user-drag: none;
+    user-select: none;
     transition: transform 180ms ease;
+  }
+
+  /* 子图额外兜底：部分浏览器忽略父级 -webkit-user-drag */
+  .spine-card img {
+    -webkit-user-drag: none;
+    user-select: none;
   }
 
   /* 只有 hover-capable 设备才放大：触屏点按后不会留下粘滞的放大态 */

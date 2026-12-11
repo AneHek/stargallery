@@ -24,8 +24,6 @@ const t = createT(lang);
     {/* 媒体区：计数在右上角，左右箭头在内部上下居中 */}
     <div class="modal__stage">
       <div class="modal__media" data-modal-media></div>
-      {/* 桌面端双击全屏提示：绝对定位在底部预留条内，不挤压媒体、不拦截点击 */}
-      <span class="modal__hint">{t('works.doubleClickFullscreen')}</span>
       <div class="modal__counter" data-modal-counter></div>
 
       <button
@@ -77,6 +75,10 @@ const t = createT(lang);
         hidden
       >{t('modal.viewSource')}</a>
     </aside>
+
+    {/* 桌面端「双击全屏查看」：挂在 dialog 上而非 stage 内，避免挤压媒体高度；
+        绝对定位落到 dialog 底部 padding 条内，水平对齐媒体列 */}
+    <span class="modal__hint">{t('works.doubleClickFullscreen')}</span>
   </div>
 </div>
 
