@@ -314,13 +314,23 @@ body.is-filtering .category-view__groups .date-group.is-lazy {
   place-items: center;
 }
 
-/* 只约束直接子节点：IG 帖内嵌 iframe 的宽高由脚本与 embed 回填控制，不能被拉满 */
-.modal__media > img,
-.modal__media > iframe {
+/* 只约束直接子节点：IG 帖内嵌 iframe 在外层 .modal__ig 内，不受这两条影响 */
+.modal__media > img {
   width: 100%;
   height: 100%;
   max-height: 62vh;
   object-fit: contain;
+  border: 0;
+}
+
+/* 视频内嵌 iframe：高度取 max(500px, 80vh) —— 不低于 500px、上限 80vh（用户 2026-12-11 指定）
+   height 直接用 max() 而不是 height:100%：弹窗行高为 auto 时百分比会退化，
+   用视口单位才能稳定拿到 80vh 的上限效果 */
+.modal__media > iframe {
+  width: 100%;
+  height: max(500px, 80vh);
+  max-height: 80vh;
+  min-height: 500px;
   border: 0;
 }
 
