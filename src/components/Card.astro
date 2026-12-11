@@ -35,10 +35,9 @@ const searchText = [
   data-tags={item.tags.join(',')}
   data-search={searchText}
   data-sort-key={item.sortKey}
-  aria-label={item.title}
 >
   <span class="media-card__media">
-    {/* 整卡 <button> 已带 aria-label，卡内图置空 alt，避免读屏重复播报标题 */}
+    {/* 卡内图置空 alt：标题已由整卡文本承担，避免重复 */}
     <img
       class="media-card__img"
       src={assetPath('/images/thumbs/placeholder.svg')}
@@ -121,8 +120,7 @@ const searchText = [
     border: 1px solid var(--color-border);
     border-radius: var(--radius-pill);
     background: var(--surface-glass);
-    /* 0.7rem 小字：走 accent-strong */
-    color: var(--color-accent-strong);
+    color: var(--color-accent);
     font-size: 0.7rem;
   }
 
@@ -140,8 +138,7 @@ const searchText = [
   }
 
   .media-card__date {
-    /* 0.76rem 小字：走 accent-strong */
-    color: var(--color-accent-strong);
+    color: var(--color-accent);
     font-size: 0.76rem;
     font-variant-numeric: tabular-nums;
   }

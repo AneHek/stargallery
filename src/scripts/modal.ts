@@ -1,8 +1,7 @@
 import type { Locale } from '../lib/constants';
 import { formatFullDate } from '../lib/date';
-import { createFocusTrap } from './focus-trap';
 import { bindMediaDoubleClick, exitMediaFullscreen } from './fullscreen';
-import { renderInstagramPost } from './instagram-embed';
+import { isInstagramPost, renderInstagramPost } from './instagram-embed';
 import type { ClientItem, GalleryI18n, MediaItem } from './types';
 import { renderImage, renderVideo, type RenderedVideo } from './video-player';
 
@@ -103,6 +102,29 @@ export function initModal(payload: ModalPayload): ModalApi {
     renderedVideo = null;
   };
 
+  /** 预取缓存：URL → 已触发下载的游离 Image（命中即返回；失败时删除以便下次重试） */
+  const preloaded = new Map<string, HTMLImageElement>();
+
+  /**
+   * 预取单个媒体，只在当前媒体渲染完成后调用（「显示当前 → 预取下一张」）。
+   * - 图片：缓存键 = 图片 url；视频：缓存键 = poster（无 poster 则跳过）；
+   * - IG 帖子链接不能作为 `<img>` 加载，跳过；
+   * - 弹窗已关闭时直接返回：不再新增预取（已发出的请求不 abort）。
+   * 加载失败只静默清理缓存，不影响弹窗内正式渲染的失败兜底。
+   */
+  const preload = (item: MediaItem | undefined): void => {
+    if (!item || modal.hidden) return;
+    const url = item.kind === 'video' ? item.poster : item.url;
+    if (!url || isInstagramPost(url)) return;
+    if (preloaded.has(url)) return;
+
+    const image = new Image();
+    // 静默失败：从缓存删除，下次切换到相邻位时还能重新尝试
+    image.addEventListener('error', () => preloaded.delete(url), { once: true });
+    preloaded.set(url, image);
+    image.src = url;
+  };
+
   /** 按当前模式渲染媒体与（item 模式下的）aside 内容 */
   const render = (): void => {
     const media = activeMedia();
@@ -180,6 +202,10 @@ export function initModal(payload: ModalPayload): ModalApi {
 
     if (refs.prev) refs.prev.hidden = media.length < 2;
     if (refs.next) refs.next.hidden = media.length < 2;
+
+    // 当前媒体渲染完成后立刻预取下一张（不循环：末张不预取首张）。
+    // 切换到下一张会再次 render()，于是「切到第 N 张 → 预取第 N+1 张」自然接续。
+    preload(media[mediaIndex + 1]);
   };
 
   const show = (trigger: HTMLElement): void => {
@@ -187,9 +213,8 @@ export function initModal(payload: ModalPayload): ModalApi {
     modal.hidden = false;
     document.body.classList.add('modal-open');
     render();
-    // 焦点陷阱：记录触发元素并把焦点移入弹窗（首个可聚焦元素即关闭按钮）
-    trap.activate();
-    refs.close?.focus();
+    // v3.2：不考虑无障碍，不再做焦点移入
+
   };
 
   const open = (item: ClientItem, trigger: HTMLElement): void => {
@@ -200,8 +225,6 @@ export function initModal(payload: ModalPayload): ModalApi {
     mediaIndex = 0;
     // 内容弹窗保留 aside，并让 dialog 恢复「媒体 + 描述」两栏
     modal.classList.remove('is-viewer');
-    modal.setAttribute('aria-labelledby', 'modal-title');
-    modal.removeAttribute('aria-label');
     show(trigger);
   };
 
@@ -217,10 +240,8 @@ export function initModal(payload: ModalPayload): ModalApi {
     viewerMedia = media;
     viewerLabel = label;
     mediaIndex = startIndex;
-    // 查看器没有可见标题：aria-labelledby 指向被隐藏的 h2 会读出空节点，改用 aria-label
+    // 查看器隐藏 aside，只留媒体；label 仅用于日志排查
     modal.classList.add('is-viewer');
-    modal.removeAttribute('aria-labelledby');
-    modal.setAttribute('aria-label', label);
     show(trigger);
   };
 
@@ -232,9 +253,6 @@ export function initModal(payload: ModalPayload): ModalApi {
     destroyVideo();
     refs.media?.replaceChildren();
     refs.close?.blur();
-    // 陷阱停用会把焦点归还触发元素；lastTrigger 作为兜底再聚焦一次
-    trap.deactivate();
-    lastTrigger?.focus();
     lastTrigger = null;
     current = undefined;
     viewerMedia = [];
@@ -251,8 +269,11 @@ export function initModal(payload: ModalPayload): ModalApi {
     close();
   };
 
-  // 弹窗的 ESC 由焦点陷阱接管（只关最上层），Tab 循环也由陷阱负责
-  const trap = createFocusTrap(modal, { onEscape: handleEscape });
+  // v3.2：不再有焦点陷阱，ESC 由文档级 keydown 处理
+  document.addEventListener('keydown', (event) => {
+    if (modal.hidden) return;
+    if (event.key === 'Escape') handleEscape();
+  });
 
   const switchMedia = (delta: number): void => {
     const total = activeMedia().length;

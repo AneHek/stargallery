@@ -46,9 +46,12 @@ if (work.kind === 'film-tv' && work.roleName) {
 }
 const eyebrow = eyebrowParts.join(' · ');
 
-/** meta pills：平台（去重）+ 标签；数据层暂无集数字段，跳过「N 集」 */
-const platformNames = Array.from(new Set(work.watchLinks.map((link) => link.label)));
-const pills = [...platformNames, ...work.tags.map((slug) => tagLabel(slug, lang))];
+/**
+ * meta pills：只取 work.tags 的原值字符串。
+ * works 的 tags 与其它分类的 slug 含义不同（可为「医疗 · 悬疑」「SBS 金土剧」这类自由文本），
+ * 因此不查 tags.json 注册表、也不走 tagLabel()；平台名由下方「播放源」行承担，不进 pills。
+ */
+const pills = work.tags;
 
 const behindCount = work.behindSources.length;
 
@@ -134,24 +137,24 @@ const serializedPayload = JSON.stringify(clientPayload).replace(/</g, '\\u003c')
   preloadImages={posters.slice(1, 3).map((poster) => poster.url)}
 >
   <div class="work-detail shell">
-    <nav class="breadcrumb" aria-label={t('works.detail')}>
+    <nav class="breadcrumb">
       <ol class="breadcrumb__list">
         <li class="breadcrumb__item">
           <a href={worksPath}>{t('nav.works')}</a>
         </li>
-        <li class="breadcrumb__sep" aria-hidden="true">/</li>
+        <li class="breadcrumb__sep">/</li>
         <li class="breadcrumb__item">
           <a href={`${worksPath}#${sectionAnchor}`}>{sectionLabel}</a>
         </li>
-        <li class="breadcrumb__sep" aria-hidden="true">/</li>
+        <li class="breadcrumb__sep">/</li>
         <li class="breadcrumb__item breadcrumb__item--current">
-          {/* 当前页不是链接：普通文本 + aria-current */}
-          <span aria-current="page">{work.title}</span>
+          {/* 当前页不是链接：普通文本 */}
+          <span>{work.title}</span>
         </li>
       </ol>
     </nav>
 
-    <section class="work-hero" aria-labelledby="work-title">
+    <section class="work-hero">
       <WorkPosterCarousel lang={lang} posters={posters} title={work.title} viewerLabel={`${work.title} · ${t('works.viewer')}`} />
 
       <div class="work-hero__info">
@@ -174,8 +177,6 @@ const serializedPayload = JSON.stringify(clientPayload).replace(/</g, '\\u003c')
               class="work-hero__expand"
               type="button"
               data-desc-toggle
-              aria-expanded="false"
-              aria-controls="work-description"
               data-label-expand={t('works.expand')}
               data-label-collapse={t('works.collapse')}
               hidden
@@ -197,10 +198,9 @@ const serializedPayload = JSON.stringify(clientPayload).replace(/</g, '\\u003c')
                     href={link.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={t('works.watchNewWindow', { platform: link.label })}
                   >
                     {link.label}
-                    <span class="work-hero__external" aria-hidden="true">↗</span>
+                    <span class="work-hero__external">↗</span>
                   </a>
                 </li>
               ))}
@@ -220,14 +220,13 @@ const serializedPayload = JSON.stringify(clientPayload).replace(/</g, '\\u003c')
     )}
 
     {(work.prev || work.next) && (
-      <nav class="work-nav" aria-label={t('works.detail')}>
+      <nav class="work-nav">
         {work.prev && (
           <a
             class="work-nav__card work-nav__card--prev"
             href={localizedPath(lang, `/works/${work.prev.slug}/`)}
-            aria-label={`${t('works.prevWork')} · ${work.prev.title}`}
           >
-            <span class="work-nav__dir" aria-hidden="true">←</span>
+            <span class="work-nav__dir">←</span>
             {thumbBySlug.has(work.prev.slug) && (
               <img
                 class="work-nav__thumb"
@@ -247,7 +246,6 @@ const serializedPayload = JSON.stringify(clientPayload).replace(/</g, '\\u003c')
           <a
             class="work-nav__card work-nav__card--next"
             href={localizedPath(lang, `/works/${work.next.slug}/`)}
-            aria-label={`${t('works.nextWork')} · ${work.next.title}`}
           >
             <span class="work-nav__text">
               <span class="work-nav__title">{work.next.title}</span>
@@ -262,7 +260,7 @@ const serializedPayload = JSON.stringify(clientPayload).replace(/</g, '\\u003c')
                 decoding="async"
               />
             )}
-            <span class="work-nav__dir" aria-hidden="true">→</span>
+            <span class="work-nav__dir">→</span>
           </a>
         )}
       </nav>
@@ -297,7 +295,6 @@ const serializedPayload = JSON.stringify(clientPayload).replace(/</g, '\\u003c')
         descToggle.textContent = expanded
           ? descToggle.dataset.labelCollapse ?? ''
           : descToggle.dataset.labelExpand ?? '';
-        descToggle.setAttribute('aria-expanded', String(expanded));
       };
 
       descToggle.addEventListener('click', () => {
@@ -363,7 +360,7 @@ const serializedPayload = JSON.stringify(clientPayload).replace(/</g, '\\u003c')
   }
 
   .breadcrumb__item a:hover {
-    color: var(--color-accent-strong);
+    color: var(--color-accent);
   }
 
   .breadcrumb__item--current {
@@ -393,7 +390,7 @@ const serializedPayload = JSON.stringify(clientPayload).replace(/</g, '\\u003c')
 
   .work-hero__eyebrow {
     margin: 0;
-    color: var(--color-accent-strong);
+    color: var(--color-accent);
     font-size: 0.76rem;
     letter-spacing: 0.06em;
   }
@@ -442,13 +439,14 @@ const serializedPayload = JSON.stringify(clientPayload).replace(/</g, '\\u003c')
   .work-hero__desc.is-clamped:not(.is-expanded) .work-hero__desc-text {
     display: -webkit-box;
     -webkit-line-clamp: 4;
+    line-clamp: 4;
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
 
   .work-hero__expand {
     padding: 0;
-    color: var(--color-accent-strong);
+    color: var(--color-accent);
     font-size: 0.8rem;
     border-bottom: 1px solid var(--color-accent);
   }
@@ -477,7 +475,7 @@ const serializedPayload = JSON.stringify(clientPayload).replace(/</g, '\\u003c')
   }
 
   .work-hero__watch-link {
-    color: var(--color-accent-strong);
+    color: var(--color-accent);
     font-size: 0.85rem;
     /* 1px 下划线 + 2px 内距（§6.2.5.5） */
     border-bottom: 1px solid var(--color-accent);
@@ -487,7 +485,7 @@ const serializedPayload = JSON.stringify(clientPayload).replace(/</g, '\\u003c')
 
   .work-hero__watch-link:hover {
     border-bottom-width: 1px;
-    border-bottom-color: var(--color-accent-strong);
+    border-bottom-color: var(--color-accent);
   }
 
   .work-hero__external {
@@ -565,8 +563,19 @@ const serializedPayload = JSON.stringify(clientPayload).replace(/</g, '\\u003c')
     font-variant-numeric: tabular-nums;
   }
 
-  /* ── 窄屏单列：主图 220px 居中，信息在下 ── */
-  @media (max-width: 899px) {
+  /* ── 600–899px：仍保持两栏，只收紧间距与标题字号避免右栏被挤爆 ── */
+  @media (min-width: 601px) and (max-width: 899px) {
+    .work-hero {
+      gap: 24px;
+    }
+
+    .work-hero__title {
+      font-size: clamp(1.6rem, 2.4vw, 2.4rem);
+    }
+  }
+
+  /* ── ≤600px 单列：主图居中，信息在下 ── */
+  @media (max-width: 600px) {
     .work-hero {
       grid-template-columns: minmax(0, 1fr);
       gap: 20px;
@@ -574,6 +583,12 @@ const serializedPayload = JSON.stringify(clientPayload).replace(/</g, '\\u003c')
 
     .work-hero__title {
       font-size: 1.6rem;
+    }
+
+    /* 移动端简介收到 2 行（桌面 4 行）；展开态由 .is-expanded 解除 clamp */
+    .work-hero__desc.is-clamped:not(.is-expanded) .work-hero__desc-text {
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
     }
 
     .work-nav {

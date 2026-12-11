@@ -6,6 +6,7 @@ import { getDict } from '../i18n';
 import { getAlternateLinks } from '../lib/paths';
 import Header from '../components/Header.astro';
 import ScrollProgress from '../components/ScrollProgress.astro';
+import BackToTop from '../components/BackToTop.astro';
 import SeoHead from '../components/SeoHead.astro';
 
 interface Props {
@@ -58,6 +59,8 @@ const alternateUrls = Object.fromEntries(
     <ScrollProgress />
     <Header {lang} />
     <main><slot /></main>
+    {/* 返回顶部：全站挂载，滚动超过 0.8 屏才出现 */}
+    <BackToTop {lang} />
     <footer class="site-footer"><div class="shell">{dict.site.tagline}</div></footer>
 
     <script>

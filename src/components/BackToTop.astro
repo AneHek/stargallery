@@ -1,0 +1,126 @@
+---
+/**
+ * 返回顶部按钮（全站生效，挂在 footer 之前）。
+ * 仅「滚动后」出现（scrollY > innerHeight × 0.8），点击平滑回顶；
+ * 层级 45：低于 header(50)、抽屉(60)、弹窗(100)，也不与进度线（49）冲突。
+ */
+import type { Locale } from '../lib/constants';
+import { createT } from '../i18n';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = createT(lang);
+const label = t('common.backToTop');
+---
+
+<button class="back-to-top" type="button" data-back-to-top title={label}>
+  <svg width="20" height="20" viewBox="0 0 24 24" focusable="false">
+    <path
+      d="M12 19V5M5.5 11.5 12 5l6.5 6.5"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.75"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+  </svg>
+  
+</button>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('[data-back-to-top]');
+
+  // 幂等：重复执行（含视图切换）不会叠加监听
+  if (button && button.dataset.backToTopBound !== '1') {
+    button.dataset.backToTopBound = '1';
+
+    /** 出现阈值：滚动超过 0.8 屏 */
+    const SHOW_RATIO = 0.8;
+    const reduceQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    /** 待执行的 rAF 句柄，0 表示当前帧未排期 */
+    let frame = 0;
+
+    /** 按阈值切换可见态（opacity + pointer-events 由 CSS 承担） */
+    const sync = (): void => {
+      frame = 0;
+      const visible = window.scrollY > window.innerHeight * SHOW_RATIO;
+      button.classList.toggle('is-visible', visible);
+    };
+
+    /** rAF 节流：同一帧内多次滚动只更新一次 */
+    const requestSync = (): void => {
+      if (frame !== 0) return;
+      frame = window.requestAnimationFrame(sync);
+    };
+
+    window.addEventListener('scroll', requestSync, { passive: true });
+    // 视窗高度变化会改变阈值（如手机地址栏伸缩 / 旋转）
+    window.addEventListener('resize', requestSync, { passive: true });
+
+    button.addEventListener('click', () => {
+      window.scrollTo({
+        top: 0,
+        behavior: reduceQuery.matches ? 'auto' : 'smooth',
+      });
+    });
+
+    sync();
+  }
+</script>
+
+<style>
+  .back-to-top {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 45;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    /* 白底 + 细阴影，浮在内容之上仍属轻量控件 */
+    background: var(--color-surface);
+    box-shadow: var(--shadow-card);
+    color: var(--color-accent);
+    /* 默认完全不可见且不可点：opacity + pointer-events + visibility（移除 Tab 焦点） */
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 200ms ease, visibility 0s linear 200ms, border-color 180ms ease,
+      color 180ms ease;
+  }
+
+  .back-to-top.is-visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity 200ms ease, border-color 180ms ease, color 180ms ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .back-to-top.is-visible:hover {
+      border-color: var(--color-accent);
+      color: var(--color-accent);
+    }
+  }
+
+
+  @media (max-width: 768px) {
+    .back-to-top {
+      right: 16px;
+      bottom: 16px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .back-to-top,
+    .back-to-top.is-visible {
+      transition: none;
+    }
+  }
+</style>

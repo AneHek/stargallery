@@ -5,6 +5,9 @@ export default {
     // 明星名字不再放字典：统一从 src/data/profile.json 的 name 字段读取
     collection: 'Personal Light & Shadow Collection',
   },
+  common: {
+    backToTop: 'Back to top',
+  },
   nav: {
     menu: 'Open navigation menu',
     closeMenu: 'Close navigation menu',
@@ -50,7 +53,9 @@ export default {
     watchNewWindow: '{platform} (opens in a new window)',
     posterCount: '{n} posters',
     sourceCount: '{n} behind-the-scenes sources',
-    behind: 'Behind the scenes',
+    behind: 'Behind the scenes / Promotions',
+    clickToView: 'Click to view larger',
+    doubleClickFullscreen: 'Double-click for full screen',
     remaining: '{n} sources left',
     sourceSummary: '{n} sources · {m} media',
     prevWork: 'Previous',
@@ -70,12 +75,14 @@ export default {
     loadMore: 'Load more',
     loading: 'Loading…',
     end: 'All loaded',
+    empty: 'Nothing archived yet',
     loadMoreRemaining: 'Load more · {n} left',
   },
   filter: {
     label: 'Filter by tags',
     clear: 'Clear filters',
     selected: '{n} tags selected',
+    total: '{total} items',
     resultCount: '{total} items · {shown} shown',
     empty: 'No matches. Try removing some tags.',
     searchPlaceholder: 'Search titles, tags…',

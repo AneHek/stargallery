@@ -5,6 +5,9 @@ export default {
     // 明星名字不再放字典：统一从 src/data/profile.json 的 name 字段读取
     collection: '개인 빛과 그림자 컬렉션',
   },
+  common: {
+    backToTop: '맨 위로',
+  },
   nav: {
     menu: '내비게이션 메뉴 열기',
     closeMenu: '내비게이션 메뉴 닫기',
@@ -50,7 +53,9 @@ export default {
     watchNewWindow: '{platform}(새 창에서 열림)',
     posterCount: '포스터 {n}장',
     sourceCount: '비하인드 출처 {n}개',
-    behind: '비하인드',
+    behind: '비하인드 / 홍보 활동',
+    clickToView: '클릭하여 크게 보기',
+    doubleClickFullscreen: '두 번 클릭하여 전체 화면',
     remaining: '{n}개 출처 남음',
     sourceSummary: '출처 {n}개 · 미디어 {m}개',
     prevWork: '이전 작품',
@@ -70,12 +75,14 @@ export default {
     loadMore: '더 보기',
     loading: '불러오는 중…',
     end: '전체 불러옴',
+    empty: '아직 수록된 내용이 없습니다',
     loadMoreRemaining: '더 보기 · {n}개 남음',
   },
   filter: {
     label: '태그 필터',
     clear: '필터 초기화',
     selected: '태그 {n}개 선택됨',
+    total: '총 {total}건',
     resultCount: '총 {total}건 · {shown}건 표시',
     empty: '조건에 맞는 항목이 없습니다. 태그를 줄여보세요.',
     searchPlaceholder: '제목, 태그 검색…',

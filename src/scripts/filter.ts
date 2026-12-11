@@ -5,9 +5,6 @@ function format(template: string, vars: Record<string, string>): string {
   return template.replace(/\{(\w+)\}/g, (_, key: string) => vars[key] ?? `{${key}}`);
 }
 
-/** ≥1200 筛选栏默认展开（规范 §十：筛选栏断点） */
-const FILTER_EXPAND_QUERY = '(min-width: 1200px)';
-
 /** 初始化标签多选 AND、搜索防抖、排序切换、筛选栏折叠与 hash 状态同步 */
 export function initFilter(payload: GalleryPayload): void {
   const bar = document.querySelector<HTMLElement>('[data-filter-bar]');
@@ -56,7 +53,6 @@ export function initFilter(payload: GalleryPayload): void {
    */
   const setExpanded = (next: boolean, focusToggle = false): void => {
     bar.dataset.expanded = String(next);
-    toggleButton?.setAttribute('aria-expanded', String(next));
     syncToggleLabel();
     if (focusToggle) toggleButton?.focus({ preventScroll: true });
   };
@@ -65,7 +61,6 @@ export function initFilter(payload: GalleryPayload): void {
     sortButtons.forEach((button) => {
       const active = button.dataset.sort === sort;
       button.classList.toggle('is-active', active);
-      button.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
   };
 
@@ -74,7 +69,6 @@ export function initFilter(payload: GalleryPayload): void {
       const slug = button.dataset.tag ?? '';
       const active = selected.has(slug);
       button.classList.toggle('is-active', active);
-      button.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
     // 选中数量变化要即时反映到「筛选 (n)」
     syncToggleLabel();
@@ -151,12 +145,18 @@ export function initFilter(payload: GalleryPayload): void {
     });
 
     if (status) {
-      status.textContent = format(payload.i18n.resultCount, {
-        total: String(cards.length),
-        shown: String(shown),
-      });
+      // 未筛选只报总量（共 N 条）；筛选后才报「共 N 条 · 筛选后 M 条」。
+      // 旧 payload 没带 total 时回退到 resultCount，保证不出现空文案。
+      const totalTemplate = payload.i18n.total ?? payload.i18n.resultCount;
+      status.textContent = filtering
+        ? format(payload.i18n.resultCount, {
+            total: String(cards.length),
+            shown: String(shown),
+          })
+        : format(totalTemplate, { total: String(cards.length), shown: String(cards.length) });
     }
-    if (empty) empty.hidden = shown > 0;
+    // 空态提示只服务于「筛选后 0 条」；分类本身为空由页面级空态承担
+    if (empty) empty.hidden = !(filtering && shown === 0);
     if (clearButton) clearButton.disabled = selected.size === 0 && !query;
   };
 
@@ -241,10 +241,9 @@ export function initFilter(payload: GalleryPayload): void {
     setExpanded(false, true);
   });
 
-  // 断点默认态：≥1200 展开、<1200 收起；窗口跨断点时回到新断点默认态
-  const expandQuery = window.matchMedia(FILTER_EXPAND_QUERY);
-  setExpanded(expandQuery.matches);
-  expandQuery.addEventListener('change', (event) => setExpanded(event.matches));
+  // 筛选栏默认一律收起（含 ≥1200 宽屏）：只有用户点「筛选」才展开，Esc 收起；
+  // 不记忆展开态（刷新回到收起）。首屏不主动聚焦任何按钮，焦点仍停在文档起点。
+  setExpanded(false);
 
   window.addEventListener('hashchange', readHash);
   readHash();

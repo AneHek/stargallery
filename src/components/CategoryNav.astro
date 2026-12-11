@@ -18,15 +18,25 @@ const items = [
     label: t(`nav.${category}`),
   })),
 ];
+
+/**
+ * 当前条目判定：相等，或分类「前缀」命中二级页面。
+ * 作品详情 /works/{slug}/ 打开抽屉时高亮「作品」；标签二级页同理高亮「标签」。
+ */
+const isActive = (itemPath: string): boolean => {
+  if (barePath === itemPath) return true;
+  if (itemPath === '/works/' && barePath.startsWith('/works/')) return true;
+  if (itemPath === '/tags/' && barePath.startsWith('/tags/')) return true;
+  return false;
+};
 ---
 
-<nav class="category-nav" aria-label={t('nav.all')}>
+<nav class="category-nav">
   {items.map((item) => (
     <a
       class="category-nav__link"
-      class:list={{ 'is-active': barePath === item.path }}
+      class:list={{ 'is-active': isActive(item.path) }}
       href={localizedPath(lang, item.path)}
-      aria-current={barePath === item.path ? 'page' : undefined}
       data-drawer-link
     >
       {item.label}
@@ -41,21 +51,23 @@ const items = [
   }
 
   .category-nav__link {
-    padding: 10px 12px;
+    /* 左侧 2px 透明条占位：激活时只换颜色，文字位置不跳 */
+    padding: 10px 12px 10px 10px;
+    border-left: 2px solid transparent;
     border-radius: var(--radius-card);
     color: var(--color-text-muted);
     font-size: 0.95rem;
-    transition: color 180ms ease, background 180ms ease;
+    transition: color 180ms ease, background 180ms ease, border-color 180ms ease;
   }
 
   .category-nav__link:hover {
-    color: var(--color-accent-strong);
+    color: var(--color-accent);
   }
 
   .category-nav__link.is-active {
+    border-left-color: var(--color-accent);
     background: var(--color-accent-soft);
-    /* 0.95rem 激活文字：走 accent-strong（选中底 #FFF1E9 上 5.27:1） */
-    color: var(--color-accent-strong);
+    color: var(--color-accent);
     font-weight: 600;
   }
 </style>

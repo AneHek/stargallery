@@ -13,13 +13,12 @@ const { lang, barePath } = Astro.props;
 const dict = getDict(lang);
 ---
 
-<nav class="lang-switcher" aria-label={dict.lang.switch}>
+<nav class="lang-switcher">
   {LOCALES.map((loc) => (
     <a
       href={localizedPath(loc, barePath)}
       hreflang={loc}
       class:list={['lang-switcher__item', { 'is-active': loc === lang }]}
-      aria-current={loc === lang ? 'true' : undefined}
       data-lang-switch={loc}
       data-bare-path={barePath}
     >
@@ -52,16 +51,10 @@ const dict = getDict(lang);
     transition: color 180ms ease, background 180ms ease;
   }
 
-  .lang-switcher__item::after {
-    content: '';
-    position: absolute;
-    inset: -13px -4px;
-  }
 
   .lang-switcher__item.is-active {
     background: var(--color-accent-soft);
-    /* 0.76rem 小字：走 accent-strong（选中底 #FFF1E9 上 5.27:1） */
-    color: var(--color-accent-strong);
+    color: var(--color-accent);
     font-weight: 600;
   }
 </style>

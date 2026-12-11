@@ -4,9 +4,10 @@
  * 约定：
  * - **不自动播放**：阅读场景下自动换图只会分心，也省掉暂停控件的无障碍负担；
  * - 主图切图复用同一 `<img>` 只换 `src`（不重播淡入，避免白闪）；
- * - 缩略条每项是 `<button>`，可 Tab 进入；当前项 `aria-current`；
+ * - 缩略条每项是 `<button>`，可 Tab 进入；当前项加 `is-active` 类；
  * - 键盘：轮播容器 `tabindex="0"`，聚焦时 ←/→ 切图（缩略条内按键同样冒泡到容器）；
- * - 单张海报：隐藏箭头 / 计数 / 缩略条，主图仍可点击放大。
+ * - 单张海报：隐藏箭头 / 计数 / 缩略条，主图仍可点击放大；
+ * - 预取流水线：每次渲染完当前张，立刻预取 `index + 1`（到末张为止，不回头预取首张）。
  */
 import type { ModalApi } from './modal';
 import type { MediaItem } from './types';
@@ -55,8 +56,55 @@ export function initPosterCarousel(options: PosterCarouselOptions): void {
     main.src = fallback;
   });
 
-  /** 同步主图 / 计数 / 缩略条选中态 */
-  const sync = (scrollThumb: boolean): void => {
+  /**
+   * 预取缓存：同一 URL 只建一个 Image，命中即跳过 —— 来回切图不会重复发请求。
+   * 用 Map 而不是数组：查重是 O(1)，也让「命中即跳过」的语义显式可见。
+   */
+  const preloaded = new Map<string, HTMLImageElement>();
+
+  /** 把第 target 张缩略图从占位 SVG 提前换成真实图（全局懒加载已接管时这里只是更早一步） */
+  const promoteThumb = (target: number): void => {
+    const thumbImg = thumbs[target]?.querySelector('img');
+    if (!thumbImg) return;
+    const pending = thumbImg.dataset.src;
+    if (!pending || pending !== media[target]?.url) return;
+    // 与全局懒加载同一套约定：load 后移除 data-src 并标 loaded，避免占位图闪一下白
+    thumbImg.addEventListener(
+      'load',
+      () => {
+        thumbImg.classList.add('loaded');
+        thumbImg.removeAttribute('data-src');
+      },
+      { once: true },
+    );
+    thumbImg.src = pending;
+  };
+
+  /** 静默预取第 target 张：失败不抛错、不影响当前张 */
+  const preload = (target: number): void => {
+    const item = media[target];
+    if (!item?.url) return;
+    if (!preloaded.has(item.url)) {
+      const probe = new Image();
+      probe.decoding = 'async';
+      probe.referrerPolicy = 'no-referrer';
+      probe.onerror = () => {
+        // 静默：预取失败只是「没那么快」，切过去时主图会自己再请求并走兜底
+        preloaded.delete(item.url);
+      };
+      probe.src = item.url;
+      preloaded.set(item.url, probe);
+    }
+    promoteThumb(target);
+  };
+
+  /** 只预取下一张；末张不再循环回首张，避免无意义请求 */
+  const preloadNeighbor = (): void => {
+    if (index + 1 < media.length) preload(index + 1);
+  };
+
+  /** 渲染第 index 张：换主图 / 计数 / 选中态，末尾立刻接预取流水线 */
+  const render = (scrollThumb: boolean): void => {
     const active = media[index];
     // 切换时清掉失败标记，否则上一张的占位图会粘住后续切图
     delete main.dataset.fallbackApplied;
@@ -74,19 +122,20 @@ export function initPosterCarousel(options: PosterCarouselOptions): void {
     thumbs.forEach((thumb, thumbIndex) => {
       const isCurrent = thumbIndex === index;
       thumb.classList.toggle('is-current', isCurrent);
-      if (isCurrent) thumb.setAttribute('aria-current', 'true');
-      else thumb.removeAttribute('aria-current');
     });
 
     // 只横向贴近即可：block:'nearest' 防止把整页顶到轮播位置
     if (scrollThumb) thumbs[index]?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+
+    // 流水线触发点：当前张渲染完成 → 立刻预取下一张（首屏 1 就绪后预取 2，切到 2 再预取 3）
+    preloadNeighbor();
   };
 
   /** 循环切图：末张 → 首张，首张 → 末张 */
   const go = (delta: number): void => {
     if (isSingle) return;
     index = (index + delta + media.length) % media.length;
-    sync(true);
+    render(true);
   };
 
   prev?.addEventListener('click', () => go(-1));
@@ -95,7 +144,7 @@ export function initPosterCarousel(options: PosterCarouselOptions): void {
   thumbs.forEach((thumb, thumbIndex) => {
     thumb.addEventListener('click', () => {
       index = thumbIndex;
-      sync(true);
+      render(true);
     });
   });
 
@@ -118,6 +167,7 @@ export function initPosterCarousel(options: PosterCarouselOptions): void {
     zoom.addEventListener('click', () => lightbox.open(zoom));
   }
 
-  // 初始态：SSR 已渲染第一张，这里只补齐计数 / 选中态（不滚动缩略条，避免首屏跳动）
-  sync(false);
+  // 初始态：SSR 已渲染第一张，这里只补齐计数 / 选中态（不滚动缩略条，避免首屏跳动），
+  // render 末尾会把第二张预取起来，用户真正切图时已是缓存命中
+  render(false);
 }

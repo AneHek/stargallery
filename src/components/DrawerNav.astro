@@ -16,13 +16,12 @@ const t = createT(lang);
 const celebrityName = pickText(profile.name, lang);
 ---
 
-<div class="drawer" id="site-drawer" data-drawer aria-hidden="true">
+<div class="drawer" id="site-drawer" data-drawer>
   <div class="drawer__overlay" data-drawer-overlay></div>
 
   <nav
     class="drawer__panel"
     data-drawer-panel
-    aria-label={t('nav.menu')}
   >
     <div class="drawer__head">
       <div class="drawer__heading">
@@ -33,9 +32,8 @@ const celebrityName = pickText(profile.name, lang);
         class="drawer__close"
         type="button"
         data-drawer-close
-        aria-label={t('nav.closeMenu')}
       >
-        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24">
           <path
             d="M6 6L18 18M18 6L6 18"
             fill="none"
@@ -123,11 +121,9 @@ const celebrityName = pickText(profile.name, lang);
     display: grid;
     gap: 2px;
   }
-
-  /* 0.95rem 小字：走 accent-strong */
   .drawer__title {
     overflow: hidden;
-    color: var(--color-accent-strong);
+    color: var(--color-accent);
     font-size: 0.95rem;
     font-weight: 700;
     letter-spacing: 0.08em;
@@ -156,7 +152,7 @@ const celebrityName = pickText(profile.name, lang);
   }
 
   .drawer__close:hover {
-    color: var(--color-accent-strong);
+    color: var(--color-accent);
   }
 
   .drawer__tags {
@@ -169,7 +165,7 @@ const celebrityName = pickText(profile.name, lang);
   }
 
   .drawer__tags:hover {
-    color: var(--color-accent-strong);
+    color: var(--color-accent);
   }
 
   @media (max-width: 768px) {

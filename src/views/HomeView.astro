@@ -114,7 +114,6 @@ const socialLinks = (data.socialLinks ?? []).map((link) => {
                       href={link.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={link.label}
                       title={link.label}
                     >
                       <img src={link.icon} alt="" width="24" height="24" loading="lazy" />
@@ -306,22 +305,18 @@ const socialLinks = (data.socialLinks ?? []).map((link) => {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    /* 热区自带留白，间距压到 2px 以保持图标原有视觉节奏 */
-    gap: 0 2px;
+    gap: 12px;
   }
 
   .home-second__social-link {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-width: 44px;
-    min-height: 44px;
     opacity: 0.75;
     transition: opacity 150ms ease;
   }
 
-  .home-second__social-link:hover,
-  .home-second__social-link:focus-visible {
+  .home-second__social-link:hover {
     opacity: 1;
   }
 

@@ -1,10 +1,14 @@
 ---
 /**
- * 作品详情页「花絮」来源卡片网格（规范 §6.2.5.6）。
+ * 作品详情页「花絮 / 宣传活动」来源卡片网格（规范 §6.2.5.6）。
  *
  * 一个 `behindSources[]` 元素 = 一张卡（封面 + 日期 + 标题 + 角标）；
  * 点卡片进通用媒体弹窗（该来源全部媒体），卡片数量与列数规则与分类页 `.detail-grid` 一致。
- * 批次加载在 `behind-grid.ts`：SSR 全量渲染，JS 接管后每批 24 张。
+ *
+ * 加载策略（SSR 全量渲染以保留无 JS 时的内容底线，由 `behind-grid.ts` 分批接管）：
+ * - 首屏 `INITIAL_VISIBLE` 张：封面直出真实 `src`（无 `data-src`），进页面立即可见；
+ * - 第 5 张起：占位 SVG + `data-src`，并带 `is-pending`（`display:none`）等哨兵解锁；
+ * - 来源数 > `MORE_THRESHOLD` 时才输出「加载更多」按钮，模板走 `data-more-template`。
  */
 import type { BehindSourceItem } from '../lib/data';
 import type { Locale } from '../lib/constants';
@@ -25,12 +29,21 @@ const totalMedia = sources.reduce((sum, source) => sum + source.media.length, 0)
 const placeholder = assetPath('/images/thumbs/placeholder.svg');
 const failedPlaceholder = assetPath('/images/placeholder-failed.webp');
 
+/** 首屏直出的卡片数（与 behind-grid.ts 的 INITIAL_VISIBLE 一致） */
+const INITIAL_VISIBLE = 4;
+/** 超过该来源数才出现「加载更多」按钮（与 behind-grid.ts 的默认阈值一致） */
+const MORE_THRESHOLD = 24;
+/** 仍有待解锁卡片时才需要底部哨兵 */
+const hasPending = sources.length > INITIAL_VISIBLE;
+/** 按钮模板：文案全部来自 i18n，脚本只替换 {n}，不硬编码任何语言 */
+const moreTemplate = `${t('category.loadMore')} · ${t('works.remaining')}`;
+
 /** 卡内文案：日期 → 标题 → 角标（视频 / 张数），与读屏朗读顺序一致 */
 function cardDate(source: BehindSourceItem): string {
   return source.date ? formatFullDate(source.date, lang) : '';
 }
 
-/** 整卡 aria-label：把日期、标题与角标信息合并成一句，避免读屏逐个 span 拼读 */
+/** 卡片标题：日期 + 标题，作为整卡可读文本 */
 function cardLabel(source: BehindSourceItem): string {
   const title = source.title || workTitle;
   const date = cardDate(source);
@@ -44,7 +57,7 @@ function cardLabel(source: BehindSourceItem): string {
 }
 ---
 
-<section class="behind" id="gallery" aria-labelledby="gallery-heading">
+<section class="behind" id="gallery">
   <div class="behind__head">
     <div class="behind__heading">
       <h2 id="gallery-heading">{t('works.behind')}</h2>
@@ -57,54 +70,67 @@ function cardLabel(source: BehindSourceItem): string {
   </div>
 
   <div class="behind-grid" data-behind-grid>
-    {sources.map((source) => (
-      <button
-        class="behind-card"
-        type="button"
-        data-behind-id={source.key}
-        aria-label={cardLabel(source)}
-      >
-        <span class="behind-card__cover">
-          {/* 整卡已具名，封面图 alt 置空并标 aria-hidden，避免读屏重复播报 */}
-          <img
-            src={placeholder}
-            data-src={source.thumbnail || failedPlaceholder}
-            data-fallback={failedPlaceholder}
-            alt=""
-            aria-hidden="true"
-            loading="lazy"
-            decoding="async"
-            referrerpolicy="no-referrer"
-          />
-          {source.isVideoFirst && (
-            <span class="behind-card__type" aria-hidden="true">{t('card.video')}</span>
-          )}
-          {source.isVideoFirst && source.media[0]?.duration ? (
-            <span class="behind-card__badge" aria-hidden="true">{source.media[0].duration}</span>
-          ) : source.mediaCount > 1 ? (
-            <span class="behind-card__badge" aria-hidden="true">
-              {t('card.photoCount', { n: source.mediaCount })}
-            </span>
-          ) : null}
-        </span>
-        {source.date && <span class="behind-card__date">{cardDate(source)}</span>}
-        <span class="behind-card__title line-clamp-2">{source.title || workTitle}</span>
-      </button>
-    ))}
+    {sources.map((source, index) => {
+      // 首屏 4 张直出真实 src；第 5 张起保持占位 + data-src，并由 is-pending 隐藏
+      const pending = index >= INITIAL_VISIBLE;
+      const cover = source.thumbnail || failedPlaceholder;
+      return (
+        <button
+          class:list={['behind-card', pending && 'is-pending']}
+          type="button"
+          data-behind-id={source.key}
+        >
+          <span class="behind-card__cover">
+            {/* 整卡已具名，封面图 alt 置空并标 aria-hidden，避免读屏重复播报 */}
+            {pending ? (
+              <img
+                src={placeholder}
+                data-src={cover}
+                data-fallback={failedPlaceholder}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                referrerpolicy="no-referrer"
+              />
+            ) : (
+              <img
+                src={cover}
+                data-fallback={failedPlaceholder}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                referrerpolicy="no-referrer"
+              />
+            )}
+            {source.isVideoFirst && (
+              <span class="behind-card__type">{t('card.video')}</span>
+            )}
+            {source.isVideoFirst && source.media[0]?.duration ? (
+              <span class="behind-card__badge">{source.media[0].duration}</span>
+            ) : source.mediaCount > 1 ? (
+              <span class="behind-card__badge">
+                {t('card.photoCount', { n: source.mediaCount })}
+              </span>
+            ) : null}
+          </span>
+          {source.date && <span class="behind-card__date">{cardDate(source)}</span>}
+          <span class="behind-card__title line-clamp-2">{source.title || workTitle}</span>
+        </button>
+      );
+    })}
   </div>
 
-  {/* 来源数 ≤ 24 时由脚本保持 hidden（SSR 默认隐藏，避免无 JS 时出现无效按钮） */}
-  <div class="behind__more-wrap">
-    <button
-      class="behind__more"
-      type="button"
-      data-behind-more
-      data-more-template={`${t('category.loadMore')} · ${t('works.remaining')}`}
-      hidden
-    >
-      {t('category.loadMore')}
-    </button>
-  </div>
+  {/* 滚动哨兵：仍有待解锁卡片时由 IntersectionObserver 观察，全部解锁后隐藏 */}
+  {hasPending && <div class="behind-grid__sentinel" data-behind-sentinel />}
+
+  {/* 仅 > 24 来源才输出按钮节点（≤ 24 时 DOM 里没有这个按钮），文案模板经 data-* 下发 */}
+  {sources.length > MORE_THRESHOLD && (
+    <div class="behind__more-wrap">
+      <button class="behind__more" type="button" data-behind-more data-more-template={moreTemplate} hidden>
+        {t('category.loadMore')}
+      </button>
+    </div>
+  )}
 </section>
 
 <style>
@@ -178,6 +204,8 @@ function cardLabel(source: BehindSourceItem): string {
     transition: border-color 180ms ease, box-shadow 180ms ease;
   }
 
+  /* 未解锁的卡片：display:none 同时把它们移出布局、读屏与 Tab 顺序 */
+  .behind-card.is-pending,
   .behind-card[hidden] {
     display: none;
   }
@@ -208,7 +236,7 @@ function cardLabel(source: BehindSourceItem): string {
     transition: opacity 180ms ease;
   }
 
-  /* 懒加载淡入：加载完成（.loaded）或不走懒加载时显示 */
+  /* 懒加载淡入：加载完成（.loaded）或不走懒加载（首屏 4 张无 data-src）时显示 */
   .behind-card__cover img.loaded,
   .behind-card__cover img:not([data-src]) {
     opacity: 1;
@@ -226,7 +254,7 @@ function cardLabel(source: BehindSourceItem): string {
     border: 1px solid var(--color-border);
     border-radius: var(--radius-pill);
     background: var(--surface-glass);
-    color: var(--color-accent-strong);
+    color: var(--color-accent);
     font-size: 0.7rem;
   }
 
@@ -243,7 +271,7 @@ function cardLabel(source: BehindSourceItem): string {
   }
 
   .behind-card__date {
-    color: var(--color-accent-strong);
+    color: var(--color-accent);
     font-size: 0.76rem;
     font-variant-numeric: tabular-nums;
   }
@@ -251,6 +279,12 @@ function cardLabel(source: BehindSourceItem): string {
   .behind-card__title {
     color: var(--color-text);
     font-size: 0.88rem;
+  }
+
+  /* 哨兵：1px 占位，只负责触发，不产生可见控件 */
+  .behind-grid__sentinel {
+    block-size: 1px;
+    margin-top: 4px;
   }
 
   .behind__more-wrap {
@@ -263,7 +297,7 @@ function cardLabel(source: BehindSourceItem): string {
     padding: 5px 14px;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-pill);
-    color: var(--color-accent-strong);
+    color: var(--color-accent);
     font-size: 0.76rem;
     transition: border-color 180ms ease, background-color 180ms ease;
   }

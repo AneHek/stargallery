@@ -9,7 +9,15 @@ interface Props {
 }
 
 const { t, tags, total } = Astro.props;
-// 「筛选 (n)」的括号与 n 由脚本在选中变化时拼装，这里只给两个语言的静态文案
+// 「筛选 (n)」的括号与 n 由脚本在选中变化时拼装，这里只给两个语言的静态文案。
+
+/**
+ * 统计条：首屏未筛选只显示总量（filter.total「共 N 条」）；
+ * 一旦有筛选条件，filter.ts 会把文本改写成 resultCount（共 N 条 · 筛选后 M 条）。
+ * Stats 组件内部固定取 filter.resultCount，这里用轻量包装把它映射到 filter.total。
+ */
+const statsT: Props['t'] = (path, vars) =>
+  path === 'filter.resultCount' ? t('filter.total', vars) : t(path, vars);
 ---
 
 {/* 通栏 sticky 折叠条：外层占满宽度、内层沿用 .shell 与页面同宽 */}
@@ -17,13 +25,12 @@ const { t, tags, total } = Astro.props;
   class="filter-bar"
   data-filter-bar
   data-expanded="false"
-  aria-label={t('filter.label')}
 >
   <div class="filter-bar__inner shell">
     {/* 收起态单行：搜索（flex:1）+ 排序 pill + 筛选按钮 + 结果计数 */}
     <div class="filter-bar__row">
       <label class="filter-bar__search">
-        <span class="sr-only">{t('filter.searchPlaceholder')}</span>
+        
         <input
           type="search"
           data-search-input
@@ -32,18 +39,16 @@ const { t, tags, total } = Astro.props;
         />
       </label>
 
-      <div class="filter-bar__sort" role="group" aria-label={t('sort.label')}>
+      <div class="filter-bar__sort">
         <button
           class="filter-bar__sort-btn is-active"
           type="button"
           data-sort="desc"
-          aria-pressed="true"
         >{t('sort.newestFirst')}</button>
         <button
           class="filter-bar__sort-btn"
           type="button"
           data-sort="asc"
-          aria-pressed="false"
         >{t('sort.oldestFirst')}</button>
       </div>
 
@@ -51,8 +56,6 @@ const { t, tags, total } = Astro.props;
         class="filter-bar__toggle"
         type="button"
         data-filter-toggle
-        aria-expanded="false"
-        aria-controls="filter-tag-panel"
         data-label-expand={t('filter.expand')}
         data-label-collapse={t('filter.collapse')}
       >
@@ -60,7 +63,7 @@ const { t, tags, total } = Astro.props;
       </button>
 
       <div class="filter-bar__status">
-        <Stats {t} {total} shown={total} />
+        <Stats t={statsT} {total} shown={total} />
       </div>
     </div>
 
@@ -69,8 +72,6 @@ const { t, tags, total } = Astro.props;
       class="filter-bar__panel"
       id="filter-tag-panel"
       data-filter-panel
-      role="group"
-      aria-label={t('filter.label')}
     >
       <div class="filter-bar__tags">
         {tags.map((tag) => (
@@ -79,7 +80,6 @@ const { t, tags, total } = Astro.props;
             type="button"
             data-tag={tag.slug}
             data-label={tag.label}
-            aria-pressed="false"
           >
             {tag.label}
           </button>
@@ -138,9 +138,6 @@ const { t, tags, total } = Astro.props;
     color: var(--color-text-muted);
   }
 
-  .filter-bar__search input:focus-visible {
-    border-color: var(--color-accent);
-  }
 
   .filter-bar__sort {
     flex: none;
@@ -159,17 +156,15 @@ const { t, tags, total } = Astro.props;
     white-space: nowrap;
     transition: color 180ms ease, background-color 180ms ease;
   }
-
-  /* 选中态文字走 accent-strong（0.8rem 小字，规范 §4.2） */
   .filter-bar__sort-btn.is-active {
     background: var(--color-accent-soft);
-    color: var(--color-accent-strong);
+    color: var(--color-accent);
     font-weight: 600;
   }
 
   @media (hover: hover) and (pointer: fine) {
     .filter-bar__sort-btn:hover {
-      color: var(--color-accent-strong);
+      color: var(--color-accent);
     }
   }
 
@@ -182,7 +177,7 @@ const { t, tags, total } = Astro.props;
     padding-inline: 18px;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-pill);
-    color: var(--color-accent-strong);
+    color: var(--color-accent);
     font-size: 0.8rem;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
@@ -206,7 +201,7 @@ const { t, tags, total } = Astro.props;
     margin-left: auto;
   }
 
-  /* 收起态隐藏标签云（≥1200 由脚本默认展开） */
+  /* 默认收起：标签云只在用户点「筛选」后展开（宽屏也不再自动展开） */
   .filter-bar[data-expanded='false'] .filter-bar__panel {
     display: none;
   }
@@ -242,19 +237,17 @@ const { t, tags, total } = Astro.props;
     position: absolute;
     inset: -6px -2px;
   }
-
-  /* 选中：浅橙底 + accent-strong 字 + 600（对比度 5.27） */
   .filter-bar__tag.is-active {
     border-color: var(--color-accent);
     background: var(--color-accent-soft);
-    color: var(--color-accent-strong);
+    color: var(--color-accent);
     font-weight: 600;
   }
 
   @media (hover: hover) and (pointer: fine) {
     .filter-bar__tag:hover {
       border-color: var(--color-accent);
-      color: var(--color-accent-strong);
+      color: var(--color-accent);
     }
   }
 
@@ -273,7 +266,7 @@ const { t, tags, total } = Astro.props;
     padding-inline: 18px;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-pill);
-    color: var(--color-accent-strong);
+    color: var(--color-accent);
     font-size: 0.8rem;
     transition: border-color 180ms ease, background-color 180ms ease;
   }

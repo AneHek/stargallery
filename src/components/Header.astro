@@ -23,11 +23,8 @@ const celebrityName = pickText(profile.name, lang);
     class="header-menu"
     type="button"
     data-drawer-open
-    aria-label={t('nav.menu')}
-    aria-expanded="false"
-    aria-controls="site-drawer"
   >
-    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+    <svg width="24" height="24" viewBox="0 0 24 24">
       <path
         d="M4 7H20M4 12H20M4 17H20"
         fill="none"
@@ -39,9 +36,10 @@ const celebrityName = pickText(profile.name, lang);
   </button>
 
   {/* 名字相对窗口真居中：left:50% + translateX(-50%)，不受左右按钮影响 */}
-  {/* 只保留名字一行；副标题（site.collection）只在抽屉出现，避免重复信息 */}
+  {/* 内页显示「明星名 + 换行小字 光影收藏馆」两行；首页整体隐藏（body.page-home） */}
   <a class="header-name" href={localizedPath(lang, '/')} data-header-name>
     <span class="header-name__text">{celebrityName}</span>
+    <span class="header-name__sub">{t('site.collection')}</span>
   </a>
 
   <div class="header-lang">
@@ -86,7 +84,7 @@ const celebrityName = pickText(profile.name, lang);
   }
 
   .header-menu:hover {
-    color: var(--color-accent-strong);
+    color: var(--color-accent);
   }
 
   .header-lang {
@@ -108,15 +106,30 @@ const celebrityName = pickText(profile.name, lang);
     white-space: nowrap;
     text-align: center;
   }
-
-  /* 1rem/700 名称为小字，用 accent-strong 保证 4.5:1 */
   .header-name__text {
+    display: block;
     overflow: hidden;
     max-width: 100%;
-    color: var(--color-accent-strong);
+    color: var(--color-accent);
     font-size: 1rem;
     font-weight: 700;
+    line-height: 1.15;
     letter-spacing: 0.08em;
+    text-overflow: ellipsis;
+  }
+
+  /* 第二行小字：光影收藏馆（0.68rem / 次级色 / .16em 字距 / 单行省略），
+     两行合计约 18 + 14 + gap 2 ≈ 34px，远低于 64/56px 的 --header-height */
+  .header-name__sub {
+    display: block;
+    overflow: hidden;
+    max-width: 100%;
+    margin-top: 1px;
+    color: var(--color-text-muted);
+    font-size: 0.68rem;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 0.16em;
     text-overflow: ellipsis;
   }
 

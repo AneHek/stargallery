@@ -5,6 +5,9 @@ export default {
     // 明星名字不再放字典：统一从 src/data/profile.json 的 name 字段读取
     collection: '个人光影收藏馆',
   },
+  common: {
+    backToTop: '返回顶部',
+  },
   nav: {
     menu: '打开导航菜单',
     closeMenu: '关闭导航菜单',
@@ -50,7 +53,9 @@ export default {
     watchNewWindow: '{platform}（新窗口打开）',
     posterCount: '共 {n} 张海报',
     sourceCount: '{n} 个花絮来源',
-    behind: '花絮',
+    behind: '花絮 / 宣传活动',
+    clickToView: '点击查看大图',
+    doubleClickFullscreen: '双击全屏查看',
     remaining: '剩 {n} 个来源',
     sourceSummary: '{n} 个来源 · {m} 项媒体',
     prevWork: '上一部',
@@ -70,12 +75,14 @@ export default {
     loadMore: '加载更多',
     loading: '加载中…',
     end: '已加载全部',
+    empty: '暂无收录',
     loadMoreRemaining: '加载更多 · 剩 {n}',
   },
   filter: {
     label: '标签筛选',
     clear: '清除筛选',
     selected: '已选 {n} 个标签',
+    total: '共 {total} 条',
     resultCount: '共 {total} 条 · 筛选后 {shown} 条',
     empty: '没有符合条件的收藏，试试减少标签',
     searchPlaceholder: '搜索标题、标签…',

@@ -49,13 +49,10 @@ export function initCarousel(root: HTMLElement): void {
   const render = (): void => {
     slides.forEach((slide, slideIndex) => {
       slide.classList.toggle('is-active', slideIndex === index);
-      slide.setAttribute('aria-hidden', slideIndex === index ? 'false' : 'true');
     });
     dots.forEach((dot, dotIndex) => {
       const active = dotIndex === index;
       dot.classList.toggle('is-active', active);
-      if (active) dot.setAttribute('aria-current', 'true');
-      else dot.removeAttribute('aria-current');
     });
     if (counter) {
       counter.textContent = counterTemplate
@@ -77,11 +74,10 @@ export function initCarousel(root: HTMLElement): void {
     timer = window.setInterval(() => go(index + 1), AUTOPLAY_INTERVAL);
   };
 
-  /** 同步暂停/播放按钮的图标、aria-label 与 aria-pressed（pressed = 已暂停） */
+  /** 同步暂停/播放按钮的图标与文案（pressed = 已暂停） */
   const renderToggle = (): void => {
     if (!toggle) return;
-    toggle.setAttribute('aria-pressed', manualPaused ? 'true' : 'false');
-    toggle.setAttribute('aria-label', manualPaused ? labelPlay : labelPause);
+    toggle.title = manualPaused ? labelPlay : labelPause;
     // 图标为 SVG：Astro 的 SVGAttributes 不含 hidden，统一用 is-off 类切换显示
     pauseIcon?.classList.toggle('is-off', manualPaused);
     playIcon?.classList.toggle('is-off', !manualPaused);

@@ -37,9 +37,6 @@ const failedPlaceholder = assetPath('/images/placeholder-failed.webp');
   data-title={title}
   data-viewer-label={viewerLabel}
   tabindex="0"
-  role="group"
-  aria-roledescription="carousel"
-  aria-label={t('works.posterCarousel')}
 >
   <div class="poster-carousel__stage">
     {total ? (
@@ -47,7 +44,6 @@ const failedPlaceholder = assetPath('/images/placeholder-failed.webp');
         class="poster-carousel__zoom"
         type="button"
         data-poster-zoom
-        aria-label={`${title} · ${t('works.viewLarge')}`}
       >
         {/* 主图：首张直出（LCP），切换由脚本复用同一节点只换 src */}
         <img
@@ -63,11 +59,11 @@ const failedPlaceholder = assetPath('/images/placeholder-failed.webp');
         />
       </button>
     ) : (
-      /* 海报为空（综艺且无 cover）：固定 2:3 占位块，不留空洞、不塌陷 */
-      <div class="poster-carousel__empty" aria-hidden="true"></div>
+      /* 海报为空（综艺且无 cover）：沿用主图比例的占位块，不留空洞、不塌陷 */
+      <div class="poster-carousel__empty"></div>
     )}
 
-    <span class="poster-carousel__counter" data-poster-counter aria-live="polite" hidden={isSingle}>
+    <span class="poster-carousel__counter" data-poster-counter hidden={isSingle}>
       {counterTemplate.replace('{current}', '1').replace('{total}', String(total))}
     </span>
 
@@ -75,10 +71,9 @@ const failedPlaceholder = assetPath('/images/placeholder-failed.webp');
       class="poster-carousel__arrow poster-carousel__arrow--prev"
       type="button"
       data-poster-prev
-      aria-label={t('modal.prev')}
       hidden={isSingle}
     >
-      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 24 24">
         <path d="M15 5 L8 12 L15 19" fill="none" stroke="currentColor" stroke-width="1.5" />
       </svg>
     </button>
@@ -86,16 +81,20 @@ const failedPlaceholder = assetPath('/images/placeholder-failed.webp');
       class="poster-carousel__arrow poster-carousel__arrow--next"
       type="button"
       data-poster-next
-      aria-label={t('modal.next')}
       hidden={isSingle}
     >
-      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 24 24">
         <path d="M9 5 L16 12 L9 19" fill="none" stroke="currentColor" stroke-width="1.5" />
       </svg>
     </button>
   </div>
 
-  {/* 缩略条：40×60（2:3），横滑隐藏滚动条；首两张直出，其余占位 SVG + data-src 懒加载 */}
+  {/* 卡片下方的纯视觉提示：不拦截点击（点击主图仍开查看器）；海报为空时不渲染 */}
+  {total > 0 && (
+    <p class="poster-carousel__hint">{t('works.clickToView')}</p>
+  )}
+
+  {/* 缩略条：40×60（2:3），横滑隐藏滚动条；仅首张直出，其余占位 SVG + data-src，由脚本流水线逐个预取 */}
   <div class="poster-carousel__thumbs" data-poster-thumbs hidden={isSingle}>
     {posters.map((poster, index) => (
       <button
@@ -103,10 +102,8 @@ const failedPlaceholder = assetPath('/images/placeholder-failed.webp');
         type="button"
         data-poster-thumb
         data-index={index}
-        aria-current={index === 0 ? 'true' : undefined}
-        aria-label={`${title} · ${counterTemplate.replace('{current}', String(index + 1)).replace('{total}', String(total))}`}
       >
-        {index < 2 ? (
+        {index === 0 ? (
           <img
             src={poster.url}
             alt=""
@@ -136,7 +133,8 @@ const failedPlaceholder = assetPath('/images/placeholder-failed.webp');
     width: clamp(260px, 22vw, 320px);
     max-width: 100%;
     display: grid;
-    gap: 8px;
+    /* 行间距交给各块自己控制：卡片→提示 1px，提示→缩略条 8px */
+    gap: 0;
     align-content: start;
   }
 
@@ -147,7 +145,9 @@ const failedPlaceholder = assetPath('/images/placeholder-failed.webp');
 
   .poster-carousel__stage {
     position: relative;
-    aspect-ratio: 2 / 3;
+    /* 3:4.2（≈2:2.8）比 2:3 略矮，桌面端一屏内能同时看到卡片与缩略条 */
+    aspect-ratio: 3 / 4.2;
+    max-height: 74vh;
     overflow: hidden;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-card);
@@ -189,7 +189,7 @@ const failedPlaceholder = assetPath('/images/placeholder-failed.webp');
     position: absolute;
     top: 8px;
     right: 10px;
-    color: var(--color-accent-strong);
+    color: var(--color-accent);
     font-size: 0.76rem;
     font-variant-numeric: tabular-nums;
     text-shadow: 0 1px 2px rgba(255, 255, 255, 0.75);
@@ -222,18 +222,29 @@ const failedPlaceholder = assetPath('/images/placeholder-failed.webp');
     right: 6px;
   }
 
-  .poster-carousel__arrow:hover,
-  .poster-carousel__arrow:focus-visible {
+  .poster-carousel__arrow:hover {
     background: rgba(255, 255, 255, 0.78);
     border-color: var(--color-border);
     color: var(--color-text);
     filter: none;
   }
 
-  /* 缩略条：横滑隐藏滚动条，间距 8px */
+  /* 「点击查看大图」提示：纯视觉文本，不拦点击、不可选中；紧贴卡片 1px */
+  .poster-carousel__hint {
+    margin: 1px 0 0;
+    color: var(--color-text-muted);
+    font-size: 0.72rem;
+    line-height: 1.3;
+    text-align: center;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  /* 缩略条：横滑隐藏滚动条，与上方（提示或卡片）间距 8px */
   .poster-carousel__thumbs {
     display: flex;
     gap: 8px;
+    margin-top: 8px;
     overflow-x: auto;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
@@ -285,8 +296,8 @@ const failedPlaceholder = assetPath('/images/placeholder-failed.webp');
     }
   }
 
-  /* 移动端：主图 220px 居中，缩略条保持横滑并由页面侧居中 */
-  @media (max-width: 899px) {
+  /* 移动端（≤600px，与详情页信息区单列断点对齐）：主图 220px 居中 */
+  @media (max-width: 600px) {
     .poster-carousel {
       width: 220px;
       margin-inline: auto;

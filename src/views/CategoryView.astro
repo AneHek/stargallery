@@ -39,6 +39,8 @@ const payload: GalleryPayload = {
   items,
   i18n: {
     resultCount: t('filter.resultCount'),
+    // 未筛选时的总量文案：首屏统计条与 filter.ts 共用（共 N 条）
+    total: t('filter.total'),
     empty: t('filter.empty'),
     counter: t('modal.counter'),
     viewSource: t('modal.viewSource'),
@@ -75,7 +77,6 @@ const initialCards = 12;
             alt=""
             width="28"
             height="28"
-            aria-hidden="true"
           />
           {title}
         </h1>
@@ -86,31 +87,42 @@ const initialCards = 12;
     <FilterBar {t} {tags} total={items.length} />
 
     <div class="category-view__body shell">
-      {/* 空结果文案在筛选栏下方（不能塞进 sticky 栏内，否则吸附条高度随结果跳变） */}
-      <p class="category-view__filter-empty" data-filter-empty hidden>{t('filter.empty')}</p>
-
-      {layout === 'grouped' ? (
-        blocks.length ? (
-          <div class="category-view__groups" data-groups>
-            {blocks.map((block, index) => (
-              <DateGroup group={block} {lang} {tagLabels} lazy={index >= initialGroups} />
-            ))}
-          </div>
-        ) : (
-          <p class="category-view__empty">{t('filter.empty')}</p>
-        )
-      ) : items.length ? (
-        <div class="category-view__flat" data-flat-grid data-category={category} data-lang={lang}>
-          <CardGrid
-            items={items}
-            {tagLabels}
-            {lang}
-            layout="detail"
-            initialCount={initialCards}
-          />
-        </div>
+      {items.length === 0 ? (
+        /* 分类本身没有内容：只渲染一个中性空态（不使用「减少标签」这类筛选措辞） */
+        <p class="category-view__empty">{t('category.empty')}</p>
       ) : (
-        <p class="category-view__empty">{t('filter.empty')}</p>
+        <>
+          {/* 筛选后 0 条的提示：全局只此一处，由 filter.ts 在「有筛选且结果 0」时显示 */}
+          <p class="category-view__filter-empty" data-filter-empty hidden>{t('filter.empty')}</p>
+
+          {layout === 'grouped' ? (
+            blocks.length ? (
+              <div class="category-view__groups" data-groups>
+                {blocks.map((block, index) => (
+                  <DateGroup group={block} {lang} {tagLabels} lazy={index >= initialGroups} />
+                ))}
+              </div>
+            ) : (
+              /* 数据异常兜底：有条目但没解析出区块时也只出现一个中性空态 */
+              <p class="category-view__empty">{t('category.empty')}</p>
+            )
+          ) : (
+            <div
+              class="category-view__flat"
+              data-flat-grid
+              data-category={category}
+              data-lang={lang}
+            >
+              <CardGrid
+                items={items}
+                {tagLabels}
+                {lang}
+                layout="detail"
+                initialCount={initialCards}
+              />
+            </div>
+          )}
+        </>
       )}
 
       {/* 页面级滚动哨兵：四类按分组、两类按分片，进入视窗时自动加载 */}
@@ -143,6 +155,15 @@ const initialCards = 12;
 <style>
   .category-view {
     padding-block: 0 24px;
+    /* footer 贴底：内容不足一屏时也把 footer 推到视窗底部（先给 vh 兼容，再按 dvh 覆盖） */
+    min-height: calc(100vh - var(--header-height) - var(--footer-height));
+  }
+
+  @supports (min-height: 100dvh) {
+    /* 内含 sticky 筛选栏时 dvh 随地址栏收缩变化更稳，避免底部露白 */
+    .category-view {
+      min-height: calc(100dvh - var(--header-height) - var(--footer-height));
+    }
   }
 
   /* 标题留白：上 24 下 24，与原 grid gap 一致，保证筛选栏升格为独立区块后间距不跳变 */

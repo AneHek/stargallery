@@ -118,7 +118,6 @@ export function initDateGroups(): void {
       if (toggle) {
         toggle.hidden = !complete || !multi;
         toggle.textContent = toggle.dataset.collapse ?? '';
-        toggle.setAttribute('aria-expanded', String(complete && multi));
       }
     };
 

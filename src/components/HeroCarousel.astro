@@ -21,16 +21,12 @@ const celebrityName = pickText(profile.name, lang);
   data-counter-template={t('home.slide')}
   data-label-pause={t('home.pauseCarousel')}
   data-label-play={t('home.playCarousel')}
-  role="group"
-  aria-roledescription="carousel"
-  aria-label={t('carousel.region')}
 >
   <div class="hero-carousel__slides">
     {images.map((image, index) => (
       <div
         class:list={['hero-carousel__slide', { 'is-active': index === 0 }]}
         data-slide
-        aria-hidden={index === 0 ? 'false' : 'true'}
       >
         {/* 前两张直接加载真实大图，其余用占位图 + 懒加载 */}
         {index < 2 ? (
@@ -56,13 +52,13 @@ const celebrityName = pickText(profile.name, lang);
     ))}
   </div>
 
-  <button class="hero-carousel__arrow hero-carousel__arrow--prev" type="button" data-carousel-prev aria-label={t('home.prev')}>
-    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+  <button class="hero-carousel__arrow hero-carousel__arrow--prev" type="button" data-carousel-prev>
+    <svg width="24" height="24" viewBox="0 0 24 24">
       <path d="M15 5 L8 12 L15 19" fill="none" stroke="currentColor" stroke-width="1.5" />
     </svg>
   </button>
-  <button class="hero-carousel__arrow hero-carousel__arrow--next" type="button" data-carousel-next aria-label={t('home.next')}>
-    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+  <button class="hero-carousel__arrow hero-carousel__arrow--next" type="button" data-carousel-next>
+    <svg width="24" height="24" viewBox="0 0 24 24">
       <path d="M9 5 L16 12 L9 19" fill="none" stroke="currentColor" stroke-width="1.5" />
     </svg>
   </button>
@@ -72,15 +68,12 @@ const celebrityName = pickText(profile.name, lang);
     <div
       class="hero-carousel__dots"
       data-carousel-dots
-      role="group"
-      aria-label={t('home.archiveLabel')}
     >
       {images.map((_, index) => (
         <button
           class:list={['hero-carousel__dot', { 'is-active': index === 0 }]}
           type="button"
           data-dot
-          aria-label={t('home.goTo', { n: index + 1 })}
         ></button>
       ))}
     </div>
@@ -89,10 +82,8 @@ const celebrityName = pickText(profile.name, lang);
       class="hero-carousel__toggle"
       type="button"
       data-carousel-toggle
-      aria-pressed="false"
-      aria-label={t('home.pauseCarousel')}
     >
-      <svg data-carousel-icon-pause class="hero-carousel__icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+      <svg data-carousel-icon-pause class="hero-carousel__icon" width="24" height="24" viewBox="0 0 24 24">
         <path
           d="M9 6v12M15 6v12"
           fill="none"
@@ -108,7 +99,6 @@ const celebrityName = pickText(profile.name, lang);
         width="24"
         height="24"
         viewBox="0 0 24 24"
-        aria-hidden="true"
       >
         <path
           d="M9 6l9 6-9 6z"
@@ -122,13 +112,13 @@ const celebrityName = pickText(profile.name, lang);
   </div>
 
   {/* 计数：右下角，透明底无描边，仅多于 1 张时显示（由脚本回填 {current} / {total}） */}
-  <span class="hero-carousel__counter" data-carousel-counter aria-live="polite"></span>
+  <span class="hero-carousel__counter" data-carousel-counter></span>
 
   {/* 首屏滚动提示：纯视觉引导，不拦截点击，读屏不读 */}
-  <div class="hero-carousel__hint" data-scroll-hint aria-hidden="true">
+  <div class="hero-carousel__hint" data-scroll-hint>
     <div class="hero-carousel__hint-float">
       <span class="hero-carousel__hint-text">{t('home.scrollHint')}</span>
-      <svg class="hero-carousel__hint-arrow" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+      <svg class="hero-carousel__hint-arrow" width="12" height="12" viewBox="0 0 12 12">
         <path
           d="M6 1.5v9M2 6.5 6 10.5 10 6.5"
           fill="none"
@@ -203,11 +193,9 @@ const celebrityName = pickText(profile.name, lang);
       opacity 200ms ease;
   }
 
-  /* hover / focus 才显示完整按钮样式 */
+  /* hover 才显示完整按钮样式 */
   .hero-carousel__arrow:hover,
-  .hero-carousel__arrow:focus-visible,
-  .hero-carousel__toggle:hover,
-  .hero-carousel__toggle:focus-visible {
+  .hero-carousel__toggle:hover {
     background: rgba(255, 255, 255, 0.78);
     border-color: var(--color-border);
     color: var(--color-text);
@@ -251,11 +239,6 @@ const celebrityName = pickText(profile.name, lang);
     transition: opacity 180ms ease, transform 180ms ease;
   }
 
-  .hero-carousel__dot::before {
-    content: '';
-    position: absolute;
-    inset: -8px;
-  }
 
   .hero-carousel__dot.is-active {
     opacity: 1;
@@ -291,7 +274,7 @@ const celebrityName = pickText(profile.name, lang);
     height: 44px;
     display: flex;
     align-items: center;
-    color: var(--color-accent-strong, var(--color-accent));
+    color: var(--color-accent);
     font-size: 0.76rem;
     font-variant-numeric: tabular-nums;
     letter-spacing: 0.06em;

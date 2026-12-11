@@ -17,7 +17,7 @@ const { filmTv, variety } = await getWorksItems(lang);
 
 <Base lang={lang} title={t('nav.works')}>
   <div class="works-view">
-    <section class="works-section" aria-labelledby="film-tv-heading">
+    <section class="works-section">
       <div class="works-section__head shell">
         <h2 id="film-tv-heading">{t('works.filmTv')}</h2>
       </div>
@@ -29,9 +29,8 @@ const { filmTv, variety } = await getWorksItems(lang);
               class="spine-rail__arrow spine-rail__arrow--prev"
               type="button"
               data-spine-rail-prev
-              aria-label={t('home.prev')}
             >
-              <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24">
                 <path d="M15 5 L8 12 L15 19" fill="none" stroke="currentColor" stroke-width="1.5" />
               </svg>
             </button>
@@ -40,8 +39,6 @@ const { filmTv, variety } = await getWorksItems(lang);
               class="spine-rail__track"
               data-spine-rail-track
               tabindex="0"
-              role="region"
-              aria-label={t('works.rail')}
             >
               {filmTv.map((item) => <SpineCard {item} {lang} />)}
             </div>
@@ -50,9 +47,8 @@ const { filmTv, variety } = await getWorksItems(lang);
               class="spine-rail__arrow spine-rail__arrow--next"
               type="button"
               data-spine-rail-next
-              aria-label={t('home.next')}
             >
-              <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24">
                 <path d="M9 5 L16 12 L9 19" fill="none" stroke="currentColor" stroke-width="1.5" />
               </svg>
             </button>
@@ -64,7 +60,7 @@ const { filmTv, variety } = await getWorksItems(lang);
       </div>
     </section>
 
-    <section class="works-section works-section--variety" aria-labelledby="variety-heading">
+    <section class="works-section works-section--variety">
       <div class="works-section__head shell">
         <h2 id="variety-heading">{t('works.variety')}</h2>
       </div>
@@ -220,9 +216,6 @@ const { filmTv, variety } = await getWorksItems(lang);
   }
 
   /* 轨道整体是可聚焦区域：聚焦环内缩 2px，避免被 overflow-x 裁切（规范 §9.2） */
-  .spine-rail__track:focus-visible {
-    outline-offset: -2px;
-  }
 
   /* 箭头：44×44 白底 + 1px 描边；仅 ≥1024 且 hover-capable 显示 */
   .spine-rail__arrow {
@@ -250,10 +243,6 @@ const { filmTv, variety } = await getWorksItems(lang);
   }
 
   .spine-rail__arrow:hover,
-  .spine-rail__arrow:focus-visible {
-    border-color: var(--color-border-hover);
-    color: var(--color-accent-strong);
-  }
 
   /* 端点不可用：禁用 + 35% 透明度（全局 button:disabled 已有 opacity:.45，这里按规范覆盖） */
   .spine-rail__arrow:disabled {

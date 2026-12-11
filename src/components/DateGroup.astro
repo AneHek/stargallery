@@ -50,14 +50,13 @@ const moreTemplate = t('category.loadMoreRemaining');
     >
       {t('category.loadMore')}
     </button>
-    <div class="date-group__complete" data-group-end aria-live="polite" hidden>
+    <div class="date-group__complete" data-group-end hidden>
       <span class="date-group__end-text">{t('category.end')}</span>
       <button
         class="date-group__toggle"
         type="button"
         data-group-toggle
         data-collapse={t('category.collapse')}
-        aria-expanded="false"
       >
         {t('category.collapse')}
       </button>
@@ -90,10 +89,8 @@ const moreTemplate = t('category.loadMoreRemaining');
     font-size: 1rem;
     font-weight: 600;
   }
-
-  /* 日期是 0.76rem 级别的小字：走 accent-strong 才过 4.5:1（规范 §4.2） */
   .date-group__date {
-    color: var(--color-accent-strong);
+    color: var(--color-accent);
     font-variant-numeric: tabular-nums;
   }
 
@@ -119,8 +116,7 @@ const moreTemplate = t('category.loadMoreRemaining');
     padding-inline: 20px;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-pill);
-    /* 0.8rem 小字：accent-strong */
-    color: var(--color-accent-strong);
+    color: var(--color-accent);
     font-size: 0.8rem;
     font-variant-numeric: tabular-nums;
     transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease;
@@ -151,7 +147,7 @@ const moreTemplate = t('category.loadMoreRemaining');
     padding-inline: 18px;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-pill);
-    color: var(--color-accent-strong);
+    color: var(--color-accent);
     font-size: 0.8rem;
     transition: border-color 180ms ease, background-color 180ms ease;
   }

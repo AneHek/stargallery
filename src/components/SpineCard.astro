@@ -20,7 +20,6 @@ const backgroundStyle = item.backgroundColor ? `--spine-bg: ${item.backgroundCol
 <a
   class={`spine-card ${isImageMode ? 'spine-card--image' : 'spine-card--composed'}`}
   href={localizedPath(lang, `/works/${item.slug}/`)}
-  aria-label={`${item.title} · ${t('works.detail')}`}
   style={backgroundStyle}
 >
   {
@@ -29,14 +28,13 @@ const backgroundStyle = item.backgroundColor ? `--spine-bg: ${item.backgroundCol
     ) : (
       <>
         {/* z0：背景色 / 背景图 */}
-        <span class="spine-card__bg" data-bg={item.backgroundImage} aria-hidden="true"></span>
+        <span class="spine-card__bg" data-bg={item.backgroundImage}></span>
 
         {/* z1：底部角色照，宽度撑满容器并保持比例 */}
         <img
           class="spine-card__photo"
           data-src={item.characterPhoto}
           alt=""
-          aria-hidden="true"
           decoding="async"
         />
 

@@ -13,13 +13,12 @@ const { items, lang } = Astro.props;
 const t = createT(lang);
 ---
 
-{/* 作品详情改为独立页：整卡是链接；封面 alt 置空（整卡 aria-label 已具名），避免重复播报 */}
+{/* 作品详情改为独立页：整卡是链接；封面 alt 置空，标题由卡内文本承担 */}
 <div class="variety-grid">
   {items.map((item) => (
     <a
       class="variety-card"
       href={localizedPath(lang, `/works/${item.slug}/`)}
-      aria-label={`${item.title} · ${t('works.detail')}`}
     >
       <span class="variety-card__cover">
         <img

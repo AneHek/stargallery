@@ -42,7 +42,6 @@ function createIframe(src: string, title: string): HTMLIFrameElement {
   frame.title = title;
   frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
   frame.allowFullscreen = true;
-  frame.referrerPolicy = 'no-referrer';
   return frame;
 }
 
@@ -70,8 +69,8 @@ function createPosterStage(poster: string, title: string, playLabel: string, onC
   const button = document.createElement('button');
   button.type = 'button';
   button.className = 'video-poster__play';
-  button.innerHTML = '<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M9 6 L22 14 L9 22 Z" fill="currentColor"/></svg>';
-  button.setAttribute('aria-label', playLabel);
+  button.innerHTML = '<svg width="28" height="28" viewBox="0 0 28 28"><path d="M9 6 L22 14 L9 22 Z" fill="currentColor"/></svg>';
+  button.title = playLabel;
   button.addEventListener('click', onClick, { once: true });
   wrap.append(img, button);
   return wrap;
@@ -84,7 +83,6 @@ function createDirectVideo(url: string, title: string, onError: () => void): HTM
   video.controls = true;
   video.playsInline = true;
   video.preload = 'metadata';
-  video.setAttribute('aria-label', title);
   video.addEventListener('error', onError, { once: true });
   return video;
 }

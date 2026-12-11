@@ -5,7 +5,7 @@
  */
 ---
 
-<div class="scroll-progress" data-scroll-progress aria-hidden="true" hidden>
+<div class="scroll-progress" data-scroll-progress hidden>
   <span></span>
 </div>
 
@@ -54,13 +54,15 @@
 <style>
   .scroll-progress {
     position: fixed;
-    top: 0;
+    /* 贴着导航栏下沿，不再压在导航与抽屉之上 */
+    top: var(--header-height);
     left: 0;
     right: 0;
     height: 2px;
     background: transparent;
     pointer-events: none;
-    z-index: calc(var(--z-header, 50) + 1);
+    /* 低于 header（且远低于抽屉），不会盖住导航条与抽屉 */
+    z-index: calc(var(--z-header, 50) - 1);
   }
 
   .scroll-progress span {

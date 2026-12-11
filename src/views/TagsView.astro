@@ -26,7 +26,6 @@ const tags = await getAllTags(lang);
         <a
           class="tags-view__item"
           href={`${localizedPath(lang, `/${tag.category}/`)}#tags=${encodeURIComponent(tag.slug)}`}
-          aria-label={tag.label}
         >
           <span class="tags-view__label">{tag.label}</span>
           <span class="tags-view__count">{tag.count}</span>
@@ -93,8 +92,7 @@ const tags = await getAllTags(lang);
   }
 
   .tags-view__count {
-    /* 0.8rem 计数：走 accent-strong 才能过 4.5:1 */
-    color: var(--color-accent-strong);
+    color: var(--color-accent);
     font-size: 0.8rem;
     font-variant-numeric: tabular-nums;
   }

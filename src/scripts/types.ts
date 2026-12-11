@@ -31,6 +31,11 @@ export interface ClientItem {
 
 export interface GalleryI18n {
   resultCount: string;
+  /**
+   * 未筛选时的总量文案（共 N 条），与 resultCount 二选一使用。
+   * 可选：作品详情页的弹窗入参复用本接口但不做列表统计，无需提供。
+   */
+  total?: string;
   empty: string;
   counter: string;
   viewSource: string;
