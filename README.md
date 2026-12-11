@@ -56,7 +56,7 @@ npm run preview   # 预览 dist/ 产物
 
 ```
 public/
-  images/                       本地图片（thumbs/、full/、hero/、icons/、works/、remote/）
+  images/                       本地图片（可自行定义文件夹，placeholder-failed.webp和placeholder-video-failed.webp不要删除）
   images/placeholder-failed.webp        图片失败占位图（三语）
   images/placeholder-video-failed.webp  视频失败占位图（三语）
   data/                         构建生成的分片（勿手改，页面不 fetch）
