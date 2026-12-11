@@ -4,7 +4,7 @@
 
 - 语言：简体中文（默认，无前缀）、English（`/en/`）、한국어（`/ko/`）
 - 分类：作品 `works`、活动 `events`、杂志 `magazine`、粉丝见面会 `fanmeeting`、机场照 `airport`、路人照 `candid`、日常照 `daily`
-- 页面规模：**97 个 HTML**＝9 个固定页 × 3 语言 + 作品详情 23 × 3 + 1 个 404
+- 页面规模：**3n + 28 个 HTML**＝9 个固定页 × 3 语言 + 作品详情 n × 3 + 1 个 404 ，当前仓内作品详情23个，共计97页。
 - 技术：Astro 4（SSG）+ TypeScript + 原生 Scoped CSS + 自建轻量 i18n + Zod 内容校验
 - 当前内容以**金智媛**为主。改用其他明星时，替换 `src/data/profile.json`、`src/content/**/*.json` 与 `public/images/` 下对应资源即可。
 
@@ -15,7 +15,7 @@
 ### 1.1 环境要求
 
 - Node.js 18.17.1+（推荐 20 LTS）
-- npm（项目使用 `package-lock.json`，不要改用 pnpm / yarn）
+- npm（项目使用 `package-lock.json`）
 
 ### 1.2 安装与启动
 
@@ -39,8 +39,8 @@ npm run preview   # 预览 dist/ 产物
 | `npm run build` | `validate` + `build:chunks` + `astro build` |
 | `npm run editor` | 本地填写服务，浏览器打开 `http://localhost:4329` |
 | `npm run fetch-media` | 外链图片下载为本地 WebP 并改写 JSON（先加 `-- --dry-run` 只看改动） |
-| `npm run migrate` | 旧版扁平「四类」数据 → 显式区块结构（幂等，自动 `.bak`） |
-| `node scripts/migrate-behind-sources.mjs` | 作品花絮 `behindScenes[]` → `behindSources[]`（按原帖分组，逐部对账，幂等） |
+| `npm run migrate` | 旧版扁平「四类」数据 → 显式区块结构（幂等，自动 `.bak`），用于旧版本迁移，新下的无须理会 |
+| `node scripts/migrate-behind-sources.mjs` | 作品花絮 `behindScenes[]` → `behindSources[]`（按原帖分组，逐部对账，幂等），用于旧版本迁移，新下的无须理会|
 
 ### 1.4 部署前检查
 
