@@ -49,12 +49,13 @@ const items = [
   }
 
   .category-nav__link:hover {
-    color: var(--color-accent);
+    color: var(--color-accent-strong);
   }
 
   .category-nav__link.is-active {
     background: var(--color-accent-soft);
-    color: var(--color-accent);
+    /* 0.95rem 激活文字：走 accent-strong（选中底 #FFF1E9 上 5.27:1） */
+    color: var(--color-accent-strong);
     font-weight: 600;
   }
 </style>

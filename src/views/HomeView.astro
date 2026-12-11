@@ -301,17 +301,21 @@ const socialLinks = (data.socialLinks ?? []).map((link) => {
     color: var(--color-text);
   }
 
-  /* 社交媒体行：链接内只放 SVG，不渲染按钮容器 */
+  /* 社交媒体行：链接内只放图标（26×26），热区用内边距扩到 44×44，视觉尺寸不变 */
   .home-second__social-links {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 12px;
+    /* 热区自带留白，间距压到 2px 以保持图标原有视觉节奏 */
+    gap: 0 2px;
   }
 
   .home-second__social-link {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
     opacity: 0.75;
     transition: opacity 150ms ease;
   }
@@ -319,11 +323,6 @@ const socialLinks = (data.socialLinks ?? []).map((link) => {
   .home-second__social-link:hover,
   .home-second__social-link:focus-visible {
     opacity: 1;
-  }
-
-  .home-second__social-link:focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 2px;
   }
 
   .home-second__social-link img {

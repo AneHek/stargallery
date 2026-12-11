@@ -1,0 +1,26 @@
+---
+/**
+ * en / ko 作品详情页：`/en/works/{slug}/`、`/ko/works/{slug}/`（规范 §6.2.5.2）。
+ *
+ * 与中文路由拆开（中文无语言前缀），但两者都只做「取数 + 渲染 WorkDetailView」。
+ * 共 2 × 23 = 46 条静态路径，加中文 23 条 = 69 页。
+ */
+import WorkDetailView from '../../../views/WorkDetailView.astro';
+import { getAllWorkSlugs, getWorkDetail } from '../../../lib/data';
+import { NON_DEFAULT_LOCALES } from '../../../lib/constants';
+
+export async function getStaticPaths() {
+  const slugs = await getAllWorkSlugs();
+  // 仅生成 en / ko，避免与无前缀中文路由冲突
+  return NON_DEFAULT_LOCALES.flatMap((lang) =>
+    slugs.map(({ slug }) => ({ params: { lang, slug } })),
+  );
+}
+
+const lang = Astro.params.lang as 'en' | 'ko';
+const slug = Astro.params.slug as string;
+const work = await getWorkDetail(lang, slug);
+if (!work) throw new Error(`[works] 未找到作品：${lang}/${slug}`);
+---
+
+<WorkDetailView {lang} {work} />

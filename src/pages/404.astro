@@ -7,15 +7,24 @@ import { localizedPath } from '../lib/paths';
 
 const lang: Locale = 'zh';
 const t = createT(lang);
+// 三语区块的 lang 标记（zh 用 zh-CN）
+const LANG_TAG: Record<Locale, string> = { zh: 'zh-CN', en: 'en', ko: 'ko' };
 ---
 
 <Base {lang} title={t('error.notFound')}>
   <div class="not-found shell">
     <div class="not-found__grid">
-      {LOCALES.map((loc) => (
-        <section class="not-found__item">
-          <h1>{getDict(loc).error.notFound}</h1>
-          <a href={localizedPath(loc, '/')}>{getDict(loc).error.backHome}</a>
+      {LOCALES.map((loc, index) => (
+        <section class="not-found__item" lang={LANG_TAG[loc]}>
+          {/* 全页只允许一个 h1：首块为主标题，其余降为 h2 */}
+          {index === 0 ? (
+            <h1 class="not-found__title">{getDict(loc).error.notFound}</h1>
+          ) : (
+            <h2 class="not-found__title">{getDict(loc).error.notFound}</h2>
+          )}
+          <a class="not-found__back" href={localizedPath(loc, '/')}>
+            {getDict(loc).error.backHome}
+          </a>
         </section>
       ))}
     </div>
@@ -24,10 +33,17 @@ const t = createT(lang);
 
 <style>
   .not-found {
+    /* 裸 100vh 作前置声明，支持 dvh 的浏览器再按动态视窗扣掉 header */
     min-height: calc(100vh - var(--header-height));
     display: grid;
     place-items: center;
     padding-block: 24px;
+  }
+
+  @supports (min-height: 100dvh) {
+    .not-found {
+      min-height: calc(100dvh - var(--header-height));
+    }
   }
 
   .not-found__grid {
@@ -47,15 +63,20 @@ const t = createT(lang);
     text-align: center;
   }
 
-  .not-found__item h1 {
+  .not-found__title {
     margin: 0;
     font-size: 1.4rem;
     font-weight: 700;
   }
 
-  .not-found__item a {
-    color: var(--color-accent);
+  /* 返回首页：0.9rem 小字走 accent-strong，下划线 1px */
+  .not-found__back {
+    justify-self: center;
+    color: var(--color-accent-strong);
     font-size: 0.9rem;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
   }
 
   @media (max-width: 768px) {

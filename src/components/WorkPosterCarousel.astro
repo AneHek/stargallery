@@ -1,0 +1,295 @@
+---
+/**
+ * 作品详情页 Hero 左栏：海报轮播（规范 §6.2.5.4）。
+ *
+ * 结构：主图（点击开查看器）+ 右上计数 + 内侧左右箭头 + 下方缩略条。
+ * 交互逻辑全部在 `poster-carousel.ts`，本组件只负责 SSR 骨架与样式。
+ */
+import type { MediaItem } from '../lib/data';
+import type { Locale } from '../lib/constants';
+import { createT } from '../i18n';
+import { assetPath } from '../lib/paths';
+
+interface Props {
+  lang: Locale;
+  /** 海报全量（综艺无海报时由页面侧改用 cover 传入） */
+  posters: MediaItem[];
+  /** 作品名：主图 alt 与缩略条无障碍名用 */
+  title: string;
+  /** 查看器无障碍名称（含作品名 + 「图片查看器」），由页面侧统一拼好传入 */
+  viewerLabel: string;
+}
+
+const { lang, posters, title, viewerLabel } = Astro.props;
+const t = createT(lang);
+const total = posters.length;
+const isSingle = total < 2;
+/** 计数文案模板交给脚本插值（脚本内不硬编码「3 / 36」） */
+const counterTemplate = t('modal.counter');
+const placeholder = assetPath('/images/thumbs/placeholder.svg');
+const failedPlaceholder = assetPath('/images/placeholder-failed.webp');
+---
+
+<div
+  class="poster-carousel"
+  data-poster-carousel
+  data-counter-template={counterTemplate}
+  data-title={title}
+  data-viewer-label={viewerLabel}
+  tabindex="0"
+  role="group"
+  aria-roledescription="carousel"
+  aria-label={t('works.posterCarousel')}
+>
+  <div class="poster-carousel__stage">
+    {total ? (
+      <button
+        class="poster-carousel__zoom"
+        type="button"
+        data-poster-zoom
+        aria-label={`${title} · ${t('works.viewLarge')}`}
+      >
+        {/* 主图：首张直出（LCP），切换由脚本复用同一节点只换 src */}
+        <img
+          class="poster-carousel__image"
+          data-poster-main
+          data-fallback={failedPlaceholder}
+          src={posters[0].url}
+          alt={title}
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+          referrerpolicy="no-referrer"
+        />
+      </button>
+    ) : (
+      /* 海报为空（综艺且无 cover）：固定 2:3 占位块，不留空洞、不塌陷 */
+      <div class="poster-carousel__empty" aria-hidden="true"></div>
+    )}
+
+    <span class="poster-carousel__counter" data-poster-counter aria-live="polite" hidden={isSingle}>
+      {counterTemplate.replace('{current}', '1').replace('{total}', String(total))}
+    </span>
+
+    <button
+      class="poster-carousel__arrow poster-carousel__arrow--prev"
+      type="button"
+      data-poster-prev
+      aria-label={t('modal.prev')}
+      hidden={isSingle}
+    >
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M15 5 L8 12 L15 19" fill="none" stroke="currentColor" stroke-width="1.5" />
+      </svg>
+    </button>
+    <button
+      class="poster-carousel__arrow poster-carousel__arrow--next"
+      type="button"
+      data-poster-next
+      aria-label={t('modal.next')}
+      hidden={isSingle}
+    >
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M9 5 L16 12 L9 19" fill="none" stroke="currentColor" stroke-width="1.5" />
+      </svg>
+    </button>
+  </div>
+
+  {/* 缩略条：40×60（2:3），横滑隐藏滚动条；首两张直出，其余占位 SVG + data-src 懒加载 */}
+  <div class="poster-carousel__thumbs" data-poster-thumbs hidden={isSingle}>
+    {posters.map((poster, index) => (
+      <button
+        class:list={['poster-carousel__thumb', { 'is-current': index === 0 }]}
+        type="button"
+        data-poster-thumb
+        data-index={index}
+        aria-current={index === 0 ? 'true' : undefined}
+        aria-label={`${title} · ${counterTemplate.replace('{current}', String(index + 1)).replace('{total}', String(total))}`}
+      >
+        {index < 2 ? (
+          <img
+            src={poster.url}
+            alt=""
+            loading="eager"
+            decoding="async"
+            referrerpolicy="no-referrer"
+            data-fallback={failedPlaceholder}
+          />
+        ) : (
+          <img
+            src={placeholder}
+            data-src={poster.url}
+            data-fallback={failedPlaceholder}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            referrerpolicy="no-referrer"
+          />
+        )}
+      </button>
+    ))}
+  </div>
+</div>
+
+<style>
+  .poster-carousel {
+    width: clamp(260px, 22vw, 320px);
+    max-width: 100%;
+    display: grid;
+    gap: 8px;
+    align-content: start;
+  }
+
+  /* 内嵌的实现细节用 hidden 属性控制显隐；组件内 display 规则会盖掉 UA 的 [hidden]，需显式兜底 */
+  .poster-carousel [hidden] {
+    display: none;
+  }
+
+  .poster-carousel__stage {
+    position: relative;
+    aspect-ratio: 2 / 3;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background: var(--color-bg);
+  }
+
+  .poster-carousel__zoom {
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    cursor: zoom-in;
+    background: var(--color-bg);
+  }
+
+  .poster-carousel__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    /* 不裁切海报文字与构图 */
+    object-fit: contain;
+    opacity: 0;
+    transition: opacity 180ms ease;
+  }
+
+  /* 主图不经懒加载（首张是 LCP），无 data-src 即视为已就绪 */
+  .poster-carousel__image:not([data-src]) {
+    opacity: 1;
+  }
+
+  .poster-carousel__empty {
+    width: 100%;
+    height: 100%;
+    background: var(--color-bg);
+  }
+
+  /* 计数：主图右上，透明底无描边；浅底上给一点反投影保证可读 */
+  .poster-carousel__counter {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    color: var(--color-accent-strong);
+    font-size: 0.76rem;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.75);
+    pointer-events: none;
+  }
+
+  /* 箭头：初始只有深色箭头 + 浅色反投影；hover / focus 才显完整按钮（44×44） */
+  .poster-carousel__arrow {
+    position: absolute;
+    top: 50%;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    transform: translateY(-50%);
+    border: 1px solid transparent;
+    border-radius: 50%;
+    background: transparent;
+    color: rgba(26, 26, 26, 0.85);
+    color: color-mix(in srgb, var(--color-text) 85%, transparent);
+    filter: drop-shadow(0 1px 2px rgba(255, 255, 255, 0.75));
+    transition: background 200ms ease, border-color 200ms ease, color 200ms ease;
+  }
+
+  .poster-carousel__arrow--prev {
+    left: 6px;
+  }
+
+  .poster-carousel__arrow--next {
+    right: 6px;
+  }
+
+  .poster-carousel__arrow:hover,
+  .poster-carousel__arrow:focus-visible {
+    background: rgba(255, 255, 255, 0.78);
+    border-color: var(--color-border);
+    color: var(--color-text);
+    filter: none;
+  }
+
+  /* 缩略条：横滑隐藏滚动条，间距 8px */
+  .poster-carousel__thumbs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .poster-carousel__thumbs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .poster-carousel__thumb {
+    flex: none;
+    width: 40px;
+    height: 60px;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: 3px;
+    background: var(--color-bg);
+    opacity: 0.55;
+    transition: opacity 180ms ease, border-color 180ms ease;
+  }
+
+  .poster-carousel__thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 180ms ease;
+  }
+
+  .poster-carousel__thumb img.loaded,
+  .poster-carousel__thumb img:not([data-src]) {
+    opacity: 1;
+  }
+
+  .poster-carousel__thumb.is-current {
+    border-color: var(--color-accent);
+    opacity: 1;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .poster-carousel__thumb:hover {
+      opacity: 0.8;
+    }
+
+    .poster-carousel__thumb.is-current:hover {
+      opacity: 1;
+    }
+  }
+
+  /* 移动端：主图 220px 居中，缩略条保持横滑并由页面侧居中 */
+  @media (max-width: 899px) {
+    .poster-carousel {
+      width: 220px;
+      margin-inline: auto;
+    }
+  }
+</style>

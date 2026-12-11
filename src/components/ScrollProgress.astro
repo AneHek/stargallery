@@ -1,0 +1,80 @@
+---
+/**
+ * 顶部滚动进度线（规范 §5.4 / B3）
+ * 结构极简、aria-hidden、不拦截交互；是否显示由脚本按页面长度决定的 hidden 属性控制。
+ */
+---
+
+<div class="scroll-progress" data-scroll-progress aria-hidden="true" hidden>
+  <span></span>
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-scroll-progress]');
+  const bar = root?.querySelector<HTMLElement>('span');
+
+  // 防重复绑定：Astro 打包只会执行一次，这里再用独立标记兜底（不改动 data-scroll-progress 钩子）
+  if (root && bar && root.dataset.scrollProgressBound !== '1') {
+    root.dataset.scrollProgressBound = '1';
+
+    const doc = document.documentElement;
+    /** 待执行的 rAF 句柄，0 表示当前帧未排期 */
+    let frame = 0;
+
+    /** 页面是否足够长：短页不显示进度线（scrollHeight > 1.5 × innerHeight） */
+    const syncVisibility = (): void => {
+      root.hidden = doc.scrollHeight <= window.innerHeight * 1.5;
+    };
+
+    /** 计算滚动进度并写入 --progress；宽度过渡交给 CSS */
+    const update = (): void => {
+      frame = 0;
+      syncVisibility();
+      const max = doc.scrollHeight - window.innerHeight;
+      const ratio = max > 0 ? window.scrollY / max : 0;
+      const clamped = Math.min(Math.max(ratio, 0), 1);
+      bar.style.setProperty('--progress', `${(clamped * 100).toFixed(2)}%`);
+    };
+
+    /** requestAnimationFrame 节流：同一帧内多次滚动只更新一次 */
+    const requestUpdate = (): void => {
+      if (frame !== 0) return;
+      frame = window.requestAnimationFrame(update);
+    };
+
+    window.addEventListener('scroll', requestUpdate, { passive: true });
+    window.addEventListener('resize', requestUpdate, { passive: true });
+    // 懒加载图片改变页面高度后补一次计算
+    window.addEventListener('load', requestUpdate, { once: true });
+
+    update();
+  }
+</script>
+
+<style>
+  .scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: transparent;
+    pointer-events: none;
+    z-index: calc(var(--z-header, 50) + 1);
+  }
+
+  .scroll-progress span {
+    display: block;
+    width: var(--progress, 0%);
+    height: 100%;
+    background: var(--color-accent);
+    transition: width 120ms ease;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    /* 取消宽度过渡，进度直接跟随滚动 */
+    .scroll-progress span {
+      transition: none;
+    }
+  }
+</style>

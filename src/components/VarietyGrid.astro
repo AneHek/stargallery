@@ -2,7 +2,7 @@
 import type { WorksVarietyItem } from '../lib/data';
 import type { Locale } from '../lib/constants';
 import { createT } from '../i18n';
-import { assetPath } from '../lib/paths';
+import { assetPath, localizedPath } from '../lib/paths';
 
 interface Props {
   items: WorksVarietyItem[];
@@ -13,24 +13,24 @@ const { items, lang } = Astro.props;
 const t = createT(lang);
 ---
 
+{/* 作品详情改为独立页：整卡是链接；封面 alt 置空（整卡 aria-label 已具名），避免重复播报 */}
 <div class="variety-grid">
   {items.map((item) => (
-    <button
+    <a
       class="variety-card"
-      type="button"
-      data-works-index={item.index}
+      href={localizedPath(lang, `/works/${item.slug}/`)}
       aria-label={`${item.title} · ${t('works.detail')}`}
     >
       <span class="variety-card__cover">
         <img
           src={assetPath('/images/thumbs/placeholder.svg')}
           data-src={item.cover}
-          alt={item.title}
+          alt=""
           loading="lazy"
         />
       </span>
       <span class="variety-card__title line-clamp-2">{item.title}</span>
-    </button>
+    </a>
   ))}
 </div>
 
@@ -52,9 +52,12 @@ const t = createT(lang);
     transition: border-color 180ms ease, box-shadow 180ms ease;
   }
 
-  .variety-card:hover {
-    border-color: var(--color-border-hover);
-    box-shadow: var(--shadow-card);
+  /* hover 只在 hover-capable 设备生效（触屏点按后不留粘滞描边） */
+  @media (hover: hover) and (pointer: fine) {
+    .variety-card:hover {
+      border-color: var(--color-border-hover);
+      box-shadow: var(--shadow-card);
+    }
   }
 
   .variety-card__cover {

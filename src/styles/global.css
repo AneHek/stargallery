@@ -5,7 +5,10 @@
   --color-text: #1A1A1A;
   --color-text-muted: #6B6B6B;
   --color-border: #E5E5E5;
+  /* 强调橙两级：accent 用于大字 / 1px 线条 / 描边 / hover 边框；
+     accent-strong 用于 ≤18.66px 的文字与图标（#FAFAFA 5.57、#FFF1E9 5.27） */
   --color-accent: #CC4A13;
+  --color-accent-strong: #B23F0E;
   --color-accent-soft: #FFF1E9;
 
   /* 导航栏高度：满屏区块用 calc(100vh - var(--header-height) [ - var(--footer-height)]) */
@@ -21,6 +24,10 @@
   --line-height-base: 1.6;
   --radius-card: 6px;
   --radius-pill: 999px;
+  /* 层级锁定：header < drawer < modal，不得再新增层级 */
+  --z-header: 50;
+  --z-drawer: 60;
+  --z-modal: 100;
   /* 卡片悬浮描边：恢复使用强调橙 */
   --color-border-hover: var(--color-accent);
 
@@ -110,9 +117,17 @@ button:disabled {
   opacity: 0.45;
 }
 
-::focus-visible {
+/* 全局聚焦环：必须是伪类 :focus-visible（原 ::focus-visible 写成伪元素，整条规则被浏览器丢弃） */
+:focus-visible {
   outline: 2px solid var(--color-accent);
-  outline-offset: 3px;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* 图片 / 深色背景上的控件：白环 + 深色外扩阴影，避免聚焦环被底色吞掉 */
+.on-media :focus-visible {
+  outline: 2px solid #fff;
+  box-shadow: 0 0 0 4px rgba(26, 26, 26, 0.45);
 }
 
 .shell {
@@ -256,7 +271,7 @@ body.is-filtering .category-view__groups .date-group.is-lazy {
 .modal {
   position: fixed;
   inset: 0;
-  z-index: 100;
+  z-index: var(--z-modal);
   display: grid;
   place-items: center;
   padding: 24px;
@@ -278,38 +293,14 @@ body.is-filtering .category-view__groups .date-group.is-lazy {
   overflow-y: auto;
   display: grid;
   grid-template-columns: minmax(0, 1fr) 300px;
-  grid-template-areas:
-    'tabs aside'
-    'media aside';
+  /* v3.1：作品弹窗下线后弹窗不再有分页 tab，栅格只剩「媒体 + 描述」两区 */
+  grid-template-areas: 'media aside';
   gap: 16px 12px;
   padding: 28px;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-overlay);
-}
-
-/* 分页 tab 位于媒体区上方、媒体框外部 */
-.modal__tabs {
-  grid-area: tabs;
-  display: flex;
-  gap: 8px;
-}
-
-.modal__tab {
-  padding: 6px 14px;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-pill);
-  color: var(--color-text-muted);
-  font-size: 0.8rem;
-  transition: color 180ms ease, background 180ms ease, border-color 180ms ease;
-}
-
-.modal__tab[aria-selected='true'] {
-  border-color: var(--color-accent);
-  background: var(--color-accent-soft);
-  color: var(--color-accent);
-  font-weight: 600;
 }
 
 /* 媒体区：内部包含计数（右上角）与左右箭头（上下居中）；无背景、无边框 */
@@ -352,6 +343,12 @@ body.is-filtering .category-view__groups .date-group.is-lazy {
   border: 0;
 }
 
+/* IG embed 失败兜底：外壳保留最小高度，露出「查看原始来源」链接 */
+.modal__ig-fallback {
+  margin: 12px 0 0;
+  text-align: center;
+}
+
 /* 双击全屏：图片给出缩放光标；全屏后铺满视窗并保持比例，深色留白取锁定色板 */
 .modal__media img {
   cursor: zoom-in;
@@ -378,12 +375,13 @@ body.is-filtering .category-view__groups .date-group.is-lazy {
   right: 12px;
   z-index: 2;
   padding: 4px 10px;
-  color: var(--color-text);
+  color: var(--color-accent-strong);
   font-size: 0.8rem;
   font-variant-numeric: tabular-nums;
 }
 
-/* 箭头初始态：只有半透明箭头，无圆形描边、无不透明白底 */
+/* 箭头初始态：只有深色箭头 + 浅色反投影（媒体区是白底，白箭头不可见）；
+   hover / focus 才显示完整按钮样式 */
 .modal__control {
   position: absolute;
   top: 50%;
@@ -396,8 +394,10 @@ body.is-filtering .category-view__groups .date-group.is-lazy {
   border: 1px solid transparent;
   border-radius: 50%;
   background: transparent;
-  color: rgba(255, 255, 255, 0.85);
-  filter: drop-shadow(0 1px 2px rgba(26, 26, 26, 0.35));
+  /* 前置 rgba 兜底：不支持 color-mix 的浏览器保留深色 85% */
+  color: rgba(26, 26, 26, 0.85);
+  color: color-mix(in srgb, var(--color-text) 85%, transparent);
+  filter: drop-shadow(0 1px 2px rgba(255, 255, 255, 0.75));
   transition: background 200ms ease, border-color 200ms ease, color 200ms ease,
     opacity 200ms ease;
 }
@@ -425,6 +425,8 @@ body.is-filtering .category-view__groups .date-group.is-lazy {
   max-width: 100%;
   max-height: 62vh;
   padding-left: 12px;
+  /* 桌面（≥1024）右侧留 32px：避开右上 40×40 关闭按钮压住标题 */
+  padding-right: 32px;
   border-left: 1px solid var(--color-border);
   overflow-x: hidden;
   overflow-y: auto;
@@ -481,19 +483,19 @@ body.is-filtering .category-view__groups .date-group.is-lazy {
   padding: 4px 10px;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-pill);
-  color: var(--color-accent);
+  /* 0.75rem 小字：走 accent-strong */
+  color: var(--color-accent-strong);
   font-size: 0.75rem;
 }
 
+/* 描述不再自身限高滚动：只保留 .modal__aside 一级滚动，避免嵌套滚动陷阱 */
 .modal__description {
   margin: 0 0 16px;
   color: var(--color-text-muted);
-  /* v5：\n 渲染为换行，长文本独立滚动 */
+  /* \n 渲染为换行 */
   white-space: pre-line;
   overflow-wrap: anywhere;
   word-break: break-word;
-  max-height: 62vh;
-  overflow-y: auto;
 }
 
 .modal__source {
@@ -501,7 +503,8 @@ body.is-filtering .category-view__groups .date-group.is-lazy {
   max-width: 100%;
   padding-bottom: 2px;
   border-bottom: 1px solid var(--color-accent);
-  color: var(--color-accent);
+  /* 0.85rem 小字：走 accent-strong，下划线仍用 accent */
+  color: var(--color-accent-strong);
   font-size: 0.85rem;
   white-space: normal;
   overflow-wrap: anywhere;
@@ -546,14 +549,16 @@ body.is-filtering .category-view__groups .date-group.is-lazy {
   .modal__dialog {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
-      'tabs'
       'media'
       'aside';
     max-height: calc(100dvh - 32px);
     padding: 20px;
   }
 
+  /* 窄屏：aside 取消限高与自身滚动，只留 .modal__dialog 一层滚动，右侧留白归零 */
   .modal__aside {
+    max-height: none;
+    overflow: visible;
     padding: 16px 0 0;
     border-left: 0;
     border-top: 1px solid var(--color-border);

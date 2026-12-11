@@ -6,10 +6,14 @@ interface Props {
 }
 
 const { t, total, shown } = Astro.props;
+// 文案由 i18n 拼装，按数字切分后单独上色：计数数字用 accent-strong，其余保持次级文字色
+const segments = t('filter.resultCount', { total, shown }).split(/(\d+)/);
 ---
 
 <p class="stats" data-filter-status aria-live="polite">
-  {t('filter.resultCount', { total, shown })}
+  {segments.map((segment) =>
+    /^\d+$/.test(segment) ? <span class="stats__num">{segment}</span> : segment
+  )}
 </p>
 
 <style>
@@ -18,5 +22,10 @@ const { t, total, shown } = Astro.props;
     color: var(--color-text-muted);
     font-size: 0.8rem;
     font-variant-numeric: tabular-nums;
+  }
+
+  /* 计数数字：0.8rem 小字，走 accent-strong */
+  .stats__num {
+    color: var(--color-accent-strong);
   }
 </style>

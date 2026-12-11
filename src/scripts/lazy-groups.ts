@@ -1,5 +1,9 @@
 /** 每次滚动解锁的日期分组数量 */
 const GROUP_BATCH = 2;
+/** 哨兵预取距离（与 IO 的 rootMargin 一致） */
+const PREFETCH = 200;
+/** 接力解锁的循环上限（防御：哨兵坐标异常时不至于无限解锁全部内容） */
+const MAX_CHAIN_LOOPS = 50;
 
 /**
  * 分类页滚动懒加载：
@@ -27,7 +31,7 @@ function observeSentinel(
     (entries) => {
       if (entries.some((entry) => entry.isIntersecting)) onEnter();
     },
-    { rootMargin: '200px', threshold: 0 },
+    { rootMargin: `${PREFETCH}px`, threshold: 0 },
   );
   observer.observe(sentinel);
   return observer;
@@ -44,6 +48,8 @@ function initGrouped(sentinel: HTMLElement | null, end: HTMLElement | null): voi
   if (!allGroups().length) return;
 
   let observer: IntersectionObserver | undefined;
+  let rafId = 0;
+  let loops = 0;
   /** 待解锁分组：每次按当前 DOM 顺序读取，排序切换后仍正确 */
   const pending = (): HTMLElement[] =>
     allGroups().filter((group) => group.classList.contains('is-lazy'));
@@ -51,6 +57,10 @@ function initGrouped(sentinel: HTMLElement | null, end: HTMLElement | null): voi
   const finish = (): void => {
     observer?.disconnect();
     observer = undefined;
+    if (rafId) {
+      window.cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
     if (sentinel) sentinel.hidden = true;
     if (end) end.hidden = false;
   };
@@ -62,6 +72,55 @@ function initGrouped(sentinel: HTMLElement | null, end: HTMLElement | null): voi
     if (!pending().length) finish();
   };
 
+  /** 哨兵是否仍在预取范围内（与 IO 的 rootMargin + 视口底边等价的判定） */
+  const sentinelInPrefetch = (): boolean => {
+    if (!sentinel) return false;
+    return sentinel.getBoundingClientRect().top <= window.innerHeight + PREFETCH;
+  };
+
+  const unlockAll = (): void => {
+    allGroups().forEach((group) => group.classList.remove('is-lazy'));
+    finish();
+  };
+
+  /** 页面是否存在可滚动空间（哨兵之外还剩多少可滚距离） */
+  const hasScrollSpace = (): boolean =>
+    document.documentElement.scrollHeight > window.innerHeight + PREFETCH;
+
+  /**
+   * 死锁兜底：解锁 2 组后若页面仍不满一屏，哨兵持续可见但 IO 不会因「仍然可见」再次回调，
+   * 后续分组永远不出现。这里用 rAF 接力继续解锁，直到哨兵离开预取范围或没有待解锁分组。
+   * 走到循环上限仍没撑出滚动空间时（内容确实不足一屏），一次性全部解锁收尾。
+   */
+  const chainReveal = (): void => {
+    if (rafId) return;
+    loops = 0;
+    const step = (): void => {
+      rafId = 0;
+      if (!pending().length) {
+        finish();
+        return;
+      }
+      if (!sentinelInPrefetch()) return;
+      loops += 1;
+      if (loops > MAX_CHAIN_LOOPS) {
+        // 防御：接力 50 轮仍停在预取范围内 → 页面根本没有滚动空间，直接全解锁
+        if (!hasScrollSpace()) unlockAll();
+        return;
+      }
+      revealNext();
+      if (!pending().length) return;
+      rafId = window.requestAnimationFrame(step);
+    };
+    rafId = window.requestAnimationFrame(step);
+  };
+
+  /** IO 回调：解锁下一批后立刻接力补检（IO 不会因「仍然可见」再次触发） */
+  const onSentinelEnter = (): void => {
+    revealNext();
+    chainReveal();
+  };
+
   /**
    * 按当前 DOM 顺序重设首批可见分组并重启哨兵。
    * 排序切换后旧日期可能排到前面，必须重新决定哪些分组处于懒加载状态。
@@ -70,16 +129,19 @@ function initGrouped(sentinel: HTMLElement | null, end: HTMLElement | null): voi
     allGroups().forEach((group, index) => group.classList.toggle('is-lazy', index >= GROUP_BATCH));
     observer?.disconnect();
     observer = undefined;
+    if (rafId) {
+      window.cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
     if (!pending().length) {
       finish();
       return;
     }
     if (sentinel) sentinel.hidden = false;
     if (end) end.hidden = true;
-    observer = observeSentinel(sentinel, revealNext, () => {
-      allGroups().forEach((group) => group.classList.remove('is-lazy'));
-      finish();
-    });
+    observer = observeSentinel(sentinel, onSentinelEnter, unlockAll);
+    // 首批解锁后立即补检：内容不满一屏时 IO 不会再回调，必须主动接力
+    chainReveal();
   };
 
   resetToFirstBatch();
@@ -161,7 +223,7 @@ function initFlat(sentinel: HTMLElement | null, end: HTMLElement | null): void {
   /** 哨兵是否接近视口底部（200px 预取，与 grouped 的 rootMargin 一致） */
   const sentinelNear = (): boolean => {
     if (!sentinel) return true;
-    return sentinel.getBoundingClientRect().top <= window.innerHeight + 200;
+    return sentinel.getBoundingClientRect().top <= window.innerHeight + PREFETCH;
   };
 
   trimInitial();
@@ -171,7 +233,7 @@ function initFlat(sentinel: HTMLElement | null, end: HTMLElement | null): void {
   /**
    * 滚动事件 + rAF 节流驱动（不用 IntersectionObserver）：
    * 解锁会改变布局，IO 在一次回调内不会因为「仍然可见」再次触发，
-   * 容易出现滚动到底却只多出一行的问题；滚动驱动天然幂等，不存在自激循环。
+   * 容易出现滚动到底却只多出一行的问题；滚动驱动天然幂等，不存在自激循环（规范 §6.3.6）。
    */
   let ticking = false;
   const onScroll = (): void => {

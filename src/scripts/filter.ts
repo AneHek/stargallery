@@ -5,7 +5,10 @@ function format(template: string, vars: Record<string, string>): string {
   return template.replace(/\{(\w+)\}/g, (_, key: string) => vars[key] ?? `{${key}}`);
 }
 
-/** 初始化标签多选 AND、搜索防抖、排序切换与 hash 状态同步 */
+/** ≥1200 筛选栏默认展开（规范 §十：筛选栏断点） */
+const FILTER_EXPAND_QUERY = '(min-width: 1200px)';
+
+/** 初始化标签多选 AND、搜索防抖、排序切换、筛选栏折叠与 hash 状态同步 */
 export function initFilter(payload: GalleryPayload): void {
   const bar = document.querySelector<HTMLElement>('[data-filter-bar]');
   if (!bar) return;
@@ -22,13 +25,41 @@ export function initFilter(payload: GalleryPayload): void {
   );
   const searchInput = bar.querySelector<HTMLInputElement>('[data-search-input]');
   const clearButton = bar.querySelector<HTMLButtonElement>('[data-filter-clear]');
+  const toggleButton = bar.querySelector<HTMLButtonElement>('[data-filter-toggle]');
   const status = bar.querySelector<HTMLElement>('[data-filter-status]');
-  const empty = bar.querySelector<HTMLElement>('[data-filter-empty]');
+  // 空态文案放在 sticky 栏之外：塞进栏内会让吸附条高度随结果跳变
+  const empty = document.querySelector<HTMLElement>('[data-filter-empty]');
 
   const selected = new Set<string>();
   let query = '';
   let sort: 'asc' | 'desc' = 'desc';
   let debounceTimer: number | undefined;
+
+  const isExpanded = (): boolean => bar.dataset.expanded === 'true';
+
+  /** 收起态文案带已选数量（「筛选 (2)」），展开态换成「收起筛选」 */
+  const syncToggleLabel = (): void => {
+    if (!toggleButton) return;
+    const expandLabel = toggleButton.dataset.labelExpand ?? '';
+    const collapseLabel = toggleButton.dataset.labelCollapse ?? '';
+    toggleButton.textContent = isExpanded()
+      ? collapseLabel
+      : selected.size
+        ? `${expandLabel} (${selected.size})`
+        : expandLabel;
+  };
+
+  /**
+   * 切换筛选栏折叠态。
+   * @param next 目标状态
+   * @param focusToggle 是否把焦点移回按钮（Esc 收起时焦点可能停在标签上，不回移会丢失位置）
+   */
+  const setExpanded = (next: boolean, focusToggle = false): void => {
+    bar.dataset.expanded = String(next);
+    toggleButton?.setAttribute('aria-expanded', String(next));
+    syncToggleLabel();
+    if (focusToggle) toggleButton?.focus({ preventScroll: true });
+  };
 
   const syncSortButtons = (): void => {
     sortButtons.forEach((button) => {
@@ -45,6 +76,8 @@ export function initFilter(payload: GalleryPayload): void {
       button.classList.toggle('is-active', active);
       button.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
+    // 选中数量变化要即时反映到「筛选 (n)」
+    syncToggleLabel();
   };
 
   /**
@@ -71,20 +104,22 @@ export function initFilter(payload: GalleryPayload): void {
 
   /**
    * 排序只改展示顺序：四类排分组卡片本身，两类排扁平卡片；弹窗仍用 sourceId 定位。
-   * 旧实现只重排分组内部来源，区块日期与分组顺序都不变，视觉上完全没效果。
+   * @param options.scroll 是否回到页面顶部——**只有用户主动点排序时才为 true**；
+   *   初始化读 hash 与 hashchange 只重排，否则深链会把人从锚点位置强行拉回顶部。
    */
-  const applySort = (): void => {
+  const applySort = (options: { scroll?: boolean } = {}): void => {
     document
       .querySelectorAll<HTMLElement>('[data-groups]')
       .forEach((container) => sortChildren(container, '[data-group]'));
     document
       .querySelectorAll<HTMLElement>('[data-group-grid]')
       .forEach((container) => sortChildren(container, '[data-group-cell]'));
-    // 四类分组可能被懒加载隐藏：通知页面级加载器按新顺序重设首批可见分组
+    // 重排后卡片顺序变了：通知分组重算首屏范围（date-group.ts）并重设首批分组（lazy-groups.ts）
     document.dispatchEvent(new CustomEvent('gallery:groups-resorted'));
-    // 排序切换后回到第 1 批，并直接回到页面顶部（含筛选栏）。
-    // 不用 scrollIntoView + smooth：目标会落在筛选栏下方，且布局变化会打断平滑动画导致停在中途。
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    if (options.scroll) {
+      // 不用 scrollIntoView + smooth：目标会落在筛选栏下方，且布局变化会打断平滑动画导致停在中途
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
   };
 
   const apply = (): void => {
@@ -136,6 +171,7 @@ export function initFilter(payload: GalleryPayload): void {
     history.replaceState(null, '', `${location.pathname}${location.search}${hash}`);
   };
 
+  /** 应用 hash：只重排不滚顶（深链定位不能被初始化打断，规范 §6.3.7） */
   const readHash = (): void => {
     const raw = location.hash.replace(/^#/, '');
     const params = new URLSearchParams(raw);
@@ -172,7 +208,8 @@ export function initFilter(payload: GalleryPayload): void {
       sort = next;
       syncSortButtons();
       writeHash();
-      applySort();
+      // 用户主动点排序：重排后回顶（唯一允许滚顶的路径）
+      applySort({ scroll: true });
     });
   });
 
@@ -193,6 +230,21 @@ export function initFilter(payload: GalleryPayload): void {
     writeHash();
     apply();
   });
+
+  toggleButton?.addEventListener('click', () => setExpanded(!isExpanded()));
+
+  // 展开态按 Esc 收起（键盘地图 §9.1：Esc 只关当前最上层，弹窗 / 抽屉打开时让位给它们）
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !isExpanded()) return;
+    if (document.body.classList.contains('modal-open')) return;
+    if (document.body.classList.contains('drawer-open')) return;
+    setExpanded(false, true);
+  });
+
+  // 断点默认态：≥1200 展开、<1200 收起；窗口跨断点时回到新断点默认态
+  const expandQuery = window.matchMedia(FILTER_EXPAND_QUERY);
+  setExpanded(expandQuery.matches);
+  expandQuery.addEventListener('change', (event) => setExpanded(event.matches));
 
   window.addEventListener('hashchange', readHash);
   readHash();

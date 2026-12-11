@@ -44,6 +44,13 @@
                       }
                     ]
                   },
+                  "slug": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+                    "errorMessage": {
+                      "pattern": "slug 需为 kebab-case 拉丁字符"
+                    }
+                  },
                   "roleName": {
                     "$ref": "#/definitions/works/properties/items/items/anyOf/0/properties/title"
                   },
@@ -51,6 +58,39 @@
                     "type": "array",
                     "items": {
                       "type": "string"
+                    },
+                    "default": []
+                  },
+                  "watchLinks": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "platform": {
+                          "type": "string",
+                          "enum": [
+                            "netflix",
+                            "viki",
+                            "disney",
+                            "wavve",
+                            "tving",
+                            "iqiyi",
+                            "tencent",
+                            "youku",
+                            "youtube",
+                            "other"
+                          ]
+                        },
+                        "url": {
+                          "type": "string",
+                          "format": "uri"
+                        }
+                      },
+                      "required": [
+                        "platform",
+                        "url"
+                      ],
+                      "additionalProperties": false
                     },
                     "default": []
                   },
@@ -80,37 +120,66 @@
                     },
                     "minItems": 1
                   },
-                  "behindScenes": {
+                  "behindSources": {
                     "type": "array",
                     "items": {
-                      "anyOf": [
-                        {
-                          "$ref": "#/definitions/works/properties/items/items/anyOf/0/properties/poster/items"
+                      "type": "object",
+                      "properties": {
+                        "date": {
+                          "$ref": "#/definitions/works/properties/items/items/anyOf/0/properties/date"
                         },
-                        {
-                          "type": "object",
-                          "properties": {
-                            "url": {
-                              "type": "string",
-                              "format": "uri"
-                            },
-                            "poster": {
-                              "$ref": "#/definitions/works/properties/items/items/anyOf/0/properties/poster/items"
-                            },
-                            "embed": {
-                              "type": "string",
-                              "format": "uri"
-                            },
-                            "duration": {
-                              "type": "string"
-                            }
+                        "title": {
+                          "$ref": "#/definitions/works/properties/items/items/anyOf/0/properties/title"
+                        },
+                        "sourceUrl": {
+                          "type": "string",
+                          "format": "uri"
+                        },
+                        "description": {
+                          "$ref": "#/definitions/works/properties/items/items/anyOf/0/properties/title"
+                        },
+                        "media": {
+                          "type": "array",
+                          "items": {
+                            "anyOf": [
+                              {
+                                "$ref": "#/definitions/works/properties/items/items/anyOf/0/properties/poster/items"
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "url": {
+                                    "type": "string",
+                                    "format": "uri"
+                                  },
+                                  "poster": {
+                                    "$ref": "#/definitions/works/properties/items/items/anyOf/0/properties/poster/items"
+                                  },
+                                  "embed": {
+                                    "type": "string",
+                                    "format": "uri"
+                                  },
+                                  "duration": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "url"
+                                ],
+                                "additionalProperties": false
+                              }
+                            ]
                           },
-                          "required": [
-                            "url"
-                          ],
-                          "additionalProperties": false
+                          "minItems": 1,
+                          "errorMessage": {
+                            "minItems": "来源 media 至少需 1 项"
+                          }
                         }
-                      ]
+                      },
+                      "required": [
+                        "media"
+                      ],
+                      "additionalProperties": false
                     },
                     "default": []
                   },
@@ -135,6 +204,7 @@
                   "kind",
                   "date",
                   "title",
+                  "slug",
                   "roleName",
                   "poster",
                   "characterPhoto"
@@ -154,10 +224,20 @@
                   "title": {
                     "$ref": "#/definitions/works/properties/items/items/anyOf/0/properties/title"
                   },
+                  "slug": {
+                    "$ref": "#/definitions/works/properties/items/items/anyOf/0/properties/slug"
+                  },
                   "tags": {
                     "type": "array",
                     "items": {
                       "type": "string"
+                    },
+                    "default": []
+                  },
+                  "watchLinks": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/definitions/works/properties/items/items/anyOf/0/properties/watchLinks/items"
                     },
                     "default": []
                   },
@@ -171,10 +251,10 @@
                     },
                     "default": []
                   },
-                  "behindScenes": {
+                  "behindSources": {
                     "type": "array",
                     "items": {
-                      "$ref": "#/definitions/works/properties/items/items/anyOf/0/properties/behindScenes/items"
+                      "$ref": "#/definitions/works/properties/items/items/anyOf/0/properties/behindSources/items"
                     },
                     "default": []
                   },
@@ -190,6 +270,7 @@
                   "kind",
                   "date",
                   "title",
+                  "slug",
                   "cover"
                 ],
                 "additionalProperties": false

@@ -64,50 +64,59 @@ const initialCards = 12;
 ---
 
 <Base lang={lang} title={title}>
-  <div class="category-view shell" data-layout={layout}>
-    <header class="category-view__header">
-      <h1>
-        <img
-          class="category-view__icon"
-          src={assetPath(CATEGORY_META[category].icon)}
-          alt=""
-          width="28"
-          height="28"
-          aria-hidden="true"
-        />
-        {title}
-      </h1>
-    </header>
+  {/* 根容器不再用 grid：sticky 子项在 grid 行内无法跨行吸附，筛选栏必须是独立区块 */}
+  <div class="category-view" data-layout={layout}>
+    <div class="category-view__intro shell">
+      <header class="category-view__header">
+        <h1>
+          <img
+            class="category-view__icon"
+            src={assetPath(CATEGORY_META[category].icon)}
+            alt=""
+            width="28"
+            height="28"
+            aria-hidden="true"
+          />
+          {title}
+        </h1>
+      </header>
+    </div>
 
+    {/* 筛选栏：通栏 sticky 折叠条，自带 .shell 内宽 */}
     <FilterBar {t} {tags} total={items.length} />
 
-    {layout === 'grouped' ? (
-      blocks.length ? (
-        <div class="category-view__groups" data-groups>
-          {blocks.map((block, index) => (
-            <DateGroup group={block} {lang} {tagLabels} lazy={index >= initialGroups} />
-          ))}
+    <div class="category-view__body shell">
+      {/* 空结果文案在筛选栏下方（不能塞进 sticky 栏内，否则吸附条高度随结果跳变） */}
+      <p class="category-view__filter-empty" data-filter-empty hidden>{t('filter.empty')}</p>
+
+      {layout === 'grouped' ? (
+        blocks.length ? (
+          <div class="category-view__groups" data-groups>
+            {blocks.map((block, index) => (
+              <DateGroup group={block} {lang} {tagLabels} lazy={index >= initialGroups} />
+            ))}
+          </div>
+        ) : (
+          <p class="category-view__empty">{t('filter.empty')}</p>
+        )
+      ) : items.length ? (
+        <div class="category-view__flat" data-flat-grid data-category={category} data-lang={lang}>
+          <CardGrid
+            items={items}
+            {tagLabels}
+            {lang}
+            layout="detail"
+            initialCount={initialCards}
+          />
         </div>
       ) : (
         <p class="category-view__empty">{t('filter.empty')}</p>
-      )
-    ) : items.length ? (
-      <div class="category-view__flat" data-flat-grid data-category={category} data-lang={lang}>
-        <CardGrid
-          items={items}
-          {tagLabels}
-          {lang}
-          layout="detail"
-          initialCount={initialCards}
-        />
-      </div>
-    ) : (
-      <p class="category-view__empty">{t('filter.empty')}</p>
-    )}
+      )}
 
-    {/* 页面级滚动哨兵：四类按分组、两类按分片，进入视窗时自动加载 */}
-    <div class="category-view__sentinel" data-page-sentinel hidden>{t('category.loading')}</div>
-    <p class="category-view__end" data-page-end hidden>{t('category.end')}</p>
+      {/* 页面级滚动哨兵：四类按分组、两类按分片，进入视窗时自动加载 */}
+      <div class="category-view__sentinel" data-page-sentinel hidden>{t('category.loading')}</div>
+      <p class="category-view__end" data-page-end hidden>{t('category.end')}</p>
+    </div>
   </div>
 
   <Modal {lang} />
@@ -133,13 +142,12 @@ const initialCards = 12;
 
 <style>
   .category-view {
-    display: grid;
-    gap: 24px;
     padding-block: 0 24px;
   }
 
-  .category-view__header {
-    margin-top: 24px;
+  /* 标题留白：上 24 下 24，与原 grid gap 一致，保证筛选栏升格为独立区块后间距不跳变 */
+  .category-view__intro {
+    padding-block: 24px;
   }
 
   .category-view__header h1 {
@@ -157,6 +165,13 @@ const initialCards = 12;
     flex: none;
     width: 28px;
     height: 28px;
+  }
+
+  /* 内容区：与原 grid gap 保持一致的分块间距 */
+  .category-view__body {
+    display: grid;
+    gap: 24px;
+    padding-top: 24px;
   }
 
   .category-view__groups {
@@ -177,6 +192,18 @@ const initialCards = 12;
     text-align: center;
   }
 
+  /* 空结果提示：筛选栏保留，提示贴在栏下方 */
+  .category-view__filter-empty {
+    margin: 0;
+    padding: 20px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+    color: var(--color-text-muted);
+    font-size: 0.88rem;
+    text-align: center;
+  }
+
   .category-view__sentinel,
   .category-view__end {
     margin: 0;
@@ -193,8 +220,8 @@ const initialCards = 12;
   }
 
   @media (max-width: 768px) {
-    .category-view__header {
-      margin-top: 16px;
+    .category-view__intro {
+      padding-block: 16px 24px;
     }
   }
 </style>

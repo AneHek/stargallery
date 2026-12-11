@@ -22,11 +22,19 @@ const TOP_CROP = 54;
 /** embed iframe 未收到高度回填前的兜底高度 */
 const FALLBACK_HEIGHT = 620;
 
+/** 回填超时：官方脚本被拦或网络失败时，超过该时长仍无高度则露出兜底链接 */
+const FALLBACK_TIMEOUT = 5000;
+
+/** 判定「仍无有效高度」的阈值：外壳低于该值认为 embed 没有渲染成功 */
+const FALLBACK_MIN_READY = 200;
+
 export interface InstagramEmbedOptions {
   /** 媒体仅 1 项、左右切换按钮隐藏时，占满媒体区整宽 */
   fullWidth?: boolean;
   /** 无障碍标题 */
   title?: string;
+  /** 兜底链接文案（如「查看原始来源」），由调用方从 i18n 传入 */
+  viewSourceLabel?: string;
 }
 
 /** 判断链接是否为 IG 帖子 */
@@ -83,6 +91,32 @@ export function renderInstagramPost(
   frame.style.border = '0';
 
   wrap.append(frame);
+
+  // 兜底：脚本被拦截 / 网络失败时 embed 不会回填高度，5s 后检查一次。
+  // 外壳保留 180px 最小高度并露出「查看原始来源」，避免出现空白黑块（规范 §6.5.4）。
+  if (options.viewSourceLabel) {
+    const fallback = document.createElement('p');
+    fallback.className = 'modal__ig-fallback';
+    fallback.hidden = true;
+
+    const link = document.createElement('a');
+    link.className = 'modal__source';
+    link.href = url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = options.viewSourceLabel;
+    fallback.append(link);
+    wrap.append(fallback);
+
+    window.setTimeout(() => {
+      // 容器已被下一次切换替换时不再处理
+      if (!wrap.isConnected) return;
+      if (wrap.getBoundingClientRect().height >= FALLBACK_MIN_READY) return;
+      wrap.style.minHeight = '180px';
+      fallback.hidden = false;
+    }, FALLBACK_TIMEOUT);
+  }
+
   container.replaceChildren(wrap);
   return true;
 }

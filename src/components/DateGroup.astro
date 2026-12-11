@@ -16,6 +16,8 @@ interface Props {
 
 const { group, lang, tagLabels, lazy = false } = Astro.props;
 const t = createT(lang);
+// 「加载更多 · 剩 N」的模板交给脚本做 {n} 替换：剩余量只有运行时才知道
+const moreTemplate = t('category.loadMoreRemaining');
 ---
 
 <section
@@ -32,22 +34,23 @@ const t = createT(lang);
     </h2>
   </header>
 
-  {/* 首行由 CSS nth-child 保证；多行由 date-group.ts 滚动哨兵按当前列数逐行解锁 */}
+  {/* 首行由 CSS nth-child 保证；多行由 date-group.ts 按「批次按屏」解锁，组内无滚动监听 */}
   <div class="date-group__viewport" data-group-viewport>
     <CardGrid items={group.sources} {tagLabels} {lang} layout="simple" />
   </div>
 
-  {/* 卡片内部下方控件：未加载完显示「加载更多」，加载完成后显示「已加载全部 + 收起」 */}
+  {/* 卡片内部下方控件：未加载完显示「加载更多 · 剩 N」，加载完成后显示「已加载全部 + 收起」 */}
   <div class="date-group__footer" data-group-footer>
     <button
       class="date-group__more"
       type="button"
       data-group-more
+      data-more-template={moreTemplate}
       hidden
     >
       {t('category.loadMore')}
     </button>
-    <div class="date-group__complete" data-group-end hidden>
+    <div class="date-group__complete" data-group-end aria-live="polite" hidden>
       <span class="date-group__end-text">{t('category.end')}</span>
       <button
         class="date-group__toggle"
@@ -88,8 +91,9 @@ const t = createT(lang);
     font-weight: 600;
   }
 
+  /* 日期是 0.76rem 级别的小字：走 accent-strong 才过 4.5:1（规范 §4.2） */
   .date-group__date {
-    color: var(--color-accent);
+    color: var(--color-accent-strong);
     font-variant-numeric: tabular-nums;
   }
 
@@ -105,19 +109,29 @@ const t = createT(lang);
     padding-top: 14px;
   }
 
+  /* 按钮钉在列表底部、随内容一起下移：点完仍停在视口边缘，阅读锚点不丢 */
   .date-group__more {
     flex: none;
-    padding: 6px 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding-inline: 20px;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-pill);
-    color: var(--color-accent);
+    /* 0.8rem 小字：accent-strong */
+    color: var(--color-accent-strong);
     font-size: 0.8rem;
-    transition: border-color 180ms ease, background-color 180ms ease;
+    font-variant-numeric: tabular-nums;
+    transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease;
   }
 
-  .date-group__more:hover {
-    border-color: var(--color-accent);
-    background: var(--color-accent-soft, transparent);
+  /* hover 只在真有指针的设备生效：触屏点按后不粘滞 */
+  @media (hover: hover) and (pointer: fine) {
+    .date-group__more:hover {
+      border-color: var(--color-accent);
+      background: var(--color-accent-soft, transparent);
+    }
   }
 
   .date-group__complete {
@@ -130,17 +144,23 @@ const t = createT(lang);
 
   .date-group__toggle {
     flex: none;
-    padding: 4px 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding-inline: 18px;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-pill);
-    color: var(--color-accent);
+    color: var(--color-accent-strong);
     font-size: 0.8rem;
     transition: border-color 180ms ease, background-color 180ms ease;
   }
 
-  .date-group__toggle:hover {
-    border-color: var(--color-accent);
-    background: var(--color-accent-soft, transparent);
+  @media (hover: hover) and (pointer: fine) {
+    .date-group__toggle:hover {
+      border-color: var(--color-accent);
+      background: var(--color-accent-soft, transparent);
+    }
   }
 
   .date-group__viewport {

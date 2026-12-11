@@ -93,7 +93,8 @@ const tags = await getAllTags(lang);
   }
 
   .tags-view__count {
-    color: var(--color-accent);
+    /* 0.8rem 计数：走 accent-strong 才能过 4.5:1 */
+    color: var(--color-accent-strong);
     font-size: 0.8rem;
     font-variant-numeric: tabular-nums;
   }

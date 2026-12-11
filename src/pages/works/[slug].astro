@@ -1,0 +1,23 @@
+---
+/**
+ * 中文作品详情页：`/works/{slug}/`（规范 §6.2.5.2）。
+ *
+ * 中文无语言前缀，因此与 `[lang]/works/[slug].astro` 拆成两个文件；
+ * 本文件只做「取数 + 渲染 WorkDetailView」，不重复任何页面逻辑。
+ */
+import WorkDetailView from '../../views/WorkDetailView.astro';
+import { getAllWorkSlugs, getWorkDetail } from '../../lib/data';
+
+/** 23 条：slug 三语共用，与语言无关 */
+export async function getStaticPaths() {
+  const slugs = await getAllWorkSlugs();
+  return slugs.map(({ slug }) => ({ params: { slug } }));
+}
+
+const lang = 'zh';
+const slug = Astro.params.slug as string;
+const work = await getWorkDetail(lang, slug);
+if (!work) throw new Error(`[works] 未找到作品：${slug}`);
+---
+
+<WorkDetailView {lang} {work} />

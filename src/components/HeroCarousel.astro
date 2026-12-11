@@ -19,7 +19,11 @@ const celebrityName = pickText(profile.name, lang);
   class="hero-carousel"
   data-carousel
   data-counter-template={t('home.slide')}
+  data-label-pause={t('home.pauseCarousel')}
+  data-label-play={t('home.playCarousel')}
+  role="group"
   aria-roledescription="carousel"
+  aria-label={t('carousel.region')}
 >
   <div class="hero-carousel__slides">
     {images.map((image, index) => (
@@ -63,8 +67,14 @@ const celebrityName = pickText(profile.name, lang);
     </svg>
   </button>
 
+  {/* 底部控件组：圆点 + 暂停/播放按钮（44×44 热区） */}
   <div class="hero-carousel__footer">
-    <div class="hero-carousel__dots" role="group" aria-label={t('home.archiveLabel')}>
+    <div
+      class="hero-carousel__dots"
+      data-carousel-dots
+      role="group"
+      aria-label={t('home.archiveLabel')}
+    >
       {images.map((_, index) => (
         <button
           class:list={['hero-carousel__dot', { 'is-active': index === 0 }]}
@@ -73,6 +83,61 @@ const celebrityName = pickText(profile.name, lang);
           aria-label={t('home.goTo', { n: index + 1 })}
         ></button>
       ))}
+    </div>
+
+    <button
+      class="hero-carousel__toggle"
+      type="button"
+      data-carousel-toggle
+      aria-pressed="false"
+      aria-label={t('home.pauseCarousel')}
+    >
+      <svg data-carousel-icon-pause class="hero-carousel__icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          d="M9 6v12M15 6v12"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+        />
+      </svg>
+      {/* 播放图标初始隐藏：用类名而非 hidden 属性，SVGAttributes 类型不含 hidden，脚本切换 is-off */}
+      <svg
+        data-carousel-icon-play
+        class="hero-carousel__icon is-off"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+      >
+        <path
+          d="M9 6l9 6-9 6z"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </button>
+  </div>
+
+  {/* 计数：右下角，透明底无描边，仅多于 1 张时显示（由脚本回填 {current} / {total}） */}
+  <span class="hero-carousel__counter" data-carousel-counter aria-live="polite"></span>
+
+  {/* 首屏滚动提示：纯视觉引导，不拦截点击，读屏不读 */}
+  <div class="hero-carousel__hint" data-scroll-hint aria-hidden="true">
+    <div class="hero-carousel__hint-float">
+      <span class="hero-carousel__hint-text">{t('home.scrollHint')}</span>
+      <svg class="hero-carousel__hint-arrow" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+        <path
+          d="M6 1.5v9M2 6.5 6 10.5 10 6.5"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
     </div>
   </div>
 </div>
@@ -140,7 +205,9 @@ const celebrityName = pickText(profile.name, lang);
 
   /* hover / focus 才显示完整按钮样式 */
   .hero-carousel__arrow:hover,
-  .hero-carousel__arrow:focus-visible {
+  .hero-carousel__arrow:focus-visible,
+  .hero-carousel__toggle:hover,
+  .hero-carousel__toggle:focus-visible {
     background: rgba(255, 255, 255, 0.78);
     border-color: var(--color-border);
     color: var(--color-text);
@@ -164,15 +231,17 @@ const celebrityName = pickText(profile.name, lang);
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 20px;
+    gap: 16px;
   }
 
   .hero-carousel__dots {
     display: flex;
-    gap: 10px;
+    gap: 16px;
   }
 
   .hero-carousel__dot {
+    /* 视觉 8×8 不变；热区由 ::before 扩到 24×24（WCAG 2.5.8 / 规范 §6.1.2） */
+    position: relative;
     width: 8px;
     height: 8px;
     padding: 0;
@@ -182,18 +251,115 @@ const celebrityName = pickText(profile.name, lang);
     transition: opacity 180ms ease, transform 180ms ease;
   }
 
+  .hero-carousel__dot::before {
+    content: '';
+    position: absolute;
+    inset: -8px;
+  }
+
   .hero-carousel__dot.is-active {
     opacity: 1;
     transform: scale(1.4);
   }
 
+  /* 暂停/播放按钮：与箭头同色约定，固定 44×44 热区 */
+  .hero-carousel__toggle {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border: 1px solid transparent;
+    border-radius: 50%;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.85);
+    filter: drop-shadow(0 1px 2px rgba(26, 26, 26, 0.35));
+    transition: background 200ms ease, border-color 200ms ease, color 200ms ease;
+  }
 
-  @media (max-width: 768px) {
-    .hero-carousel__arrow {
-      width: 40px;
-      height: 40px;
+  /* 暂停/播放两个图标互斥显示（脚本切换 is-off，避免依赖 SVG 的 hidden 属性） */
+  .hero-carousel__icon.is-off {
+    display: none;
+  }
+
+  /* 计数：右下角，与圆点/暂停行同一水平中线；透明底无描边 */
+  .hero-carousel__counter {
+    position: absolute;
+    right: 24px;
+    bottom: 28px;
+    z-index: 2;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    color: var(--color-accent-strong, var(--color-accent));
+    font-size: 0.76rem;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.06em;
+    background: transparent;
+    border: none;
+    pointer-events: none;
+  }
+
+  /* 滚动提示：底部居中，让开圆点/暂停行（28px + 44px），不拦截点击 */
+  .hero-carousel__hint {
+    position: absolute;
+    bottom: calc(28px + 44px);
+    left: 50%;
+    z-index: 2;
+    transform: translateX(-50%);
+    opacity: 0.6;
+    color: var(--color-surface);
+    filter: drop-shadow(0 1px 2px rgba(26, 26, 26, 0.35));
+    pointer-events: none;
+    transition: opacity 240ms ease;
+  }
+
+  /* 淡出：首屏可见比 <0.7 时由 home-scroll.ts 添加 is-hidden */
+  .hero-carousel__hint.is-hidden {
+    opacity: 0;
+  }
+
+  .hero-carousel__hint-float {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    animation: hero-scroll-hint-float 2s ease-in-out infinite;
+  }
+
+  .hero-carousel__hint-text {
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    white-space: nowrap;
+  }
+
+  .hero-carousel__hint-arrow {
+    display: block;
+  }
+
+  @keyframes hero-scroll-hint-float {
+    0%,
+    100% {
+      transform: translateY(0);
     }
 
+    50% {
+      transform: translateY(-4px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    /* 无自动播放时暂停按钮无意义；提示保持静止 */
+    .hero-carousel__toggle {
+      display: none;
+    }
+
+    .hero-carousel__hint-float {
+      animation: none;
+    }
+  }
+
+  @media (max-width: 768px) {
     .hero-carousel__arrow--prev {
       left: 10px;
     }

@@ -72,6 +72,38 @@ export const PLATFORM_LABEL: Record<string, Record<Locale, string>> = {
 export const SOCIAL_SOURCES = ['ig', 'weibo', 'facebook', 'threads', 'x', 'tiktok'] as const;
 export type SocialSource = (typeof SOCIAL_SOURCES)[number];
 
+/**
+ * 作品详情页「播放源」平台枚举（v3.1，取代 Hero 的单条原始来源链接）。
+ * 与来源卡片的「查看原始来源」严格区分：播放源 = 去哪看这部作品。
+ */
+export const WATCH_PLATFORMS = [
+  'netflix',
+  'viki',
+  'disney',
+  'wavve',
+  'tving',
+  'iqiyi',
+  'tencent',
+  'youku',
+  'youtube',
+  'other',
+] as const;
+export type WatchPlatform = (typeof WATCH_PLATFORMS)[number];
+
+/** 播放源平台三语名称（'other' 不显示平台名，直接用链接域名兜底） */
+export const WATCH_PLATFORM_LABEL: Record<WatchPlatform, Record<Locale, string>> = {
+  netflix: { zh: 'Netflix', en: 'Netflix', ko: '넷플릭스' },
+  viki: { zh: 'Viki', en: 'Viki', ko: 'Viki' },
+  disney: { zh: 'Disney+', en: 'Disney+', ko: '디즈니+' },
+  wavve: { zh: 'Wavve', en: 'Wavve', ko: '웨이브' },
+  tving: { zh: 'TVING', en: 'TVING', ko: '티빙' },
+  iqiyi: { zh: '爱奇艺', en: 'iQIYI', ko: '아이치이' },
+  tencent: { zh: '腾讯视频', en: 'Tencent Video', ko: '텐센트 비디오' },
+  youku: { zh: '优酷', en: 'Youku', ko: '유쿠' },
+  youtube: { zh: 'YouTube', en: 'YouTube', ko: '유튜브' },
+  other: { zh: '站外链接', en: 'External link', ko: '외부 링크' },
+};
+
 /** 社交媒体来源 → 三语无障碍名称与本地图标路径（24×24 线性 SVG，随图标预置在 public/） */
 export const SOCIAL_META: Record<
   SocialSource,

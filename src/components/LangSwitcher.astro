@@ -19,6 +19,7 @@ const dict = getDict(lang);
       href={localizedPath(loc, barePath)}
       hreflang={loc}
       class:list={['lang-switcher__item', { 'is-active': loc === lang }]}
+      aria-current={loc === lang ? 'true' : undefined}
       data-lang-switch={loc}
       data-bare-path={barePath}
     >
@@ -40,6 +41,8 @@ const dict = getDict(lang);
   }
 
   .lang-switcher__item {
+    /* 触控热区 44×44：视觉尺寸不变，用透明伪元素向四周外扩（-13px 纵向 / -4px 横向） */
+    position: relative;
     padding: 4px 10px;
     border-radius: var(--radius-pill);
     color: var(--color-text-muted);
@@ -49,9 +52,16 @@ const dict = getDict(lang);
     transition: color 180ms ease, background 180ms ease;
   }
 
+  .lang-switcher__item::after {
+    content: '';
+    position: absolute;
+    inset: -13px -4px;
+  }
+
   .lang-switcher__item.is-active {
     background: var(--color-accent-soft);
-    color: var(--color-accent);
+    /* 0.76rem 小字：走 accent-strong（选中底 #FFF1E9 上 5.27:1） */
+    color: var(--color-accent-strong);
     font-weight: 600;
   }
 </style>

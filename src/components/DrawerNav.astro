@@ -59,7 +59,7 @@ const celebrityName = pickText(profile.name, lang);
   .drawer {
     position: fixed;
     inset: 0;
-    z-index: 60;
+    z-index: var(--z-drawer);
     /* 关闭后不可聚焦；延迟到滑出动画结束再隐藏 */
     visibility: hidden;
     transition: visibility 0s linear 240ms;
@@ -124,9 +124,10 @@ const celebrityName = pickText(profile.name, lang);
     gap: 2px;
   }
 
+  /* 0.95rem 小字：走 accent-strong */
   .drawer__title {
     overflow: hidden;
-    color: var(--color-accent);
+    color: var(--color-accent-strong);
     font-size: 0.95rem;
     font-weight: 700;
     letter-spacing: 0.08em;
@@ -155,7 +156,7 @@ const celebrityName = pickText(profile.name, lang);
   }
 
   .drawer__close:hover {
-    color: var(--color-accent);
+    color: var(--color-accent-strong);
   }
 
   .drawer__tags {
@@ -168,7 +169,7 @@ const celebrityName = pickText(profile.name, lang);
   }
 
   .drawer__tags:hover {
-    color: var(--color-accent);
+    color: var(--color-accent-strong);
   }
 
   @media (max-width: 768px) {

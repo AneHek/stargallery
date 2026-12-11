@@ -39,9 +39,9 @@ const celebrityName = pickText(profile.name, lang);
   </button>
 
   {/* 名字相对窗口真居中：left:50% + translateX(-50%)，不受左右按钮影响 */}
+  {/* 只保留名字一行；副标题（site.collection）只在抽屉出现，避免重复信息 */}
   <a class="header-name" href={localizedPath(lang, '/')} data-header-name>
     <span class="header-name__text">{celebrityName}</span>
-    <span class="header-name__sub">{t('site.collection')}</span>
   </a>
 
   <div class="header-lang">
@@ -61,7 +61,7 @@ const celebrityName = pickText(profile.name, lang);
   .site-header {
     position: sticky;
     top: 0;
-    z-index: 50;
+    z-index: var(--z-header);
     height: var(--header-height);
     display: flex;
     align-items: center;
@@ -86,7 +86,7 @@ const celebrityName = pickText(profile.name, lang);
   }
 
   .header-menu:hover {
-    color: var(--color-accent);
+    color: var(--color-accent-strong);
   }
 
   .header-lang {
@@ -104,28 +104,19 @@ const celebrityName = pickText(profile.name, lang);
     max-width: min(60vw, 480px);
     display: grid;
     justify-items: center;
-    gap: 2px;
     overflow: hidden;
     white-space: nowrap;
     text-align: center;
   }
 
+  /* 1rem/700 名称为小字，用 accent-strong 保证 4.5:1 */
   .header-name__text {
     overflow: hidden;
     max-width: 100%;
-    color: var(--color-accent);
+    color: var(--color-accent-strong);
     font-size: 1rem;
     font-weight: 700;
     letter-spacing: 0.08em;
-    text-overflow: ellipsis;
-  }
-
-  .header-name__sub {
-    overflow: hidden;
-    max-width: 100%;
-    color: var(--color-text-muted);
-    font-size: 0.68rem;
-    letter-spacing: 0.16em;
     text-overflow: ellipsis;
   }
 

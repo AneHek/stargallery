@@ -29,22 +29,6 @@ export interface ClientItem {
   thumbnail: string;
 }
 
-/** 作品弹窗条目 */
-export interface WorksModalItem {
-  index: number;
-  kind: 'film-tv' | 'variety';
-  title: string;
-  roleName?: string;
-  tags: string[];
-  /** 网格封面：海报/花絮都为空时作为弹窗兜底 */
-  cover?: string;
-  poster: string[];
-  behindScenes: MediaItem[];
-  description?: string;
-  sourceUrl?: string;
-  date: string;
-}
-
 export interface GalleryI18n {
   resultCount: string;
   empty: string;
@@ -68,27 +52,4 @@ export interface GalleryPayload {
   tagLabels: Record<string, string>;
   platformLabels: Record<string, string>;
   layout: 'grouped' | 'flat';
-}
-
-export interface WorksI18n {
-  counter: string;
-  viewSource: string;
-  viewOnProvider: string;
-  close: string;
-  prev: string;
-  next: string;
-  poster: string;
-  behindScenes: string;
-  detail: string;
-  playVideo: string;
-  videoFailed: string;
-  newestFirst: string;
-  oldestFirst: string;
-  sortLabel: string;
-}
-
-export interface WorksPayload {
-  locale: Locale;
-  items: WorksModalItem[];
-  i18n: WorksI18n;
 }

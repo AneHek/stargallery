@@ -1,22 +1,24 @@
 {
   "_comment": [
-    "作品专用 schema（v5）：",
+    "作品专用 schema（v6）：",
     "  kind             film-tv（影视，书脊卡片）| variety（综艺，网格卡片）",
     "  date             日期 YYYY-MM-DD 或 YYYY-MM，用于排序；方案一取年份显示在卡片顶部",
     "  title            作品 / 综艺名称：字符串或 {zh,en,ko}",
+    "  slug             必填，kebab-case 拉丁字符，三语共用；路由 /works/{slug}/",
     "  roleName         角色名：字符串或 {zh,en,ko}（仅 film-tv）",
     "  tags[]           标签 slug 数组，须在 src/data/tags.json 注册；可省略",
-    "  description      描述：字符串或 {zh,en,ko}，展示在弹窗右侧",
-    "  sourceUrl        原始链接 http(s)，展示在弹窗右侧",
-    "  poster[]         海报数组：全是图片，可本地或 https 外链（仅 film-tv）",
-    "  behindScenes[]   花絮数组：图片字符串或视频对象 {url,poster,embed,duration} 混排（仅 film-tv）",
+    "  watchLinks[]     播放源 {platform,url}，platform 见 WATCH_PLATFORMS；当前统一使用平台检索入口，待补官方直链；空数组时详情页不渲染该行",
+    "  description      描述：字符串或 {zh,en,ko}，展示在详情页 Hero",
+    "  sourceUrl        原始链接 http(s)",
+    "  poster[]         海报数组：全是图片，可本地或 https 外链（详情页轮播源）",
+    "  behindSources[]  花絮来源：一来源一卡 {date?,title?,sourceUrl?,description?,media[]}；media 为图片字符串或视频对象 {url,poster,embed,duration} 混排",
     "  characterPhoto   方案一底部角色照：仅本地 /images/...（禁止 https 外链）",
     "  backgroundColor  方案一背景纯色：3/6 位 hex",
     "  backgroundImage  方案一背景照片：仅本地 /images/...",
     "  spineImage       书脊直接图：填了即走方案二，仅本地 /images/...；未填走方案一",
     "  cover            综艺封面：仅本地 /images/...（仅 variety）",
-    "弹窗分两组：海报（纯图片）/ 花絮（图片+视频混排），花絮为空不渲染该 tab；id 字段已移除。",
-    "外链规则：仅 poster[] 与 behindScenes[] 可填 https 外链；书脊相关图片字段只允许本地 /images/...。"
+    "v6 变更：新增 slug / watchLinks[] / behindSources[]；旧扁平字段 behindScenes[] 已废弃并由 scripts/migrate-behind-sources.mjs 迁移为按来源分组的 behindSources[]。",
+    "外链规则：仅 poster[] 与 behindSources[].media 可填 https 外链；书脊相关图片字段只允许本地 /images/...。"
   ],
   "items": [
     {
@@ -27,12 +29,27 @@
         "en": "Doctor X: The Age of the White Mafia",
         "ko": "닥터 X: 하얀 마피아의 시대"
       },
+      "slug": "doctor-x-white-mafia",
       "roleName": {
         "zh": "桂秀晶",
         "en": "Gye Soo-jung",
         "ko": "계수정"
       },
       "tags": [],
+      "watchLinks": [
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/search?q=Doctor%20X%3A%20The%20Age%20of%20the%20White%20Mafia"
+        },
+        {
+          "platform": "viki",
+          "url": "https://www.viki.com/search?q=Doctor%20X%3A%20The%20Age%20of%20the%20White%20Mafia"
+        },
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/results?search_query=Doctor%20X%3A%20The%20Age%20of%20the%20White%20Mafia"
+        }
+      ],
       "description": {
         "zh": "改编自日本朝日电视台《派遣女医X／X医生：外科医生大门未知子》。天才派遣外科医生桂秀晶，人称「手术室疯狗」，职业生涯零失败、零妥协，只靠手术实力说话，一人颠覆腐败横行的大学医院阶级秩序，对抗不合理的现实与医疗权力体系，逐步揭开院内权力内斗与黑幕。相较米仓凉子版「大门未知子」的直接强势，金智媛版更木讷寡言，以沉默与固执的行为表达立场。",
         "en": "Adapted from TV Asahi's Doctor-X: Surgeon Michiko Shiraki. Gye Soo-jung, a genius freelance surgeon nicknamed 'the mad dog of the operating room,' has never failed and never compromises. Dispatched to a corruption-ridden university hospital, she single-handedly upends its hierarchy and exposes the medical power structure. Compared with Ryoko Yonekura's blunt original, Kim Ji-won's version is taciturn, stating her stance through silence and stubborn action rather than words.",
@@ -70,160 +87,306 @@
       ],
       "characterPhoto": "/images/works/role.svg",
       "spineImage": "/images/works/01.png",
-      "behindScenes": [
-        "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X막_1-2048x1365.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X막_2-2048x1365.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X막_3-2048x1365.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X막_4-2048x1365.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X막_5-2048x1365.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X막_6-2048x1365.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X막_7-2048x1365.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X막_8-scaled.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X막_9-2048x1365.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X막_10-2048x1365.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X막_11-2048x1365.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X막_12-2048x1365.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X막_13-scaled.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X막_14-scaled.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X막_15-2048x1365.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X막_16-scaled.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X막_17-2048x1365.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X막_18-scaled.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X막_19-2048x1365.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X막_20-2048x1365.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X막_21-scaled.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X막_22-2048x1365.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X910_1-1-scaled.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X910_2-1-2048x1365.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X910_3-1-2048x1365.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X910_4-1-2048x1365.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X910_5-1-scaled.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X910_6-1-2048x1365.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X910_7-1-scaled.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X910_8-1-scaled.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X910_9-1-scaled.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X910_10-1-2048x1365.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X910_11-1-2048x1365.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X910_12-1-2048x1365.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X910_13-1-2048x1365.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X910_14-1-scaled.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X910_15-1-scaled.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X910_16-1-2048x1365.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X910_17-1-scaled.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X910_18-1-2048x1365.jpg",
-        "https://img.youtube.com/vi/hH12HoNrXME/maxresdefault.jpg",
+      "behindSources": [
         {
-          "url": "https://www.highziumstudio.com/아카이브/youtube-계수정-3일/",
-          "embed": "https://www.youtube.com/embed/hH12HoNrXME?version=3&loop=1&autoplay=0&rel=0&showsearch=0&showinfo=0&enablejsapi=1&origin=https://www.highziumstudio.com",
-          "poster": "https://img.youtube.com/vi/hH12HoNrXME/maxresdefault.jpg"
+          "date": "2026-11-16",
+          "title": {
+            "zh": "[BEHIND] Doctor X 最终回 来了",
+            "ko": "[BEHIND] 닥터X 최종회 와졌어"
+          },
+          "description": {
+            "zh": "Doctor X最终回来了😢不想到来的与桂秀晶的最后时刻还是来了《Doctor X：白色黑手党的时代》第11、12集幕后👩🏻‍🌾",
+            "ko": "닥터X 최종회 와졌어😢오지 않았으면 했던 계수정과의 마지막이 오고야 말았어<닥터X: 하얀 마피아의 시대> 11,12회 비하인드👩🏻‍🌾"
+          },
+          "sourceUrl": "https://www.highziumstudio.com/아카이브/behind-닥터x-최종회-와졌어/",
+          "media": [
+            "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X막_1-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X막_2-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X막_3-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X막_4-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X막_5-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X막_6-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X막_7-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X막_8-scaled.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X막_9-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X막_10-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X막_11-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X막_12-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X막_13-scaled.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X막_14-scaled.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X막_15-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X막_16-scaled.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X막_17-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X막_18-scaled.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X막_19-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X막_20-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X막_21-scaled.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X막_22-2048x1365.jpg"
+          ]
         },
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X8_1-scaled.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X8_2-2048x1365.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X8_3-2048x1365.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X8_4-2048x1365.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X8_5-2048x1365.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X8_6-2048x1365.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X8_7-2048x1365.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X8_8-scaled.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X8_9-2048x1365.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X8_10-2048x1365.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X8_11-scaled.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X8_12-scaled.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X8_13-scaled.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X8_14-scaled.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X8_15-2048x1365.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X8_16-2048x1365.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X8_17-2048x1365.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X8_18-2048x1365.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X56_1.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X56_2.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X56_3.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X56_4.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X56_5.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X56_6.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X56_7.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X56_8.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X56_9.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X56_10.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X56_11.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X56_12.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X56_13.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X56_14.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X56_15.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X56_16.jpg",
-        "https://img.youtube.com/vi/R29s6Vw-cR0/maxresdefault.jpg",
         {
-          "url": "https://www.highziumstudio.com/아카이브/youtube-김지원의-찐-촬영-필수템-총집합‼️계수정-맞춤/",
-          "embed": "https://www.youtube.com/embed/R29s6Vw-cR0?version=3&loop=1&autoplay=0&rel=0&showsearch=0&showinfo=0&enablejsapi=1&origin=https://www.highziumstudio.com",
-          "poster": "https://img.youtube.com/vi/R29s6Vw-cR0/maxresdefault.jpg"
+          "date": "2026-11-11",
+          "title": {
+            "zh": "[BEHIND] 话说~ 不觉得可爱吗？我说的是桂秀晶！",
+            "ko": "[BEHIND] 있잖아~ 귀엽지 않아? 계수정 말이야!"
+          },
+          "description": {
+            "zh": "话说~ 不觉得可爱吗？我说的是桂秀晶！😻《Doctor X：白色黑手党的时代》第9、10集幕后，快来看！🎓",
+            "ko": "있잖아~ 귀엽지 않아? 계수정 말이야!😻<닥터X: 하얀 마피아의 시대> 9,10회 비하인드 보고가자!🎓"
+          },
+          "sourceUrl": "https://www.highziumstudio.com/아카이브/behind-있잖아-귀엽지-않아-계수정-말이야/",
+          "media": [
+            "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X910_1-1-scaled.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X910_2-1-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X910_3-1-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X910_4-1-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X910_5-1-scaled.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X910_6-1-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X910_7-1-scaled.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X910_8-1-scaled.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X910_9-1-scaled.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X910_10-1-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X910_11-1-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X910_12-1-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X910_13-1-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X910_14-1-scaled.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X910_15-1-scaled.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X910_16-1-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X910_17-1-scaled.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X910_18-1-2048x1365.jpg"
+          ]
         },
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/하이지음스튜디오-닥터X-김지원-계수정-ON-OFF-비하인드-공개-반전-매력으로-입덕-유발_261022.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X34_1.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X34_2.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X34_3.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X34_4.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X34_5.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X34_6.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X34_7.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X34_8.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X34_9.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X34_10.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X34_11.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X34_12.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X34_13.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X34_14.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X34_15.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X34_16.jpg",
-        "https://img.youtube.com/vi/jLWkzelHxF0/maxresdefault.jpg",
         {
-          "url": "https://www.highziumstudio.com/아카이브/youtube-본업은-천재-외과의-부업은-홍보-요정🧚김지원의/",
-          "embed": "https://www.youtube.com/embed/jLWkzelHxF0?version=3&loop=1&autoplay=0&rel=0&showsearch=0&showinfo=0&enablejsapi=1&origin=https://www.highziumstudio.com",
-          "poster": "https://img.youtube.com/vi/jLWkzelHxF0/maxresdefault.jpg"
+          "date": "2026-11-06",
+          "title": {
+            "zh": "[YOUTUBE] 桂秀晶 3日",
+            "ko": "[YOUTUBE] 계수정 3일"
+          },
+          "sourceUrl": "https://www.highziumstudio.com/아카이브/youtube-계수정-3일/",
+          "media": [
+            "https://img.youtube.com/vi/hH12HoNrXME/maxresdefault.jpg",
+            {
+              "url": "https://www.highziumstudio.com/아카이브/youtube-계수정-3일/",
+              "embed": "https://www.youtube.com/embed/hH12HoNrXME?version=3&loop=1&autoplay=0&rel=0&showsearch=0&showinfo=0&enablejsapi=1&origin=https://www.highziumstudio.com",
+              "poster": "https://img.youtube.com/vi/hH12HoNrXME/maxresdefault.jpg"
+            }
+          ]
         },
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/kimjiwon1.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/kimjiwon2.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/kimjiwon3.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/kimjiwon4.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/kimjiwon5.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/kimjiwon6.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/kimjiwon7.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/kimjiwon8.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/kimjiwon9.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/kimjiwon10.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/kimjiwon11.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/kimjiwon12.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/kimjiwon13.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/kimjiwon14.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/kimjiwon15.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/kimjiwon16.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/kimjiwon17.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/kimjiwon18.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/kimjiwon19.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X_제발회_1.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X_제발회_2.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X_제발회_3.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X_제발회_4.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X_제발회_5.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X_제발회_6.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X_제발회_7.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X_제발회_8.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X_제발회_9.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X_제발회_10.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X_제발회_11.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X_제발회_12.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X_제발회_13.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X_제발회_14.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X_제발회_15.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X_제발회_16.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X_제발회_17.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X_제발회_18.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X_제발회_19.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X_제발회_20.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X_제발회_21.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X_제발회_22.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X_제발회_23.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X_제발회_24.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X_제발회_25.jpg"
+        {
+          "date": "2026-11-04",
+          "title": {
+            "zh": "[BEHIND] 这是桂秀晶表情符号 👩🏻‍⚕️",
+            "ko": "[BEHIND] 이거 계수정 이모지야 👩🏻‍⚕️"
+          },
+          "description": {
+            "zh": "这是桂秀晶表情符号 👩🏻‍⚕️ 这不就是专为桂秀晶而生的表情符号嘛！！《Doctor X：白色黑手党的时代》第8集、拍摄日幕后请看！",
+            "ko": "이거 계수정 이모지야 👩🏻‍⚕️ 이건 그냥 계수정을 위한 이모지잖아!! <닥터X: 하얀 마피아의 시대> 8회, 슛데이 비하인드 보고가세요!"
+          },
+          "sourceUrl": "https://www.highziumstudio.com/아카이브/behind-이거-계수정-이모지야-👩🏻⚕️/",
+          "media": [
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X8_1-scaled.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X8_2-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X8_3-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X8_4-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X8_5-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X8_6-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X8_7-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X8_8-scaled.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X8_9-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X8_10-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X8_11-scaled.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X8_12-scaled.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X8_13-scaled.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X8_14-scaled.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X8_15-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X8_16-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X8_17-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X8_18-2048x1365.jpg"
+          ]
+        },
+        {
+          "date": "2026-10-28",
+          "title": {
+            "zh": "[BEHIND] 想知道这个幕后的话，请输入桂秀晶！！！",
+            "ko": "[BEHIND] 이 비하인드가 궁금하다면 계수정!!!을 입력하세요"
+          },
+          "description": {
+            "zh": "想知道这个幕后的话，请输入桂秀晶！！！其他回答将被视为拒绝。输入的人快去看幕后吧💛",
+            "ko": "이 비하인드가 궁금하다면 계수정!!!을 입력하세요 이외의 답변은 거절로 인식됩니다 입력하신 분들은 비하인드 보고 가세요💛"
+          },
+          "sourceUrl": "https://www.highziumstudio.com/아카이브/behind-이-비하인드가-궁금하다면-계수정을-입력하세요/",
+          "media": [
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X56_1.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X56_2.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X56_3.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X56_4.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X56_5.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X56_6.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X56_7.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X56_8.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X56_9.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X56_10.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X56_11.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X56_12.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X56_13.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X56_14.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X56_15.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X56_16.jpg"
+          ]
+        },
+        {
+          "date": "2026-10-23",
+          "title": {
+            "zh": "[YOUTUBE] 金智媛真正拍摄必备单品大集合‼️连桂秀晶定制套装都有👊 | X Kit",
+            "ko": "[YOUTUBE] 김지원의 찐 촬영 필수템 총집합‼️계수정 맞춤 키트까지👊 | X키트"
+          },
+          "sourceUrl": "https://www.highziumstudio.com/아카이브/youtube-김지원의-찐-촬영-필수템-총집합‼️계수정-맞춤/",
+          "media": [
+            "https://img.youtube.com/vi/R29s6Vw-cR0/maxresdefault.jpg",
+            {
+              "url": "https://www.highziumstudio.com/아카이브/youtube-김지원의-찐-촬영-필수템-총집합‼️계수정-맞춤/",
+              "embed": "https://www.youtube.com/embed/R29s6Vw-cR0?version=3&loop=1&autoplay=0&rel=0&showsearch=0&showinfo=0&enablejsapi=1&origin=https://www.highziumstudio.com",
+              "poster": "https://img.youtube.com/vi/R29s6Vw-cR0/maxresdefault.jpg"
+            }
+          ]
+        },
+        {
+          "date": "2026-10-22",
+          "title": {
+            "zh": "《Doctor X》金智媛，桂秀晶 ON/OFF 幕后公开！反转魅力引发'入坑'",
+            "ko": "‘닥터X’ 김지원, 계수정 ON/OFF 비하인드 공개!반전 매력으로 ‘입덕 유발’"
+          },
+          "description": {
+            "zh": "演员金智媛展现了反转温差魅力。金智媛在热播的SBS金土剧《Doctor X：白色黑手党的时代》中饰演没有失败、没有妥协的魅力女主角'桂秀晶'，表现活跃。尤其是每集痛快的爽快台词和扎实演技，让她完全融入角色，提升剧情沉浸度。公开的幕后照片中，金智媛在ON与OFF之间切换的反转……",
+            "ko": "배우 김지원이 반전 온도차 매력을 선보였다. 김지원은 뜨거운 화제 속에 방영 중인 SBS 금토드라마 ‘닥터X : 하얀 마피아의 시대’에서 실패도, 타협도 없는 카리스마 히로인 ‘계수정’ 역으로 분해 활약을 펼치고 있다. 특히 매회 통쾌한 사이다 대사와 탄탄한 연기력으로 캐릭터에 완전히 녹아들며 극의 몰입도를 높이고 있다. 이 가운데 공개된 비하인드 사진 속 김지원은 ON과 OFF를 오가는 반전 […]"
+          },
+          "sourceUrl": "https://www.highziumstudio.com/어노운스/닥터x-김지원-계수정-on-off-비하인드-공개반전-매력으로/",
+          "media": [
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/하이지음스튜디오-닥터X-김지원-계수정-ON-OFF-비하인드-공개-반전-매력으로-입덕-유발_261022.jpg"
+          ]
+        },
+        {
+          "date": "2026-10-21",
+          "title": {
+            "zh": "[BEHIND] 我直觉一阵酥麻，这里再也不会有这样的医生了",
+            "ko": "[BEHIND] 난 필이 짜르르 왔어 다시는 이런 의사 여긴 없어"
+          },
+          "description": {
+            "zh": "我直觉一阵酥麻，这里再也不会有这样的医生了 请看天才医生'桂秀晶'的幕后吧 ✨",
+            "ko": "난 필이 짜르르 왔어 다시는 이런 의사 여긴 없어 천재의사 ‘계수정’ 비하인드 보고가세요 ✨"
+          },
+          "sourceUrl": "https://www.highziumstudio.com/아카이브/behind-난-필이-짜르르-왔어-다시는-이런-의사-여긴-없어/",
+          "media": [
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X34_1.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X34_2.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X34_3.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X34_4.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X34_5.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X34_6.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X34_7.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X34_8.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X34_9.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X34_10.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X34_11.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X34_12.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X34_13.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X34_14.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X34_15.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X34_16.jpg"
+          ]
+        },
+        {
+          "date": "2026-10-16",
+          "title": {
+            "zh": "[YOUTUBE] 本职是天才外科医生，副业是宣传精灵🧚金智媛的《Doctor X：白色黑手党的时代》宣传幕后",
+            "ko": "[YOUTUBE] 본업은 천재 외과의, 부업은 홍보 요정🧚김지원의 〈닥터X : 하얀 마피아의 시대〉 홍보 비하인드"
+          },
+          "description": {
+            "zh": "HighZium Studio官方YouTube视频：本职是天才外科医生，副业是宣传精灵 金智媛的《Doctor X：白色黑手党的时代》宣传幕后",
+            "ko": "하이지음스튜디오 공식 유튜브 영상: 본업은 천재 외과의, 부업은 홍보 요정김지원의 〈닥터X : 하얀 마피아의 시대〉 홍보 비하인드"
+          },
+          "sourceUrl": "https://www.highziumstudio.com/아카이브/youtube-본업은-천재-외과의-부업은-홍보-요정🧚김지원의/",
+          "media": [
+            "https://img.youtube.com/vi/jLWkzelHxF0/maxresdefault.jpg",
+            {
+              "url": "https://www.highziumstudio.com/아카이브/youtube-본업은-천재-외과의-부업은-홍보-요정🧚김지원의/",
+              "embed": "https://www.youtube.com/embed/jLWkzelHxF0?version=3&loop=1&autoplay=0&rel=0&showsearch=0&showinfo=0&enablejsapi=1&origin=https://www.highziumstudio.com",
+              "poster": "https://img.youtube.com/vi/jLWkzelHxF0/maxresdefault.jpg"
+            }
+          ]
+        },
+        {
+          "date": "2026-10-16",
+          "title": {
+            "zh": "[BEHIND] 九西大学医院手术室里'桂秀晶'登场",
+            "ko": "[BEHIND] 구서대병원 수술방에 ‘계수정’ 의 등장이라"
+          },
+          "description": {
+            "zh": "九西大学医院手术室里桂秀晶登场🏥《Doctor X：白色黑手党的时代》幕后登场🖤",
+            "ko": "구서대병원 수술방에 계수정의 등장이라🏥<닥터X: 하얀 마피아의 시대> 비하인드 등장🖤"
+          },
+          "sourceUrl": "https://www.highziumstudio.com/아카이브/behind-구서대병원-수술방에-계수정-의-등장이라/",
+          "media": [
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/kimjiwon1.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/kimjiwon2.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/kimjiwon3.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/kimjiwon4.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/kimjiwon5.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/kimjiwon6.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/kimjiwon7.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/kimjiwon8.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/kimjiwon9.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/kimjiwon10.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/kimjiwon11.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/kimjiwon12.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/kimjiwon13.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/kimjiwon14.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/kimjiwon15.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/kimjiwon16.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/kimjiwon17.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/kimjiwon18.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/kimjiwon19.jpg"
+          ]
+        },
+        {
+          "date": "2026-10-14",
+          "title": {
+            "zh": "[BEHIND] 如果是这么漂亮的桂秀晶……（无需苦恼 ❌）",
+            "ko": "[BEHIND] 이렇게 예쁜 계수정이라면…(고민은 ❌)"
+          },
+          "description": {
+            "zh": "如果是这么漂亮的桂秀晶……（无需苦恼 ❌）别苦恼，快去看《Doctor X：白色黑手党的时代》制作发布会幕后！！",
+            "ko": "이렇게 예쁜 계수정이라면…(고민은 ❌)고민 말고 <닥터X: 하얀 마피아의 시대> 제작발표회 비하인드 보고 가세요!!"
+          },
+          "sourceUrl": "https://www.highziumstudio.com/아카이브/behind-이렇게-예쁜-계수정이라면고민은-❌/",
+          "media": [
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X_제발회_1.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X_제발회_2.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X_제발회_3.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X_제발회_4.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X_제발회_5.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X_제발회_6.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X_제발회_7.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X_제발회_8.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X_제발회_9.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X_제발회_10.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X_제발회_11.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X_제발회_12.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X_제발회_13.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X_제발회_14.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X_제발회_15.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X_제발회_16.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X_제발회_17.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X_제발회_18.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X_제발회_19.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X_제발회_20.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X_제발회_21.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X_제발회_22.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X_제발회_23.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X_제발회_24.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X_제발회_25.jpg"
+          ]
+        }
       ]
     },
     {
@@ -234,12 +397,27 @@
         "en": "Queen of Tears",
         "ko": "눈물의 여왕"
       },
+      "slug": "queen-of-tears",
       "roleName": {
         "zh": "洪海仁",
         "en": "Hong Hae-in",
         "ko": "홍해인"
       },
       "tags": [],
+      "watchLinks": [
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/search?q=Queen%20of%20Tears"
+        },
+        {
+          "platform": "viki",
+          "url": "https://www.viki.com/search?q=Queen%20of%20Tears"
+        },
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/results?search_query=Queen%20of%20Tears"
+        }
+      ],
       "description": {
         "zh": "韩国最大财阀 Queens 集团千金、皇后百货 CEO 洪海仁（金智媛 饰）与平凡出身的丈夫白贤宇（金秀贤 饰），从婚姻危机走向相互救赎。洪海仁高傲完美主义，以强势武装内心，面对绝症才逐渐展露脆弱。大结局收视率 24.9%，成为 tvN 史上收视最高剧集，令金智媛人气爆发、广告邀约不断。",
         "en": "Hong Hae-in, third-generation chaebol heiress and CEO of Queens Department Store, and her humble-born husband Baek Hyun-woo (Kim Soo-hyun) move from marital crisis to mutual redemption. Proud and perfectionist, Hae-in armors herself with strength until illness exposes her vulnerability. The finale hit 24.9%, the highest-rated drama in tvN history, catapulting her to top-star status.",
@@ -286,111 +464,223 @@
       ],
       "characterPhoto": "/images/works/role.svg",
       "spineImage": "/images/works/02.png",
-      "behindScenes": [
-        "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_1-4.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_2-4.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_3-4.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_4-3.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_5-3.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_6-3.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_7-3.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_8-3.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_10-3.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_9-4.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_11-3.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_12-3.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_13-3.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_14-3.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_15-2.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_16-2.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_17-2.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_18-2.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_20.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_19-1.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_22.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_21.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_23.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_25.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_24.jpg",
-        "https://img.youtube.com/vi/80te17OGG9U/maxresdefault.jpg",
+      "behindSources": [
         {
-          "url": "https://www.highziumstudio.com/아카이브/youtube-김지원은-여왕/",
-          "embed": "https://www.youtube.com/embed/80te17OGG9U?version=3&loop=1&autoplay=0&rel=0&showsearch=0&showinfo=0&enablejsapi=1&origin=https://www.highziumstudio.com",
-          "poster": "https://img.youtube.com/vi/80te17OGG9U/maxresdefault.jpg"
+          "date": "2024-04-29",
+          "title": {
+            "zh": "[POST] 浪漫喜剧女王 金智媛",
+            "ko": "[POST] 로코의 여왕 김지원"
+          },
+          "description": {
+            "zh": "周末的幸福 周末的喜悦 周末的光 周末的希望 周末的快乐 <泪之女王>结束了… 与洪海仁X金智媛演员的离别ʕ>⌓<｡ʔ 带来缓解遗憾的最后幕后！（请一天一张珍惜地看）我追完了整部剧 金智媛演员是95分演员 因为没有污点.. 智媛演员，很会数数字 1亿、2亿、3亿… 还有智媛演员饰演的洪海仁 永远记住 洪海仁 不久前做了MBTI测试，一周前还是LOVE，现在说是LIVE 智媛演员无论过去现在都是CUTE 智媛演员现在作品结束了，牙科……",
+            "ko": "주말의 행복주말의 기쁨주말의 빛주말의 희망주말의 즐거움<눈물의 여왕>이 끝났습니다… 홍해인X김지원 배우와의 이별ʕ>⌓<｡ʔ아쉬움을 달랠 마지막 비하인드가져왔습니다! (하루 1장씩 아껴서 봐주세요) 제가 드라마 끝까지 다 봤는데요 김지원 배우는 95점짜리 배우에요 오점이 없거든요.. 지원배우, 저 숫자 세는 거 잘해요 1억, 2억, 3억… 그리고 지원 배우가 연기한 홍해인영원히 기억 홍해인 얼마 전에 MBTI 검사했는데 일주일 전까지만 해도 LOVE 나왔는데 지금은 LIVE 나온대 지원 배우는 예나 지금이나 CUTE 지원 배우 이제 작품 끝났으니까치과 […]"
+          },
+          "sourceUrl": "https://www.highziumstudio.com/아카이브/post-로코의-여왕-김지원/",
+          "media": [
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_1-4.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_2-4.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_3-4.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_4-3.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_5-3.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_6-3.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_7-3.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_8-3.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_10-3.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_9-4.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_11-3.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_12-3.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_13-3.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_14-3.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_15-2.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_16-2.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_17-2.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_18-2.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_20.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_19-1.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_22.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_21.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_23.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_25.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_24.jpg"
+          ]
         },
-        "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_1-3.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_2-3.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_3-3.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_5-2.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_4-2.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_6-2.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_7-2.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_8-2.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_9-2.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_10-2.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_11-2.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_13-2.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_12-2.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_14-2.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_15-1.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_16-1.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_17-1.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_18-1.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_1-1.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_2-1.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_3-1.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_4-1.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_5-1.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_6-1.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_7-1.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_8-1.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_9-1.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_10-1.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_11-1.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_12-1.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_13-1.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_14-1.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_1-5.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_2-5.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_3-5.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_4-5.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_5-5.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_6-5.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_7-5.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_8-5.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_9-6.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_10-5.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_11-5.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_12-5.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_13-5.jpg",
-        "https://img.youtube.com/vi/jIB2GeOAL0c/maxresdefault.jpg",
         {
-          "url": "https://www.highziumstudio.com/아카이브/youtube-queens-lookbook-김지원/",
-          "embed": "https://www.youtube.com/embed/jIB2GeOAL0c?version=3&loop=1&autoplay=0&rel=0&showsearch=0&showinfo=0&enablejsapi=1&origin=https://www.highziumstudio.com",
-          "poster": "https://img.youtube.com/vi/jIB2GeOAL0c/maxresdefault.jpg"
+          "date": "2024-04-22",
+          "title": {
+            "zh": "[YOUTUBE] 金智媛是女王",
+            "ko": "[YOUTUBE] 김지원은 여왕"
+          },
+          "description": {
+            "zh": "HighZium Studio官方YouTube视频：金智媛是女王",
+            "ko": "하이지음스튜디오 공식 유튜브 영상: 김지원은 여왕"
+          },
+          "sourceUrl": "https://www.highziumstudio.com/아카이브/youtube-김지원은-여왕/",
+          "media": [
+            "https://img.youtube.com/vi/80te17OGG9U/maxresdefault.jpg",
+            {
+              "url": "https://www.highziumstudio.com/아카이브/youtube-김지원은-여왕/",
+              "embed": "https://www.youtube.com/embed/80te17OGG9U?version=3&loop=1&autoplay=0&rel=0&showsearch=0&showinfo=0&enablejsapi=1&origin=https://www.highziumstudio.com",
+              "poster": "https://img.youtube.com/vi/80te17OGG9U/maxresdefault.jpg"
+            }
+          ]
         },
-        "https://img.youtube.com/vi/1g0Vthdh6nw/maxresdefault.jpg",
         {
-          "url": "https://www.highziumstudio.com/아카이브/youtube-김지원은-여왕-김지원/",
-          "embed": "https://www.youtube.com/embed/1g0Vthdh6nw?version=3&loop=1&autoplay=0&rel=0&showsearch=0&showinfo=0&enablejsapi=1&origin=https://www.highziumstudio.com",
-          "poster": "https://img.youtube.com/vi/1g0Vthdh6nw/maxresdefault.jpg"
+          "date": "2024-04-22",
+          "title": {
+            "zh": "[POST] 自然光女王 金智媛",
+            "ko": "[POST] 자연광의 여왕 김지원"
+          },
+          "description": {
+            "zh": "<泪之女王>有人看了没哭吗 反正我哭得稀里哗啦 眼泪鼻涕都流出来了 清纯惹人怜的金智媛演员美貌让我哭一次 细腻演技让我流鼻涕一次 But，现场见到的智媛演员微笑让眼泪鼻涕全缩回去 哈哈大笑 都说又哭又笑会怎样 我到现在还好 看到自然光金智媛 眼泪哗哗 智媛演员的存在自体发光 能看到不消失的光环真是荣幸（了不起的事）HIGHting获得的合格……",
+            "ko": "<눈물의 여왕> 보고 안 운 사람 있나요 일단 저는 펑펑 울었습니다눈물, 콧물 쏙 뺐습니다 청순 가련 김지원 배우 미모에 눈물 한 번 섬세한 연기에 콧물 한 번 But,현장에서 만난 지원 배우 미소에눈물, 콧물 쏙 들어가고함박웃음 울다가 웃으면 어떻게 된다고 하던데아직까지는 괜찮아요 저. 자연광 김지원 보면 눈물이 광광 지원 배우 존재가 자체발광 사라지지 않는 후광 볼 수 있음에 영광 (대 단 한 걸)하이팅에게 주어지는합격 […]"
+          },
+          "sourceUrl": "https://www.highziumstudio.com/아카이브/post-자연광의-여왕-김지원/",
+          "media": [
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_1-3.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_2-3.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_3-3.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_5-2.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_4-2.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_6-2.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_7-2.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_8-2.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_9-2.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_10-2.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_11-2.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_13-2.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_12-2.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_14-2.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_15-1.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_16-1.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_17-1.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_18-1.jpg"
+          ]
         },
-        "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_2024-드라마-눈물의-여왕_캐릭터포스터-scaled.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_1-1-2048x1365.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_2-1-2048x1365.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_3-1-scaled.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_4-1-scaled.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_5-1-2048x1365.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_6-1-2048x1365.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_7-1-scaled.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_8-1-2048x1365.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_9-2-2048x1365.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_10-1-2048x1365.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_11-1-2048x1365.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_12-1-scaled.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_13-1-scaled.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_14-scaled.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_15.jpg"
+        {
+          "date": "2024-04-12",
+          "title": {
+            "zh": "[POST] 龙头里的女王 金智媛",
+            "ko": "[POST] 용두리의 여왕 김지원"
+          },
+          "description": {
+            "zh": "温暖阳光照进的这里 是剧中贤宇（金秀贤饰）的故乡龙头里！在那里见到的金智媛演员(*^▽^*) 在Queens百货是华丽有魅力的洪海仁，在龙头里则散发朴素清纯的魅力ෆ`꒳´ෆ ₍ᐢ. ̫.ᐢ₎♡ 兔子首次进厨房！金兔子自己吃的胡萝卜自己切 眼神 怎么了？Queens女王的气场在龙头里也不减 不分场所★龙头里的女王★ 本周播出能看到幸福的海洋吧？洪海仁X金智媛 幸福消除派对招募中(1/n)……",
+            "ko": "따스한 햇살이 들어오는 이 곳 극 중 현우(김수현 분)의 고향용두리입니다! 그곳에서 만난 김지원 배우(*^▽^*) 퀸즈 백화점에서는 화려하고 카리스마 있는 홍해인이었다면 용두리에서는수수하고 청순한 매력 발산ෆ`꒳´ෆ ₍ᐢ. ̫.ᐢ₎♡토끼 첫 주방 입성! 김토끼 특 자기가 먹을 당근은자기가 썬다 눈빛 무슨 일?퀸즈 여왕의 포스는용두리에서도 사그라들지 않네요 장소 불문★용두리의 여왕★ 이번 주 방송에서는행복한 해인이 볼 수 있겠죠? 홍해인X김지원 행복 소취파티원 모집 중(1/n) […]"
+          },
+          "sourceUrl": "https://www.highziumstudio.com/아카이브/post-용두리의-여왕-김지원/",
+          "media": [
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_1-1.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_2-1.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_3-1.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_4-1.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_5-1.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_6-1.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_7-1.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_8-1.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_9-1.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_10-1.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_11-1.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_12-1.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_13-1.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_14-1.jpg"
+          ]
+        },
+        {
+          "date": "2024-03-29",
+          "title": {
+            "zh": "[POST] 心女王 金智媛",
+            "ko": "[POST] 하트의 여왕 김지원"
+          },
+          "description": {
+            "zh": "看标题点进来了吧？那当然马上给你看！♥ 感觉格外短暂的<泪之女王>第5、6集๐·°(৹˃ᗝ˂৹)°·๐ 用幕后照片缓解遗憾吧 我要了250瓶绿汁，为什么送来果汁？･°˖✧◝(⁰▿⁰)◜✧˖°. 在医院与姑姑洪凡子（金贞兰饰）撞见的那天 从姑姑的话中得到安慰并打起精神的海洋 ৻( •̀ ᗜ •́ ৻) 飞往德国的机场！智媛演员身上有股香味，这是什么来着 我的取向 快速流过的场面也不敷衍表演的完美我的取向 智媛……",
+            "ko": "제목 보고 누르셨다고요? 그럼 바로 보여드리는 게 인지상정! ♥ 유독 짧게 느껴졌던<눈물의 여왕> 5,6회๐·°(৹˃ᗝ˂৹)°·๐비하인드 사진으로 아쉬움을 달래 보아요 저는 녹즙 250개 부탁드렸는데 왜 과즙이 배달됐죠?･°˖✧◝(⁰▿⁰)◜✧˖°. 병원에서고모 홍범자(김정난 분)와 마주치고 말았던 날 고모의 말에 위로를 얻고 힘을 내보는 해인입니다 ৻( •̀ ᗜ •́ ৻) 독일로 떠나는 공항! 지원 배우에게서 무슨 향이 나는데,이게 뭐더라 내 취향 빠르게 흘러가는 장면도허투루 연기하지 않는완벽한 제 취향 지원 […]"
+          },
+          "sourceUrl": "https://www.highziumstudio.com/아카이브/post-하트의-여왕-김지원/",
+          "media": [
+            "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_1-5.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_2-5.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_3-5.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_4-5.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_5-5.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_6-5.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_7-5.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_8-5.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_9-6.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_10-5.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_11-5.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_12-5.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_13-5.jpg"
+          ]
+        },
+        {
+          "date": "2024-03-29",
+          "title": {
+            "zh": "[YOUTUBE] Queen's LookBook | 金智媛",
+            "ko": "[YOUTUBE] Queen’s LookBook | 김지원"
+          },
+          "description": {
+            "zh": "金智媛演员的「Queen's LookBook」视频。是在HighZium Studio官方YouTube公开的视频。",
+            "ko": "김지원 배우의 「Queen’s LookBook」 영상. 하이지음스튜디오 공식 유튜브에 공개한 영상입니다."
+          },
+          "sourceUrl": "https://www.highziumstudio.com/아카이브/youtube-queens-lookbook-김지원/",
+          "media": [
+            "https://img.youtube.com/vi/jIB2GeOAL0c/maxresdefault.jpg",
+            {
+              "url": "https://www.highziumstudio.com/아카이브/youtube-queens-lookbook-김지원/",
+              "embed": "https://www.youtube.com/embed/jIB2GeOAL0c?version=3&loop=1&autoplay=0&rel=0&showsearch=0&showinfo=0&enablejsapi=1&origin=https://www.highziumstudio.com",
+              "poster": "https://img.youtube.com/vi/jIB2GeOAL0c/maxresdefault.jpg"
+            }
+          ]
+        },
+        {
+          "date": "2024-03-15",
+          "title": {
+            "zh": "[YOUTUBE] 金智媛是女王",
+            "ko": "[YOUTUBE] 김지원은 여왕"
+          },
+          "description": {
+            "zh": "[YOUTUBE] 金智媛是女王 — HighZium Studio官方YouTube视频：金智媛是女王",
+            "ko": "[YOUTUBE] 김지원은 여왕 — 하이지음스튜디오 공식 유튜브 영상: 김지원은 여왕"
+          },
+          "sourceUrl": "https://www.highziumstudio.com/아카이브/youtube-김지원은-여왕-김지원/",
+          "media": [
+            "https://img.youtube.com/vi/1g0Vthdh6nw/maxresdefault.jpg",
+            {
+              "url": "https://www.highziumstudio.com/아카이브/youtube-김지원은-여왕-김지원/",
+              "embed": "https://www.youtube.com/embed/1g0Vthdh6nw?version=3&loop=1&autoplay=0&rel=0&showsearch=0&showinfo=0&enablejsapi=1&origin=https://www.highziumstudio.com",
+              "poster": "https://img.youtube.com/vi/1g0Vthdh6nw/maxresdefault.jpg"
+            }
+          ]
+        },
+        {
+          "date": "2024-03-08",
+          "title": {
+            "zh": "[POST] 帖子女王 金智媛",
+            "ko": "[POST] 포스트의 여왕 김지원"
+          },
+          "description": {
+            "zh": "约26小时后就能见到女王！应该以虔诚的心彻底准备吧？我HIGHting将带来海报拍摄现场幕后照和几点注意事项，请跟好！※首播观看注意事项※ ① 请尽量在黑暗处观看！因为智媛演员出现在画面期间会一直闪耀… ② 请准备创可贴！因为会被魅力眼神划伤… ③ 请准备解酒药！因为会沉醉于智媛演员的美貌… ④ 请准备暖宝宝或暖炉……",
+            "ko": "앞으로 약 26시간 뒤면여왕님을 만날 수 있어요! 경건한 마음으로철저하게 준비를 해야겠죠? 저 하이팅이포스터 촬영 현장 비하인드 컷과 함께몇가지 주의사항을 안내드릴 테니잘 따라와주세요! ※첫방송 시청 주의사항※ ① 최대한 어두운 곳에서시청해 주세요! 지원 배우가 화면에 나오는 동안은 계속 빛날 테니까… ② 반창고를 준비해 주세요! 카리스마 있는 눈빛에베일 테니까… ③ 숙취해소제를 준비해 주세요! 지원 배우아름다움에 취할 테니까… ④ 핫팩 또는 난로를 […]"
+          },
+          "sourceUrl": "https://www.highziumstudio.com/아카이브/post-포스트의-여왕-김지원/",
+          "media": [
+            "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_2024-드라마-눈물의-여왕_캐릭터포스터-scaled.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_1-1-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_2-1-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_3-1-scaled.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_4-1-scaled.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_5-1-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_6-1-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_7-1-scaled.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_8-1-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_9-2-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_10-1-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_11-1-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_12-1-scaled.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_13-1-scaled.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_14-scaled.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_15.jpg"
+          ]
+        }
       ]
     },
     {
@@ -401,12 +691,27 @@
         "en": "My Liberation Notes",
         "ko": "나의 해방일지"
       },
+      "slug": "my-liberation-notes",
       "roleName": {
         "zh": "廉美贞",
         "en": "Yeom Mi-jeong",
         "ko": "염미정"
       },
       "tags": [],
+      "watchLinks": [
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/search?q=My%20Liberation%20Notes"
+        },
+        {
+          "platform": "viki",
+          "url": "https://www.viki.com/search?q=My%20Liberation%20Notes"
+        },
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/results?search_query=My%20Liberation%20Notes"
+        }
+      ],
       "description": {
         "zh": "以平静克制的笔触描绘首尔近郊廉家三兄妹在日复一日的通勤与平淡生活中寻找自我出路。金智媛饰小女儿廉美贞，内敛敏感、对现实窒息却说不清原因，渴望被真心「崇拜」而非怜悯；几乎全素颜出镜，被视为其演技代表作。",
         "en": "A quiet, restrained portrait of three siblings commuting from the Seoul suburbs, searching for a way out of numb daily life. As the youngest, Yeom Mi-jeong, she is introverted and sensitive, longing to be 'worshipped' rather than pitied — largely bare-faced on camera, and regarded as her acting showcase.",
@@ -437,12 +742,27 @@
         "en": "Lovestruck in the City",
         "ko": "도시남녀의 사랑법"
       },
+      "slug": "lovestruck-in-the-city",
       "roleName": {
         "zh": "李恩梧",
         "en": "Lee Eun-oh",
         "ko": "이은오"
       },
       "tags": [],
+      "watchLinks": [
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/search?q=Lovestruck%20in%20the%20City"
+        },
+        {
+          "platform": "viki",
+          "url": "https://www.viki.com/search?q=Lovestruck%20in%20the%20City"
+        },
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/results?search_query=Lovestruck%20in%20the%20City"
+        }
+      ],
       "description": {
         "zh": "与池昌旭合作的浪漫爱情剧，采用访谈式叙事。金智媛饰随心所欲、性格冲动的营销代理公司代表李恩梧，在旅行中以「尹善雅」的身份生活并展开恋情。",
         "en": "A romance with Ji Chang-wook told partly through mock-interview segments. She played Lee Eun-oh, a free-spirited, impulsive marketing-agency CEO who lives under the alias 'Yoon Seon-a' while traveling.",
@@ -465,11 +785,28 @@
         "/images/works/lovestruck12.jpg",
         "/images/works/lovestruck13.jpg"
       ],
-      "behindScenes":[
-        {"url":"https://www.bilibili.com/video/BV1sA411s7Ng/"},
-        {"url":"https://www.bilibili.com/video/BV1uz4y127gm/"},
-        {"url":"https://www.bilibili.com/video/BV1xT4y1P7it/"},
-        {"url":"https://www.bilibili.com/video/BV1xp4y1x7A7"}
+      "behindSources": [
+        {
+          "title": {
+            "zh": "花絮合集",
+            "en": "All behind-the-scenes",
+            "ko": "비하인드 모음"
+          },
+          "media": [
+            {
+              "url": "https://www.bilibili.com/video/BV1sA411s7Ng/"
+            },
+            {
+              "url": "https://www.bilibili.com/video/BV1uz4y127gm/"
+            },
+            {
+              "url": "https://www.bilibili.com/video/BV1xT4y1P7it/"
+            },
+            {
+              "url": "https://www.bilibili.com/video/BV1xp4y1x7A7"
+            }
+          ]
+        }
       ],
       "characterPhoto": "/images/works/role.svg",
       "spineImage": "/images/works/04.png"
@@ -482,12 +819,27 @@
         "en": "Arthdal Chronicles",
         "ko": "아스달 연대기"
       },
+      "slug": "arthdal-chronicles",
       "roleName": {
         "zh": "谭雅",
         "en": "Tan-ya",
         "ko": "탄야"
       },
       "tags": [],
+      "watchLinks": [
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/search?q=Arthdal%20Chronicles"
+        },
+        {
+          "platform": "viki",
+          "url": "https://www.viki.com/search?q=Arthdal%20Chronicles"
+        },
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/results?search_query=Arthdal%20Chronicles"
+        }
+      ],
       "description": {
         "zh": "古代奇幻爱情／神话史诗。搭档宋仲基、张东健，饰演怀揣「蓝色彗星之息」而生的预言少女谭雅。",
         "en": "An ancient fantasy epic. Alongside Song Joong-ki and Jang Dong-gun, she played Tan-ya, a prophesied girl born with the 'breath of the blue comet.'",
@@ -517,12 +869,27 @@
         "en": "Fight for My Way",
         "ko": "쌈, 마이웨이"
       },
+      "slug": "fight-for-my-way",
       "roleName": {
         "zh": "崔爱拉",
         "en": "Choi Ae-ra",
         "ko": "최애라"
       },
       "tags": [],
+      "watchLinks": [
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/search?q=Fight%20for%20My%20Way"
+        },
+        {
+          "platform": "viki",
+          "url": "https://www.viki.com/search?q=Fight%20for%20My%20Way"
+        },
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/results?search_query=Fight%20for%20My%20Way"
+        }
+      ],
       "description": {
         "zh": "金智媛首次担纲女主角的代表作之一，饰崔爱拉，讲述没有背景的年轻人追梦与恋爱的故事；其女主表现获观众认可，并在 2017 KBS 演技大赏上受关注。",
         "en": "One of her breakout leading roles, as Choi Ae-ra — a story of ordinary young people chasing dreams and love without privilege. Her performance was widely praised (2017 KBS Drama Awards).",
@@ -549,12 +916,27 @@
         "en": "Descendants of the Sun",
         "ko": "태양의 후예"
       },
+      "slug": "descendants-of-the-sun",
       "roleName": {
         "zh": "尹明珠",
         "en": "Yoon Myung-joo",
         "ko": "윤명주"
       },
       "tags": [],
+      "watchLinks": [
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/search?q=Descendants%20of%20the%20Sun"
+        },
+        {
+          "platform": "viki",
+          "url": "https://www.viki.com/search?q=Descendants%20of%20the%20Sun"
+        },
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/results?search_query=Descendants%20of%20the%20Sun"
+        }
+      ],
       "description": {
         "zh": "金恩淑编剧，战地背景下特种部队军官与医生的爱情。金智媛饰军医世家出身、性格直率的海外派遣部队军医尹明珠，与士官徐大英相爱却因身份悬殊屡受阻挠。与宋慧乔、宋仲基、晋久共同主演。凭此获第 5 届亚太之星最佳女配角奖、亚太明星颁奖典礼女子演技奖、亚洲明星盛典 Best Celebrity 奖。",
         "en": "Written by Kim Eun-sook; romance between special-forces officers and doctors in a war zone. Kim Ji-won played blunt, bold military doctor Yoon Myung-joo, whose love for Sergeant Seo Dae-young is repeatedly blocked by rank differences. Co-starring Song Hye-kyo, Song Joong-ki and Jin Goo. Won Best Supporting Actress at the 5th APAN Star Awards, plus acting and Best Celebrity honors.",
@@ -575,12 +957,27 @@
         "en": "One Sunny Day",
         "ko": "좋은 날"
       },
+      "slug": "one-sunny-day",
       "roleName": {
         "zh": "金芝昊",
         "en": "Kim Ji-ho",
         "ko": "김지호"
       },
       "tags": [],
+      "watchLinks": [
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/search?q=One%20Sunny%20Day"
+        },
+        {
+          "platform": "viki",
+          "url": "https://www.viki.com/search?q=One%20Sunny%20Day"
+        },
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/results?search_query=One%20Sunny%20Day"
+        }
+      ],
       "description": {
         "zh": "与苏志燮联袂主演，济州岛与首尔取景。失恋的演出策划人与丢失物品的旅行书籍编辑在济州岛民宿相遇，结伴勘景渐生情愫，历经误会后在首尔重逢、最终解开「同名误会」再续前缘。金智媛饰出版社编辑金芝昊。",
         "en": "A web drama co-starring So Ji-sub, shot in Jeju and Seoul. A heartbroken concert planner and a travel-book editor meet at a Jeju guesthouse, grow close while scouting locations, drift apart through misunderstandings, and reunite in Seoul. Kim Ji-won plays the editor Kim Ji-ho.",
@@ -601,12 +998,27 @@
         "en": "Gab Dong",
         "ko": "갑동이"
       },
+      "slug": "gab-dong",
       "roleName": {
         "zh": "马智郁",
         "en": "Ma Ji-wool",
         "ko": "마지욱"
       },
       "tags": [],
+      "watchLinks": [
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/search?q=Gab%20Dong"
+        },
+        {
+          "platform": "viki",
+          "url": "https://www.viki.com/search?q=Gab%20Dong"
+        },
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/results?search_query=Gab%20Dong"
+        }
+      ],
       "description": {
         "zh": "以韩国悬案「华城连环杀人案」为原型的悬疑剧。金智媛饰演笔名 Mathilda 的网络漫画家马智郁。",
         "en": "A mystery thriller inspired by Korea's unsolved Hwaseong serial murders. She played webtoon artist Ma Ji-wool, pen name 'Mathilda.'",
@@ -637,12 +1049,27 @@
         "en": "The Heirs",
         "ko": "상속자들"
       },
+      "slug": "the-heirs",
       "roleName": {
         "zh": "刘Rachel",
         "en": "Yoo Rachel",
         "ko": "유라엘"
       },
       "tags": [],
+      "watchLinks": [
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/search?q=The%20Heirs"
+        },
+        {
+          "platform": "viki",
+          "url": "https://www.viki.com/search?q=The%20Heirs"
+        },
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/results?search_query=The%20Heirs"
+        }
+      ],
       "description": {
         "zh": "财阀高中生群像剧。金智媛饰演反派千金刘Rachel，凭此角崭露头角，成为其早期最具话题度的角色。",
         "en": "A drama about ultra-rich high-school heirs. Kim Ji-won broke out as the antagonistic heiress Yoo Rachel, one of her most talked-about early roles.",
@@ -665,12 +1092,27 @@
         "en": "To the Beautiful You",
         "ko": "아름다운 그대에게"
       },
+      "slug": "to-the-beautiful-you",
       "roleName": {
         "zh": "薛汉娜",
         "en": "Seol Hanna",
         "ko": "설한나"
       },
       "tags": [],
+      "watchLinks": [
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/search?q=To%20the%20Beautiful%20You"
+        },
+        {
+          "platform": "viki",
+          "url": "https://www.viki.com/search?q=To%20the%20Beautiful%20You"
+        },
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/results?search_query=To%20the%20Beautiful%20You"
+        }
+      ],
       "description": {
         "zh": "改编自日本中条比纱也漫画。因伤失忆的跳高金牌选手姜泰俊东山再起，与转学而来、女扮男装的美少年具在熙之间的浪漫故事。主演：崔雪莉、崔珉豪、李玹雨、金智媛、黄光熙。",
         "en": "Based on the Japanese manga Hanazakari no Kimitachi e. A high-jump gold medalist who lost his memory after an injury makes a comeback, alongside a girl disguised as a boy who transfers into his school. Cast: Sulli, Choi Minho, Lee Hyun-woo, Kim Ji-won, Hwang Kwanghee.",
@@ -692,12 +1134,27 @@
         "en": "What's Up",
         "ko": "왓츠업"
       },
+      "slug": "whats-up",
       "roleName": {
         "zh": "朴泰熙",
         "en": "Park Tae-yi",
         "ko": "박태희"
       },
       "tags": [],
+      "watchLinks": [
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/search?q=What's%20Up"
+        },
+        {
+          "platform": "viki",
+          "url": "https://www.viki.com/search?q=What's%20Up"
+        },
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/results?search_query=What's%20Up"
+        }
+      ],
       "description": {
         "zh": "青春校园音乐剧题材，讲述音乐剧专业学生们的梦想与爱情。主演包括林周焕、姜大声、金智媛、林珠银、曹政奭、李洙赫等。",
         "en": "A youth campus drama about the dreams and romances of musical-theatre majors at a university. Cast: Lim Ju-hwan, Kang Dae-sung, Kim Ji-won, Im Ju-eun, Cho Jung-seok, Lee Soo-hyuk.",
@@ -721,12 +1178,27 @@
         "en": "High Kick! 3: The Revenge of the Short-Legged",
         "ko": "하이킥! 짧은 다리의 역습"
       },
+      "slug": "high-kick-3",
       "roleName": {
         "zh": "金智媛",
         "en": "Kim Ji-won",
         "ko": "김지원"
       },
       "tags": [],
+      "watchLinks": [
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/search?q=High%20Kick!%203%3A%20The%20Revenge%20of%20the%20Short-Legged"
+        },
+        {
+          "platform": "viki",
+          "url": "https://www.viki.com/search?q=High%20Kick!%203%3A%20The%20Revenge%20of%20the%20Short-Legged"
+        },
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/results?search_query=High%20Kick!%203%3A%20The%20Revenge%20of%20the%20Short-Legged"
+        }
+      ],
       "description": {
         "zh": "金智媛凭此情景喜剧进入大众视野，剧中角色与她本人同名「金智媛」，是其早期代表形象之一。",
         "en": "The sitcom that first brought her to public attention; she played a character sharing her own name, 'Kim Ji-won.'",
@@ -739,10 +1211,19 @@
         "https://image.tmdb.org/t/p/original/rjdIcMStAfdDSnHrGE1X2lR6W81.jpg",
         "https://imbbsfile.imbc.com/entertain07/highkick3_photo/201203/highkick3_photo120302112251entertain2.jpg"
       ],
-      "behindScenes": [
-        "https://imbbsfile.imbc.com/entertain07/highkick3_photo/201203/highkick3_photo120330160538entertain4.jpg",
-        "https://imbbsfile.imbc.com/entertain07/highkick3_photo/201203/highkick3_photo120330160548entertain2.jpg",
-        "https://imbbsfile.imbc.com/entertain07/highkick3_photo/201203/highkick3_photo120330160557entertain0.jpg"
+      "behindSources": [
+        {
+          "title": {
+            "zh": "花絮合集",
+            "en": "All behind-the-scenes",
+            "ko": "비하인드 모음"
+          },
+          "media": [
+            "https://imbbsfile.imbc.com/entertain07/highkick3_photo/201203/highkick3_photo120330160538entertain4.jpg",
+            "https://imbbsfile.imbc.com/entertain07/highkick3_photo/201203/highkick3_photo120330160548entertain2.jpg",
+            "https://imbbsfile.imbc.com/entertain07/highkick3_photo/201203/highkick3_photo120330160557entertain0.jpg"
+          ]
+        }
       ],
       "characterPhoto": "/images/works/role.svg",
       "spineImage": "/images/works/13.png"
@@ -755,16 +1236,32 @@
         "en": "Night After Night",
         "ko": "밤이면 밤마다"
       },
+      "slug": "night-after-night",
       "tags": [],
+      "watchLinks": [
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/results?search_query=Night%20After%20Night"
+        }
+      ],
       "description": {
         "zh": "SBS 综艺节目，播出日期：2011-03-21、2011-03-28。\n金智媛出现的原始视频链接：\nhttp://programs.sbs.co.kr/enter/bambam/vod/55230/22000073741,\nhttp://programs.sbs.co.kr/enter/bambam/vod/55230/22000073742",
         "en": "SBS variety show, aired on March 21 and 28, 2011.\nOriginal videos featuring Kim Ji-won:\nhttp://programs.sbs.co.kr/enter/bambam/vod/55230/22000073741,\nhttp://programs.sbs.co.kr/enter/bambam/vod/55230/22000073742",
         "ko": "SBS 예능 프로그램, 방송일: 2011-03-21, 2011-03-28.\n김지원이 출연한 원본 영상 링크:\nhttp://programs.sbs.co.kr/enter/bambam/vod/55230/22000073741,\nhttp://programs.sbs.co.kr/enter/bambam/vod/55230/22000073742"
       },
       "sourceUrl": "https://www.bilibili.com/video/BV1cs411W7VZ/",
-      "behindScenes": [
+      "behindSources": [
         {
-          "url": "https://www.bilibili.com/video/BV1cs411W7VZ/"
+          "title": {
+            "zh": "花絮合集",
+            "en": "All behind-the-scenes",
+            "ko": "비하인드 모음"
+          },
+          "media": [
+            {
+              "url": "https://www.bilibili.com/video/BV1cs411W7VZ/"
+            }
+          ]
         }
       ],
       "cover": "/images/works/Night_After_Night_Logo.jpg"
@@ -777,15 +1274,31 @@
         "en": "Come to Play",
         "ko": "공감토크쇼놀러와"
       },
+      "slug": "come-to-play",
       "tags": [],
+      "watchLinks": [
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/results?search_query=Come%20to%20Play"
+        }
+      ],
       "description": {
         "zh": "MBC 综艺节目，播出日期：2011-09-05。\n原始地址：https://m.imbc.com/Vod/VodPlay?progCode=1000789100000100000&broadcastID=1000789100365100000&type=Vod",
         "en": "MBC variety show, aired on September 5, 2011.\nOriginal link: https://m.imbc.com/Vod/VodPlay?progCode=1000789100000100000&broadcastID=1000789100365100000&type=Vod",
         "ko": "MBC 예능 프로그램, 방송일: 2011-09-05.\n원본 주소: https://m.imbc.com/Vod/VodPlay?progCode=1000789100000100000&broadcastID=1000789100365100000&type=Vod"
       },
-      "behindScenes": [
+      "behindSources": [
         {
-          "url": "https://www.bilibili.com/video/BV18S4y1J7Dj/"
+          "title": {
+            "zh": "花絮合集",
+            "en": "All behind-the-scenes",
+            "ko": "비하인드 모음"
+          },
+          "media": [
+            {
+              "url": "https://www.bilibili.com/video/BV18S4y1J7Dj/"
+            }
+          ]
         }
       ],
       "sourceUrl": "https://www.bilibili.com/video/BV18S4y1J7Dj/",
@@ -799,16 +1312,32 @@
         "en": "Strong Heart",
         "ko": "강심장"
       },
+      "slug": "strong-heart",
       "tags": [],
+      "watchLinks": [
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/results?search_query=Strong%20Heart"
+        }
+      ],
       "description": {
         "zh": "SBS 综艺节目，播出日期：2012-08-21、2012-08-28。\n金智媛出现的原始视频链接：\nhttp://programs.sbs.co.kr/enter/strongheart/vod/55374/22000064392,\nhttp://programs.sbs.co.kr/enter/strongheart/vod/55374/22000064393",
         "en": "SBS variety show, aired on August 21 and 28, 2012.\nOriginal videos featuring Kim Ji-won:\nhttp://programs.sbs.co.kr/enter/strongheart/vod/55374/22000064392,\nhttp://programs.sbs.co.kr/enter/strongheart/vod/55374/22000064393",
         "ko": "SBS 예능 프로그램, 방송일: 2012-08-21, 2012-08-28.\n김지원이 출연한 원본 영상 링크:\nhttp://programs.sbs.co.kr/enter/strongheart/vod/55374/22000064392,\nhttp://programs.sbs.co.kr/enter/strongheart/vod/55374/22000064393"
       },
       "sourceUrl": "https://www.bilibili.com/video/BV1X54y1B7rm/",
-      "behindScenes": [
+      "behindSources": [
         {
-          "url": "https://www.bilibili.com/video/BV1X54y1B7rm/"
+          "title": {
+            "zh": "花絮合集",
+            "en": "All behind-the-scenes",
+            "ko": "비하인드 모음"
+          },
+          "media": [
+            {
+              "url": "https://www.bilibili.com/video/BV1X54y1B7rm/"
+            }
+          ]
         }
       ],
       "cover": "/images/works/강심장1.jpg"
@@ -821,16 +1350,32 @@
         "en": "K.Will's Young Street",
         "ko": "K.Will의 영스트리트"
       },
+      "slug": "k-wills-young-street",
       "tags": [],
+      "watchLinks": [
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/results?search_query=K.Will's%20Young%20Street"
+        }
+      ],
       "description": {
         "zh": "电台节目，播出日期：2013-12-29。",
         "en": "Radio program, aired on December 29, 2013.",
         "ko": "라디오 프로그램, 방송일: 2013-12-29."
       },
       "sourceUrl": "https://v.qq.com/x/page/l0553xwn7uo.html",
-      "behindScenes": [
+      "behindSources": [
         {
-          "url": "https://v.qq.com/x/page/l0553xwn7uo.html"
+          "title": {
+            "zh": "花絮合集",
+            "en": "All behind-the-scenes",
+            "ko": "비하인드 모음"
+          },
+          "media": [
+            {
+              "url": "https://v.qq.com/x/page/l0553xwn7uo.html"
+            }
+          ]
         }
       ],
       "cover": "/images/works/kwill.png"
@@ -843,16 +1388,32 @@
         "en": "Running Man",
         "ko": "런닝맨"
       },
+      "slug": "running-man",
       "tags": [],
+      "watchLinks": [
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/results?search_query=Running%20Man"
+        }
+      ],
       "description": {
         "zh": "SBS 综艺节目，播出日期：2016-05-01。\n金智媛出现的原始视频链接：\nhttp://programs.sbs.co.kr/enter/runningman/vod/55286/22000172641",
         "en": "SBS variety show, aired on May 1, 2016.\nOriginal videos featuring Kim Ji-won:\nhttp://programs.sbs.co.kr/enter/runningman/vod/55286/22000172641",
         "ko": "SBS 예능 프로그램, 방송일: 2016-05-01.\n김지원이 출연한 원본 영상 링크:\nhttp://programs.sbs.co.kr/enter/runningman/vod/55286/22000172641"
       },
       "sourceUrl": "https://www.bilibili.com/video/BV1wg411M7ns/",
-      "behindScenes": [
+      "behindSources": [
         {
-          "url": "https://www.bilibili.com/video/BV1wg411M7ns/"
+          "title": {
+            "zh": "花絮合集",
+            "en": "All behind-the-scenes",
+            "ko": "비하인드 모음"
+          },
+          "media": [
+            {
+              "url": "https://www.bilibili.com/video/BV1wg411M7ns/"
+            }
+          ]
         }
       ],
       "cover": "/images/works/runningman.jpg"
@@ -865,16 +1426,32 @@
         "en": "Goblin",
         "ko": "밤도깨비"
       },
+      "slug": "goblin",
       "tags": [],
+      "watchLinks": [
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/results?search_query=Goblin"
+        }
+      ],
       "description": {
         "zh": "JTBC 综艺节目，播出日期：2018-01-28、2018-02-04。\n金智媛出现的原始视频链接：\nhttps://tv.jtbc.co.kr/replay/pr10010491/pm10043758/ep20007176/view、\nhttps://tv.jtbc.co.kr/replay/pr10010491/pm10043758/ep20008152/view",
         "en": "JTBC variety show, aired on January 28 and February 4, 2018.\nOriginal videos featuring Kim Ji-won:\nhttps://tv.jtbc.co.kr/replay/pr10010491/pm10043758/ep20007176/view,\nhttps://tv.jtbc.co.kr/replay/pr10010491/pm10043758/ep20008152/view",
         "ko": "JTBC 예능 프로그램, 방송일: 2018-01-28, 2018-02-04.\n김지원이 출연한 원본 영상 링크:\nhttps://tv.jtbc.co.kr/replay/pr10010491/pm10043758/ep20007176/view,\nhttps://tv.jtbc.co.kr/replay/pr10010491/pm10043758/ep20008152/view"
       },
       "sourceUrl": "https://www.bilibili.com/video/BV1Yg4y1b7WY/",
-      "behindScenes": [
+      "behindSources": [
         {
-          "url": "https://www.bilibili.com/video/BV1Yg4y1b7WY/"
+          "title": {
+            "zh": "花絮合集",
+            "en": "All behind-the-scenes",
+            "ko": "비하인드 모음"
+          },
+          "media": [
+            {
+              "url": "https://www.bilibili.com/video/BV1Yg4y1b7WY/"
+            }
+          ]
         }
       ],
       "cover": "/images/works/Jtbc_goblin.jpg"
@@ -887,16 +1464,32 @@
         "en": "Salon Drip",
         "ko": "살롱드립"
       },
+      "slug": "salon-drip",
       "tags": [],
+      "watchLinks": [
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/results?search_query=Salon%20Drip"
+        }
+      ],
       "description": {
         "zh": "YouTube 频道《Salon Drip》，播出日期：2024-03-29。\n频道链接：https://youtube.com/playlist?list=PLWk6nxHc-4qZHRavpwqLYxk9zUsJCobYv&si=K2vteWDq1icQb6nj",
         "en": "YouTube channel Salon Drip, aired on March 29, 2024.\nChannel link: https://youtube.com/playlist?list=PLWk6nxHc-4qZHRavpwqLYxk9zUsJCobYv&si=K2vteWDq1icQb6nj",
         "ko": "유튜브 채널 〈Salon Drip〉, 방송일: 2024-03-29.\n채널 링크: https://youtube.com/playlist?list=PLWk6nxHc-4qZHRavpwqLYxk9zUsJCobYv&si=K2vteWDq1icQb6nj"
       },
       "sourceUrl": "https://www.bilibili.com/video/BV1cD42177ev/",
-      "behindScenes": [
+      "behindSources": [
         {
-          "url": "https://www.bilibili.com/video/BV1cD42177ev/"
+          "title": {
+            "zh": "花絮合集",
+            "en": "All behind-the-scenes",
+            "ko": "비하인드 모음"
+          },
+          "media": [
+            {
+              "url": "https://www.bilibili.com/video/BV1cD42177ev/"
+            }
+          ]
         }
       ],
       "cover": "/images/works/salondrip.jpg"
@@ -909,16 +1502,32 @@
         "en": "Amazing Saturday",
         "ko": "놀라운 토요일"
       },
+      "slug": "amazing-saturday",
       "tags": [],
+      "watchLinks": [
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/results?search_query=Amazing%20Saturday"
+        }
+      ],
       "description": {
         "zh": "tvN 综艺节目，播出日期：2024-03-23。\n官方地址：https://tvn.cjenm.com/ko/amazingsaturday/video/",
         "en": "tvN variety show, aired on March 23, 2024.\nOfficial link: https://tvn.cjenm.com/ko/amazingsaturday/video/",
         "ko": "tvN 예능 프로그램, 방송일: 2024-03-23.\n공식 주소: https://tvn.cjenm.com/ko/amazingsaturday/video/"
       },
       "sourceUrl": "https://www.bilibili.com/video/BV1Zt421G7rb/",
-      "behindScenes": [
+      "behindSources": [
         {
-          "url": "https://www.bilibili.com/video/BV1Zt421G7rb/"
+          "title": {
+            "zh": "花絮合集",
+            "en": "All behind-the-scenes",
+            "ko": "비하인드 모음"
+          },
+          "media": [
+            {
+              "url": "https://www.bilibili.com/video/BV1Zt421G7rb/"
+            }
+          ]
         }
       ],
       "cover": "/images/works/Amazing_Saturday_Poster.jpg"
@@ -931,16 +1540,32 @@
         "en": "Salon Drip 2",
         "ko": "살롱드립2"
       },
+      "slug": "salon-drip-2",
       "tags": [],
+      "watchLinks": [
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/results?search_query=Salon%20Drip%202"
+        }
+      ],
       "description": {
         "zh": "YouTube 频道《Salon Drip 2》，播出日期：2026-09-29。\n频道链接：https://youtube.com/playlist?list=PLWk6nxHc-4qZHRavpwqLYxk9zUsJCobYv&si=K2vteWDq1icQb6nj",
         "en": "YouTube channel Salon Drip 2, aired on September 29, 2026.\nChannel link: https://youtube.com/playlist?list=PLWk6nxHc-4qZHRavpwqLYxk9zUsJCobYv&si=K2vteWDq1icQb6nj",
         "ko": "유튜브 채널 〈Salon Drip 2〉, 방송일: 2026-09-29.\n채널 링크: https://youtube.com/playlist?list=PLWk6nxHc-4qZHRavpwqLYxk9zUsJCobYv&si=K2vteWDq1icQb6nj"
       },
       "sourceUrl": "https://www.bilibili.com/video/BV1PsaH6EEpe/",
-      "behindScenes": [
+      "behindSources": [
         {
-          "url": "https://www.bilibili.com/video/BV1PsaH6EEpe/"
+          "title": {
+            "zh": "花絮合集",
+            "en": "All behind-the-scenes",
+            "ko": "비하인드 모음"
+          },
+          "media": [
+            {
+              "url": "https://www.bilibili.com/video/BV1PsaH6EEpe/"
+            }
+          ]
         }
       ],
       "cover": "/images/works/salondrip.jpg"
@@ -953,16 +1578,32 @@
         "en": "You Quiz on the Block",
         "ko": "유 퀴즈 온 더 블럭"
       },
+      "slug": "you-quiz-on-the-block",
       "tags": [],
+      "watchLinks": [
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/results?search_query=You%20Quiz%20on%20the%20Block"
+        }
+      ],
       "description": {
         "zh": "tvN 综艺节目，播出日期：2026-10-07。\n官方地址：https://tvn.cjenm.com/ko/youquizontheblock/",
         "en": "tvN variety show, aired on October 7, 2026.\nOfficial link: https://tvn.cjenm.com/ko/youquizontheblock/",
         "ko": "tvN 예능 프로그램, 방송일: 2026-10-07.\n공식 주소: https://tvn.cjenm.com/ko/youquizontheblock/"
       },
       "sourceUrl": "https://www.bilibili.com/video/BV13dHU61EN9/",
-      "behindScenes": [
+      "behindSources": [
         {
-          "url": "https://www.bilibili.com/video/BV13dHU61EN9/"
+          "title": {
+            "zh": "花絮合集",
+            "en": "All behind-the-scenes",
+            "ko": "비하인드 모음"
+          },
+          "media": [
+            {
+              "url": "https://www.bilibili.com/video/BV13dHU61EN9/"
+            }
+          ]
         }
       ],
       "cover": "/images/works/You_Quiz_on_the_Block_POST.jpg"

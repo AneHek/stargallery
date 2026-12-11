@@ -2,6 +2,7 @@
 import type { WorksFilmTvItem } from '../lib/data';
 import type { Locale } from '../lib/constants';
 import { createT } from '../i18n';
+import { localizedPath } from '../lib/paths';
 
 interface Props {
   item: WorksFilmTvItem;
@@ -15,10 +16,10 @@ const isImageMode = Boolean(item.spineImage);
 const backgroundStyle = item.backgroundColor ? `--spine-bg: ${item.backgroundColor};` : undefined;
 ---
 
-<button
+{/* 作品详情改为独立页：整卡是链接，Enter 直接跳转，不再触发弹窗 */}
+<a
   class={`spine-card ${isImageMode ? 'spine-card--image' : 'spine-card--composed'}`}
-  type="button"
-  data-works-index={item.index}
+  href={localizedPath(lang, `/works/${item.slug}/`)}
   aria-label={`${item.title} · ${t('works.detail')}`}
   style={backgroundStyle}
 >
@@ -54,7 +55,7 @@ const backgroundStyle = item.backgroundColor ? `--spine-bg: ${item.backgroundCol
       </>
     )
   }
-</button>
+</a>
 
 <style>
   .spine-card {
@@ -76,10 +77,12 @@ const backgroundStyle = item.backgroundColor ? `--spine-bg: ${item.backgroundCol
     transition: transform 180ms ease;
   }
 
-  /* 悬浮时以中心轻微放大，不改变布局高度 */
-  .spine-card:hover {
-    z-index: 1;
-    transform: scale(1.01);
+  /* 只有 hover-capable 设备才放大：触屏点按后不会留下粘滞的放大态 */
+  @media (hover: hover) and (pointer: fine) {
+    .spine-card:hover {
+      z-index: 1;
+      transform: scale(1.01);
+    }
   }
 
   /* 方案一：宽度由年份决定，只比年份宽一点 */
@@ -102,9 +105,11 @@ const backgroundStyle = item.backgroundColor ? `--spine-bg: ${item.backgroundCol
     margin-left: -1px;
   }
 
-  .spine-card--composed:hover {
-    border-color: var(--color-border-hover);
-    box-shadow: var(--shadow-card);
+  @media (hover: hover) and (pointer: fine) {
+    .spine-card--composed:hover {
+      border-color: var(--color-border-hover);
+      box-shadow: var(--shadow-card);
+    }
   }
 
   /* z0：背景色兜底，背景图由 data-bg 懒加载后覆盖 */

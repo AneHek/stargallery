@@ -38,12 +38,13 @@ const searchText = [
   aria-label={item.title}
 >
   <span class="media-card__media">
+    {/* 整卡 <button> 已带 aria-label，卡内图置空 alt，避免读屏重复播报标题 */}
     <img
       class="media-card__img"
       src={assetPath('/images/thumbs/placeholder.svg')}
       data-src={item.thumbnail || assetPath('/images/placeholder-failed.webp')}
       data-fallback={assetPath('/images/placeholder-failed.webp')}
-      alt={item.title}
+      alt=""
       loading="lazy"
       referrerpolicy="no-referrer"
     />
@@ -86,8 +87,11 @@ const searchText = [
     aspect-ratio: 16 / 10;
   }
 
-  .media-card:hover .media-card__media {
-    border-color: var(--color-border-hover);
+  /* hover 描边只在 hover-capable 设备生效，避免触屏点按后粘滞 */
+  @media (hover: hover) and (pointer: fine) {
+    .media-card:hover .media-card__media {
+      border-color: var(--color-border-hover);
+    }
   }
 
   .media-card__media img {
@@ -117,7 +121,8 @@ const searchText = [
     border: 1px solid var(--color-border);
     border-radius: var(--radius-pill);
     background: var(--surface-glass);
-    color: var(--color-accent);
+    /* 0.7rem 小字：走 accent-strong */
+    color: var(--color-accent-strong);
     font-size: 0.7rem;
   }
 
@@ -135,7 +140,8 @@ const searchText = [
   }
 
   .media-card__date {
-    color: var(--color-accent);
+    /* 0.76rem 小字：走 accent-strong */
+    color: var(--color-accent-strong);
     font-size: 0.76rem;
     font-variant-numeric: tabular-nums;
   }

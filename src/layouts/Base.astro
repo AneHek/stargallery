@@ -5,6 +5,7 @@ import { LOCALES } from '../lib/constants';
 import { getDict } from '../i18n';
 import { getAlternateLinks } from '../lib/paths';
 import Header from '../components/Header.astro';
+import ScrollProgress from '../components/ScrollProgress.astro';
 import SeoHead from '../components/SeoHead.astro';
 
 interface Props {
@@ -53,6 +54,8 @@ const alternateUrls = Object.fromEntries(
     ></style>
   </head>
   <body class:list={[lang, isHome ? 'page-home' : 'page-inner']}>
+    {/* 顶部滚动进度线：长页才显示，自身脚本完成初始化（含防重复绑定） */}
+    <ScrollProgress />
     <Header {lang} />
     <main><slot /></main>
     <footer class="site-footer"><div class="shell">{dict.site.tagline}</div></footer>

@@ -2,11 +2,9 @@
 import Base from '../layouts/Base.astro';
 import SpineCard from '../components/SpineCard.astro';
 import VarietyGrid from '../components/VarietyGrid.astro';
-import Modal from '../components/Modal.astro';
 import type { Locale } from '../lib/constants';
 import { createT } from '../i18n';
 import { getWorksItems } from '../lib/data';
-import type { WorksPayload } from '../scripts/types';
 
 interface Props {
   lang: Locale;
@@ -15,52 +13,6 @@ interface Props {
 const { lang } = Astro.props;
 const t = createT(lang);
 const { filmTv, variety } = await getWorksItems(lang);
-const payload: WorksPayload = {
-  locale: lang,
-  items: [
-    ...filmTv.map((item) => ({
-      index: item.index,
-      kind: item.kind,
-      title: item.title,
-      roleName: item.roleName,
-      tags: item.tags,
-      poster: item.poster,
-      behindScenes: item.behindScenes,
-      description: item.description,
-      sourceUrl: item.sourceUrl,
-      date: item.date,
-    })),
-    ...variety.map((item) => ({
-      index: item.index,
-      kind: item.kind,
-      title: item.title,
-      tags: item.tags,
-      cover: item.cover,
-      poster: item.poster,
-      behindScenes: item.behindScenes,
-      description: item.description,
-      sourceUrl: item.sourceUrl,
-      date: item.date,
-    })),
-  ],
-  i18n: {
-    counter: t('modal.counter'),
-    viewSource: t('modal.viewSource'),
-    viewOnProvider: t('modal.viewOnProvider'),
-    close: t('modal.close'),
-    prev: t('modal.prev'),
-    next: t('modal.next'),
-    poster: t('works.poster'),
-    behindScenes: t('works.behindScenes'),
-    detail: t('works.detail'),
-    playVideo: t('modal.playVideo'),
-    videoFailed: t('modal.videoFailed'),
-    newestFirst: t('sort.newestFirst'),
-    oldestFirst: t('sort.oldestFirst'),
-    sortLabel: t('sort.label'),
-  },
-};
-const serialized = JSON.stringify(payload).replace(/</g, '\\u003c');
 ---
 
 <Base lang={lang} title={t('nav.works')}>
@@ -70,9 +22,45 @@ const serialized = JSON.stringify(payload).replace(/</g, '\\u003c');
         <h2 id="film-tv-heading">{t('works.filmTv')}</h2>
       </div>
       <div class="works-section__content">
-        <div class="spine-rail">
-          {filmTv.map((item) => <SpineCard {item} {lang} />)}
-        </div>
+        {filmTv.length ? (
+          /* 发现性外层：两侧渐隐与箭头不属于滚动轨道本身，避免被 overflow 裁掉 */
+          <div class="spine-rail" data-spine-rail>
+            <button
+              class="spine-rail__arrow spine-rail__arrow--prev"
+              type="button"
+              data-spine-rail-prev
+              aria-label={t('home.prev')}
+            >
+              <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M15 5 L8 12 L15 19" fill="none" stroke="currentColor" stroke-width="1.5" />
+              </svg>
+            </button>
+
+            <div
+              class="spine-rail__track"
+              data-spine-rail-track
+              tabindex="0"
+              role="region"
+              aria-label={t('works.rail')}
+            >
+              {filmTv.map((item) => <SpineCard {item} {lang} />)}
+            </div>
+
+            <button
+              class="spine-rail__arrow spine-rail__arrow--next"
+              type="button"
+              data-spine-rail-next
+              aria-label={t('home.next')}
+            >
+              <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 5 L16 12 L9 19" fill="none" stroke="currentColor" stroke-width="1.5" />
+              </svg>
+            </button>
+          </div>
+        ) : (
+          /* 空态：保留一屏高度并居中提示，避免区块塌陷成一条线 */
+          <p class="works-section__empty shell">{t('works.empty')}</p>
+        )}
       </div>
     </section>
 
@@ -82,25 +70,22 @@ const serialized = JSON.stringify(payload).replace(/</g, '\\u003c');
       </div>
       <div class="works-section__content works-section__content--variety">
         <div class="shell">
-          <VarietyGrid items={variety} {lang} />
+          {variety.length ? (
+            <VarietyGrid items={variety} {lang} />
+          ) : (
+            <p class="works-section__empty">{t('works.empty')}</p>
+          )}
         </div>
       </div>
     </section>
   </div>
-
-  <Modal {lang} />
-
-  <script type="application/json" id="works-payload" set:html={serialized}></script>
-  <script>
-    import { initWorksModal } from '../scripts/works-modal';
-    import type { WorksPayload } from '../scripts/types';
-
-    const node = document.getElementById('works-payload');
-    if (node?.textContent) {
-      initWorksModal(JSON.parse(node.textContent) as WorksPayload);
-    }
-  </script>
 </Base>
+
+<script>
+  import { initSpineRail } from '../scripts/spine-rail';
+
+  initSpineRail();
+</script>
 
 <style>
   .works-section {
@@ -155,8 +140,61 @@ const serialized = JSON.stringify(payload).replace(/</g, '\\u003c');
     margin-top: 28px;
   }
 
+  /* 空态：占满剩余高度并居中，区块高度不因 0 条数据而跳变 */
+  .works-section__empty {
+    flex: 1 1 auto;
+    /* 100% 让综艺空态（父级是 .shell 块）也能撑满区块并垂直居中 */
+    height: 100%;
+    display: grid;
+    place-items: center;
+    margin: 0;
+    padding: 32px;
+    color: var(--color-text-muted);
+    font-size: 0.95rem;
+    text-align: center;
+  }
+
   .spine-rail {
-    width: 100%;
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    align-items: stretch;
+  }
+
+  /* 两侧 56px 渐隐：滚到端点时对应侧消失（JS 加 .at-start / .at-end）；
+     150ms 后才出现（.is-ready），避免首屏直出时闪过一条灰边 */
+  .spine-rail::before,
+  .spine-rail::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    z-index: 1;
+    width: 56px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 200ms ease;
+  }
+
+  .spine-rail::before {
+    left: 0;
+    background: linear-gradient(to right, var(--color-bg), transparent);
+  }
+
+  .spine-rail::after {
+    right: 0;
+    background: linear-gradient(to left, var(--color-bg), transparent);
+  }
+
+  .spine-rail.is-ready:not(.at-start)::before,
+  .spine-rail.is-ready:not(.at-end)::after {
+    opacity: 1;
+  }
+
+  .spine-rail__track {
+    flex: 1 1 auto;
+    min-width: 0;
     height: 100%;
     display: flex;
     align-items: stretch;
@@ -164,23 +202,84 @@ const serialized = JSON.stringify(payload).replace(/</g, '\\u003c');
     /* 顶部留白容纳 hover 放大后的溢出，避免被 overflow-x 连带裁切 */
     padding: max(6px, 1vh) 0 20px;
     overflow-x: auto;
+    overflow-y: hidden;
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
   }
 
   /* 两侧弹性空白：书本不足一行时整体居中，溢出时收缩为 0 保证可横向滚动 */
-  .spine-rail::before,
-  .spine-rail::after {
+  .spine-rail__track::before,
+  .spine-rail__track::after {
     content: '';
     flex: 1 1 auto;
   }
 
-  .spine-rail::-webkit-scrollbar {
+  .spine-rail__track::-webkit-scrollbar {
     display: none;
   }
 
+  /* 轨道整体是可聚焦区域：聚焦环内缩 2px，避免被 overflow-x 裁切（规范 §9.2） */
+  .spine-rail__track:focus-visible {
+    outline-offset: -2px;
+  }
+
+  /* 箭头：44×44 白底 + 1px 描边；仅 ≥1024 且 hover-capable 显示 */
+  .spine-rail__arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 2;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    transform: translateY(-50%);
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    background: var(--color-surface);
+    color: var(--color-text);
+    transition: opacity 180ms ease, border-color 180ms ease, color 180ms ease;
+  }
+
+  .spine-rail__arrow--prev {
+    left: 8px;
+  }
+
+  .spine-rail__arrow--next {
+    right: 8px;
+  }
+
+  .spine-rail__arrow:hover,
+  .spine-rail__arrow:focus-visible {
+    border-color: var(--color-border-hover);
+    color: var(--color-accent-strong);
+  }
+
+  /* 端点不可用：禁用 + 35% 透明度（全局 button:disabled 已有 opacity:.45，这里按规范覆盖） */
+  .spine-rail__arrow:disabled {
+    opacity: 0.35;
+  }
+
+  /* 触屏与窄屏不显示箭头：原生惯性滚动 + snap 已足够 */
+  @media (max-width: 1023px), (hover: none) {
+    .spine-rail__arrow {
+      display: none;
+    }
+  }
+
+  /* 条目不足一行（无溢出）时箭头无处可滚，直接隐藏 */
+  .spine-rail.no-overflow .spine-rail__arrow {
+    display: none;
+  }
+
+  /* 条目不足一行（无溢出）时箭头无处可滚，直接隐藏 */
+  .spine-rail.no-overflow .spine-rail__arrow {
+    display: none;
+  }
+
+  /* 综艺区内容从顶部排布，但容器拉伸到区块高度，空态才能垂直居中 */
   .works-section__content--variety {
-    align-items: start;
+    align-items: stretch;
   }
 
   @media (max-width: 768px) {

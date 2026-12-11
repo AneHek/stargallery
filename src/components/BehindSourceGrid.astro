@@ -1,0 +1,275 @@
+---
+/**
+ * 作品详情页「花絮」来源卡片网格（规范 §6.2.5.6）。
+ *
+ * 一个 `behindSources[]` 元素 = 一张卡（封面 + 日期 + 标题 + 角标）；
+ * 点卡片进通用媒体弹窗（该来源全部媒体），卡片数量与列数规则与分类页 `.detail-grid` 一致。
+ * 批次加载在 `behind-grid.ts`：SSR 全量渲染，JS 接管后每批 24 张。
+ */
+import type { BehindSourceItem } from '../lib/data';
+import type { Locale } from '../lib/constants';
+import { createT } from '../i18n';
+import { formatFullDate } from '../lib/date';
+import { assetPath } from '../lib/paths';
+
+interface Props {
+  lang: Locale;
+  sources: BehindSourceItem[];
+  /** 作品名：来源无标题时的兜底名称 */
+  workTitle: string;
+}
+
+const { lang, sources, workTitle } = Astro.props;
+const t = createT(lang);
+const totalMedia = sources.reduce((sum, source) => sum + source.media.length, 0);
+const placeholder = assetPath('/images/thumbs/placeholder.svg');
+const failedPlaceholder = assetPath('/images/placeholder-failed.webp');
+
+/** 卡内文案：日期 → 标题 → 角标（视频 / 张数），与读屏朗读顺序一致 */
+function cardDate(source: BehindSourceItem): string {
+  return source.date ? formatFullDate(source.date, lang) : '';
+}
+
+/** 整卡 aria-label：把日期、标题与角标信息合并成一句，避免读屏逐个 span 拼读 */
+function cardLabel(source: BehindSourceItem): string {
+  const title = source.title || workTitle;
+  const date = cardDate(source);
+  const first = source.media[0];
+  const badge = source.isVideoFirst
+    ? first?.duration ?? t('card.video')
+    : source.mediaCount > 1
+      ? t('card.photoCount', { n: source.mediaCount })
+      : '';
+  return [date, title, badge].filter(Boolean).join(' · ');
+}
+---
+
+<section class="behind" id="gallery" aria-labelledby="gallery-heading">
+  <div class="behind__head">
+    <div class="behind__heading">
+      <h2 id="gallery-heading">{t('works.behind')}</h2>
+      <span class="behind__summary">
+        {t('works.sourceSummary', { n: sources.length, m: totalMedia })}
+      </span>
+    </div>
+    {/* 排序固定日期倒序（数据层已完成），这里只做静态说明，不提供控件 */}
+    <span class="behind__sort">{t('sort.newestFirst')}</span>
+  </div>
+
+  <div class="behind-grid" data-behind-grid>
+    {sources.map((source) => (
+      <button
+        class="behind-card"
+        type="button"
+        data-behind-id={source.key}
+        aria-label={cardLabel(source)}
+      >
+        <span class="behind-card__cover">
+          {/* 整卡已具名，封面图 alt 置空并标 aria-hidden，避免读屏重复播报 */}
+          <img
+            src={placeholder}
+            data-src={source.thumbnail || failedPlaceholder}
+            data-fallback={failedPlaceholder}
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            decoding="async"
+            referrerpolicy="no-referrer"
+          />
+          {source.isVideoFirst && (
+            <span class="behind-card__type" aria-hidden="true">{t('card.video')}</span>
+          )}
+          {source.isVideoFirst && source.media[0]?.duration ? (
+            <span class="behind-card__badge" aria-hidden="true">{source.media[0].duration}</span>
+          ) : source.mediaCount > 1 ? (
+            <span class="behind-card__badge" aria-hidden="true">
+              {t('card.photoCount', { n: source.mediaCount })}
+            </span>
+          ) : null}
+        </span>
+        {source.date && <span class="behind-card__date">{cardDate(source)}</span>}
+        <span class="behind-card__title line-clamp-2">{source.title || workTitle}</span>
+      </button>
+    ))}
+  </div>
+
+  {/* 来源数 ≤ 24 时由脚本保持 hidden（SSR 默认隐藏，避免无 JS 时出现无效按钮） */}
+  <div class="behind__more-wrap">
+    <button
+      class="behind__more"
+      type="button"
+      data-behind-more
+      data-more-template={`${t('category.loadMore')} · ${t('works.remaining')}`}
+      hidden
+    >
+      {t('category.loadMore')}
+    </button>
+  </div>
+</section>
+
+<style>
+  .behind {
+    padding-block: 28px 8px;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .behind__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .behind__heading {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .behind__heading h2 {
+    margin: 0;
+    color: var(--color-text);
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+  }
+
+  .behind__summary,
+  .behind__sort {
+    color: var(--color-text-muted);
+    font-size: 0.76rem;
+  }
+
+  .behind__sort {
+    flex: none;
+  }
+
+  /* 列数与分类页 `.detail-grid` 完全一致：2 / 3 / 4 */
+  .behind-grid {
+    --cols: 2;
+    display: grid;
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  @media (min-width: 768px) {
+    .behind-grid {
+      --cols: 3;
+    }
+  }
+
+  @media (min-width: 1200px) {
+    .behind-grid {
+      --cols: 4;
+    }
+  }
+
+  .behind-card {
+    display: grid;
+    gap: 6px;
+    align-content: start;
+    padding: 8px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+    text-align: left;
+    transition: border-color 180ms ease, box-shadow 180ms ease;
+  }
+
+  .behind-card[hidden] {
+    display: none;
+  }
+
+  /* hover 只在 hover-capable 设备生效，避免触屏点按后描边粘滞（规范：只转描边色） */
+  @media (hover: hover) and (pointer: fine) {
+    .behind-card:hover {
+      border-color: var(--color-border-hover);
+    }
+  }
+
+  .behind-card__cover {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    background: var(--color-bg);
+  }
+
+  .behind-card__cover img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 180ms ease;
+  }
+
+  /* 懒加载淡入：加载完成（.loaded）或不走懒加载时显示 */
+  .behind-card__cover img.loaded,
+  .behind-card__cover img:not([data-src]) {
+    opacity: 1;
+  }
+
+  .behind-card__cover img.error {
+    opacity: 1;
+  }
+
+  .behind-card__type {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    padding: 1px 7px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background: var(--surface-glass);
+    color: var(--color-accent-strong);
+    font-size: 0.7rem;
+  }
+
+  .behind-card__badge {
+    position: absolute;
+    right: 6px;
+    bottom: 6px;
+    padding: 1px 7px;
+    border-radius: 3px;
+    background: var(--surface-glass);
+    color: var(--color-text-muted);
+    font-size: 0.7rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .behind-card__date {
+    color: var(--color-accent-strong);
+    font-size: 0.76rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .behind-card__title {
+    color: var(--color-text);
+    font-size: 0.88rem;
+  }
+
+  .behind__more-wrap {
+    display: flex;
+    justify-content: center;
+    margin-top: 16px;
+  }
+
+  .behind__more {
+    padding: 5px 14px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    color: var(--color-accent-strong);
+    font-size: 0.76rem;
+    transition: border-color 180ms ease, background-color 180ms ease;
+  }
+
+  .behind__more:hover {
+    border-color: var(--color-border-hover);
+    background: var(--color-accent-soft);
+  }
+</style>

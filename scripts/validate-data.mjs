@@ -8,6 +8,19 @@ const blockCategories = ['events', 'magazine', 'fanmeeting', 'airport'];
 const flatCategories = ['candid', 'daily'];
 // 与 src/lib/constants.ts 的 SOCIAL_SOURCES / SOCIAL_META 保持一致
 const socialSources = ['ig', 'weibo', 'facebook', 'threads', 'x', 'tiktok'];
+// 与 src/lib/constants.ts 的 WATCH_PLATFORMS 保持一致
+const watchPlatforms = [
+  'netflix',
+  'viki',
+  'disney',
+  'wavve',
+  'tving',
+  'iqiyi',
+  'tencent',
+  'youku',
+  'youtube',
+  'other',
+];
 const socialIconPaths = {
   ig: '/images/icons/ig.png',
   weibo: '/images/icons/weibo.svg',
@@ -192,11 +205,62 @@ for (const category of flatCategories) {
 /** 作品条目 */
 const works = loadCategory('works');
 totalFlat += works.length;
+const workSlugs = new Set();
 works.forEach((item, index) => {
   const label = `works[${index}]`;
   checkDate(item.date, label);
   checkLocalizedShape(item.title, label, 'title');
   checkTags(item.tags, label);
+
+  // slug：必填、kebab-case 拉丁字符、全站唯一（规范 §6.2.5.2）
+  if (typeof item.slug !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(item.slug)) {
+    errors.push(`${label} 的 slug 需为 kebab-case 拉丁字符：${item.slug}`);
+  } else if (workSlugs.has(item.slug)) {
+    errors.push(`${label} 的 slug 重复：${item.slug}`);
+  } else {
+    workSlugs.add(item.slug);
+  }
+
+  // watchLinks：平台枚举 + http(s) URL
+  if (item.watchLinks !== undefined) {
+    if (!Array.isArray(item.watchLinks)) {
+      errors.push(`${label} 的 watchLinks 必须是数组`);
+    } else {
+      item.watchLinks.forEach((link, lIndex) => {
+        const linkLabel = `${label}.watchLinks[${lIndex}]`;
+        if (!link || typeof link !== 'object') {
+          errors.push(`${linkLabel} 必须是 { platform, url } 对象`);
+          return;
+        }
+        if (!watchPlatforms.includes(link.platform)) {
+          errors.push(`${linkLabel} 的 platform 不在枚举内：${link.platform}`);
+        }
+        checkSourceUrl(link.url, linkLabel, 'url');
+      });
+    }
+  }
+
+  // behindSources：一来源一卡，media 非空
+  if (item.behindSources !== undefined) {
+    if (!Array.isArray(item.behindSources)) {
+      errors.push(`${label} 的 behindSources 必须是数组`);
+    } else {
+      item.behindSources.forEach((source, sIndex) => {
+        const sourceLabel = `${label}.behindSources[${sIndex}]`;
+        if (!source || typeof source !== 'object') {
+          errors.push(`${sourceLabel} 必须是来源对象`);
+          return;
+        }
+        if (source.date !== undefined) checkDate(source.date, sourceLabel);
+        if (source.title !== undefined) checkLocalizedShape(source.title, sourceLabel, 'title');
+        if (source.description !== undefined) {
+          checkLocalizedShape(source.description, sourceLabel, 'description');
+        }
+        if (source.sourceUrl !== undefined) checkSourceUrl(source.sourceUrl, sourceLabel);
+        checkMedia(source.media, sourceLabel);
+      });
+    }
+  }
 
   if (item.kind === 'film-tv') {
     if (!item.roleName) errors.push(`${label} 缺少 roleName`);
@@ -212,7 +276,6 @@ works.forEach((item, index) => {
       warnings.push(`${label} 已配置 spineImage，backgroundColor/backgroundImage 在书脊上被忽略`);
     }
     checkMedia([item.poster].flat(), label, 'poster');
-    if (item.behindScenes) checkMedia(item.behindScenes, label, 'behindScenes');
     if (item.description) checkLocalizedShape(item.description, label, 'description');
     if (item.sourceUrl) checkSourceUrl(item.sourceUrl, label);
   } else if (item.kind === 'variety') {

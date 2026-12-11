@@ -1,4 +1,5 @@
 import { defineCollection, z } from 'astro:content';
+import { WATCH_PLATFORMS } from '../lib/constants';
 
 /** 多语字符串：纯字符串（视为中文）或部分语言对象 */
 const localizedString = z.union([
@@ -40,6 +41,24 @@ const videoItem = z.object({
 /** 媒体项：字符串为图片直链，对象为视频 */
 const mediaItem = z.union([localOrRemoteImage, videoItem]);
 
+/** 作品 slug：kebab-case 拉丁字符，三语共用，作为 /works/{slug}/ 路由 */
+const workSlug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'slug 需为 kebab-case 拉丁字符');
+
+/** 播放源：去哪看这部作品（与花絮来源的 sourceUrl 严格区分） */
+const watchLinkSchema = z.object({
+  platform: z.enum(WATCH_PLATFORMS),
+  url: z.string().url(),
+});
+
+/** 花絮来源：一条来源一个对象，media 为图片/视频混排 */
+const behindSourceSchema = z.object({
+  date: contentDate.optional(),
+  title: localizedString.optional(),
+  sourceUrl: z.string().url().optional(),
+  description: localizedString.optional(),
+  media: z.array(mediaItem).min(1, '来源 media 至少需 1 项'),
+});
+
 /* ── 四类（活动/杂志/粉丝见面会/机场照）：显式区块 ─────────────── */
 
 /**
@@ -78,13 +97,16 @@ const worksFilmTv = z.object({
   kind: z.literal('film-tv'),
   date: contentDate,
   title: localizedString,
+  slug: workSlug,
   roleName: localizedString,
   tags: z.array(z.string()).default([]),
+  /** 播放源：平台 + 链接，空数组时 Hero 不渲染整行 */
+  watchLinks: z.array(watchLinkSchema).default([]),
   description: localizedString.optional(),
   sourceUrl: z.string().url().optional(),
   poster: z.array(localOrRemoteImage).min(1),
-  /** 花絮：图片字符串与视频对象混排 */
-  behindScenes: z.array(mediaItem).default([]),
+  /** 花絮来源：一来源一卡（取代旧 behindScenes 扁平数组） */
+  behindSources: z.array(behindSourceSchema).default([]),
   characterPhoto: localImagePath,
   backgroundColor: cssColor.optional(),
   backgroundImage: localImagePath.optional(),
@@ -96,12 +118,15 @@ const worksVariety = z.object({
   kind: z.literal('variety'),
   date: contentDate,
   title: localizedString,
+  slug: workSlug,
   tags: z.array(z.string()).default([]),
+  /** 播放源：平台 + 链接，空数组时 Hero 不渲染整行 */
+  watchLinks: z.array(watchLinkSchema).default([]),
   cover: localImagePath,
   /** 海报：图片字符串数组，可为空 */
   poster: z.array(localOrRemoteImage).default([]),
-  /** 花絮：图片字符串与视频对象混排，可为空 */
-  behindScenes: z.array(mediaItem).default([]),
+  /** 花絮来源：一来源一卡（取代旧 behindScenes 扁平数组） */
+  behindSources: z.array(behindSourceSchema).default([]),
   description: localizedString.optional(),
   sourceUrl: z.string().url().optional(),
 });
