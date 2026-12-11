@@ -230,13 +230,16 @@ interface RawBehindSource {
   media: RawMedia[];
 }
 
+/** 作品标签：三语对象或纯字符串（视为中文），免注册 */
+type RawWorkTag = string | LocalizedString;
+
 interface RawWorksFilmTv {
   kind: 'film-tv';
   date: string;
   title: LocalizedString;
   slug: string;
   roleName: LocalizedString;
-  tags?: string[];
+  tags?: RawWorkTag[];
   watchLinks?: RawWatchLink[];
   description?: LocalizedString;
   sourceUrl?: string;
@@ -253,7 +256,7 @@ interface RawWorksVariety {
   date: string;
   title: LocalizedString;
   slug: string;
-  tags?: string[];
+  tags?: RawWorkTag[];
   watchLinks?: RawWatchLink[];
   cover: string;
   poster?: string[];
@@ -499,7 +502,7 @@ export async function getWorksItems(lang: Locale): Promise<{
         slug: item.slug,
         title: pickText(item.title, lang),
         roleName: pickText(item.roleName, lang),
-        tags: item.tags ?? [],
+        tags: (item.tags ?? []).map((tag) => pickText(tag, lang)),
         ...(item.description ? { description: pickText(item.description, lang) } : {}),
         ...(item.sourceUrl ? { sourceUrl: item.sourceUrl } : {}),
         date: item.date,
@@ -519,7 +522,7 @@ export async function getWorksItems(lang: Locale): Promise<{
         kind: 'variety',
         slug: item.slug,
         title: pickText(item.title, lang),
-        tags: item.tags ?? [],
+        tags: (item.tags ?? []).map((tag) => pickText(tag, lang)),
         cover: assetPath(item.cover),
         poster: (item.poster ?? []).map(assetPath),
         posterMedia: (item.poster ?? []).map(serializeMedia),
@@ -599,7 +602,7 @@ export async function getWorkDetail(lang: Locale, slug: string): Promise<WorkDet
     year: Number(normalizeDateKey(current.date).slice(0, 4)),
     date: current.date,
     kindLabelKey: current.kind === 'film-tv' ? 'works.kindFilm' : 'works.kindVariety',
-    tags: current.tags ?? [],
+    tags: (current.tags ?? []).map((tag) => pickText(tag, lang)),
     ...(description ? { description } : {}),
     poster: (current.poster ?? []).map(serializeMedia),
     watchLinks: serializeWatchLinks(current.watchLinks, lang),

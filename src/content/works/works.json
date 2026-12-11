@@ -1,12 +1,15 @@
 {
   "_comment": [
-    "作品专用 schema（v6）：",
+    "作品专用 schema（v7）：",
     "  kind             film-tv（影视，书脊卡片）| variety（综艺，网格卡片）",
     "  date             日期 YYYY-MM-DD 或 YYYY-MM，用于排序；方案一取年份显示在卡片顶部",
     "  title            作品 / 综艺名称：字符串或 {zh,en,ko}",
     "  slug             必填，kebab-case 拉丁字符，三语共用；路由 /works/{slug}/",
     "  roleName         角色名：字符串或 {zh,en,ko}（仅 film-tv）",
-    "  tags[]           标签 slug 数组，须在 src/data/tags.json 注册；可省略",
+    "  tags[]           标签数组，每项为三语对象 {zh,en,ko}（也可写纯字符串，视为中文）；",
+    "                   **无需在 src/data/tags.json 注册**——与其它分类的 tags slug 语义不同，",
+    "                   这里直接写展示文案，如 {\"zh\":\"医疗 · 悬疑\",\"en\":\"Medical\",\"ko\":\"의료\"}；",
+    "                   详情页按当前语言取对应值渲染为 pills；数组为空则整行不渲染",
     "  watchLinks[]     播放源 {platform,url}，platform 见 WATCH_PLATFORMS；当前统一使用平台检索入口，待补官方直链；空数组时详情页不渲染该行",
     "  description      描述：字符串或 {zh,en,ko}，展示在详情页 Hero",
     "  sourceUrl        原始链接 http(s)",
@@ -18,6 +21,7 @@
     "  spineImage       书脊直接图：填了即走方案二，仅本地 /images/...；未填走方案一",
     "  cover            综艺封面：仅本地 /images/...（仅 variety）",
     "v6 变更：新增 slug / watchLinks[] / behindSources[]；旧扁平字段 behindScenes[] 已废弃并由 scripts/migrate-behind-sources.mjs 迁移为按来源分组的 behindSources[]。",
+    "v7 变更（2026-12-11）：tags[] 由「已注册 slug 数组」改为「三语对象数组 {zh,en,ko}」，免注册、可写任意展示文案；纯字符串按中文处理（向后兼容）。",
     "外链规则：仅 poster[] 与 behindSources[].media 可填 https 外链；书脊相关图片字段只允许本地 /images/...。"
   ],
   "items": [
@@ -425,15 +429,15 @@
       },
       "sourceUrl": "https://tvn.cjenm.com/ko/queenoftears/poster/",
       "poster": [
-        "https://poc-cf-image.cjenm.com/resize/459/public/pcms/photogroup/B120239784/kr/B120239784photogroup1708842937068.jpg?v=1742978883",
-        "https://poc-cf-image.cjenm.com/resize/459/public/pcms/photogroup/B120239784/kr/B120239784photogroup1709100348175.jpg?v=1742978883",
-        "https://poc-cf-image.cjenm.com/resize/459/public/pcms/photogroup/B120239784/kr/B120239784photogroup1709887488282.jpg?v=1742978883",
-        "https://poc-cf-image.cjenm.com/resize/459/public/pcms/photogroup/B120239784/kr/B120239784photogroup1709207279046.jpg?v=1742978883",
-        "https://poc-cf-image.cjenm.com/resize/459/public/pcms/photogroup/B120239784/kr/B120239784photogroup1709100389495.jpg?v=1742978883",
-        "https://poc-cf-image.cjenm.com/resize/1076/public/pcms/photogroup/B120239784/kr/B120239784photogroup1708579938631.jpg?v=1742978883",
-        "https://poc-cf-image.cjenm.com/resize/1076/public/pcms/photogroup/B120239784/kr/B120239784photogroup1708579865945.jpg?v=1742978883",
-        "https://poc-cf-image.cjenm.com/resize/459/public/pcms/photogroup/B120239784/kr/B120239784photogroup1708842825425.jpg?v=1742978883",
-        "https://poc-cf-image.cjenm.com/resize/459/public/pcms/photogroup/B120239784/kr/B120239784photogroup1708842858283.jpg?v=1742978883",
+        "https://poc-cf-image.cjenm.com/resize/459/public/pcms/photogroup/B120239784/kr/B120239784photogroup1708842937068.jpg",
+        "https://poc-cf-image.cjenm.com/resize/459/public/pcms/photogroup/B120239784/kr/B120239784photogroup1709100348175.jpg",
+        "https://poc-cf-image.cjenm.com/resize/459/public/pcms/photogroup/B120239784/kr/B120239784photogroup1709887488282.jpg",
+        "https://poc-cf-image.cjenm.com/resize/459/public/pcms/photogroup/B120239784/kr/B120239784photogroup1709207279046.jpg",
+        "https://poc-cf-image.cjenm.com/resize/459/public/pcms/photogroup/B120239784/kr/B120239784photogroup1709100389495.jpg",
+        "https://poc-cf-image.cjenm.com/resize/1076/public/pcms/photogroup/B120239784/kr/B120239784photogroup1708579938631.jpg",
+        "https://poc-cf-image.cjenm.com/resize/1076/public/pcms/photogroup/B120239784/kr/B120239784photogroup1708579865945.jpg",
+        "https://poc-cf-image.cjenm.com/resize/459/public/pcms/photogroup/B120239784/kr/B120239784photogroup1708842825425.jpg",
+        "https://poc-cf-image.cjenm.com/resize/459/public/pcms/photogroup/B120239784/kr/B120239784photogroup1708842858283.jpg",
         "https://www.highziumstudio.com/wp-content/uploads/2024/03/%EA%B9%80%EC%A7%80%EC%9B%90_1-2-1280x853.jpg",
         "https://www.highziumstudio.com/wp-content/uploads/2024/03/%EA%B9%80%EC%A7%80%EC%9B%90_2-2-1280x853.jpg",
         "https://www.highziumstudio.com/wp-content/uploads/2024/03/%EA%B9%80%EC%A7%80%EC%9B%90_3-2-853x1280.jpg",
@@ -769,8 +773,6 @@
         "ko": "지창욱과 호흡을 맞춘 로맨스. 인터뷰 형식의 연출이 특징으로, 자유분방하고 충동적인 마케팅 대행사 대표 '이은오'(여행 중 '윤선아'로 생활하며 사랑을 시작한다) 역."
       },
       "poster": [
-        "https://image.tmdb.org/t/p/original/qT2Fk2irG7cSb0HXH4c7OurjbiU.jpg",
-        "https://image.tmdb.org/t/p/original/cv9gYI0XyLfNJzqJjMEc5lTyxVG.jpg",
         "/images/works/lovestruck1.jpg",
         "/images/works/lovestruck2.jpg",
         "/images/works/lovestruck3.jpg",
@@ -783,7 +785,9 @@
         "/images/works/lovestruck10.jpg",
         "/images/works/lovestruck11.jpg",
         "/images/works/lovestruck12.jpg",
-        "/images/works/lovestruck13.jpg"
+        "/images/works/lovestruck13.jpg",
+        "https://image.tmdb.org/t/p/original/qT2Fk2irG7cSb0HXH4c7OurjbiU.jpg",
+        "https://image.tmdb.org/t/p/original/cv9gYI0XyLfNJzqJjMEc5lTyxVG.jpg"
       ],
       "behindSources": [
         {
@@ -850,13 +854,13 @@
         "https://image.tmdb.org/t/p/original/xddXPRNbDO2M8O8mSJYj3JJHGlw.jpg",
         "https://image.tmdb.org/t/p/original/buQIXEBZet2f5cVDbuaOOozkJ8b.jpg",
         "https://image.tmdb.org/t/p/original/qF69rb4rMbM8XJEh1WXeCOuuRAN.jpg",
-        "https://poc-cf-image.cjenm.com/resize/1076/public/pcms/photogroup/B120193215/kr/B120193215_photogroup_1667984551225.png?v=1742978883",
-        "https://poc-cf-image.cjenm.com/resize/1076/public/pcms/photogroup/B120193215/kr/B120193215_photogroup_1667984551224.jpg?v=1742978883",
-        "https://poc-cf-image.cjenm.com/resize/1076/public/pcms/photogroup/B120193215/kr/B120193215_photogroup_1667984551207.jpg?v=1742978883",
-        "https://poc-cf-image.cjenm.com/resize/1076/public/pcms/photogroup/B120193215/kr/B120193215_photogroup_1667984551139.jpg?v=1742978883",
-        "https://poc-cf-image.cjenm.com/resize/1076/public/pcms/photogroup/B120193215/kr/B120193215_photogroup_1667984551137.jpg?v=1742978883",
-        "https://poc-cf-image.cjenm.com/resize/1076/public/pcms/photogroup/B120193215/kr/B120193215_photogroup_1667984551138.jpg?v=1742978883",
-        "https://poc-cf-image.cjenm.com/resize/1076/public/pcms/photogroup/B120193215/kr/B120193215_photogroup_1667984551140.jpg?v=1742978883"
+        "https://poc-cf-image.cjenm.com/resize/1076/public/pcms/photogroup/B120193215/kr/B120193215_photogroup_1667984551225.png",
+        "https://poc-cf-image.cjenm.com/resize/1076/public/pcms/photogroup/B120193215/kr/B120193215_photogroup_1667984551224.jpg",
+        "https://poc-cf-image.cjenm.com/resize/1076/public/pcms/photogroup/B120193215/kr/B120193215_photogroup_1667984551207.jpg",
+        "https://poc-cf-image.cjenm.com/resize/1076/public/pcms/photogroup/B120193215/kr/B120193215_photogroup_1667984551139.jpg",
+        "https://poc-cf-image.cjenm.com/resize/1076/public/pcms/photogroup/B120193215/kr/B120193215_photogroup_1667984551137.jpg",
+        "https://poc-cf-image.cjenm.com/resize/1076/public/pcms/photogroup/B120193215/kr/B120193215_photogroup_1667984551138.jpg",
+        "https://poc-cf-image.cjenm.com/resize/1076/public/pcms/photogroup/B120193215/kr/B120193215_photogroup_1667984551140.jpg"
       ],
       "characterPhoto": "/images/works/role.svg",
       "spineImage": "/images/works/05.png"
@@ -1028,14 +1032,14 @@
       "poster": [
         "https://image.tmdb.org/t/p/original/bYJezYcA2AKdVrRnUOW3ZYZDVJq.jpg",
         "https://image.tmdb.org/t/p/original/uZr67Zr8tkApy90kSrgNn1fl4dl.jpg",
-        "https://poc-cf-image.cjenm.com/resize/1076/public/pcms/photogroup/B120141898/kr/B120141898_photogroup_1667984563534.jpg?v=1742978883",
-        "https://poc-cf-image.cjenm.com/resize/1076/public/pcms/photogroup/B120141898/kr/B120141898_photogroup_1667984563533.jpg?v=1742978883",
-        "https://poc-cf-image.cjenm.com/resize/1076/public/pcms/photogroup/B120141898/kr/B120141898_photogroup_1667984563469.jpg?v=1742978883",
-        "https://poc-cf-image.cjenm.com/resize/1076/public/pcms/photogroup/B120141898/kr/B120141898_photogroup_1667984563468.jpg?v=1742978883",
-        "https://poc-cf-image.cjenm.com/resize/1076/public/pcms/photogroup/B120141898/kr/B120141898_photogroup_1667984563467.jpg?v=1742978883",
-        "https://poc-cf-image.cjenm.com/resize/1076/public/pcms/photogroup/B120141898/kr/B120141898_photogroup_1667984563546.jpg?v=1742978883",
-        "https://poc-cf-image.cjenm.com/resize/1076/public/pcms/photogroup/B120141898/kr/B120141898_photogroup_1667984563650.jpg?v=1742978883",
-        "https://poc-cf-image.cjenm.com/resize/1076/public/pcms/photogroup/B120141898/kr/B120141898_photogroup_1667984563663.jpg?v=1742978883",
+        "https://poc-cf-image.cjenm.com/resize/1076/public/pcms/photogroup/B120141898/kr/B120141898_photogroup_1667984563534.jpg",
+        "https://poc-cf-image.cjenm.com/resize/1076/public/pcms/photogroup/B120141898/kr/B120141898_photogroup_1667984563533.jpg",
+        "https://poc-cf-image.cjenm.com/resize/1076/public/pcms/photogroup/B120141898/kr/B120141898_photogroup_1667984563469.jpg",
+        "https://poc-cf-image.cjenm.com/resize/1076/public/pcms/photogroup/B120141898/kr/B120141898_photogroup_1667984563468.jpg",
+        "https://poc-cf-image.cjenm.com/resize/1076/public/pcms/photogroup/B120141898/kr/B120141898_photogroup_1667984563467.jpg",
+        "https://poc-cf-image.cjenm.com/resize/1076/public/pcms/photogroup/B120141898/kr/B120141898_photogroup_1667984563546.jpg",
+        "https://poc-cf-image.cjenm.com/resize/1076/public/pcms/photogroup/B120141898/kr/B120141898_photogroup_1667984563650.jpg",
+        "https://poc-cf-image.cjenm.com/resize/1076/public/pcms/photogroup/B120141898/kr/B120141898_photogroup_1667984563663.jpg",
         "https://poc-cf-image.cjenm.com/public/pcms/character/B120141898/kr/B120141898_character_1669718612776.png?v=1716957266"
       ],
       "characterPhoto": "/images/works/role.svg",

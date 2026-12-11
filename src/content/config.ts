@@ -99,7 +99,9 @@ const worksFilmTv = z.object({
   title: localizedString,
   slug: workSlug,
   roleName: localizedString,
-  tags: z.array(z.string()).default([]),
+  /** 标签：三语对象（也可写纯字符串视为中文）。**无需在 tags.json 注册**，
+      与其它分类的 tags slug 语义不同，可写任意文本，如「医疗 · 悬疑」 */
+  tags: z.array(localizedString).default([]),
   /** 播放源：平台 + 链接，空数组时 Hero 不渲染整行 */
   watchLinks: z.array(watchLinkSchema).default([]),
   description: localizedString.optional(),
@@ -119,7 +121,9 @@ const worksVariety = z.object({
   date: contentDate,
   title: localizedString,
   slug: workSlug,
-  tags: z.array(z.string()).default([]),
+  /** 标签：三语对象（也可写纯字符串视为中文）。**无需在 tags.json 注册**，
+      与其它分类的 tags slug 语义不同，可写任意文本，如「医疗 · 悬疑」 */
+  tags: z.array(localizedString).default([]),
   /** 播放源：平台 + 链接，空数组时 Hero 不渲染整行 */
   watchLinks: z.array(watchLinkSchema).default([]),
   cover: localImagePath,

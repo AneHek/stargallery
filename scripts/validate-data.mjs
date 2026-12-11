@@ -66,6 +66,31 @@ function checkTags(itemTags, label) {
   }
 }
 
+/** 作品标签：免注册，允许纯字符串或 {zh,en,ko}，至少一种语言非空 */
+function checkWorkTags(itemTags, label) {
+  if (itemTags === undefined) return;
+  if (!Array.isArray(itemTags)) {
+    errors.push(`${label} 的 tags 必须是数组`);
+    return;
+  }
+  itemTags.forEach((tag, index) => {
+    const tagLabel = `${label}.tags[${index}]`;
+    if (typeof tag === 'string') {
+      if (!tag.trim()) errors.push(`${tagLabel} 不能为空字符串`);
+      return;
+    }
+    if (!tag || typeof tag !== 'object') {
+      errors.push(`${tagLabel} 需为字符串或 {zh,en,ko} 对象`);
+      return;
+    }
+    const langs = ['zh', 'en', 'ko'];
+    const unknown = Object.keys(tag).filter((key) => !langs.includes(key));
+    if (unknown.length) errors.push(`${tagLabel} 含未知语言键：${unknown.join(',')}`);
+    const filled = langs.filter((key) => typeof tag[key] === 'string' && tag[key].trim());
+    if (!filled.length) errors.push(`${tagLabel} 至少需填写 zh/en/ko 中的一种`);
+  });
+}
+
 function checkImage(path, label, field, { allowRemote = false } = {}) {
   if (typeof path !== 'string') {
     errors.push(`${label} 的 ${field} 必须是字符串：${path}`);
@@ -210,7 +235,8 @@ works.forEach((item, index) => {
   const label = `works[${index}]`;
   checkDate(item.date, label);
   checkLocalizedShape(item.title, label, 'title');
-  checkTags(item.tags, label);
+  // 作品标签与其它分类的 slug 语义不同：免注册、允许三语对象
+  checkWorkTags(item.tags, label);
 
   // slug：必填、kebab-case 拉丁字符、全站唯一（规范 §6.2.5.2）
   if (typeof item.slug !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(item.slug)) {
