@@ -57,7 +57,7 @@
                   "tags": {
                     "type": "array",
                     "items": {
-                      "type": "string"
+                      "$ref": "#/definitions/works/properties/items/items/anyOf/0/properties/title"
                     },
                     "default": []
                   },
@@ -230,7 +230,7 @@
                   "tags": {
                     "type": "array",
                     "items": {
-                      "type": "string"
+                      "$ref": "#/definitions/works/properties/items/items/anyOf/0/properties/title"
                     },
                     "default": []
                   },

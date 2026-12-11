@@ -93,10 +93,9 @@
       },
       "sourceUrl": "https://www.highziumstudio.com/아카이브/youtube-jiwon-log-in-sicilia-김지원/",
       "media": [
-        "https://img.youtube.com/vi/tuqnWY9iu8s/maxresdefault.jpg",
         {
-          "url": "https://www.highziumstudio.com/아카이브/youtube-jiwon-log-in-sicilia-김지원/",
-          "embed": "https://www.youtube.com/embed/tuqnWY9iu8s?version=3&loop=1&autoplay=0&rel=0&showsearch=0&showinfo=0&enablejsapi=1&origin=https://www.highziumstudio.com",
+          "url": "https://www.youtube.com/watch?v=tuqnWY9iu8s",
+          "embed": "https://www.youtube.com/embed/tuqnWY9iu8s?cc_load_policy=1",
           "poster": "https://img.youtube.com/vi/tuqnWY9iu8s/maxresdefault.jpg"
         }
       ]
@@ -116,7 +115,7 @@
         "https://img.youtube.com/vi/nVr1fu9M-mI/maxresdefault.jpg",
         {
           "url": "https://www.highziumstudio.com/아카이브/youtube-오늘도-출근-highting/",
-          "embed": "https://www.youtube.com/embed/nVr1fu9M-mI?version=3&loop=1&autoplay=0&rel=0&showsearch=0&showinfo=0&enablejsapi=1&origin=https://www.highziumstudio.com",
+          "embed": "https://www.youtube.com/embed/nVr1fu9M-mI?cc_load_policy=1",
           "poster": "https://img.youtube.com/vi/nVr1fu9M-mI/maxresdefault.jpg"
         }
       ]
@@ -136,7 +135,7 @@
         "https://img.youtube.com/vi/ZnWp42Viq3U/maxresdefault.jpg",
         {
           "url": "https://www.highziumstudio.com/아카이브/youtube-부캐대전-김지원/",
-          "embed": "https://www.youtube.com/embed/ZnWp42Viq3U?version=3&loop=1&autoplay=0&rel=0&showsearch=0&showinfo=0&enablejsapi=1&origin=https://www.highziumstudio.com",
+          "embed": "https://www.youtube.com/embed/ZnWp42Viq3U?cc_load_policy=1",
           "poster": "https://img.youtube.com/vi/ZnWp42Viq3U/maxresdefault.jpg"
         }
       ]
@@ -188,7 +187,7 @@
       "media": [
         {
           "url": "https://www.highziumstudio.com/아카이브/youtube-2024년-새해-인사가-도착했습니다/",
-          "embed": "https://www.youtube.com/embed/NVwStzX_62U?version=3&loop=1&autoplay=0&rel=0&showsearch=0&showinfo=0&enablejsapi=1&origin=https://www.highziumstudio.com"
+          "embed": "https://www.youtube.com/embed/NVwStzX_62U?cc_load_policy=1"
         }
       ]
     },
@@ -207,7 +206,7 @@
         "https://img.youtube.com/vi/VzTsPl50XMY/maxresdefault.jpg",
         {
           "url": "https://www.highziumstudio.com/아카이브/youtube-김지원의-하이파이뷰/",
-          "embed": "https://www.youtube.com/embed/VzTsPl50XMY?version=3&loop=1&autoplay=0&rel=0&showsearch=0&showinfo=0&enablejsapi=1&origin=https://www.highziumstudio.com",
+          "embed": "https://www.youtube.com/embed/VzTsPl50XMY?cc_load_policy=1",
           "poster": "https://img.youtube.com/vi/VzTsPl50XMY/maxresdefault.jpg"
         }
       ]
@@ -264,7 +263,7 @@
         "https://img.youtube.com/vi/vd1tspkb1rI/maxresdefault.jpg",
         {
           "url": "https://www.highziumstudio.com/아카이브/youtube-hi_high-김지원의-일상/",
-          "embed": "https://www.youtube.com/embed/vd1tspkb1rI?version=3&loop=1&autoplay=0&rel=0&showsearch=0&showinfo=0&enablejsapi=1&origin=https://www.highziumstudio.com",
+          "embed": "https://www.youtube.com/embed/vd1tspkb1rI?cc_load_policy=1",
           "poster": "https://img.youtube.com/vi/vd1tspkb1rI/maxresdefault.jpg"
         }
       ]

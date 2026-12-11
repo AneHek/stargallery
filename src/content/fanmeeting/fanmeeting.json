@@ -237,7 +237,7 @@
             "https://img.youtube.com/vi/ibtJamgHuEs/maxresdefault.jpg",
             {
               "url": "https://www.highziumstudio.com/아카이브/youtube-beehind-ep-3-김지원/",
-              "embed": "https://www.youtube.com/embed/ibtJamgHuEs?version=3&loop=1&autoplay=0&rel=0&showsearch=0&showinfo=0&enablejsapi=1&origin=https://www.highziumstudio.com",
+              "embed": "https://www.youtube.com/embed/ibtJamgHuEs?cc_load_policy=1",
               "poster": "https://img.youtube.com/vi/ibtJamgHuEs/maxresdefault.jpg"
             }
           ]
@@ -264,7 +264,7 @@
             "https://img.youtube.com/vi/HI2N7E6NY8k/maxresdefault.jpg",
             {
               "url": "https://www.highziumstudio.com/아카이브/youtube-beehind-ep-2-김지원/",
-              "embed": "https://www.youtube.com/embed/HI2N7E6NY8k?version=3&loop=1&autoplay=0&rel=0&showsearch=0&showinfo=0&enablejsapi=1&origin=https://www.highziumstudio.com",
+              "embed": "https://www.youtube.com/embed/HI2N7E6NY8k?cc_load_policy=1",
               "poster": "https://img.youtube.com/vi/HI2N7E6NY8k/maxresdefault.jpg"
             }
           ]
@@ -291,7 +291,7 @@
             "https://img.youtube.com/vi/kmu4EXsAbLc/maxresdefault.jpg",
             {
               "url": "https://www.highziumstudio.com/아카이브/youtube-beehind-ep-1-2024-김지원-1st-fanmeeting-비하인드/",
-              "embed": "https://www.youtube.com/embed/kmu4EXsAbLc?version=3&loop=1&autoplay=0&rel=0&showsearch=0&showinfo=0&enablejsapi=1&origin=https://www.highziumstudio.com",
+              "embed": "https://www.youtube.com/embed/kmu4EXsAbLc?cc_load_policy=1",
               "poster": "https://img.youtube.com/vi/kmu4EXsAbLc/maxresdefault.jpg"
             }
           ]
