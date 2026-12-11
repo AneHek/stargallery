@@ -57,7 +57,7 @@ export function initSpineRail(): void {
     next?.addEventListener('click', () => scrollByCard(1));
 
     // ---- 桌面拖拽横滚（鼠标按住书脊左右拖；触屏保留原生滑动，不启用）----
-    const dragQuery = window.matchMedia('(pointer: fine) and (min-width: 1024px)');
+    const dragQuery = window.matchMedia('(pointer: fine)');
     let dragging = false;
     let activePointer = -1;
     let startX = 0;

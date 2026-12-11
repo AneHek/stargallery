@@ -148,6 +148,75 @@ export function initPosterCarousel(options: PosterCarouselOptions): void {
     });
   });
 
+  // ── 缩略条按住拖拽横滚（鼠标；触屏保留原生滑动）────────────────────────
+  // 27 张缩略图必然溢出容器，但浏览器默认会把 <img> 拖成幽灵图，必须：
+  //   ① 图片 draggable="false" + CSS -webkit-user-drag:none（模板侧已加）
+  //   ② 按下后接管 pointermove，用 scrollLeft 跟手
+  //   ③ 位移 >6px 时吞掉随后的 click，避免拖完误切海报
+  const thumbsBar = root.querySelector<HTMLElement>('[data-poster-thumbs]');
+  if (thumbsBar) {
+    const finePointer = window.matchMedia('(pointer: fine)').matches;
+    let dragging = false;
+    let pointerId = -1;
+    let startX = 0;
+    let startScroll = 0;
+    let moved = 0;
+    let suppressClick = false;
+
+    const stopDrag = (): void => {
+      if (!dragging) return;
+      dragging = false;
+      pointerId = -1;
+      thumbsBar.classList.remove('is-dragging');
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerup', stopDrag);
+      window.removeEventListener('pointercancel', stopDrag);
+      if (moved > 6) {
+        suppressClick = true;
+        // click 在 pointerup 之后独立派发，给 300ms 窗口才能可靠吞掉
+        window.setTimeout(() => {
+          suppressClick = false;
+        }, 300);
+      }
+    };
+
+    function onMove(event: PointerEvent): void {
+      if (!dragging || event.pointerId !== pointerId) return;
+      const dx = event.clientX - startX;
+      moved = Math.max(moved, Math.abs(dx));
+      thumbsBar.scrollLeft = startScroll - dx;
+    }
+
+    thumbsBar.addEventListener('pointerdown', (event) => {
+      if (!finePointer || event.button !== 0) return;
+      dragging = true;
+      pointerId = event.pointerId;
+      startX = event.clientX;
+      startScroll = thumbsBar.scrollLeft;
+      moved = 0;
+      suppressClick = false;
+      thumbsBar.classList.add('is-dragging');
+      window.addEventListener('pointermove', onMove, { passive: true });
+      window.addEventListener('pointerup', stopDrag);
+      window.addEventListener('pointercancel', stopDrag);
+    });
+
+    // 无条件禁止原生 dragstart：缩略图不参与原生拖放，跳转/切换都走 click
+    thumbsBar.addEventListener('dragstart', (event) => event.preventDefault(), true);
+
+    // 拖拽结束后吞掉一次 click（捕获阶段拦截，避免误切海报）
+    thumbsBar.addEventListener(
+      'click',
+      (event) => {
+        if (!suppressClick) return;
+        suppressClick = false;
+        event.preventDefault();
+        event.stopPropagation();
+      },
+      true,
+    );
+  }
+
   // 容器聚焦时 ←/→ 切图；缩略条内按键会冒泡到这里，同样生效
   root.addEventListener('keydown', (event) => {
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
