@@ -13,40 +13,55 @@
   ],
   "items": [
     {
-      "date": "2026-12-04",
+      "date": "2026-10-23",
       "title": {
-        "zh": "[BEHIND] 智媛与我 智媛与我 我们是什么关系呢",
-        "ko": "[BEHIND] 지원과 나 지원과 나 우린 어떤사이일까"
+        "zh": "[YOUTUBE] 金智媛真正拍摄必备单品大集合‼️连桂秀晶定制套装都有👊 | X Kit",
+        "ko": "[YOUTUBE] 김지원의 찐 촬영 필수템 총집합‼️계수정 맞춤 키트까지👊 | X키트"
+      },
+      "sourceUrl": "https://www.highziumstudio.com/아카이브/youtube-김지원의-찐-촬영-필수템-총집합‼️계수정-맞춤/",
+      "media": [
+        {
+          "url": "https://www.youtube.com/watch?v=R29s6Vw-cR0",
+          "embed": "https://www.youtube.com/embed/R29s6Vw-cR0?cc_load_policy=1",
+          "poster": "https://img.youtube.com/vi/R29s6Vw-cR0/maxresdefault.jpg"
+        }
+      ]
+    },
+    {
+      "date": "2026-06-05",
+      "title": {
+        "zh": "[BEHIND] 米兰是为了给金智媛当背景才撑了几百年",
+        "ko": "[BEHIND] 밀라노가 김지원 배경 하려고 수백 년 버텨온 거였음"
       },
       "tags": [
         "behind-scenes"
       ],
       "description": {
-        "zh": "智媛与我 智媛与我 🎶我们是什么关系呢？💕梦之精灵把我带到了幕后花絮🧚🏻",
-        "ko": "지원과 나 지원과 나 🎶우린 어떤 사이일까? 💕꿈의 요정이 비하인드로 데려다줬어🧚🏻"
+        "zh": "捕捉到活动场上看不到的金智媛演员日常瞬间📸 光看就让人眼目一新的米兰幕后重磅公开！",
+        "ko": "행사장에선 볼 수 없었던 김지원 배우의 일상 모먼트 포착📸보기만 해도 개안하는 밀라노 비하인드 전격 공개합니다!"
       },
-      "sourceUrl": "https://www.highziumstudio.com/아카이브/behind-지원과-나-지원과-나-우린-어떤사이일까/",
+      "sourceUrl": "https://www.highziumstudio.com/아카이브/behind-밀라노가-김지원-배경-하려고-수백-년-버텨온-거였/",
       "media": [
-        "https://www.highziumstudio.com/wp-content/uploads/2026/12/김지원_불가리1-scaled.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/12/김지원_불가리2-2048x1365.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/12/김지원_불가리3-scaled.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/12/김지원_불가리4-scaled.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/12/김지원_불가리5-scaled.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/12/김지원_불가리6-scaled.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/12/김지원_불가리7-scaled.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/12/김지원_불가리8-scaled.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/12/김지원_불가리9-scaled.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/12/김지원_불가리10-2048x1365.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/12/김지원_불가리11-scaled.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/12/김지원_불가리12-scaled.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/12/김지원_불가리13-scaled.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/12/김지원_불가리14-scaled.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/12/김지원_불가리15-2048x1365.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/12/김지원_불가리16-2048x1365.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/12/김지원_불가리17-scaled.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/12/김지원_불가리18-2048x1365.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/12/김지원_불가리19-scaled.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2026/12/김지원_불가리20-scaled.jpg"
+        "https://www.highziumstudio.com/wp-content/uploads/2026/06/김지원_01-2048x1365.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2026/06/김지원_02-scaled.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2026/06/김지원_03-scaled.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2026/06/김지원_04-scaled.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2026/06/김지원_05-scaled.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2026/06/김지원_06-scaled.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2026/06/김지원_07-scaled.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2026/06/김지원_08-2048x1365.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2026/06/김지원_09-scaled.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2026/06/김지원_10-scaled.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2026/06/김지원_11-scaled.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2026/06/김지원_12-2048x1365.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2026/06/김지원_13-scaled.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2026/06/김지원_14-scaled.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2026/06/김지원_15-2048x1365.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2026/06/김지원_16-scaled.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2026/06/김지원_17-scaled.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2026/06/김지원_18-scaled.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2026/06/김지원_19-2048x1365.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2026/06/김지원_20-2048x1365.jpg"
       ]
     },
     {
@@ -112,9 +127,8 @@
       },
       "sourceUrl": "https://www.highziumstudio.com/아카이브/youtube-오늘도-출근-highting/",
       "media": [
-        "https://img.youtube.com/vi/nVr1fu9M-mI/maxresdefault.jpg",
         {
-          "url": "https://www.highziumstudio.com/아카이브/youtube-오늘도-출근-highting/",
+          "url": "https://www.youtube.com/watch?v=nVr1fu9M-mI",
           "embed": "https://www.youtube.com/embed/nVr1fu9M-mI?cc_load_policy=1",
           "poster": "https://img.youtube.com/vi/nVr1fu9M-mI/maxresdefault.jpg"
         }
@@ -132,45 +146,11 @@
       },
       "sourceUrl": "https://www.highziumstudio.com/아카이브/youtube-부캐대전-김지원/",
       "media": [
-        "https://img.youtube.com/vi/ZnWp42Viq3U/maxresdefault.jpg",
         {
-          "url": "https://www.highziumstudio.com/아카이브/youtube-부캐대전-김지원/",
+          "url": "https://www.youtube.com/watch?v=ZnWp42Viq3U",
           "embed": "https://www.youtube.com/embed/ZnWp42Viq3U?cc_load_policy=1",
           "poster": "https://img.youtube.com/vi/ZnWp42Viq3U/maxresdefault.jpg"
         }
-      ]
-    },
-    {
-      "date": "2024-03-22",
-      "title": {
-        "zh": "[POST] 春天女王 金智媛",
-        "ko": "[POST] 봄의 여왕 김지원"
-      },
-      "tags": [
-        "behind-scenes"
-      ],
-      "description": {
-        "zh": "天气变得温暖明媚 还在想是谁的功劳，✯¸.•´*¨`*•✿ 是金智媛演员的功劳 ✿•*`¨*`•.¸✯ 这么晴朗的天气不能只待在家吧？我HIGHting为你安排超充实！周末路线 【10:19 am】起床 可爱爆棚的智媛演员看一次两次 再吃早午餐就能开启清爽早晨(*Ü*)｡:°ஐ* 【03:09 pm】Queens百货购物 听说这里百货店社长超帅？一掌压制刁钻顾客，让她再也不敢来 帅气的社长 v^_^v 【04:28 pm】赏花出游 与智媛演员……",
-        "ko": "따뜻하고 화사해진 날씨누구 덕분인가 했더니, ✯¸.•´*¨`*•✿ 김지원 배우 덕분입니다 ✿•*`¨*`•.¸✯ 이런 화창한 날씨에집에만 있을 수 없겠죠? 저 하이팅이아주 알찬! 주말 코스 짜 드립니다 【10:19 am】 기상 큐티뽀짝 지원 배우 한 번 보고 두 번 보고 브런치까지 먹으면 상쾌한 아침 시작 가능(*Ü*)｡:°ஐ* 【03:09 pm】 퀸즈 백화점 쇼핑 여기 백화점 사장님이 그렇게 멋지다면서요? 진상 손님 한 방에 제압하고 다시는 얼씬도 못하게혼내줬다네요 멋쟁이 사장님 v^_^v 【04:28 pm】 꽃 구경 나들이 지원 배우와 […]"
-      },
-      "sourceUrl": "https://www.highziumstudio.com/아카이브/post-봄의-여왕-김지원/",
-      "media": [
-        "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_1-4-2048x1368.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_2-4-2048x1365.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_3-4-2048x1365.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_4-4-2048x1365.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_5-4-2048x1365.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_6-4-scaled.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_7-4-2048x1365.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_8-4-2048x1365.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_9-5-2048x1365.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_10-4-scaled.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_11-4-2048x1365.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_15-3-2048x1368.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_13-4-scaled.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_12-4-scaled.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_14-3-scaled.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_16-2-scaled.jpg"
       ]
     },
     {
@@ -186,7 +166,7 @@
       "sourceUrl": "https://www.highziumstudio.com/아카이브/youtube-2024년-새해-인사가-도착했습니다/",
       "media": [
         {
-          "url": "https://www.highziumstudio.com/아카이브/youtube-2024년-새해-인사가-도착했습니다/",
+          "url": "https://www.youtube.com/watch?v=NVwStzX_62U",
           "embed": "https://www.youtube.com/embed/NVwStzX_62U?cc_load_policy=1"
         }
       ]
@@ -203,49 +183,11 @@
       },
       "sourceUrl": "https://www.highziumstudio.com/아카이브/youtube-김지원의-하이파이뷰/",
       "media": [
-        "https://img.youtube.com/vi/VzTsPl50XMY/maxresdefault.jpg",
         {
-          "url": "https://www.highziumstudio.com/아카이브/youtube-김지원의-하이파이뷰/",
+          "url": "https://www.youtube.com/watch?v=VzTsPl50XMY",
           "embed": "https://www.youtube.com/embed/VzTsPl50XMY?cc_load_policy=1",
           "poster": "https://img.youtube.com/vi/VzTsPl50XMY/maxresdefault.jpg"
         }
-      ]
-    },
-    {
-      "date": "2022-11-18",
-      "title": {
-        "zh": "金智媛",
-        "ko": "김지원"
-      },
-      "description": {
-        "zh": "金智媛是公认值得信赖的演员。2010年通过棒棒糖广告为人所知，并通过几支令人印象深刻的CF给大众留下印象。随后在电视剧《High Kick！短腿的反击》（2011）中展现漫画般视觉和稳定演技，奠定演员地位。\n\n金智媛无论什么角色都能化为自己的东西。2013年播出的电视剧《继承者们》中，她饰演拥有不像高中生的非凡魅力和傲娇的'刘Rachel'，站在热烈好评的中心。虽是反派，却提升角色的柔软内心和伤痛，引发共鸣与同情而非厌恶。因为是金智媛才可能的刘Rachel，因为是金智媛才无法讨厌的刘Rachel。\n\n此后她正式积累'人生角色'。在《太阳的后裔》（2016）中饰演勇往直前、不加修饰的军医中尉'尹明珠'，在《三流之路》（2017）中饰演坦率可爱的普通青春'崔爱罗'，广受喜爱。时而以明亮撒娇，时而以深沉情感演技，时而以准确台词，创造出无数被称为'金智媛名场面'的表情包，留下巨大影响力。凭借两部作品横扫KBS演技大赏女子新人奖、最佳情侣奖、迷你剧部门女子优秀奖、网民奖等，确立全球明星地位。\n\n金智媛一步步走来的演员之路比任何人都多彩。每部作品都拿出新面孔俘获大众，其深度和广度每次都以惊人的扩展引发赞叹。在《阿斯达年代记》（2019）中披上厚重感，在《都市男女的爱情法》（2020）中以舒适日常演技吸引视线。金智媛的演技深沉浓烈。无论穿上什么角色都能说服观众的原因也在于此。\n\n特别是在电视剧《我的解放日志》（2022）中，她饰演在无彩色人生中渴望解放的小女儿'廉美贞'，以细腻心理描写引领剧情，再次拓宽演技地平线。她细致雕琢任何人都曾感受过的深层内心情感，发挥值得信赖演员的真正价值。如果问人们金智媛的人生角色，每个人会给出不同答案。那大概是取向差异，并非标准答案。总是以新面孔把任何角色化为自己的金智媛，让人想继续看她多彩的演技。",
-        "ko": "김지원은 자타가 공인하는 믿고 보는 배우다. 2010년 롤리팝 광고로 얼굴을 알리고 몇 편의 인상적인 CF를 통해 대중들에게 눈도장을 찍었다. 이어 드라마 <하이킥! 짧은 다리의 역습>(2011)에서 만화 같은 비주얼과 안정적인 연기력 선보이며 배우로서의 입지를 다졌다. \n김지원은 어떤 캐릭터든 자신만의 것으로 만들어냈다. 2013년 방영한 드라마 <상속자들>에서는 고교생 답지 않은 남다른 카리스마와 도도함을 가지고 있는 ‘유라헬’ 역을 맡아 뜨거운 호평의 중심에 섰다. 악역이었음에도 캐릭터의 여린 속내와 상처를 끌어 올리며 미움이 아닌 공감과 동정을 불러일으켰다. 김지원이기에 가능했던 유라헬, 김지원이기에 미워할 수 없었던 유라헬을 만들어낸 것. \n이후 그는 본격적으로 ‘인생캐릭터’들을 쌓아갔다. <태양의 후예>(2016)에서는 저돌적이고 꾸밈없는 군의관 중위 ‘윤명주’ 역으로, <쌈, 마이웨이>(2017)에서는 솔직하고 사랑스러운 보통의 청춘 ‘최애라’ 역으로 큰 사랑을 받았다. 때론 밝은 애교로, 때론 깊은 감정 연기로, 때론 정확한 딕션으로 ‘김지원 명장면’이라고 불리며 회자될 수많을 짤들을 생성해냈고 큰 파급력을 남겼다. 두 작품으로 KBS 연기대상 여자 신인상, 베스트 커플상, 미니시리즈부문 여자 우수상, 네티즌상 등을 휩쓸며 글로벌 스타로 자리매김했다. \n김지원이 한 걸음씩 밟아온 연기자의 길은 누구보다 다채로웠다. 매 작품 새로운 얼굴을 꺼내 놓으며 대중들을 사로잡았고, 그 깊이와 넓이 역시 매번 놀랍게 확장시키며 감탄을 불러일으켰다. <아스달 연대기>(2019)에서는 무게감을 입더니 <도시남녀의 사랑법>(2020)으로는 편안한 일상 연기로 눈길을 사로잡았다. 김지원의 연기는 깊고 진하다. 어떤 캐릭터를 입어도 시청자들을 설득시키는 이유 역시 여기에 있다.\n특히 드라마 <나의 해방일지>(2022)에서는 무채색의 인생에서 해방을 원하는 막내딸 ‘염미정’으로 분해 세밀한 심리 묘사로 극을 이끌며 연기 지평을 또 한 번 넓혔다. 누구나 한 번쯤 느껴봤을 깊은 내면의 감정들을 디테일하게 세공해내며 믿고 보는 배우로서의 진가를 발휘했다. 사람들에게 김지원의 인생캐릭터를 묻는다면 각자 다른 대답이 돌아올 것이다. 그건 아마 취향의 차이이지 정답이 되지는 않는다. 늘 새로운 얼굴로 어떤 캐릭터든 자신의 것으로 만들어내는 김지원, 그의 다채로운 연기를 계속해서 보고싶어진다."
-      },
-      "sourceUrl": "https://www.highziumstudio.com/아티스트/김지원/",
-      "media": [
-        "https://www.highziumstudio.com/wp-content/uploads/2022/11/01-0232-486x657.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2022/11/01-0319-486x657.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2022/11/03-1019-486x657.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2022/11/김지원_2024-드라마-눈물의-여왕_눈물-포스터-310x447.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2022/10/나의해방일지-310x447.jpeg",
-        "https://www.highziumstudio.com/wp-content/uploads/2022/10/도시남녀의사랑법-310x447.jpeg",
-        "https://www.highziumstudio.com/wp-content/uploads/2022/10/아스달연대기-310x447.jpeg",
-        "https://www.highziumstudio.com/wp-content/uploads/2022/10/미스터선샤인-310x447.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2022/10/조선명탐정2-310x447.jpeg",
-        "https://www.highziumstudio.com/wp-content/uploads/2022/10/쌈마이웨이-310x447.jpeg",
-        "https://www.highziumstudio.com/wp-content/uploads/2022/11/드라마_태양의후예-310x447.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2022/10/신분을숨겨라-310x447.jpeg",
-        "https://www.highziumstudio.com/wp-content/uploads/2022/10/좋은날-310x447.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2022/10/갑동이1-310x447.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2022/11/내가-결혼하는-이유-310x447.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2022/10/무서운이야기2-310x447.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2022/10/상속자들-310x447.jpeg",
-        "https://www.highziumstudio.com/wp-content/uploads/2022/10/연애를기대해-310x447.jpeg",
-        "https://www.highziumstudio.com/wp-content/uploads/2022/10/무서운이야기-310x447.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2022/11/아름다운-그대에게-310x447.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2022/10/로맨틱헤븐-310x447.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2022/10/왓츠업-310x447.jpg",
-        "https://www.highziumstudio.com/wp-content/uploads/2022/11/드라마_2011_하이킥-짧은-다리의-역습-310x447.jpg"
       ]
     },
     {
@@ -260,9 +202,8 @@
       },
       "sourceUrl": "https://www.highziumstudio.com/아카이브/youtube-hi_high-김지원의-일상/",
       "media": [
-        "https://img.youtube.com/vi/vd1tspkb1rI/maxresdefault.jpg",
         {
-          "url": "https://www.highziumstudio.com/아카이브/youtube-hi_high-김지원의-일상/",
+          "url": "https://www.youtube.com/watch?v=vd1tspkb1rI",
           "embed": "https://www.youtube.com/embed/vd1tspkb1rI?cc_load_policy=1",
           "poster": "https://img.youtube.com/vi/vd1tspkb1rI/maxresdefault.jpg"
         }

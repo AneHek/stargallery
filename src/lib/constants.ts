@@ -86,6 +86,11 @@ export const WATCH_PLATFORMS = [
   'tencent',
   'youku',
   'youtube',
+  'bilibili',
+  'sbs官网',
+  'mbc官网',
+  'jtbc官网',
+  'tvn官网',
   'other',
 ] as const;
 export type WatchPlatform = (typeof WATCH_PLATFORMS)[number];
@@ -101,6 +106,11 @@ export const WATCH_PLATFORM_LABEL: Record<WatchPlatform, Record<Locale, string>>
   tencent: { zh: '腾讯视频', en: 'Tencent Video', ko: '텐센트 비디오' },
   youku: { zh: '优酷', en: 'Youku', ko: '유쿠' },
   youtube: { zh: 'YouTube', en: 'YouTube', ko: '유튜브' },
+  bilibili: { zh: '哔哩哔哩', en: 'Bilibili', ko: '빌리빌리' },
+  'sbs官网': { zh: 'SBS官网', en: 'SBS Official', ko: 'SBS 공식' },
+  'mbc官网': { zh: 'MBC官网', en: 'MBC Official', ko: 'MBC 공식' },
+  'jtbc官网': { zh: 'JTBC官网', en: 'JTBC Official', ko: 'JTBC 공식' },
+  'tvn官网': { zh: 'tvN官网', en: 'tvN Official', ko: 'tvN 공식' },
   other: { zh: '站外链接', en: 'External link', ko: '외부 링크' },
 };
 

@@ -19,6 +19,11 @@ const watchPlatforms = [
   'tencent',
   'youku',
   'youtube',
+  'bilibili',
+  'sbs官网',
+  'mbc官网',
+  'jtbc官网',
+  'tvn官网',
   'other',
 ];
 const socialIconPaths = {
