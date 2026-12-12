@@ -43,15 +43,15 @@
       "watchLinks": [
         {
           "platform": "netflix",
-          "url": "https://www.netflix.com/search?q=Doctor%20X%3A%20The%20Age%20of%20the%20White%20Mafia"
-        },
-        {
-          "platform": "viki",
-          "url": "https://www.viki.com/search?q=Doctor%20X%3A%20The%20Age%20of%20the%20White%20Mafia"
+          "url": "https://www.netflix.com/title/82682379"
         },
         {
           "platform": "youtube",
           "url": "https://www.youtube.com/results?search_query=Doctor%20X%3A%20The%20Age%20of%20the%20White%20Mafia"
+        },
+        {
+          "platform": "bilibili",
+          "url": "https://search.bilibili.com/all?keyword=Doctor%20X%EF%BC%9A%E7%99%BD%E8%89%B2%E9%BB%91%E6%89%8B%E5%85%9A%E6%97%B6%E4%BB%A3"
         }
       ],
       "description": {
@@ -408,15 +408,19 @@
       "watchLinks": [
         {
           "platform": "netflix",
-          "url": "https://www.netflix.com/search?q=Queen%20of%20Tears"
+          "url": "https://www.netflix.com/title/81707950"
         },
         {
-          "platform": "viki",
-          "url": "https://www.viki.com/search?q=Queen%20of%20Tears"
+          "platform": "tving",
+          "url": "https://www.tving.com/contents/P001753352"
         },
         {
           "platform": "youtube",
           "url": "https://www.youtube.com/results?search_query=Queen%20of%20Tears"
+        },
+        {
+          "platform": "bilibili",
+          "url": "https://search.bilibili.com/all?keyword=%E7%9C%BC%E6%B3%AA%E5%A5%B3%E7%8E%8B"
         }
       ],
       "description": {
@@ -761,16 +765,20 @@
       "tags": [],
       "watchLinks": [
         {
-          "platform": "netflix",
-          "url": "https://www.netflix.com/search?q=My%20Liberation%20Notes"
+          "platform": "tving",
+          "url": "https://www.tving.com/contents/P001584190"
         },
         {
-          "platform": "viki",
-          "url": "https://www.viki.com/search?q=My%20Liberation%20Notes"
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/81568411"
         },
         {
           "platform": "youtube",
           "url": "https://www.youtube.com/results?search_query=My%20Liberation%20Notes"
+        },
+        {
+          "platform": "bilibili",
+          "url": "https://search.bilibili.com/all?keyword=%E6%88%91%E7%9A%84%E8%A7%A3%E6%94%BE%E6%97%A5%E5%BF%97"
         }
       ],
       "description": {
@@ -813,15 +821,15 @@
       "watchLinks": [
         {
           "platform": "netflix",
-          "url": "https://www.netflix.com/title/81340911"
-        },
-        {
-          "platform": "viki",
-          "url": "https://www.viki.com/search?q=Lovestruck%20in%20the%20City"
+          "url": "https://www.netflix.com/title/81340910"
         },
         {
           "platform": "youtube",
           "url": "https://www.youtube.com/results?search_query=Lovestruck%20in%20the%20City"
+        },
+        {
+          "platform": "bilibili",
+          "url": "https://search.bilibili.com/all?keyword=%E9%83%BD%E5%B8%82%E7%94%B7%E5%A5%B3%E7%9A%84%E7%88%B1%E6%83%85%E6%B3%95"
         }
       ],
       "description": {
@@ -949,16 +957,20 @@
       "tags": [],
       "watchLinks": [
         {
-          "platform": "netflix",
-          "url": "https://www.netflix.com/search?q=Arthdal%20Chronicles"
+          "platform": "tving",
+          "url": "https://www.tving.com/contents/P000888158"
         },
         {
-          "platform": "viki",
-          "url": "https://www.viki.com/search?q=Arthdal%20Chronicles"
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/81028895"
         },
         {
           "platform": "youtube",
           "url": "https://www.youtube.com/results?search_query=Arthdal%20Chronicles"
+        },
+        {
+          "platform": "bilibili",
+          "url": "https://search.bilibili.com/all?keyword=%E9%98%BF%E6%96%AF%E8%BE%BE%E5%B9%B4%E4%BB%A3%E8%AE%B0"
         }
       ],
       "description": {
@@ -999,16 +1011,24 @@
       "tags": [],
       "watchLinks": [
         {
-          "platform": "netflix",
-          "url": "https://www.netflix.com/search?q=Fight%20for%20My%20Way"
+          "platform": "coupangplay",
+          "url": "https://www.coupangplay.com/content/d0009b22-60d3-4a40-a2ea-cf9626a70d2e"
         },
         {
-          "platform": "viki",
-          "url": "https://www.viki.com/search?q=Fight%20for%20My%20Way"
+          "platform": "watcha",
+          "url": "https://watcha.com/contents/tPrOzVl?tab=content_info"
+        },
+        {
+          "platform": "wavve",
+          "url": "https://www.wavve.com/player/vod?programid=K02_T2017-0174&landing=season&page=1"
         },
         {
           "platform": "youtube",
           "url": "https://www.youtube.com/results?search_query=Fight%20for%20My%20Way"
+        },
+        {
+          "platform": "bilibili",
+          "url": "https://search.bilibili.com/all?keyword=%E4%B8%89%E6%B5%81%E4%B9%8B%E8%B7%AF"
         }
       ],
       "description": {
@@ -1046,16 +1066,24 @@
       "tags": [],
       "watchLinks": [
         {
-          "platform": "netflix",
-          "url": "https://www.netflix.com/search?q=Descendants%20of%20the%20Sun"
+          "platform": "watcha",
+          "url": "https://watcha.com/contents/tEK2B2l?search_id=0d15fe3d-02e9-468e-8f27-ce67fc03b809"
         },
         {
-          "platform": "viki",
-          "url": "https://www.viki.com/search?q=Descendants%20of%20the%20Sun"
+          "platform": "wavve",
+          "url": "https://www.wavve.com/player/vod?programid=K02_T2015-0294&landing=season&page=1"
+        },
+        {
+          "platform": "coupangplay",
+          "url": "https://coupangplay.app.link/sDRwC6iF7xb"
         },
         {
           "platform": "youtube",
           "url": "https://www.youtube.com/results?search_query=Descendants%20of%20the%20Sun"
+        },
+        {
+          "platform": "bilibili",
+          "url": "https://search.bilibili.com/all?keyword=%E5%A4%AA%E9%98%B3%E7%9A%84%E5%90%8E%E8%A3%94"
         }
       ],
       "description": {
@@ -1087,16 +1115,16 @@
       "tags": [],
       "watchLinks": [
         {
-          "platform": "netflix",
-          "url": "https://www.netflix.com/search?q=One%20Sunny%20Day"
-        },
-        {
-          "platform": "viki",
-          "url": "https://www.viki.com/search?q=One%20Sunny%20Day"
+          "platform": "coupangplay",
+          "url": "https://coupangplay.app.link/KNlY2qcF7xb"
         },
         {
           "platform": "youtube",
           "url": "https://www.youtube.com/results?search_query=One%20Sunny%20Day"
+        },
+        {
+          "platform": "bilibili",
+          "url": "https://search.bilibili.com/all?keyword=%E5%A5%BD%E6%97%A5%E5%AD%90"
         }
       ],
       "description": {
@@ -1128,16 +1156,16 @@
       "tags": [],
       "watchLinks": [
         {
-          "platform": "netflix",
-          "url": "https://www.netflix.com/search?q=Gab%20Dong"
-        },
-        {
-          "platform": "viki",
-          "url": "https://www.viki.com/search?q=Gab%20Dong"
+          "platform": "tving",
+          "url": "https://www.tving.com/contents/P000135054"
         },
         {
           "platform": "youtube",
           "url": "https://www.youtube.com/results?search_query=Gab%20Dong"
+        },
+        {
+          "platform": "bilibili",
+          "url": "https://search.bilibili.com/all?keyword=%E5%B2%AC%E7%AB%A5%E5%A4%B7"
         }
       ],
       "description": {
@@ -1179,16 +1207,24 @@
       "tags": [],
       "watchLinks": [
         {
-          "platform": "netflix",
-          "url": "https://www.netflix.com/search?q=The%20Heirs"
+          "platform": "watcha",
+          "url": "https://watcha.com/contents/tRW31aR?search_id=5d2031e6-03c1-475a-991e-a445670ab7d7"
         },
         {
-          "platform": "viki",
-          "url": "https://www.viki.com/search?q=The%20Heirs"
+          "platform": "wavve",
+          "url": "https://www.wavve.com/player/vod?programid=S01_V2000000085&history=all"
+        },
+        {
+          "platform": "coupangplay",
+          "url": "https://coupangplay.app.link/WRhIoeQE7xb"
         },
         {
           "platform": "youtube",
           "url": "https://www.youtube.com/results?search_query=The%20Heirs"
+        },
+        {
+          "platform": "bilibili",
+          "url": "https://search.bilibili.com/all?keyword=%E7%BB%A7%E6%89%BF%E8%80%85%E4%BB%AC"
         }
       ],
       "description": {
@@ -1222,16 +1258,16 @@
       "tags": [],
       "watchLinks": [
         {
-          "platform": "netflix",
-          "url": "https://www.netflix.com/search?q=To%20the%20Beautiful%20You"
-        },
-        {
-          "platform": "viki",
-          "url": "https://www.viki.com/search?q=To%20the%20Beautiful%20You"
+          "platform": "wavve",
+          "url": "https://www.wavve.com/player/vod?programid=S01_V0000367036&landing=season&page=1"
         },
         {
           "platform": "youtube",
           "url": "https://www.youtube.com/results?search_query=To%20the%20Beautiful%20You"
+        },
+        {
+          "platform": "bilibili",
+          "url": "https://search.bilibili.com/all?keyword=%E8%87%B4%E7%BE%8E%E4%B8%BD%E7%9A%84%E4%BD%A0"
         }
       ],
       "description": {
@@ -1264,16 +1300,12 @@
       "tags": [],
       "watchLinks": [
         {
-          "platform": "netflix",
-          "url": "https://www.netflix.com/search?q=What's%20Up"
-        },
-        {
-          "platform": "viki",
-          "url": "https://www.viki.com/search?q=What's%20Up"
-        },
-        {
           "platform": "youtube",
           "url": "https://www.youtube.com/results?search_query=What's%20Up"
+        },
+        {
+          "platform": "bilibili",
+          "url": "https://search.bilibili.com/all?keyword=What's%20Up"
         }
       ],
       "description": {
@@ -1308,16 +1340,20 @@
       "tags": [],
       "watchLinks": [
         {
-          "platform": "netflix",
-          "url": "https://www.netflix.com/search?q=High%20Kick!%203%3A%20The%20Revenge%20of%20the%20Short-Legged"
+          "platform": "watcha",
+          "url": "https://watcha.com/contents/tR5xb9E?search_id=ef135c65-26c0-4555-84ab-0f55b7542857"
         },
         {
-          "platform": "viki",
-          "url": "https://www.viki.com/search?q=High%20Kick!%203%3A%20The%20Revenge%20of%20the%20Short-Legged"
+          "platform": "wavve",
+          "url": "https://www.wavve.com/player/vod?programid=M_T70231G&landing=season&page=1"
         },
         {
           "platform": "youtube",
           "url": "https://www.youtube.com/results?search_query=High%20Kick!%203%3A%20The%20Revenge%20of%20the%20Short-Legged"
+        },
+        {
+          "platform": "bilibili",
+          "url": "https://search.bilibili.com/all?keyword=High%20Kick%203%EF%BC%9A%E7%9F%AD%E8%85%BF%E7%9A%84%E5%8F%8D%E5%87%BB"
         }
       ],
       "description": {

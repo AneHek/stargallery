@@ -20,6 +20,8 @@ const watchPlatforms = [
   'youku',
   'youtube',
   'bilibili',
+  'coupangplay',
+  'watcha',
   'sbs官网',
   'mbc官网',
   'jtbc官网',
