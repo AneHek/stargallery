@@ -4,6 +4,7 @@ import { createT } from '../i18n';
 import { pickText } from '../lib/i18n-content';
 import { localizedPath } from '../lib/paths';
 import profile from '../data/profile.json';
+import { assetPath } from '../lib/paths';
 import CategoryNav from './CategoryNav.astro';
 
 interface Props {
@@ -14,6 +15,8 @@ const { lang } = Astro.props;
 const t = createT(lang);
 // 明星名字统一从 profile.json 读取（i18n 字典不再维护 celebrityName）
 const celebrityName = pickText(profile.name, lang);
+// 头像列表与 Header 共用，由 avatar.ts 随机取同一张
+const avatars = profile.avatars.map(assetPath);
 ---
 
 <div class="drawer" id="site-drawer" data-drawer>
@@ -25,8 +28,25 @@ const celebrityName = pickText(profile.name, lang);
   >
     <div class="drawer__head">
       <div class="drawer__heading">
-        <span class="drawer__title">{celebrityName}</span>
-        <span class="drawer__collection">{t('site.collection')}</span>
+        {avatars.length > 0 && (
+          <span
+            class="drawer-avatar"
+            data-avatar-random
+            data-avatars={JSON.stringify(avatars)}
+          >
+            <img
+              src={avatars[0]}
+              alt=""
+              width="40"
+              height="40"
+              loading="eager"
+            />
+          </span>
+        )}
+        <span class="drawer__heading-lines">
+          <span class="drawer__title">{celebrityName}</span>
+          <span class="drawer__collection">{t('site.collection')}</span>
+        </span>
       </div>
       <button
         class="drawer__close"
@@ -118,9 +138,36 @@ const celebrityName = pickText(profile.name, lang);
 
   .drawer__heading {
     min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  /* 抽屉头像：与导航条头像同步随机，圆形描边 */
+  .drawer-avatar {
+    flex: none;
+    display: block;
+    width: 40px;
+    height: 40px;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    background: var(--color-surface);
+  }
+
+  .drawer-avatar img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .drawer__heading-lines {
+    min-width: 0;
     display: grid;
     gap: 2px;
   }
+
   .drawer__title {
     overflow: hidden;
     color: var(--color-accent);

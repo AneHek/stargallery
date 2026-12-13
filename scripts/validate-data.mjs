@@ -327,6 +327,15 @@ try {
   (profile.heroImages ?? []).forEach((path, index) =>
     checkImage(path, 'profile', `heroImages[${index}]`, { allowRemote: true }),
   );
+  // avatars：本人头像，只允许本地路径（导航随机取一张 / 信息卡轮播共用）
+  // 依据是首页两处均需要头像，配置为空会导致两处无内容可渲染
+  if (!Array.isArray(profile.avatars) || profile.avatars.length === 0) {
+    errors.push('profile.avatars 必须是至少包含 1 项的数组');
+  } else {
+    profile.avatars.forEach((path, index) =>
+      checkImage(path, 'profile', `avatars[${index}]`),
+    );
+  }
   const links = profile.socialLinks;
   if (links !== undefined) {
     if (!Array.isArray(links)) {

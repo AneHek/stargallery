@@ -167,7 +167,8 @@
       "media": [
         {
           "url": "https://www.youtube.com/watch?v=NVwStzX_62U",
-          "embed": "https://www.youtube.com/embed/NVwStzX_62U?cc_load_policy=1"
+          "embed": "https://www.youtube.com/embed/NVwStzX_62U?cc_load_policy=1",
+          "poster": "https://img.youtube.com/vi/NVwStzX_62U/maxresdefault.jpg"
         }
       ]
     },

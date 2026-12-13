@@ -35,6 +35,8 @@ interface ProfileData {
   /** 区块标题（三语），与字段一并放在 profile.json，避免与 i18n 字典重复 */
   label: LocalizedString;
   heroImages: string[];
+  /** 本人头像列表（本地路径），导航随机取一张 / 信息卡三张轮播 */
+  avatars: string[];
   fields: ProfileField[];
   /** 可选：社交媒体链接，来源只能是 SOCIAL_SOURCES 枚举 */
   socialLinks?: ProfileSocialLink[];
@@ -50,6 +52,8 @@ const fields = data.fields.map((field) => ({
   label: pickText(field.label, lang),
   value: pickText(field.value, lang),
 }));
+// 信息卡头像轮播：三张本人头像叠放定时切换，SSR 先输出全部，由 avatar.ts 控制显隐
+const avatars = data.avatars.map(assetPath);
 
 // 来源虽由类型约束，但 JSON 是静态导入，这里再做一次运行时兜底，避免手写 JSON 时漏过校验直接构建
 const socialLinks = (data.socialLinks ?? []).map((link) => {
@@ -88,7 +92,33 @@ const socialLinks = (data.socialLinks ?? []).map((link) => {
         <div class="home-second__info">
           {/* 滚动放在内层，避免斜线分隔随内容一起滚走 */}
           <div class="home-second__info-inner">
-            <h2 class="home-second__heading">{heading}</h2>
+            <div class="home-second__headline">
+              {avatars.length > 0 && (
+                <div
+                  class="home-second__avatars"
+                  data-avatar-carousel
+                >
+                  {avatars.map((src, index) => (
+                    <span
+                      class:list={[
+                        'home-second__avatar',
+                        { 'is-active': index === 0 },
+                      ]}
+                      data-avatar-slide
+                    >
+                      <img
+                        src={src}
+                        alt={index === 0 ? celebrityName : ''}
+                        width="48"
+                        height="48"
+                        loading="lazy"
+                      />
+                    </span>
+                  ))}
+                </div>
+              )}
+              <h2 class="home-second__heading">{heading}</h2>
+            </div>
             {fields.map((field, index) => (
               <p
                 class="home-second__line"
@@ -130,10 +160,13 @@ const socialLinks = (data.socialLinks ?? []).map((link) => {
 
   <script>
     import { initCarousel } from '../scripts/carousel';
+    import { initAvatarCarousel } from '../scripts/avatar';
     import { initHomeScroll } from '../scripts/home-scroll';
 
     const carousel = document.querySelector<HTMLElement>('[data-carousel]');
     if (carousel) initCarousel(carousel);
+    const avatarCarousel = document.querySelector<HTMLElement>('[data-avatar-carousel]');
+    if (avatarCarousel) initAvatarCarousel(avatarCarousel);
     initHomeScroll();
   </script>
 </Base>
@@ -267,12 +300,53 @@ const socialLinks = (data.socialLinks ?? []).map((link) => {
     );
   }
 
+  .home-second__headline {
+    /* 头像在左、标题文字紧跟其后，间距 8px */
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
   .home-second__heading {
-    margin: 0 0 8px;
+    margin: 0;
     color: var(--color-accent);
     font-size: 1.4rem;
     font-weight: 700;
     letter-spacing: 0.12em;
+  }
+
+  /* 信息卡头像轮播：多张叠放在同一格内，仅 is-active 淡入，其余隐藏 */
+  .home-second__avatars {
+    flex: none;
+    display: grid;
+    width: 48px;
+    height: 48px;
+  }
+
+  .home-second__avatar {
+    grid-area: 1 / 1;
+    display: block;
+    width: 48px;
+    height: 48px;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    background: var(--color-surface);
+    opacity: 0;
+    transition: opacity 500ms ease;
+  }
+
+  .home-second__avatar.is-active {
+    opacity: 1;
+  }
+
+  .home-second__avatar img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
 
   .home-second__line {

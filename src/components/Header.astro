@@ -4,6 +4,7 @@ import { createT } from '../i18n';
 import { pickText } from '../lib/i18n-content';
 import { localizedPath, pathWithoutLang } from '../lib/paths';
 import profile from '../data/profile.json';
+import { assetPath } from '../lib/paths';
 import DrawerNav from './DrawerNav.astro';
 import LangSwitcher from './LangSwitcher.astro';
 
@@ -16,6 +17,8 @@ const t = createT(lang);
 const barePath = pathWithoutLang(Astro.url.pathname);
 // 明星名字统一从 profile.json 读取（i18n 字典不再维护 celebrityName）
 const celebrityName = pickText(profile.name, lang);
+// 头像列表由 avatar.ts 随机取一张；SSR 先放第一张，避免 JS 执行前空白
+const avatars = profile.avatars.map(assetPath);
 ---
 
 <header class="site-header">
@@ -38,8 +41,25 @@ const celebrityName = pickText(profile.name, lang);
   {/* 名字相对窗口真居中：left:50% + translateX(-50%)，不受左右按钮影响 */}
   {/* 内页显示「明星名 + 换行小字 光影收藏馆」两行；首页整体隐藏（body.page-home） */}
   <a class="header-name" href={localizedPath(lang, '/')} data-header-name>
-    <span class="header-name__text">{celebrityName}</span>
-    <span class="header-name__sub">{t('site.collection')}</span>
+    {avatars.length > 0 && (
+      <span
+        class="header-avatar"
+        data-avatar-random
+        data-avatars={JSON.stringify(avatars)}
+      >
+        <img
+          src={avatars[0]}
+          alt=""
+          width="34"
+          height="34"
+          loading="eager"
+        />
+      </span>
+    )}
+    <span class="header-name__lines">
+      <span class="header-name__text">{celebrityName}</span>
+      <span class="header-name__sub">{t('site.collection')}</span>
+    </span>
   </a>
 
   <div class="header-lang">
@@ -100,12 +120,41 @@ const celebrityName = pickText(profile.name, lang);
     top: 50%;
     transform: translate(-50%, -50%);
     max-width: min(60vw, 480px);
-    display: grid;
-    justify-items: center;
+    /* 头像在左、两行名字在右，整体仍以窗口中心对齐 */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
     overflow: hidden;
     white-space: nowrap;
     text-align: center;
   }
+
+  /* 导航条头像：圆形裁切 + 细描边，尺寸不撑破 64/56px 的 header */
+  .header-avatar {
+    flex: none;
+    display: block;
+    width: 34px;
+    height: 34px;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    background: var(--color-surface);
+  }
+
+  .header-avatar img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .header-name__lines {
+    min-width: 0;
+    display: grid;
+    justify-items: center;
+  }
+
   .header-name__text {
     display: block;
     overflow: hidden;

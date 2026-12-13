@@ -4,6 +4,8 @@
     "  name         明星名 {zh,en,ko}（Header / 抽屉 / 首屏海报大字）",
     "  label        区块标题 {zh,en,ko}",
     "  heroImages[] 首页首屏轮播大图：可本地 /images/... 或 https 外链（首屏图建议 preload 保障 LCP）",
+    "  avatars[]    本人头像（方形近照，建议 ≥3 张）：仅本地 /images/...，不可外链；",
+    "               导航条（Header / 抽屉）每次打开随机取一张，首页信息卡标题处三张自动轮播；不足 3 张时轮播按实际数量展示",
     "  fields[]      个人信息行数组，每项含 label{zh,en,ko} 与 value{zh,en,ko}",
     "  socialLinks[] 可选；每项 { source, url }：source 只能是 ig/weibo/facebook/threads/x/tiktok，",
     "                url 必须是合法 http(s) 链接；图标路径取 SOCIAL_META[source].icon（本地预置，扩展名以实际文件为准）",
@@ -26,6 +28,11 @@
     "/images/hero/8.webp",
     "/images/hero/9.webp",
     "/images/hero/10.webp"
+  ],
+  "avatars": [
+    "/images/profile/avatar2.jpg",
+    "/images/profile/avatar1.jpg",
+    "/images/profile/avatar3.jpg"
   ],
   "fields": [
     {

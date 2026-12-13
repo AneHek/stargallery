@@ -48,15 +48,15 @@ export const CATEGORY_META: Record<
   },
   airport: {
     icon: '/images/icons/airport.svg',
-    label: { zh: '机场照', en: 'Airport', ko: '공항' },
+    label: { zh: '机场', en: 'Airport', ko: '공항' },
   },
   candid: {
     icon: '/images/icons/candid.svg',
-    label: { zh: '路人照', en: 'Candid', ko: '직캠·목격' },
+    label: { zh: '路人', en: 'Candid', ko: '직캠·목격' },
   },
   daily: {
     icon: '/images/icons/daily.svg',
-    label: { zh: '日常照', en: 'Daily', ko: '일상' },
+    label: { zh: '日常', en: 'Daily', ko: '일상' },
   },
 };
 

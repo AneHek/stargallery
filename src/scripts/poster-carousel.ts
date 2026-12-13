@@ -155,6 +155,8 @@ export function initPosterCarousel(options: PosterCarouselOptions): void {
   //   ③ 位移 >6px 时吞掉随后的 click，避免拖完误切海报
   const thumbsBar = root.querySelector<HTMLElement>('[data-poster-thumbs]');
   if (thumbsBar) {
+    // 提升为非空别名：下方 onMove 函数声明在闭包里使用时不会被 TS 判空
+    const bar: HTMLElement = thumbsBar;
     const finePointer = window.matchMedia('(pointer: fine)').matches;
     let dragging = false;
     let pointerId = -1;
@@ -184,7 +186,7 @@ export function initPosterCarousel(options: PosterCarouselOptions): void {
       if (!dragging || event.pointerId !== pointerId) return;
       const dx = event.clientX - startX;
       moved = Math.max(moved, Math.abs(dx));
-      thumbsBar.scrollLeft = startScroll - dx;
+      bar.scrollLeft = startScroll - dx;
     }
 
     thumbsBar.addEventListener('pointerdown', (event) => {

@@ -9,11 +9,13 @@ interface Props {
   canonical: string;
   alternates: Record<Locale, string>;
   image?: string;
+  /** 站点图标（头像第一张），未配置时用空 data URL */
+  icon?: string;
   /** 除首图外需要预加载的图片 */
   preloadImages?: string[];
 }
 
-const { lang, title, description, canonical, alternates, image, preloadImages = [] } = Astro.props;
+const { lang, title, description, canonical, alternates, image, icon = 'data:,', preloadImages = [] } = Astro.props;
 const localeMap: Record<Locale, string> = {
   zh: 'zh_CN',
   en: 'en_US',
@@ -22,7 +24,7 @@ const localeMap: Record<Locale, string> = {
 ---
 
 <title>{title}</title>
-<link rel="icon" href="data:," />
+<link rel="icon" href={icon} />
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="description" content={description} />
