@@ -1,0 +1,59 @@
+{
+  "items": [
+    {
+      "date": "2024-03-29",
+      "title": {
+        "zh": "Salon Drip",
+        "en": "Salon Drip",
+        "ko": "살롱드립"
+      },
+      "slug": "salon-drip",
+      "tags": [],
+      "poster": [
+        "https://i.ytimg.com/vi/fdAQCEh9z00/hq720.jpg"
+      ],
+      "watchLinks": [
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/watch?v=fdAQCEh9z00"
+        },
+        {
+          "platform": "bilibili",
+          "url": "https://www.bilibili.com/video/BV1cD42177ev/"
+        }
+      ],
+      "description": {
+        "zh": "YouTube 频道《Salon Drip》，播出日期：2024-03-29。",
+        "en": "YouTube channel Salon Drip, aired on March 29, 2024.",
+        "ko": "유튜브 채널 〈Salon Drip〉, 방송일: 2024-03-29."
+      },
+      "cover": "/images/works/salondrip.jpg"
+    },
+    {
+      "date": "2024-03-23",
+      "title": {
+        "zh": "惊人的星期六",
+        "en": "Amazing Saturday",
+        "ko": "놀라운 토요일"
+      },
+      "slug": "amazing-saturday",
+      "tags": [],
+      "watchLinks": [
+        {
+          "platform": "tvn官网",
+          "url": "https://tvn.cjenm.com/ko/amazingsaturday/video/"
+        },
+        {
+          "platform": "bilibili",
+          "url": "https://www.bilibili.com/video/BV1Zt421G7rb/"
+        }
+      ],
+      "description": {
+        "zh": "tvN 综艺节目，播出日期：2024-03-23。",
+        "en": "tvN variety show, aired on March 23, 2024.",
+        "ko": "tvN 예능 프로그램, 방송일: 2024-03-23."
+      },
+      "cover": "/images/works/Amazing_Saturday_Poster.jpg"
+    }
+  ]
+}

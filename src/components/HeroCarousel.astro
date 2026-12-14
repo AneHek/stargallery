@@ -2,8 +2,8 @@
 import { createT } from '../i18n';
 import type { Locale } from '../lib/constants';
 import { pickText } from '../lib/i18n-content';
+import { EMPTY_IMAGE } from '../lib/paths';
 import profile from '../data/profile.json';
-import { assetPath } from '../lib/paths';
 
 interface Props {
   lang: Locale;
@@ -41,7 +41,7 @@ const celebrityName = pickText(profile.name, lang);
         ) : (
           <img
             class="hero-carousel__image"
-            src={assetPath('/images/thumbs/placeholder.svg')}
+            src={EMPTY_IMAGE}
             data-src={image}
             alt={celebrityName}
             loading="lazy"

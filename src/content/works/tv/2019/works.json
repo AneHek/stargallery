@@ -1,0 +1,57 @@
+{
+  "items": [
+    {
+      "date": "2019-06-01",
+      "title": {
+        "zh": "阿斯达年代记",
+        "en": "Arthdal Chronicles",
+        "ko": "아스달 연대기"
+      },
+      "slug": "arthdal-chronicles",
+      "roleName": {
+        "zh": "谭雅",
+        "en": "Tan-ya",
+        "ko": "탄야"
+      },
+      "tags": [],
+      "watchLinks": [
+        {
+          "platform": "tving",
+          "url": "https://www.tving.com/contents/P000888158"
+        },
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/81028895"
+        },
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/results?search_query=Arthdal%20Chronicles"
+        },
+        {
+          "platform": "bilibili",
+          "url": "https://search.bilibili.com/all?keyword=%E9%98%BF%E6%96%AF%E8%BE%BE%E5%B9%B4%E4%BB%A3%E8%AE%B0"
+        }
+      ],
+      "description": {
+        "zh": "古代奇幻爱情／神话史诗。搭档宋仲基、张东健，饰演怀揣「蓝色彗星之息」而生的预言少女谭雅。",
+        "en": "An ancient fantasy epic. Alongside Song Joong-ki and Jang Dong-gun, she played Tan-ya, a prophesied girl born with the 'breath of the blue comet.'",
+        "ko": "고대 판타지 서사극. 송중기·장동건과 함께, 푸른 혜성의 기운을 타고난 예언의 소녀 '탄야' 역."
+      },
+      "sourceUrl": "https://tvn.cjenm.com/ko/arthdalchronicles",
+      "poster": [
+        "https://image.tmdb.org/t/p/original/xddXPRNbDO2M8O8mSJYj3JJHGlw.jpg",
+        "https://image.tmdb.org/t/p/original/buQIXEBZet2f5cVDbuaOOozkJ8b.jpg",
+        "https://image.tmdb.org/t/p/original/qF69rb4rMbM8XJEh1WXeCOuuRAN.jpg",
+        "https://poc-cf-image.cjenm.com/resize/1076/public/pcms/photogroup/B120193215/kr/B120193215_photogroup_1667984551225.png",
+        "https://poc-cf-image.cjenm.com/resize/1076/public/pcms/photogroup/B120193215/kr/B120193215_photogroup_1667984551224.jpg",
+        "https://poc-cf-image.cjenm.com/resize/1076/public/pcms/photogroup/B120193215/kr/B120193215_photogroup_1667984551207.jpg",
+        "https://poc-cf-image.cjenm.com/resize/1076/public/pcms/photogroup/B120193215/kr/B120193215_photogroup_1667984551139.jpg",
+        "https://poc-cf-image.cjenm.com/resize/1076/public/pcms/photogroup/B120193215/kr/B120193215_photogroup_1667984551137.jpg",
+        "https://poc-cf-image.cjenm.com/resize/1076/public/pcms/photogroup/B120193215/kr/B120193215_photogroup_1667984551138.jpg",
+        "https://poc-cf-image.cjenm.com/resize/1076/public/pcms/photogroup/B120193215/kr/B120193215_photogroup_1667984551140.jpg"
+      ],
+      "characterPhoto": "/images/works/role.svg",
+      "spineImage": "/images/works/05.png"
+    }
+  ]
+}

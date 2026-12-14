@@ -1,0 +1,23 @@
+{
+  "items": [
+    {
+      "date": "2023-12-21",
+      "title": {
+        "zh": "[YOUTUBE] 金智媛的HighFive",
+        "ko": "[YOUTUBE] 김지원의 하이파이뷰"
+      },
+      "description": {
+        "zh": "HighZium Studio官方YouTube视频：金智媛的HighFive",
+        "ko": "하이지음스튜디오 공식 유튜브 영상: 김지원의 하이파이뷰"
+      },
+      "sourceUrl": "https://www.highziumstudio.com/아카이브/youtube-김지원의-하이파이뷰/",
+      "media": [
+        {
+          "url": "https://www.youtube.com/watch?v=VzTsPl50XMY",
+          "embed": "https://www.youtube.com/embed/VzTsPl50XMY?cc_load_policy=1",
+          "poster": "https://img.youtube.com/vi/VzTsPl50XMY/maxresdefault.jpg"
+        }
+      ]
+    }
+  ]
+}

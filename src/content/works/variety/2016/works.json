@@ -1,0 +1,48 @@
+{
+  "items": [
+    {
+      "date": "2016-05-01",
+      "title": {
+        "zh": "Running Man",
+        "en": "Running Man",
+        "ko": "런닝맨"
+      },
+      "slug": "running-man",
+      "tags": [],
+      "watchLinks": [
+        {
+          "platform": "sbs官网",
+          "url": "http://programs.sbs.co.kr/enter/runningman/vod/55286/22000172641"
+        },
+        {
+          "platform": "bilibili",
+          "url": "https://www.bilibili.com/video/BV1wg411M7ns/"
+        }
+      ],
+      "description": {
+        "zh": "SBS 综艺节目，播出日期：2016-05-01。",
+        "en": "SBS variety show, aired on May 1, 2016.",
+        "ko": "SBS 예능 프로그램, 방송일: 2016-05-01."
+      },
+      "cover": "/images/works/runningman.jpg",
+      "behindSources": [
+        {
+          "date": "2016-05-01",
+          "title": {
+            "zh": "《Running Man》录制",
+            "en": "Filming \"Running Man\"",
+            "ko": "런닝맨 촬영"
+          },
+          "sourceUrl": "https://weibo.com/5866098395/DtuPXsqOx",
+          "description": {
+            "ko": "런닝맨 🏃🏃🏃🏃🏃\n#‎RunningMan‬# 🏃🏃🏃🏃🏃"
+          },
+          "media": [
+            "/images/weibo/2016-05/20160501_122755_3970300536776261_1.jpg",
+            "/images/weibo/2016-05/20160501_122755_3970300536776261_2.jpg"
+          ]
+        }
+      ]
+    }
+  ]
+}

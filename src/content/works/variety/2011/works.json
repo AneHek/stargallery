@@ -1,0 +1,60 @@
+{
+  "items": [
+    {
+      "date": "2011-03-21",
+      "title": {
+        "zh": "每天每夜",
+        "en": "Night After Night",
+        "ko": "밤이면 밤마다"
+      },
+      "slug": "night-after-night",
+      "tags": [],
+      "watchLinks": [
+        {
+          "platform": "sbs官网",
+          "url": "http://programs.sbs.co.kr/enter/bambam/vod/55230/22000073741"
+        },
+        {
+          "platform": "sbs官网",
+          "url": "http://programs.sbs.co.kr/enter/bambam/vod/55230/22000073742"
+        },
+        {
+          "platform": "bilibili",
+          "url": "https://www.bilibili.com/video/BV1cs411W7VZ/"
+        }
+      ],
+      "description": {
+        "zh": "SBS 综艺节目，播出日期：2011-03-21、2011-03-28。",
+        "en": "SBS variety show, aired on March 21 and 28, 2011.",
+        "ko": "SBS 예능 프로그램, 방송일: 2011-03-21, 2011-03-28."
+      },
+      "cover": "/images/works/Night_After_Night_Logo.jpg"
+    },
+    {
+      "date": "2011-09-05",
+      "title": {
+        "zh": "来玩吧",
+        "en": "Come to Play",
+        "ko": "공감토크쇼놀러와"
+      },
+      "slug": "come-to-play",
+      "tags": [],
+      "watchLinks": [
+        {
+          "platform": "mbc官网",
+          "url": "https://m.imbc.com/Vod/VodPlay?progCode=1000789100000100000&broadcastID=1000789100365100000&type=Vod"
+        },
+        {
+          "platform": "bilibili",
+          "url": "https://www.bilibili.com/video/BV18S4y1J7Dj/"
+        }
+      ],
+      "description": {
+        "zh": "MBC 综艺节目，播出日期：2011-09-05。",
+        "en": "MBC variety show, aired on September 5, 2011.",
+        "ko": "MBC 예능 프로그램, 방송일: 2011-09-05."
+      },
+      "cover": "/images/works/공감토크쇼놀러와.webp"
+    }
+  ]
+}

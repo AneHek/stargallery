@@ -14,7 +14,7 @@ import type { BehindSourceItem } from '../lib/data';
 import type { Locale } from '../lib/constants';
 import { createT } from '../i18n';
 import { formatFullDate } from '../lib/date';
-import { assetPath } from '../lib/paths';
+import { assetPath, EMPTY_IMAGE } from '../lib/paths';
 
 interface Props {
   lang: Locale;
@@ -26,7 +26,7 @@ interface Props {
 const { lang, sources, workTitle } = Astro.props;
 const t = createT(lang);
 const totalMedia = sources.reduce((sum, source) => sum + source.media.length, 0);
-const placeholder = assetPath('/images/thumbs/placeholder.svg');
+const placeholder = EMPTY_IMAGE;
 const failedPlaceholder = assetPath('/images/placeholder-failed.webp');
 
 /** 首屏直出的卡片数（与 behind-grid.ts 的 INITIAL_VISIBLE 一致） */

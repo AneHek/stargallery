@@ -1,0 +1,104 @@
+{
+  "items": [
+    {
+      "date": "2011-12-03",
+      "title": {
+        "zh": "What's Up",
+        "en": "What's Up",
+        "ko": "왓츠업"
+      },
+      "slug": "whats-up",
+      "roleName": {
+        "zh": "朴泰熙",
+        "en": "Park Tae-yi",
+        "ko": "박태희"
+      },
+      "tags": [],
+      "watchLinks": [
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/results?search_query=What's%20Up"
+        },
+        {
+          "platform": "bilibili",
+          "url": "https://search.bilibili.com/all?keyword=What's%20Up"
+        }
+      ],
+      "description": {
+        "zh": "青春校园音乐剧题材，讲述音乐剧专业学生们的梦想与爱情。主演包括林周焕、姜大声、金智媛、林珠银、曹政奭、李洙赫等。",
+        "en": "A youth campus drama about the dreams and romances of musical-theatre majors at a university. Cast: Lim Ju-hwan, Kang Dae-sung, Kim Ji-won, Im Ju-eun, Cho Jung-seok, Lee Soo-hyuk.",
+        "ko": "뮤지컬학과 학생들의 꿈과 사랑을 그린 청춘 캠퍼스 드라마. 임주환, 강대성, 김지원, 임주은, 조정석, 이수혁 등 출연."
+      },
+      "sourceUrl": "https://www.mbn.co.kr/pages/vod/programMain.php?progCode=520",
+      "poster": [
+        "https://image.tmdb.org/t/p/original/yF049cR0PJeZXttJv04raMbWXN.jpg",
+        "/images/works/whatsup.jpg",
+        "/images/works/whatsup2.webp",
+        "/images/works/whatsup3.webp"
+      ],
+      "characterPhoto": "/images/works/role.svg",
+      "spineImage": "/images/works/12.png"
+    },
+    {
+      "date": "2011-09-19",
+      "title": {
+        "zh": "High Kick 3：短腿的反击",
+        "en": "High Kick! 3: The Revenge of the Short-Legged",
+        "ko": "하이킥! 짧은 다리의 역습"
+      },
+      "slug": "high-kick-3",
+      "roleName": {
+        "zh": "金智媛",
+        "en": "Kim Ji-won",
+        "ko": "김지원"
+      },
+      "tags": [],
+      "watchLinks": [
+        {
+          "platform": "watcha",
+          "url": "https://watcha.com/contents/tR5xb9E?search_id=ef135c65-26c0-4555-84ab-0f55b7542857"
+        },
+        {
+          "platform": "wavve",
+          "url": "https://www.wavve.com/player/vod?programid=M_T70231G&landing=season&page=1"
+        },
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/results?search_query=High%20Kick!%203%3A%20The%20Revenge%20of%20the%20Short-Legged"
+        },
+        {
+          "platform": "bilibili",
+          "url": "https://search.bilibili.com/all?keyword=High%20Kick%203%EF%BC%9A%E7%9F%AD%E8%85%BF%E7%9A%84%E5%8F%8D%E5%87%BB"
+        }
+      ],
+      "description": {
+        "zh": "金智媛凭此情景喜剧进入大众视野，剧中角色与她本人同名「金智媛」，是其早期代表形象之一。",
+        "en": "The sitcom that first brought her to public attention; she played a character sharing her own name, 'Kim Ji-won.'",
+        "ko": "대중에게 처음 이름을 알린 시트콤으로, 극 중 본인 이름과 같은 '김지원' 역을 연기했다."
+      },
+      "sourceUrl": "https://program.imbc.com/Photo/kick3?bbs_id=highkick3_photo",
+      "poster": [
+        "https://image.tmdb.org/t/p/original/236GtJHZEijVPVe692bueIUPE8.jpg",
+        "https://image.tmdb.org/t/p/original/dwF5XCBQa68wTgJEa3JDUrCrdHP.jpg",
+        "https://image.tmdb.org/t/p/original/rjdIcMStAfdDSnHrGE1X2lR6W81.jpg",
+        "https://imbbsfile.imbc.com/entertain07/highkick3_photo/201203/highkick3_photo120302112251entertain2.jpg"
+      ],
+      "behindSources": [
+        {
+          "title": {
+            "zh": "花絮合集",
+            "en": "All behind-the-scenes",
+            "ko": "비하인드 모음"
+          },
+          "media": [
+            "https://imbbsfile.imbc.com/entertain07/highkick3_photo/201203/highkick3_photo120330160538entertain4.jpg",
+            "https://imbbsfile.imbc.com/entertain07/highkick3_photo/201203/highkick3_photo120330160548entertain2.jpg",
+            "https://imbbsfile.imbc.com/entertain07/highkick3_photo/201203/highkick3_photo120330160557entertain0.jpg"
+          ]
+        }
+      ],
+      "characterPhoto": "/images/works/role.svg",
+      "spineImage": "/images/works/13.png"
+    }
+  ]
+}

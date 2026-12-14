@@ -1,0 +1,55 @@
+{
+  "items": [
+    {
+      "date": "2025-12-30",
+      "title": {
+        "zh": "[BLOG] 金智媛 NEW 简历照拍摄幕后",
+        "ko": "[BLOG] 김지원 NEW 프로필 촬영 비하인드"
+      },
+      "tags": [
+        "behind-scenes"
+      ],
+      "description": {
+        "zh": "在2025年结束之前，HIGHting准备的特别礼物🎁 公开伴随温暖阳光的金智媛演员新简历照拍摄现场幕后！🤍 🖤 充满清纯优雅魅力的幕后 珍贵珍贵！那我们明晚SBS演技大赏见 (*˙︶˙*)☆*°",
+        "ko": "2025년이 다 지나기 전, 하이팅이 준비한 특별한 선물🎁 따스한 햇살이 함께 했던 김지원 배우의 새로운 프로필 촬영 현장 비하인드를 공개합니다!﻿ 🤍 🖤 청순하고 우아한 매력이 다 담긴 비하인드 귀하다 귀해! 그럼 우리 내일 밤 SBS 연기대상에서 만나요 (*˙︶˙*)☆*°"
+      },
+      "sourceUrl": "https://www.highziumstudio.com/아카이브/blog-김지원-new-프로필-촬영-비하인드/",
+      "media": [
+        "https://www.highziumstudio.com/wp-content/uploads/2025/12/김지원_프로필-비하인드-1-scaled.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2025/12/김지원_프로필-비하인드-2-scaled.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2025/12/김지원_프로필-비하인드-3-scaled.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2025/12/김지원_프로필-비하인드-4-scaled.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2025/12/김지원_프로필-비하인드-5-scaled.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2025/12/김지원_프로필-비하인드-6-scaled.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2025/12/김지원_프로필-비하인드-7-scaled.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2025/12/김지원_프로필-비하인드-8-scaled.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2025/12/김지원_프로필-비하인드-9-scaled.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2025/12/김지원_프로필-비하인드-10-scaled.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2025/12/김지원_프로필-비하인드-11-scaled.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2025/12/김지원_프로필-비하인드-12-2048x1365.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2025/12/김지원_프로필-비하인드-13-scaled.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2025/12/김지원_프로필-비하인드-15-scaled.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2025/12/김지원_프로필-비하인드-14-scaled.jpg"
+      ]
+    },
+    {
+      "date": "2025-07-11",
+      "title": {
+        "zh": "[YOUTUBE] JIWON LOG in SICILIA | 金智媛",
+        "ko": "[YOUTUBE] JIWON LOG in SICILIA | 김지원"
+      },
+      "description": {
+        "zh": "金智媛演员的「JIWON LOG in SICILIA」视频。是在HighZium Studio官方YouTube公开的视频。",
+        "ko": "김지원 배우의 「JIWON LOG in SICILIA」 영상. 하이지음스튜디오 공식 유튜브에 공개한 영상입니다."
+      },
+      "sourceUrl": "https://www.highziumstudio.com/아카이브/youtube-jiwon-log-in-sicilia-김지원/",
+      "media": [
+        {
+          "url": "https://www.youtube.com/watch?v=tuqnWY9iu8s",
+          "embed": "https://www.youtube.com/embed/tuqnWY9iu8s?cc_load_policy=1",
+          "poster": "https://img.youtube.com/vi/tuqnWY9iu8s/maxresdefault.jpg"
+        }
+      ]
+    }
+  ]
+}

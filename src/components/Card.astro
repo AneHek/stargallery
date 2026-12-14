@@ -3,7 +3,7 @@ import type { ClientItem } from '../lib/data';
 import type { Locale } from '../lib/constants';
 import { formatFullDate } from '../lib/date';
 import { createT } from '../i18n';
-import { assetPath } from '../lib/paths';
+import { assetPath, EMPTY_IMAGE } from '../lib/paths';
 
 interface Props {
   item: ClientItem;
@@ -40,7 +40,7 @@ const searchText = [
     {/* 卡内图置空 alt：标题已由整卡文本承担，避免重复 */}
     <img
       class="media-card__img"
-      src={assetPath('/images/thumbs/placeholder.svg')}
+      src={EMPTY_IMAGE}
       data-src={item.thumbnail || assetPath('/images/placeholder-failed.webp')}
       data-fallback={assetPath('/images/placeholder-failed.webp')}
       alt=""

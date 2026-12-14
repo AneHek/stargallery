@@ -1,0 +1,150 @@
+{
+  "items": [
+    {
+      "date": "2016-02-24",
+      "title": {
+        "zh": "太阳的后裔",
+        "en": "Descendants of the Sun",
+        "ko": "태양의 후예"
+      },
+      "slug": "descendants-of-the-sun",
+      "roleName": {
+        "zh": "尹明珠",
+        "en": "Yoon Myung-joo",
+        "ko": "윤명주"
+      },
+      "tags": [],
+      "watchLinks": [
+        {
+          "platform": "watcha",
+          "url": "https://watcha.com/contents/tEK2B2l?search_id=0d15fe3d-02e9-468e-8f27-ce67fc03b809"
+        },
+        {
+          "platform": "wavve",
+          "url": "https://www.wavve.com/player/vod?programid=K02_T2015-0294&landing=season&page=1"
+        },
+        {
+          "platform": "coupangplay",
+          "url": "https://coupangplay.app.link/sDRwC6iF7xb"
+        },
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/results?search_query=Descendants%20of%20the%20Sun"
+        },
+        {
+          "platform": "bilibili",
+          "url": "https://search.bilibili.com/all?keyword=%E5%A4%AA%E9%98%B3%E7%9A%84%E5%90%8E%E8%A3%94"
+        }
+      ],
+      "description": {
+        "zh": "金恩淑编剧，战地背景下特种部队军官与医生的爱情。金智媛饰军医世家出身、性格直率的海外派遣部队军医尹明珠，与士官徐大英相爱却因身份悬殊屡受阻挠。与宋慧乔、宋仲基、晋久共同主演。凭此获第 5 届亚太之星最佳女配角奖、亚太明星颁奖典礼女子演技奖、亚洲明星盛典 Best Celebrity 奖。",
+        "en": "Written by Kim Eun-sook; romance between special-forces officers and doctors in a war zone. Kim Ji-won played blunt, bold military doctor Yoon Myung-joo, whose love for Sergeant Seo Dae-young is repeatedly blocked by rank differences. Co-starring Song Hye-kyo, Song Joong-ki and Jin Goo. Won Best Supporting Actress at the 5th APAN Star Awards, plus acting and Best Celebrity honors.",
+        "ko": "김은숙 작가 작품. 전쟁터를 배경으로 한 특수부대 군인과 의사의 사랑. 김지원은 군의관 집안 출신의 직설적인 파견 군의관 '윤명주' 역으로, 서대영 상사와의 신분 차이로 인한 갈등을 그렸다. 송혜교·송중기·진구와 공동 주연. 제5회 에이판 스타 어워즈 여자 조연상 등 수상."
+      },
+      "sourceUrl": "https://program.kbs.co.kr/2tv/drama/sun/pc/index.html",
+      "poster": [
+        "https://image.tmdb.org/t/p/original/auunxE0RGbgDF486HW5ZXImakV8.jpg"
+      ],
+      "characterPhoto": "/images/works/role.svg",
+      "spineImage": "/images/works/07.png",
+      "behindSources": [
+        {
+          "date": "2016-05-17",
+          "title": {
+            "zh": "《太阳的后裔》OST 演唱会待机室",
+            "en": "Backstage at the OST concert",
+            "ko": "OST 콘서트 대기실"
+          },
+          "sourceUrl": "https://weibo.com/5866098395/DvZ1vrvqn",
+          "description": {
+            "zh": "在#太阳的后裔# OST演唱会待机室里😆😉",
+            "ko": "태양의후예# OST 콘서트 대기실에서😆😉"
+          },
+          "media": [
+            "/images/weibo/2016-05/20160517_205923_3976227456555655_1.jpg",
+            "/images/weibo/2016-05/20160517_205923_3976227456555655_2.jpg",
+            "/images/weibo/2016-05/20160517_205923_3976227456555655_3.jpg",
+            "/images/weibo/2016-05/20160517_205923_3976227456555655_4.jpg"
+          ]
+        },
+        {
+          "date": "2016-03-25",
+          "title": {
+            "zh": "《太阳的后裔》收官致谢",
+            "en": "Thank-you note for the finale",
+            "ko": "태양의 후예 종영 인사"
+          },
+          "sourceUrl": "https://weibo.com/5866098395/DnUMqjyxX",
+          "description": {
+            "zh": "谢谢大家#太阳的后裔#的支持和关心♥💕\n跟导演(保护肖像权) 安普贤哥哥",
+            "ko": "태양의후예# 많은 사랑 감사드립니다❤️💕\nWith #감독님초상권보호# #안보현# 오빠 #콜사인피콜로#"
+          },
+          "media": [
+            "/images/weibo/2016-03/20160325_192848_3956998104661033_1.jpg"
+          ]
+        },
+        {
+          "date": "2016-03-17",
+          "title": {
+            "zh": "救援CP 播出应援",
+            "en": "Cheering for the \"rescue couple\" episode",
+            "ko": "구원커플 본방사수"
+          },
+          "sourceUrl": "https://weibo.com/5866098395/DmDuk0kde",
+          "description": {
+            "zh": "各位朋友你们好～ 今天也咱们一起一定要看#太阳的后裔#",
+            "ko": "오늘도 #태양의후예# 본방사수 부탁드립니당! 💕 #서대영# #구원커플#"
+          },
+          "media": [
+            "/images/weibo/2016-03/20160317_093712_3953950120077700_1.jpg"
+          ]
+        },
+        {
+          "date": "2016-03-09",
+          "title": {
+            "zh": "去年夏天首次测试拍摄（军装）",
+            "en": "First test shoot last summer (military uniform)",
+            "ko": "작년 여름 첫 테스트 촬영 (군복)"
+          },
+          "sourceUrl": "https://weibo.com/5866098395/DltquxuMH",
+          "description": {
+            "ko": "작년 여름 첫 테스트 촬영 날! 군복 사진이 많이 없네요😢 오늘도 #태양의후예 본방사수 하시지 말입니다❣"
+          },
+          "media": [
+            "/images/weibo/2016-03/20160309_181000_3951180067983163_1.jpg"
+          ]
+        },
+        {
+          "date": "2016-03-02",
+          "title": {
+            "zh": "与徐大英一起的播出日",
+            "en": "Broadcast day with Seo Dae-young",
+            "ko": "서대영과 함께한 방송일"
+          },
+          "sourceUrl": "https://weibo.com/5866098395/Dko5jrzBH",
+          "description": {
+            "ko": "오늘은 #태양의후예# 하는날! \n#서대영#과 함께라서 #윤명주#는 광대승천😁"
+          },
+          "media": [
+            "/images/weibo/2016-03/20160302_144347_3948591456571733_1.jpg"
+          ]
+        },
+        {
+          "date": "2016-02-24",
+          "title": {
+            "zh": "《太阳的后裔》制作发布会",
+            "en": "\"Descendants of the Sun\" production press conference",
+            "ko": "태양의 후예 제작발표회"
+          },
+          "sourceUrl": "https://weibo.com/5866098395/Djm1gepRD",
+          "description": {
+            "ko": "어제 #태양의후예# 제작발표회 다녀왔습니다! #쌀화환# 완전완전 감동입니다😭 감사해요!"
+          },
+          "media": [
+            "/images/weibo/2016-02/20160224_193759_3946128783436017_1.jpg"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -144,51 +144,232 @@ declare module 'astro:content' {
 	};
 
 	type DataEntryMap = {
-		"airport": {
-"airport": {
-	id: "airport";
+		"airport": Record<string, {
+  id: string;
   collection: "airport";
-  data: InferEntrySchema<"airport">
-};
-};
-"candid": {
-"candid": {
-	id: "candid";
+  data: InferEntrySchema<"airport">;
+}>;
+"candid": Record<string, {
+  id: string;
   collection: "candid";
-  data: InferEntrySchema<"candid">
-};
-};
+  data: InferEntrySchema<"candid">;
+}>;
 "daily": {
-"daily": {
-	id: "daily";
+"2016/daily": {
+	id: "2016/daily";
+  collection: "daily";
+  data: InferEntrySchema<"daily">
+};
+"2017/daily": {
+	id: "2017/daily";
+  collection: "daily";
+  data: InferEntrySchema<"daily">
+};
+"2018/daily": {
+	id: "2018/daily";
+  collection: "daily";
+  data: InferEntrySchema<"daily">
+};
+"2019/daily": {
+	id: "2019/daily";
+  collection: "daily";
+  data: InferEntrySchema<"daily">
+};
+"2020/daily": {
+	id: "2020/daily";
+  collection: "daily";
+  data: InferEntrySchema<"daily">
+};
+"2022/daily": {
+	id: "2022/daily";
+  collection: "daily";
+  data: InferEntrySchema<"daily">
+};
+"2023/daily": {
+	id: "2023/daily";
+  collection: "daily";
+  data: InferEntrySchema<"daily">
+};
+"2024/daily": {
+	id: "2024/daily";
+  collection: "daily";
+  data: InferEntrySchema<"daily">
+};
+"2025/daily": {
+	id: "2025/daily";
+  collection: "daily";
+  data: InferEntrySchema<"daily">
+};
+"2026/daily": {
+	id: "2026/daily";
   collection: "daily";
   data: InferEntrySchema<"daily">
 };
 };
 "events": {
-"events": {
-	id: "events";
+"2016/events": {
+	id: "2016/events";
+  collection: "events";
+  data: InferEntrySchema<"events">
+};
+"2020/events": {
+	id: "2020/events";
+  collection: "events";
+  data: InferEntrySchema<"events">
+};
+"2022/events": {
+	id: "2022/events";
+  collection: "events";
+  data: InferEntrySchema<"events">
+};
+"2023/events": {
+	id: "2023/events";
+  collection: "events";
+  data: InferEntrySchema<"events">
+};
+"2025/events": {
+	id: "2025/events";
+  collection: "events";
+  data: InferEntrySchema<"events">
+};
+"2026/events": {
+	id: "2026/events";
   collection: "events";
   data: InferEntrySchema<"events">
 };
 };
 "fanmeeting": {
-"fanmeeting": {
-	id: "fanmeeting";
+"2024/fanmeeting": {
+	id: "2024/fanmeeting";
+  collection: "fanmeeting";
+  data: InferEntrySchema<"fanmeeting">
+};
+"2026/fanmeeting": {
+	id: "2026/fanmeeting";
   collection: "fanmeeting";
   data: InferEntrySchema<"fanmeeting">
 };
 };
 "magazine": {
-"magazine": {
-	id: "magazine";
+"2016/magazine": {
+	id: "2016/magazine";
+  collection: "magazine";
+  data: InferEntrySchema<"magazine">
+};
+"2020/magazine": {
+	id: "2020/magazine";
+  collection: "magazine";
+  data: InferEntrySchema<"magazine">
+};
+"2023/magazine": {
+	id: "2023/magazine";
+  collection: "magazine";
+  data: InferEntrySchema<"magazine">
+};
+"2024/magazine": {
+	id: "2024/magazine";
+  collection: "magazine";
+  data: InferEntrySchema<"magazine">
+};
+"2025/magazine": {
+	id: "2025/magazine";
+  collection: "magazine";
+  data: InferEntrySchema<"magazine">
+};
+"2026/magazine": {
+	id: "2026/magazine";
   collection: "magazine";
   data: InferEntrySchema<"magazine">
 };
 };
 "works": {
-"works": {
-	id: "works";
+"tv/2011/works": {
+	id: "tv/2011/works";
+  collection: "works";
+  data: InferEntrySchema<"works">
+};
+"tv/2012/works": {
+	id: "tv/2012/works";
+  collection: "works";
+  data: InferEntrySchema<"works">
+};
+"tv/2013/works": {
+	id: "tv/2013/works";
+  collection: "works";
+  data: InferEntrySchema<"works">
+};
+"tv/2014/works": {
+	id: "tv/2014/works";
+  collection: "works";
+  data: InferEntrySchema<"works">
+};
+"tv/2016/works": {
+	id: "tv/2016/works";
+  collection: "works";
+  data: InferEntrySchema<"works">
+};
+"tv/2017/works": {
+	id: "tv/2017/works";
+  collection: "works";
+  data: InferEntrySchema<"works">
+};
+"tv/2019/works": {
+	id: "tv/2019/works";
+  collection: "works";
+  data: InferEntrySchema<"works">
+};
+"tv/2020/works": {
+	id: "tv/2020/works";
+  collection: "works";
+  data: InferEntrySchema<"works">
+};
+"tv/2022/works": {
+	id: "tv/2022/works";
+  collection: "works";
+  data: InferEntrySchema<"works">
+};
+"tv/2024/works": {
+	id: "tv/2024/works";
+  collection: "works";
+  data: InferEntrySchema<"works">
+};
+"tv/2026/works": {
+	id: "tv/2026/works";
+  collection: "works";
+  data: InferEntrySchema<"works">
+};
+"variety/2011/works": {
+	id: "variety/2011/works";
+  collection: "works";
+  data: InferEntrySchema<"works">
+};
+"variety/2012/works": {
+	id: "variety/2012/works";
+  collection: "works";
+  data: InferEntrySchema<"works">
+};
+"variety/2013/works": {
+	id: "variety/2013/works";
+  collection: "works";
+  data: InferEntrySchema<"works">
+};
+"variety/2016/works": {
+	id: "variety/2016/works";
+  collection: "works";
+  data: InferEntrySchema<"works">
+};
+"variety/2018/works": {
+	id: "variety/2018/works";
+  collection: "works";
+  data: InferEntrySchema<"works">
+};
+"variety/2024/works": {
+	id: "variety/2024/works";
+  collection: "works";
+  data: InferEntrySchema<"works">
+};
+"variety/2026/works": {
+	id: "variety/2026/works";
   collection: "works";
   data: InferEntrySchema<"works">
 };

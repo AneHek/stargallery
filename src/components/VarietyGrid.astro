@@ -2,7 +2,7 @@
 import type { WorksVarietyItem } from '../lib/data';
 import type { Locale } from '../lib/constants';
 import { createT } from '../i18n';
-import { assetPath, localizedPath } from '../lib/paths';
+import { localizedPath, EMPTY_IMAGE } from '../lib/paths';
 
 interface Props {
   items: WorksVarietyItem[];
@@ -22,7 +22,7 @@ const t = createT(lang);
     >
       <span class="variety-card__cover">
         <img
-          src={assetPath('/images/thumbs/placeholder.svg')}
+          src={EMPTY_IMAGE}
           data-src={item.cover}
           alt=""
           loading="lazy"

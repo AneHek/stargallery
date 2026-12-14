@@ -8,7 +8,7 @@
 import type { MediaItem } from '../lib/data';
 import type { Locale } from '../lib/constants';
 import { createT } from '../i18n';
-import { assetPath } from '../lib/paths';
+import { assetPath, EMPTY_IMAGE } from '../lib/paths';
 
 interface Props {
   lang: Locale;
@@ -26,7 +26,7 @@ const total = posters.length;
 const isSingle = total < 2;
 /** 计数文案模板交给脚本插值（脚本内不硬编码「3 / 36」） */
 const counterTemplate = t('modal.counter');
-const placeholder = assetPath('/images/thumbs/placeholder.svg');
+const placeholder = EMPTY_IMAGE;
 const failedPlaceholder = assetPath('/images/placeholder-failed.webp');
 ---
 

@@ -1,0 +1,50 @@
+{
+  "items": [
+    {
+      "date": "2020-06-02",
+      "title": {
+        "zh": "影棚写真「分享图片」",
+        "en": "Studio portrait (\"sharing a photo\")",
+        "ko": "스튜디오 화보"
+      },
+      "sources": [
+        {
+          "sourceUrl": "https://weibo.com/5866098395/J4NRgDRRN",
+          "tags": [
+            "magazine-shoot",
+            "studio"
+          ],
+          "description": {
+            "zh": "分享图片"
+          },
+          "media": [
+            "/images/weibo/2020-06/20200602_192132_4511449709501859_1.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2020-05-22",
+      "title": {
+        "zh": "Harper's BAZAAR 画报",
+        "en": "Harper's BAZAAR pictorial",
+        "ko": "하퍼스바자 화보"
+      },
+      "sources": [
+        {
+          "sourceUrl": "https://weibo.com/5866098395/J36MKB4DF",
+          "tags": [
+            "magazine-shoot"
+          ],
+          "description": {
+            "en": "harpersbazaar 💙"
+          },
+          "media": [
+            "/images/weibo/2020-05/20200522_155159_4507410708835971_1.jpg",
+            "/images/weibo/2020-05/20200522_155159_4507410708835971_2.jpg"
+          ]
+        }
+      ]
+    }
+  ]
+}

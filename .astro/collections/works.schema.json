@@ -11,10 +11,6 @@
               {
                 "type": "object",
                 "properties": {
-                  "kind": {
-                    "type": "string",
-                    "const": "film-tv"
-                  },
                   "date": {
                     "type": "string",
                     "pattern": "^\\d{4}-\\d{2}(?:-\\d{2})?$",
@@ -156,8 +152,19 @@
                                 "type": "object",
                                 "properties": {
                                   "url": {
-                                    "type": "string",
-                                    "format": "uri"
+                                    "anyOf": [
+                                      {
+                                        "type": "string",
+                                        "pattern": "^\\/videos\\/.+\\.(?:mp4|webm)$",
+                                        "errorMessage": {
+                                          "pattern": "本地视频需为 /videos/ 下的 mp4 / webm"
+                                        }
+                                      },
+                                      {
+                                        "type": "string",
+                                        "format": "uri"
+                                      }
+                                    ]
                                   },
                                   "poster": {
                                     "$ref": "#/definitions/works/properties/items/items/anyOf/0/properties/poster/items"
@@ -208,7 +215,6 @@
                   }
                 },
                 "required": [
-                  "kind",
                   "date",
                   "title",
                   "slug",
@@ -221,10 +227,6 @@
               {
                 "type": "object",
                 "properties": {
-                  "kind": {
-                    "type": "string",
-                    "const": "variety"
-                  },
                   "date": {
                     "$ref": "#/definitions/works/properties/items/items/anyOf/0/properties/date"
                   },
@@ -274,7 +276,6 @@
                   }
                 },
                 "required": [
-                  "kind",
                   "date",
                   "title",
                   "slug",

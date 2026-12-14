@@ -1,0 +1,45 @@
+{
+  "items": [
+    {
+      "date": "2012-08-15",
+      "title": {
+        "zh": "致美丽的你",
+        "en": "To the Beautiful You",
+        "ko": "아름다운 그대에게"
+      },
+      "slug": "to-the-beautiful-you",
+      "roleName": {
+        "zh": "薛汉娜",
+        "en": "Seol Hanna",
+        "ko": "설한나"
+      },
+      "tags": [],
+      "watchLinks": [
+        {
+          "platform": "wavve",
+          "url": "https://www.wavve.com/player/vod?programid=S01_V0000367036&landing=season&page=1"
+        },
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/results?search_query=To%20the%20Beautiful%20You"
+        },
+        {
+          "platform": "bilibili",
+          "url": "https://search.bilibili.com/all?keyword=%E8%87%B4%E7%BE%8E%E4%B8%BD%E7%9A%84%E4%BD%A0"
+        }
+      ],
+      "description": {
+        "zh": "改编自日本中条比纱也漫画。因伤失忆的跳高金牌选手姜泰俊东山再起，与转学而来、女扮男装的美少年具在熙之间的浪漫故事。主演：崔雪莉、崔珉豪、李玹雨、金智媛、黄光熙。",
+        "en": "Based on the Japanese manga Hanazakari no Kimitachi e. A high-jump gold medalist who lost his memory after an injury makes a comeback, alongside a girl disguised as a boy who transfers into his school. Cast: Sulli, Choi Minho, Lee Hyun-woo, Kim Ji-won, Hwang Kwanghee.",
+        "ko": "일본 만화 원작. 부상으로 기억을 잃은 높이뛰기 금메달리스트 강태준의 재기와, 남장 여자 구재희와의 로맨스. 설리, 최민호, 이현우, 김지원, 황광희 출연."
+      },
+      "sourceUrl": "https://programs.sbs.co.kr/drama/thelovelyone/main",
+      "poster": [
+        "https://img2.sbs.co.kr/img/sbs_cms/CH/2016/10/31/CH69137472_w666_h968.jpg",
+        "https://image.tmdb.org/t/p/original/kltutuHuFMzvQ3LWbDFcOAebC12.jpg"
+      ],
+      "characterPhoto": "/images/works/role.svg",
+      "spineImage": "/images/works/11.png"
+    }
+  ]
+}

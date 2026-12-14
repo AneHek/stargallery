@@ -1,4 +1,4 @@
-import { getEntry } from 'astro:content';
+import { getCollection } from 'astro:content';
 import tagsRegistry from '../data/tags.json';
 import {
   DEFAULT_LOCALE,
@@ -20,6 +20,42 @@ export interface MediaItem {
   poster?: string;
   embed?: string;
   duration?: string;
+}
+
+/* ── 目录分层（v4.20）辅助 ─────────────────────────────────────── */
+
+/**
+ * entry id 含路径（`tv/2026/works`、`2026/events`）。
+ * 派生 entryKey 作为 DOM 键与排序依据：斜杠换连字符（`tv-2026-works`）。
+ */
+export function entryKey(id: string): string {
+  return id.replaceAll('/', '-');
+}
+
+/** 作品类型由类型目录首段决定：film / tv → film-tv，variety → variety */
+export function workKindOf(entryId: string): 'film-tv' | 'variety' {
+  return entryId.startsWith('variety/') ? 'variety' : 'film-tv';
+}
+
+/** 集合内单个 entry（多文件之一） */
+interface CollectionEntryData<T> {
+  /** entry id，含目录路径（如 `tv/2026/works`） */
+  id: string;
+  items: T[];
+}
+
+/**
+ * 读取集合全部 entry 的 items，并按 entry id 字典序稳定排序。
+ * Astro 4 的 data 集合一个文件一个 entry；同集合跨年/跨类型文件在此合并。
+ */
+async function loadCollection<T>(collection: Category): Promise<CollectionEntryData<T>[]> {
+  const entries = await getCollection(collection);
+  return entries
+    .map((entry) => ({
+      id: entry.id,
+      items: (((entry.data as { items?: unknown }).items ?? []) as T[]),
+    }))
+    .sort((a, b) => a.id.localeCompare(b.id));
 }
 
 /** 播放源：去哪看这部作品（与花絮来源的 sourceUrl 严格区分） */
@@ -234,7 +270,6 @@ interface RawBehindSource {
 type RawWorkTag = string | LocalizedString;
 
 interface RawWorksFilmTv {
-  kind: 'film-tv';
   date: string;
   title: LocalizedString;
   slug: string;
@@ -252,7 +287,6 @@ interface RawWorksFilmTv {
 }
 
 interface RawWorksVariety {
-  kind: 'variety';
   date: string;
   title: LocalizedString;
   slug: string;
@@ -300,7 +334,8 @@ function serializeMedia(raw: RawMedia): MediaItem {
   }
   return {
     kind: 'video',
-    url: raw.url,
+    // 本地视频（/videos/...）需套 base 前缀；http(s) 来源页原样输出
+    url: raw.url.startsWith('/') ? assetPath(raw.url) : raw.url,
     ...(raw.poster ? { poster: assetPath(raw.poster) } : {}),
     ...(raw.embed ? { embed: raw.embed } : {}),
     ...(raw.duration ? { duration: raw.duration } : {}),
@@ -410,43 +445,56 @@ export async function getCategoryItems(
   category: Category,
   lang: Locale,
 ): Promise<ClientItem[]> {
-  const entry = await getEntry(category, category);
-  const raw = (entry?.data?.items ?? []) as unknown as (RawBlock | RawFlatItem)[];
+  const entries = await loadCollection<RawBlock | RawFlatItem>(category);
 
   if (isBlockCategory(category)) {
-    const blocks = raw as RawBlock[];
     const out: ClientItem[] = [];
-    blocks.forEach((block, bIndex) => {
-      const title = pickText(block.title, lang);
-      block.sources.forEach((source, sIndex) => {
-        out.push(
-          serializeSource(source, {
-            sourceId: `${bIndex}-${sIndex}`,
-            groupIndex: bIndex,
-            title,
-            date: block.date,
-            category,
-            lang,
-          }),
-        );
+    for (const { id, items } of entries) {
+      const blocks = items as RawBlock[];
+      blocks.forEach((block, bIndex) => {
+        const title = pickText(block.title, lang);
+        block.sources.forEach((source, sIndex) => {
+          out.push(
+            serializeSource(source, {
+              // 跨文件唯一：entryKey + 文件内序号，避免多年文件同序号冲突
+              sourceId: `${entryKey(id)}:${bIndex}-${sIndex}`,
+              groupIndex: out.length,
+              title,
+              date: block.date,
+              category,
+              lang,
+            }),
+          );
+        });
       });
-    });
-    return out.sort((a, b) => b.sortKey.localeCompare(a.sortKey));
+    }
+    return out.sort(
+      (a, b) =>
+        b.sortKey.localeCompare(a.sortKey) ||
+        a.sourceId.localeCompare(b.sourceId, undefined, { numeric: true }),
+    );
   }
 
-  const items = raw as RawFlatItem[];
-  return items
-    .map((item, index) =>
-      serializeSource(item, {
-        sourceId: `f-${index}`,
-        groupIndex: index,
-        title: pickText(item.title, lang),
-        date: item.date,
-        category,
-        lang,
-      }),
-    )
-    .sort((a, b) => b.sortKey.localeCompare(a.sortKey));
+  const out: ClientItem[] = [];
+  for (const { id, items } of entries) {
+    (items as RawFlatItem[]).forEach((item, index) => {
+      out.push(
+        serializeSource(item, {
+          sourceId: `${entryKey(id)}:f-${index}`,
+          groupIndex: out.length,
+          title: pickText(item.title, lang),
+          date: item.date,
+          category,
+          lang,
+        }),
+      );
+    });
+  }
+  return out.sort(
+    (a, b) =>
+      b.sortKey.localeCompare(a.sortKey) ||
+      a.sourceId.localeCompare(b.sourceId, undefined, { numeric: true }),
+  );
 }
 
 /** 读取四类区块（含来源），按日期倒序；页面直接按区块渲染，不再依赖 title 字符串聚合 */
@@ -455,84 +503,94 @@ export async function getCategoryBlocks(
   lang: Locale,
 ): Promise<BlockData[]> {
   if (!isBlockCategory(category)) return [];
-  const entry = await getEntry(category, category);
-  const raw = (entry?.data?.items ?? []) as unknown as RawBlock[];
-  return raw
-    .map((block, index) => {
+  const entries = await loadCollection<RawBlock>(category);
+  const blocks: BlockData[] = [];
+  for (const { id, items } of entries) {
+    items.forEach((block, index) => {
       const title = pickText(block.title, lang);
       const sortKey = normalizeDateKey(block.date);
-      return {
-        key: `${index}`,
-        index,
+      // 全局序号：跨年份目录后仍需唯一、稳定的 block 索引与 DOM key
+      const globalIndex = blocks.length;
+      blocks.push({
+        key: `${entryKey(id)}:${index}`,
+        index: globalIndex,
         date: block.date,
         sortKey,
         title,
         sources: block.sources.map((source, sIndex) =>
           serializeSource(source, {
-            sourceId: `${index}-${sIndex}`,
-            groupIndex: index,
+            sourceId: `${entryKey(id)}:${index}-${sIndex}`,
+            groupIndex: globalIndex,
             title,
             date: block.date,
             category,
             lang,
           }),
         ),
-      };
-    })
-    .sort((a, b) => b.sortKey.localeCompare(a.sortKey) || a.index - b.index);
+      });
+    });
+  }
+  return blocks.sort(
+    (a, b) => b.sortKey.localeCompare(a.sortKey) || a.key.localeCompare(b.key),
+  );
 }
 
-/** 读取作品数据并拆分为影视与综艺两组 */
+/** 读取作品数据并拆分为影视与综艺两组（类型由 `works/<type>/` 目录决定） */
 export async function getWorksItems(lang: Locale): Promise<{
   filmTv: WorksFilmTvItem[];
   variety: WorksVarietyItem[];
 }> {
-  const entry = await getEntry('works', 'works');
-  const raw = (entry?.data?.items ?? []) as unknown as RawWorksItem[];
+  const entries = await loadCollection<RawWorksItem>('works');
   const filmTv: WorksFilmTvItem[] = [];
   const variety: WorksVarietyItem[] = [];
+  let index = 0;
 
-  for (let index = 0; index < raw.length; index += 1) {
-    const item = raw[index];
-    const sortKey = normalizeDateKey(item.date);
-    if (item.kind === 'film-tv') {
-      filmTv.push({
-        index,
-        kind: 'film-tv',
-        slug: item.slug,
-        title: pickText(item.title, lang),
-        roleName: pickText(item.roleName, lang),
-        tags: (item.tags ?? []).map((tag) => pickText(tag, lang)),
-        ...(item.description ? { description: pickText(item.description, lang) } : {}),
-        ...(item.sourceUrl ? { sourceUrl: item.sourceUrl } : {}),
-        date: item.date,
-        sortKey,
-        characterPhoto: assetPath(item.characterPhoto),
-        poster: item.poster.map(assetPath),
-        posterMedia: item.poster.map(serializeMedia),
-        watchLinks: serializeWatchLinks(item.watchLinks, lang),
-        behindSources: serializeBehindSources(item.behindSources, lang, item.slug),
-        ...(item.backgroundColor ? { backgroundColor: item.backgroundColor } : {}),
-        ...(item.backgroundImage ? { backgroundImage: assetPath(item.backgroundImage) } : {}),
-        ...(item.spineImage ? { spineImage: assetPath(item.spineImage) } : {}),
-      });
-    } else {
-      variety.push({
-        index,
-        kind: 'variety',
-        slug: item.slug,
-        title: pickText(item.title, lang),
-        tags: (item.tags ?? []).map((tag) => pickText(tag, lang)),
-        cover: assetPath(item.cover),
-        poster: (item.poster ?? []).map(assetPath),
-        posterMedia: (item.poster ?? []).map(serializeMedia),
-        watchLinks: serializeWatchLinks(item.watchLinks, lang),
-        behindSources: serializeBehindSources(item.behindSources, lang, item.slug),
-        ...(item.description ? { description: pickText(item.description, lang) } : {}),
-        ...(item.sourceUrl ? { sourceUrl: item.sourceUrl } : {}),
-        date: item.date,
-        sortKey,
-      });
+  for (const { id, items } of entries) {
+    const kind = workKindOf(id);
+    for (const item of items) {
+      const sortKey = normalizeDateKey(item.date);
+      if (kind === 'film-tv') {
+        const film = item as RawWorksFilmTv;
+        filmTv.push({
+          index,
+          kind: 'film-tv',
+          slug: film.slug,
+          title: pickText(film.title, lang),
+          roleName: pickText(film.roleName, lang),
+          tags: (film.tags ?? []).map((tag) => pickText(tag, lang)),
+          ...(film.description ? { description: pickText(film.description, lang) } : {}),
+          ...(film.sourceUrl ? { sourceUrl: film.sourceUrl } : {}),
+          date: film.date,
+          sortKey,
+          characterPhoto: assetPath(film.characterPhoto),
+          poster: film.poster.map(assetPath),
+          posterMedia: film.poster.map(serializeMedia),
+          watchLinks: serializeWatchLinks(film.watchLinks, lang),
+          behindSources: serializeBehindSources(film.behindSources, lang, film.slug),
+          ...(film.backgroundColor ? { backgroundColor: film.backgroundColor } : {}),
+          ...(film.backgroundImage ? { backgroundImage: assetPath(film.backgroundImage) } : {}),
+          ...(film.spineImage ? { spineImage: assetPath(film.spineImage) } : {}),
+        });
+      } else {
+        const show = item as RawWorksVariety;
+        variety.push({
+          index,
+          kind: 'variety',
+          slug: show.slug,
+          title: pickText(show.title, lang),
+          tags: (show.tags ?? []).map((tag) => pickText(tag, lang)),
+          cover: assetPath(show.cover),
+          poster: (show.poster ?? []).map(assetPath),
+          posterMedia: (show.poster ?? []).map(serializeMedia),
+          watchLinks: serializeWatchLinks(show.watchLinks, lang),
+          behindSources: serializeBehindSources(show.behindSources, lang, show.slug),
+          ...(show.description ? { description: pickText(show.description, lang) } : {}),
+          ...(show.sourceUrl ? { sourceUrl: show.sourceUrl } : {}),
+          date: show.date,
+          sortKey,
+        });
+      }
+      index += 1;
     }
   }
 
@@ -551,9 +609,13 @@ export interface WorkSlugEntry {
 
 /** 读取全部作品 slug（三语共用，故与 lang 无关），供 /works/{slug}/ 的 getStaticPaths 使用 */
 export async function getAllWorkSlugs(): Promise<WorkSlugEntry[]> {
-  const entry = await getEntry('works', 'works');
-  const raw = (entry?.data?.items ?? []) as unknown as RawWorksItem[];
-  return raw.map((item) => ({ slug: item.slug, kind: item.kind }));
+  const entries = await loadCollection<RawWorksItem>('works');
+  const out: WorkSlugEntry[] = [];
+  for (const { id, items } of entries) {
+    const kind = workKindOf(id);
+    items.forEach((item) => out.push({ slug: item.slug, kind }));
+  }
+  return out;
 }
 
 /** 作品 → 同系列导航项（已本地化标题） */
@@ -573,35 +635,42 @@ function toWorkNav(item: RawWorksItem, lang: Locale): WorkNavItem {
  *   跨组不串 —— 影视最后一部没有 next，综艺第一部没有 prev。
  */
 export async function getWorkDetail(lang: Locale, slug: string): Promise<WorkDetail | undefined> {
-  const entry = await getEntry('works', 'works');
-  const raw = (entry?.data?.items ?? []) as unknown as RawWorksItem[];
-  const current = raw.find((item) => item.slug === slug);
-  if (!current) return undefined;
+  const entries = await loadCollection<RawWorksItem>('works');
+  // 合并全部年份/类型目录：kind 由 entry 所属类型目录注入
+  const all = entries.flatMap(({ id, items }) =>
+    items.map((item) => ({ item, kind: workKindOf(id) })),
+  );
+  const found = all.find(({ item }) => item.slug === slug);
+  if (!found) return undefined;
+  const current = found.item;
+  const currentKind = found.kind;
 
   // 列表顺序：日期倒序（与列表页一致），sort 稳定
-  const sorted = [...raw].sort((a, b) =>
-    normalizeDateKey(b.date).localeCompare(normalizeDateKey(a.date)),
+  const sorted = [...all].sort((a, b) =>
+    normalizeDateKey(b.item.date).localeCompare(normalizeDateKey(a.item.date)),
   );
-  const filmTv = sorted.filter((item) => item.kind === 'film-tv');
-  const variety = sorted.filter((item) => item.kind === 'variety');
-  const siblings = current.kind === 'film-tv' ? filmTv : variety;
-  const position = siblings.findIndex((item) => item.slug === slug);
-  const prev = position > 0 ? toWorkNav(siblings[position - 1], lang) : undefined;
+  const filmTv = sorted.filter((entry) => entry.kind === 'film-tv');
+  const variety = sorted.filter((entry) => entry.kind === 'variety');
+  const siblings = currentKind === 'film-tv' ? filmTv : variety;
+  const position = siblings.findIndex((entry) => entry.item.slug === slug);
+  const prev = position > 0 ? toWorkNav(siblings[position - 1].item, lang) : undefined;
   const next =
     position >= 0 && position < siblings.length - 1
-      ? toWorkNav(siblings[position + 1], lang)
+      ? toWorkNav(siblings[position + 1].item, lang)
       : undefined;
 
   const description = current.description ? pickText(current.description, lang) : '';
 
   return {
     slug: current.slug,
-    kind: current.kind,
+    kind: currentKind,
     title: pickText(current.title, lang),
-    ...(current.kind === 'film-tv' ? { roleName: pickText(current.roleName, lang) } : {}),
+    ...(currentKind === 'film-tv'
+      ? { roleName: pickText((current as RawWorksFilmTv).roleName, lang) }
+      : {}),
     year: Number(normalizeDateKey(current.date).slice(0, 4)),
     date: current.date,
-    kindLabelKey: current.kind === 'film-tv' ? 'works.kindFilm' : 'works.kindVariety',
+    kindLabelKey: currentKind === 'film-tv' ? 'works.kindFilm' : 'works.kindVariety',
     tags: (current.tags ?? []).map((tag) => pickText(tag, lang)),
     ...(description ? { description } : {}),
     poster: (current.poster ?? []).map(serializeMedia),
@@ -609,10 +678,10 @@ export async function getWorkDetail(lang: Locale, slug: string): Promise<WorkDet
     behindSources: serializeBehindSources(current.behindSources, lang, current.slug),
     ...(prev ? { prev } : {}),
     ...(next ? { next } : {}),
-    ...(current.kind === 'variety'
-      ? { cover: serializeMedia(current.cover) }
-      : current.spineImage
-        ? { spineImage: assetPath(current.spineImage) }
+    ...(currentKind === 'variety'
+      ? { cover: serializeMedia((current as RawWorksVariety).cover) }
+      : (current as RawWorksFilmTv).spineImage
+        ? { spineImage: assetPath((current as RawWorksFilmTv).spineImage as string) }
         : {}),
   };
 }

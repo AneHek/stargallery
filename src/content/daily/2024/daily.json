@@ -1,0 +1,61 @@
+{
+  "items": [
+    {
+      "date": "2024-09-06",
+      "title": {
+        "zh": "[YOUTUBE] 今天也上班 HIGHting",
+        "ko": "[YOUTUBE] 오늘도 출근 HIGHting"
+      },
+      "description": {
+        "zh": "HighZium Studio官方YouTube视频：今天也上班 HIGHting",
+        "ko": "하이지음스튜디오 공식 유튜브 영상: 오늘도 출근 HIGHting"
+      },
+      "sourceUrl": "https://www.highziumstudio.com/아카이브/youtube-오늘도-출근-highting/",
+      "media": [
+        {
+          "url": "https://www.youtube.com/watch?v=nVr1fu9M-mI",
+          "embed": "https://www.youtube.com/embed/nVr1fu9M-mI?cc_load_policy=1",
+          "poster": "https://img.youtube.com/vi/nVr1fu9M-mI/maxresdefault.jpg"
+        }
+      ]
+    },
+    {
+      "date": "2024-05-03",
+      "title": {
+        "zh": "[YOUTUBE] 副角大战 | 金智媛",
+        "ko": "[YOUTUBE] 부캐대전 | 김지원"
+      },
+      "description": {
+        "zh": "金智媛演员的「副角大战」视频。是在HighZium Studio官方YouTube公开的视频。",
+        "ko": "김지원 배우의 「부캐대전」 영상. 하이지음스튜디오 공식 유튜브에 공개한 영상입니다."
+      },
+      "sourceUrl": "https://www.highziumstudio.com/아카이브/youtube-부캐대전-김지원/",
+      "media": [
+        {
+          "url": "https://www.youtube.com/watch?v=ZnWp42Viq3U",
+          "embed": "https://www.youtube.com/embed/ZnWp42Viq3U?cc_load_policy=1",
+          "poster": "https://img.youtube.com/vi/ZnWp42Viq3U/maxresdefault.jpg"
+        }
+      ]
+    },
+    {
+      "date": "2024-01-01",
+      "title": {
+        "zh": "[YOUTUBE] 2024新年问候送到了！",
+        "ko": "[YOUTUBE] 2024년 새해 인사가 도착했습니다!"
+      },
+      "description": {
+        "zh": "HighZium Studio官方YouTube视频：2024新年问候送到了！",
+        "ko": "하이지음스튜디오 공식 유튜브 영상: 2024년 새해 인사가 도착했습니다!"
+      },
+      "sourceUrl": "https://www.highziumstudio.com/아카이브/youtube-2024년-새해-인사가-도착했습니다/",
+      "media": [
+        {
+          "url": "https://www.youtube.com/watch?v=NVwStzX_62U",
+          "embed": "https://www.youtube.com/embed/NVwStzX_62U?cc_load_policy=1",
+          "poster": "https://img.youtube.com/vi/NVwStzX_62U/maxresdefault.jpg"
+        }
+      ]
+    }
+  ]
+}

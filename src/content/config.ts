@@ -30,9 +30,20 @@ const contentDate = z
   .string()
   .regex(/^\d{4}-\d{2}(?:-\d{2})?$/, '日期需为 YYYY-MM-DD 或 YYYY-MM');
 
-/** 视频项：url=来源页，poster=封面，embed=手动播放器（优先），duration=时长 */
+/** 本地视频路径：/videos/ 下的 mp4 / webm（落盘到 public/videos，须真实存在） */
+const localVideoPath = z
+  .string()
+  .regex(/^\/videos\/.+\.(?:mp4|webm)$/, '本地视频需为 /videos/ 下的 mp4 / webm');
+
+/** 视频项：url=本地视频路径（直接播放）或 http(s) 来源页（四级播放器兜底），poster=封面，embed=手动播放器 */
 const videoItem = z.object({
-  url: z.string().url().refine((url) => /^https?:\/\//.test(url), '视频来源需为 http(s) URL'),
+  url: z.union([
+    localVideoPath,
+    z
+      .string()
+      .url()
+      .refine((url) => /^https?:\/\//.test(url), '视频来源需为 http(s) 来源页或 /videos/ 本地路径'),
+  ]),
   poster: localOrRemoteImage.optional(),
   embed: z.string().url().optional(),
   duration: z.string().optional(),
@@ -92,9 +103,8 @@ const flatItemSchema = z.object({
 });
 const flatListSchema = z.object({ items: z.array(flatItemSchema) });
 
-/** 作品：影视（书脊卡片） */
+/** 作品：影视（书脊卡片）。类型由所在目录决定（works/film、works/tv），条目不含 kind */
 const worksFilmTv = z.object({
-  kind: z.literal('film-tv'),
   date: contentDate,
   title: localizedString,
   slug: workSlug,
@@ -115,9 +125,8 @@ const worksFilmTv = z.object({
   spineImage: localImagePath.optional(),
 });
 
-/** 作品：综艺（网格卡片）。海报可为空；点击后展示海报/花絮，两者皆空时用 cover 兜底 */
+/** 作品：综艺（网格卡片）。类型由所在目录决定（works/variety），条目不含 kind */
 const worksVariety = z.object({
-  kind: z.literal('variety'),
   date: contentDate,
   title: localizedString,
   slug: workSlug,
@@ -135,7 +144,12 @@ const worksVariety = z.object({
   sourceUrl: z.string().url().optional(),
 });
 
-const worksSchema = z.discriminatedUnion('kind', [worksFilmTv, worksVariety]);
+/**
+ * 作品联合类型：条目不再带 `kind`，形态由字段组合区分
+ * （影视必须有 roleName / characterPhoto / poster；综艺必须有 cover）。
+ * 类型与目录是否匹配由 `scripts/validate-data.mjs` 强校验，Zod 看不到文件路径。
+ */
+const worksSchema = z.union([worksFilmTv, worksVariety]);
 const worksListSchema = z.object({ items: z.array(worksSchema) });
 
 export const collections = {

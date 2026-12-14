@@ -1,0 +1,54 @@
+{
+  "items": [
+    {
+      "date": "2013-10-09",
+      "title": {
+        "zh": "继承者们",
+        "en": "The Heirs",
+        "ko": "상속자들"
+      },
+      "slug": "the-heirs",
+      "roleName": {
+        "zh": "刘Rachel",
+        "en": "Yoo Rachel",
+        "ko": "유라엘"
+      },
+      "tags": [],
+      "watchLinks": [
+        {
+          "platform": "watcha",
+          "url": "https://watcha.com/contents/tRW31aR?search_id=5d2031e6-03c1-475a-991e-a445670ab7d7"
+        },
+        {
+          "platform": "wavve",
+          "url": "https://www.wavve.com/player/vod?programid=S01_V2000000085&history=all"
+        },
+        {
+          "platform": "coupangplay",
+          "url": "https://coupangplay.app.link/WRhIoeQE7xb"
+        },
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/results?search_query=The%20Heirs"
+        },
+        {
+          "platform": "bilibili",
+          "url": "https://search.bilibili.com/all?keyword=%E7%BB%A7%E6%89%BF%E8%80%85%E4%BB%AC"
+        }
+      ],
+      "description": {
+        "zh": "财阀高中生群像剧。金智媛饰演反派千金刘Rachel，凭此角崭露头角，成为其早期最具话题度的角色。",
+        "en": "A drama about ultra-rich high-school heirs. Kim Ji-won broke out as the antagonistic heiress Yoo Rachel, one of her most talked-about early roles.",
+        "ko": "재벌가 고등학생들의 이야기를 그린 드라마. 김지원은 악역 '유라엘' 역으로 주목받으며 존재감을 각인시켰다."
+      },
+      "sourceUrl": "http://programs.sbs.co.kr/drama/theheirs/main",
+      "poster": [
+        "https://img2.sbs.co.kr/img/sbs_cms/CH/2016/04/22/CH13348020_w666_h968.jpg",
+        "/images/works/theheirs1.jpg",
+        "https://image.tmdb.org/t/p/original/Auv6fAs31YSXL8ILP0DXJskECoB.jpg"
+      ],
+      "characterPhoto": "/images/works/role.svg",
+      "spineImage": "/images/works/10.png"
+    }
+  ]
+}

@@ -80,8 +80,19 @@
                             "type": "object",
                             "properties": {
                               "url": {
-                                "type": "string",
-                                "format": "uri"
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "pattern": "^\\/videos\\/.+\\.(?:mp4|webm)$",
+                                    "errorMessage": {
+                                      "pattern": "本地视频需为 /videos/ 下的 mp4 / webm"
+                                    }
+                                  },
+                                  {
+                                    "type": "string",
+                                    "format": "uri"
+                                  }
+                                ]
                               },
                               "poster": {
                                 "$ref": "#/definitions/airport/properties/items/items/properties/sources/items/properties/media/items/anyOf/0"

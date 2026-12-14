@@ -1,0 +1,361 @@
+{
+  "items": [
+    {
+      "date": "2024-03-09",
+      "title": {
+        "zh": "眼泪女王",
+        "en": "Queen of Tears",
+        "ko": "눈물의 여왕"
+      },
+      "slug": "queen-of-tears",
+      "roleName": {
+        "zh": "洪海仁",
+        "en": "Hong Hae-in",
+        "ko": "홍해인"
+      },
+      "tags": [],
+      "watchLinks": [
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/81707950"
+        },
+        {
+          "platform": "tving",
+          "url": "https://www.tving.com/contents/P001753352"
+        },
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/results?search_query=Queen%20of%20Tears"
+        },
+        {
+          "platform": "bilibili",
+          "url": "https://search.bilibili.com/all?keyword=%E7%9C%BC%E6%B3%AA%E5%A5%B3%E7%8E%8B"
+        }
+      ],
+      "description": {
+        "zh": "韩国最大财阀 Queens 集团千金、皇后百货 CEO 洪海仁（金智媛 饰）与平凡出身的丈夫白贤宇（金秀贤 饰），从婚姻危机走向相互救赎。洪海仁高傲完美主义，以强势武装内心，面对绝症才逐渐展露脆弱。大结局收视率 24.9%，成为 tvN 史上收视最高剧集，令金智媛人气爆发、广告邀约不断。",
+        "en": "Hong Hae-in, third-generation chaebol heiress and CEO of Queens Department Store, and her humble-born husband Baek Hyun-woo (Kim Soo-hyun) move from marital crisis to mutual redemption. Proud and perfectionist, Hae-in armors herself with strength until illness exposes her vulnerability. The finale hit 24.9%, the highest-rated drama in tvN history, catapulting her to top-star status.",
+        "ko": "퀸즈 그룹 3세이자 퀸즈백화점 CEO '홍해인'(김지원)과 평범한 출신의 남편 백현우(김수현)가 결혼 위기에서 서로를 구원하는 이야기. 오만하고 완벽주의적인 해인은 병 앞에서 점차 약한 모습을 드러낸다. 최종회 시청률 24.9%로 tvN 역대 최고 시청률을 기록하며 톱스타 반열에 올랐다."
+      },
+      "sourceUrl": "https://tvn.cjenm.com/ko/queenoftears/poster/",
+      "poster": [
+        "https://poc-cf-image.cjenm.com/resize/459/public/pcms/photogroup/B120239784/kr/B120239784photogroup1708842937068.jpg",
+        "https://poc-cf-image.cjenm.com/resize/459/public/pcms/photogroup/B120239784/kr/B120239784photogroup1709100348175.jpg",
+        "https://poc-cf-image.cjenm.com/resize/459/public/pcms/photogroup/B120239784/kr/B120239784photogroup1709887488282.jpg",
+        "https://poc-cf-image.cjenm.com/resize/459/public/pcms/photogroup/B120239784/kr/B120239784photogroup1709207279046.jpg",
+        "https://poc-cf-image.cjenm.com/resize/459/public/pcms/photogroup/B120239784/kr/B120239784photogroup1709100389495.jpg",
+        "https://poc-cf-image.cjenm.com/resize/1076/public/pcms/photogroup/B120239784/kr/B120239784photogroup1708579938631.jpg",
+        "https://poc-cf-image.cjenm.com/resize/1076/public/pcms/photogroup/B120239784/kr/B120239784photogroup1708579865945.jpg",
+        "https://poc-cf-image.cjenm.com/resize/459/public/pcms/photogroup/B120239784/kr/B120239784photogroup1708842825425.jpg",
+        "https://poc-cf-image.cjenm.com/resize/459/public/pcms/photogroup/B120239784/kr/B120239784photogroup1708842858283.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2024/03/%EA%B9%80%EC%A7%80%EC%9B%90_1-2-1280x853.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2024/03/%EA%B9%80%EC%A7%80%EC%9B%90_2-2-1280x853.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2024/03/%EA%B9%80%EC%A7%80%EC%9B%90_3-2-853x1280.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2024/03/%EA%B9%80%EC%A7%80%EC%9B%90_9-3-853x1280.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2024/03/%EA%B9%80%EC%A7%80%EC%9B%90_23-853x1280.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2024/03/%EA%B9%80%EC%A7%80%EC%9B%90_24-1280x853.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2024/03/%EA%B9%80%EC%A7%80%EC%9B%90_25-853x1280.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2024/03/%EA%B9%80%EC%A7%80%EC%9B%90_26-853x1280.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2024/03/%EA%B9%80%EC%A7%80%EC%9B%90_27-853x1280.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2024/03/%EA%B9%80%EC%A7%80%EC%9B%90_22-1280x855.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2024/03/%EA%B9%80%EC%A7%80%EC%9B%90_21-1280x855.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2024/03/%EA%B9%80%EC%A7%80%EC%9B%90_20-1280x855.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2024/03/%EA%B9%80%EC%A7%80%EC%9B%90_19-855x1280.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2024/03/%EA%B9%80%EC%A7%80%EC%9B%90_18-855x1280.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2024/03/%EA%B9%80%EC%A7%80%EC%9B%90_17-855x1280.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2024/03/%EA%B9%80%EC%A7%80%EC%9B%90_16-855x1280.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2024/03/%EA%B9%80%EC%A7%80%EC%9B%90_15-1-855x1280.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2024/03/%EA%B9%80%EC%A7%80%EC%9B%90_14-1-1280x853.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2024/03/%EA%B9%80%EC%A7%80%EC%9B%90_13-2-1280x853.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2024/03/%EA%B9%80%EC%A7%80%EC%9B%90_12-2-853x1280.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2024/03/%EA%B9%80%EC%A7%80%EC%9B%90_11-2-853x1280.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2024/03/%EA%B9%80%EC%A7%80%EC%9B%90_10-2-853x1280.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2024/03/%EA%B9%80%EC%A7%80%EC%9B%90_8-2-853x1280.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2024/03/%EA%B9%80%EC%A7%80%EC%9B%90_7-2-853x1280.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2024/03/%EA%B9%80%EC%A7%80%EC%9B%90_6-2-1280x855.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2024/03/%EA%B9%80%EC%A7%80%EC%9B%90_5-2-1280x853.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2024/03/%EA%B9%80%EC%A7%80%EC%9B%90_4-2-855x1280.jpg"
+      ],
+      "characterPhoto": "/images/works/role.svg",
+      "spineImage": "/images/works/02.png",
+      "behindSources": [
+        {
+          "date": "2024-04-29",
+          "title": {
+            "zh": "[POST] 浪漫喜剧女王 金智媛",
+            "ko": "[POST] 로코의 여왕 김지원"
+          },
+          "description": {
+            "zh": "周末的幸福 周末的喜悦 周末的光 周末的希望 周末的快乐 <泪之女王>结束了… 与洪海仁X金智媛演员的离别ʕ>⌓<｡ʔ 带来缓解遗憾的最后幕后！（请一天一张珍惜地看）我追完了整部剧 金智媛演员是95分演员 因为没有污点.. 智媛演员，很会数数字 1亿、2亿、3亿… 还有智媛演员饰演的洪海仁 永远记住 洪海仁 不久前做了MBTI测试，一周前还是LOVE，现在说是LIVE 智媛演员无论过去现在都是CUTE 智媛演员现在作品结束了，牙科……",
+            "ko": "주말의 행복주말의 기쁨주말의 빛주말의 희망주말의 즐거움<눈물의 여왕>이 끝났습니다… 홍해인X김지원 배우와의 이별ʕ>⌓<｡ʔ아쉬움을 달랠 마지막 비하인드가져왔습니다! (하루 1장씩 아껴서 봐주세요) 제가 드라마 끝까지 다 봤는데요 김지원 배우는 95점짜리 배우에요 오점이 없거든요.. 지원배우, 저 숫자 세는 거 잘해요 1억, 2억, 3억… 그리고 지원 배우가 연기한 홍해인영원히 기억 홍해인 얼마 전에 MBTI 검사했는데 일주일 전까지만 해도 LOVE 나왔는데 지금은 LIVE 나온대 지원 배우는 예나 지금이나 CUTE 지원 배우 이제 작품 끝났으니까치과 […]"
+          },
+          "sourceUrl": "https://www.highziumstudio.com/아카이브/post-로코의-여왕-김지원/",
+          "media": [
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_1-4.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_2-4.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_3-4.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_4-3.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_5-3.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_6-3.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_7-3.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_8-3.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_10-3.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_9-4.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_11-3.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_12-3.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_13-3.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_14-3.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_15-2.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_16-2.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_17-2.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_18-2.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_20.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_19-1.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_22.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_21.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_23.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_25.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_24.jpg"
+          ]
+        },
+        {
+          "date": "2024-04-22",
+          "title": {
+            "zh": "[YOUTUBE] 金智媛是女王",
+            "ko": "[YOUTUBE] 김지원은 여왕"
+          },
+          "description": {
+            "zh": "HighZium Studio官方YouTube视频：金智媛是女王",
+            "ko": "하이지음스튜디오 공식 유튜브 영상: 김지원은 여왕"
+          },
+          "sourceUrl": "https://www.highziumstudio.com/아카이브/youtube-김지원은-여왕/",
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=80te17OGG9U",
+              "embed": "https://www.youtube.com/embed/80te17OGG9U?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/80te17OGG9U/maxresdefault.jpg"
+            }
+          ]
+        },
+        {
+          "date": "2024-04-22",
+          "title": {
+            "zh": "[POST] 自然光女王 金智媛",
+            "ko": "[POST] 자연광의 여왕 김지원"
+          },
+          "description": {
+            "zh": "<泪之女王>有人看了没哭吗 反正我哭得稀里哗啦 眼泪鼻涕都流出来了 清纯惹人怜的金智媛演员美貌让我哭一次 细腻演技让我流鼻涕一次 But，现场见到的智媛演员微笑让眼泪鼻涕全缩回去 哈哈大笑 都说又哭又笑会怎样 我到现在还好 看到自然光金智媛 眼泪哗哗 智媛演员的存在自体发光 能看到不消失的光环真是荣幸（了不起的事）HIGHting获得的合格……",
+            "ko": "<눈물의 여왕> 보고 안 운 사람 있나요 일단 저는 펑펑 울었습니다눈물, 콧물 쏙 뺐습니다 청순 가련 김지원 배우 미모에 눈물 한 번 섬세한 연기에 콧물 한 번 But,현장에서 만난 지원 배우 미소에눈물, 콧물 쏙 들어가고함박웃음 울다가 웃으면 어떻게 된다고 하던데아직까지는 괜찮아요 저. 자연광 김지원 보면 눈물이 광광 지원 배우 존재가 자체발광 사라지지 않는 후광 볼 수 있음에 영광 (대 단 한 걸)하이팅에게 주어지는합격 […]"
+          },
+          "sourceUrl": "https://www.highziumstudio.com/아카이브/post-자연광의-여왕-김지원/",
+          "media": [
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_1-3.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_2-3.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_3-3.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_5-2.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_4-2.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_6-2.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_7-2.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_8-2.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_9-2.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_10-2.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_11-2.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_13-2.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_12-2.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_14-2.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_15-1.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_16-1.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_17-1.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_18-1.jpg"
+          ]
+        },
+        {
+          "date": "2024-04-12",
+          "title": {
+            "zh": "[POST] 龙头里的女王 金智媛",
+            "ko": "[POST] 용두리의 여왕 김지원"
+          },
+          "description": {
+            "zh": "温暖阳光照进的这里 是剧中贤宇（金秀贤饰）的故乡龙头里！在那里见到的金智媛演员(*^▽^*) 在Queens百货是华丽有魅力的洪海仁，在龙头里则散发朴素清纯的魅力ෆ`꒳´ෆ ₍ᐢ. ̫.ᐢ₎♡ 兔子首次进厨房！金兔子自己吃的胡萝卜自己切 眼神 怎么了？Queens女王的气场在龙头里也不减 不分场所★龙头里的女王★ 本周播出能看到幸福的海洋吧？洪海仁X金智媛 幸福消除派对招募中(1/n)……",
+            "ko": "따스한 햇살이 들어오는 이 곳 극 중 현우(김수현 분)의 고향용두리입니다! 그곳에서 만난 김지원 배우(*^▽^*) 퀸즈 백화점에서는 화려하고 카리스마 있는 홍해인이었다면 용두리에서는수수하고 청순한 매력 발산ෆ`꒳´ෆ ₍ᐢ. ̫.ᐢ₎♡토끼 첫 주방 입성! 김토끼 특 자기가 먹을 당근은자기가 썬다 눈빛 무슨 일?퀸즈 여왕의 포스는용두리에서도 사그라들지 않네요 장소 불문★용두리의 여왕★ 이번 주 방송에서는행복한 해인이 볼 수 있겠죠? 홍해인X김지원 행복 소취파티원 모집 중(1/n) […]"
+          },
+          "sourceUrl": "https://www.highziumstudio.com/아카이브/post-용두리의-여왕-김지원/",
+          "media": [
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_1-1.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_2-1.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_3-1.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_4-1.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_5-1.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_6-1.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_7-1.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_8-1.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_9-1.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_10-1.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_11-1.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_12-1.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_13-1.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_14-1.jpg"
+          ]
+        },
+        {
+          "date": "2024-04-05",
+          "title": {
+            "zh": "[POST] 粉粉的女王 金智媛",
+            "ko": "[POST] 핑꾸의 여왕 김지원"
+          },
+          "description": {
+            "zh": "说到春天你想到什么？春天就是樱花 樱花就是粉色 粉色就是金智媛 *‿*✿ 春天 → 樱花 → 粉色 → 金智媛↑ ↓金智媛 ← 粉色 ← 樱花 ← 春天 （今天起全国人民春天♥算法统一）KBO球队全体注意！想把自己球队4号打者位置引进金智媛演员的球探负责人请在评论区留言。ᕕ( ᐛ )ᕗ 开玩笑的 ᖗ( ᐛ )ᖘ 智媛演员，有什么烦恼吗？那..那个..这个这样做……",
+            "ko": "봄 하면 뭐가 떠오르시나요? 봄 하면벚꽃 벚꽃 하면핑크 핑크 하면김지원 *‿*✿ 봄 → 벚꽃 → 핑크 → 김지원↑                              ↓김지원 ← 핑크 ← 벚꽃 ← 봄 (오늘부로 전국민 봄♥ 알고리즘 통일) KBO 구단 전체 주목! 자신의 팀 4번 타자로김지원 배우를 영입하고 싶으신스카우트 담당자 분들께서는댓글로 문의 남겨주시길 바랍니다. ᕕ( ᐛ )ᕗ 넝담 입니다 ᖗ( ᐛ )ᖘ 지원 배우, 무슨 고민 있어요? 그..그게.. 이게 이렇게 하는 […]"
+          },
+          "sourceUrl": "https://www.highziumstudio.com/아카이브/post-핑꾸의-여왕-김지원/",
+          "media": [
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_1.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_2.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_3.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_4.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_5.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_6.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_7.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_8.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_9.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_10.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_11.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_12.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_13.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_14.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_15.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_16.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_17.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_18.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/04/김지원_19.jpg"
+          ]
+        },
+        {
+          "date": "2024-03-29",
+          "title": {
+            "zh": "[POST] 心女王 金智媛",
+            "ko": "[POST] 하트의 여왕 김지원"
+          },
+          "description": {
+            "zh": "看标题点进来了吧？那当然马上给你看！♥ 感觉格外短暂的<泪之女王>第5、6集๐·°(৹˃ᗝ˂৹)°·๐ 用幕后照片缓解遗憾吧 我要了250瓶绿汁，为什么送来果汁？･°˖✧◝(⁰▿⁰)◜✧˖°. 在医院与姑姑洪凡子（金贞兰饰）撞见的那天 从姑姑的话中得到安慰并打起精神的海洋 ৻( •̀ ᗜ •́ ৻) 飞往德国的机场！智媛演员身上有股香味，这是什么来着 我的取向 快速流过的场面也不敷衍表演的完美我的取向 智媛……",
+            "ko": "제목 보고 누르셨다고요? 그럼 바로 보여드리는 게 인지상정! ♥ 유독 짧게 느껴졌던<눈물의 여왕> 5,6회๐·°(৹˃ᗝ˂৹)°·๐비하인드 사진으로 아쉬움을 달래 보아요 저는 녹즙 250개 부탁드렸는데 왜 과즙이 배달됐죠?･°˖✧◝(⁰▿⁰)◜✧˖°. 병원에서고모 홍범자(김정난 분)와 마주치고 말았던 날 고모의 말에 위로를 얻고 힘을 내보는 해인입니다 ৻( •̀ ᗜ •́ ৻) 독일로 떠나는 공항! 지원 배우에게서 무슨 향이 나는데,이게 뭐더라 내 취향 빠르게 흘러가는 장면도허투루 연기하지 않는완벽한 제 취향 지원 […]"
+          },
+          "sourceUrl": "https://www.highziumstudio.com/아카이브/post-하트의-여왕-김지원/",
+          "media": [
+            "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_1-5.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_2-5.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_3-5.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_4-5.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_5-5.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_6-5.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_7-5.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_8-5.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_9-6.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_10-5.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_11-5.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_12-5.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_13-5.jpg"
+          ]
+        },
+        {
+          "date": "2024-03-29",
+          "title": {
+            "zh": "[YOUTUBE] Queen's LookBook | 金智媛",
+            "ko": "[YOUTUBE] Queen’s LookBook | 김지원"
+          },
+          "description": {
+            "zh": "金智媛演员的「Queen's LookBook」视频。是在HighZium Studio官方YouTube公开的视频。",
+            "ko": "김지원 배우의 「Queen’s LookBook」 영상. 하이지음스튜디오 공식 유튜브에 공개한 영상입니다."
+          },
+          "sourceUrl": "https://www.highziumstudio.com/아카이브/youtube-queens-lookbook-김지원/",
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=jIB2GeOAL0c",
+              "embed": "https://www.youtube.com/embed/jIB2GeOAL0c?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/jIB2GeOAL0c/maxresdefault.jpg"
+            }
+          ]
+        },
+        {
+          "date": "2024-03-22",
+          "title": {
+            "zh": "[POST] 春天女王 金智媛",
+            "ko": "[POST] 봄의 여왕 김지원"
+          },
+          "description": {
+            "zh": "天气变得温暖明媚 还在想是谁的功劳，✯¸.•´*¨`*•✿ 是金智媛演员的功劳 ✿•*`¨*`•.¸✯ 这么晴朗的天气不能只待在家吧？我HIGHting为你安排超充实！周末路线 【10:19 am】起床 可爱爆棚的智媛演员看一次两次 再吃早午餐就能开启清爽早晨(*Ü*)｡:°ஐ* 【03:09 pm】Queens百货购物 听说这里百货店社长超帅？一掌压制刁钻顾客，让她再也不敢来 帅气的社长 v^_^v 【04:28 pm】赏花出游 与智媛演员……",
+            "ko": "따뜻하고 화사해진 날씨누구 덕분인가 했더니, ✯¸.•´*¨`*•✿ 김지원 배우 덕분입니다 ✿•*`¨*`•.¸✯ 이런 화창한 날씨에집에만 있을 수 없겠죠? 저 하이팅이아주 알찬! 주말 코스 짜 드립니다 【10:19 am】 기상 큐티뽀짝 지원 배우 한 번 보고 두 번 보고 브런치까지 먹으면 상쾌한 아침 시작 가능(*Ü*)｡:°ஐ* 【03:09 pm】 퀸즈 백화점 쇼핑 여기 백화점 사장님이 그렇게 멋지다면서요? 진상 손님 한 방에 제압하고 다시는 얼씬도 못하게혼내줬다네요 멋쟁이 사장님 v^_^v 【04:28 pm】 꽃 구경 나들이 지원 배우와 […]"
+          },
+          "sourceUrl": "https://www.highziumstudio.com/아카이브/post-봄의-여왕-김지원/",
+          "media": [
+            "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_1-4-2048x1368.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_2-4-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_3-4-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_4-4-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_5-4-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_6-4-scaled.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_7-4-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_8-4-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_9-5-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_10-4-scaled.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_11-4-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_15-3-2048x1368.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_13-4-scaled.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_12-4-scaled.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_14-3-scaled.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_16-2-scaled.jpg"
+          ]
+        },
+        {
+          "date": "2024-03-15",
+          "title": {
+            "zh": "[YOUTUBE] 金智媛是女王",
+            "ko": "[YOUTUBE] 김지원은 여왕"
+          },
+          "description": {
+            "zh": "[YOUTUBE] 金智媛是女王 — HighZium Studio官方YouTube视频：金智媛是女王",
+            "ko": "[YOUTUBE] 김지원은 여왕 — 하이지음스튜디오 공식 유튜브 영상: 김지원은 여왕"
+          },
+          "sourceUrl": "https://www.highziumstudio.com/아카이브/youtube-김지원은-여왕-김지원/",
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=1g0Vthdh6nw",
+              "embed": "https://www.youtube.com/embed/1g0Vthdh6nw?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/1g0Vthdh6nw/maxresdefault.jpg"
+            }
+          ]
+        },
+        {
+          "date": "2024-03-08",
+          "title": {
+            "zh": "[POST] 帖子女王 金智媛",
+            "ko": "[POST] 포스트의 여왕 김지원"
+          },
+          "description": {
+            "zh": "约26小时后就能见到女王！应该以虔诚的心彻底准备吧？我HIGHting将带来海报拍摄现场幕后照和几点注意事项，请跟好！※首播观看注意事项※ ① 请尽量在黑暗处观看！因为智媛演员出现在画面期间会一直闪耀… ② 请准备创可贴！因为会被魅力眼神划伤… ③ 请准备解酒药！因为会沉醉于智媛演员的美貌… ④ 请准备暖宝宝或暖炉……",
+            "ko": "앞으로 약 26시간 뒤면여왕님을 만날 수 있어요! 경건한 마음으로철저하게 준비를 해야겠죠? 저 하이팅이포스터 촬영 현장 비하인드 컷과 함께몇가지 주의사항을 안내드릴 테니잘 따라와주세요! ※첫방송 시청 주의사항※ ① 최대한 어두운 곳에서시청해 주세요! 지원 배우가 화면에 나오는 동안은 계속 빛날 테니까… ② 반창고를 준비해 주세요! 카리스마 있는 눈빛에베일 테니까… ③ 숙취해소제를 준비해 주세요! 지원 배우아름다움에 취할 테니까… ④ 핫팩 또는 난로를 […]"
+          },
+          "sourceUrl": "https://www.highziumstudio.com/아카이브/post-포스트의-여왕-김지원/",
+          "media": [
+            "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_2024-드라마-눈물의-여왕_캐릭터포스터-scaled.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_1-1-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_2-1-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_3-1-scaled.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_4-1-scaled.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_5-1-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_6-1-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_7-1-scaled.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_8-1-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_9-2-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_10-1-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_11-1-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_12-1-scaled.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_13-1-scaled.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_14-scaled.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_15.jpg"
+          ]
+        }
+      ]
+    }
+  ]
+}

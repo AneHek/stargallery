@@ -41,6 +41,13 @@ export function isValidUrl(value) {
   }
 }
 
+/** 视频 url：合法 http(s) 来源页，或 /videos/ 下的本地视频路径 */
+export function isValidVideoUrl(value) {
+  if (typeof value !== 'string') return false;
+  if (/^\/videos\/.+\.(?:mp4|webm)$/.test(value)) return true;
+  return isValidUrl(value);
+}
+
 /** 图片路径：本地 / 开头 或 https 外链 */
 export function isImageSource(value, { localOnly = false } = {}) {
   if (typeof value !== 'string') return false;
@@ -87,7 +94,7 @@ export function validateTimelineItem(item, label, tagRegistry) {
       if (typeof entry === 'string') {
         if (!isImageSource(entry)) errors.push(`${mLabel}：图片需为 / 本地路径或 https 外链`);
       } else if (isVideo(entry)) {
-        if (!isValidUrl(entry.url)) errors.push(`${mLabel}：视频 url 不是合法 http(s) URL`);
+        if (!isValidVideoUrl(entry.url)) errors.push(`${mLabel}：视频 url 需为合法 http(s) 来源页或 /videos/ 本地路径`);
         if (entry.embed !== undefined && !isValidUrl(entry.embed)) {
           errors.push(`${mLabel}：embed 不是合法 http(s) URL`);
         }
@@ -102,44 +109,117 @@ export function validateTimelineItem(item, label, tagRegistry) {
   return errors;
 }
 
-/** 校验作品条目 */
-export function validateWorksItem(item, label, tagRegistry) {
+/** 作品 slug：kebab-case 拉丁字符，全站唯一，作为 /works/{slug}/ 路由 */
+const WORK_SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+/** 作品类型目录（v4.20：类型由目录决定，条目不再写 kind） */
+export const WORK_TYPES = ['film', 'tv', 'variety'];
+
+/**
+ * 校验作品条目（v4.20：无 kind，类型由调用方传入的类型目录决定）。
+ * @param {object} item 作品条目
+ * @param {string} label 定位信息
+ * @param {Set<string>} tagRegistry 已注册标签（作品标签免注册，此处仅保留签名一致）
+ * @param {'film'|'tv'|'variety'} type 目标类型目录
+ */
+export function validateWorksItem(item, label, tagRegistry, type = 'tv') {
   const errors = [];
+  if (!WORK_TYPES.includes(type)) errors.push(`${label}：作品类型必须是 film / tv / variety`);
+  if (item.kind !== undefined) {
+    errors.push(`${label}：不得包含 kind 字段（类型由类型目录决定）`);
+  }
   if (!isValidDate(item.date)) errors.push(`${label}：date 需为 YYYY-MM-DD 或 YYYY-MM`);
+
   const title = packLocalized(item.title);
   if (!title || (typeof title === 'object' && !Object.keys(title).length)) {
     errors.push(`${label}：title 不能为空`);
   }
-  if (item.tags) {
-    item.tags.forEach((slug) => {
-      if (!tagRegistry.has(slug)) errors.push(`${label}：未注册标签 ${slug}`);
-    });
+  if (typeof item.slug !== 'string' || !WORK_SLUG.test(item.slug)) {
+    errors.push(`${label}：slug 需为 kebab-case 拉丁字符`);
   }
-  if (item.kind === 'film-tv') {
-    if (!item.roleName) errors.push(`${label}：缺少 roleName`);
-    if (!Array.isArray(item.poster) || item.poster.length === 0) {
-      errors.push(`${label}：poster 至少需 1 项`);
+
+  // 作品标签是自由展示文案：字符串或 {zh,en,ko} 对象，免注册
+  if (item.tags !== undefined) {
+    if (!Array.isArray(item.tags)) {
+      errors.push(`${label}：tags 需为数组`);
     } else {
-      item.poster.forEach((p, i) => {
-        if (!isImageSource(p)) errors.push(`${label} poster[${i}]：图片路径非法`);
+      item.tags.forEach((tag, i) => {
+        if (typeof tag === 'string') {
+          if (!tag.trim()) errors.push(`${label} tags[${i}]：不能为空字符串`);
+          return;
+        }
+        if (!tag || typeof tag !== 'object') {
+          errors.push(`${label} tags[${i}]：需为字符串或 {zh,en,ko} 对象`);
+          return;
+        }
+        const filled = LANGUAGES.filter((lang) => typeof tag[lang] === 'string' && tag[lang].trim());
+        if (!filled.length) errors.push(`${label} tags[${i}]：至少填写一种语言`);
       });
     }
-    if (item.behindScenes) {
-      item.behindScenes.forEach((entry, i) => {
-        const scene = typeof entry === 'string' ? { kind: 'image', url: entry } : entry;
-        if (scene.kind === 'image' && !isImageSource(scene.url)) {
-          errors.push(`${label} behindScenes[${i}]：图片路径非法`);
+  }
+
+  if (item.watchLinks !== undefined) {
+    if (!Array.isArray(item.watchLinks)) {
+      errors.push(`${label}：watchLinks 需为数组`);
+    } else {
+      item.watchLinks.forEach((link, i) => {
+        if (!link || typeof link !== 'object') {
+          errors.push(`${label} watchLinks[${i}]：需为 { platform, url }`);
+          return;
+        }
+        if (!link.platform) errors.push(`${label} watchLinks[${i}]：缺少 platform`);
+        if (!isValidUrl(link.url)) errors.push(`${label} watchLinks[${i}]：url 非合法 http(s)`);
+      });
+    }
+  }
+
+  if (item.behindSources !== undefined) {
+    if (!Array.isArray(item.behindSources)) {
+      errors.push(`${label}：behindSources 需为数组`);
+    } else {
+      item.behindSources.forEach((source, i) => {
+        const sLabel = `${label} behindSources[${i}]`;
+        if (!source || typeof source !== 'object') {
+          errors.push(`${sLabel}：需为来源对象`);
+          return;
+        }
+        if (source.date !== undefined && !isValidDate(source.date)) {
+          errors.push(`${sLabel}：date 需为 YYYY-MM-DD 或 YYYY-MM`);
+        }
+        if (source.sourceUrl !== undefined && !isValidUrl(source.sourceUrl)) {
+          errors.push(`${sLabel}：sourceUrl 非合法 http(s)`);
+        }
+        if (!Array.isArray(source.media) || source.media.length === 0) {
+          errors.push(`${sLabel}：media 至少需 1 项`);
+        } else {
+          source.media.forEach((entry, j) => {
+            const mLabel = `${sLabel} media[${j}]`;
+            if (typeof entry === 'string') {
+              if (!isImageSource(entry)) errors.push(`${mLabel}：图片需为 / 本地路径或 https 外链`);
+            } else if (isVideo(entry)) {
+              if (!isValidVideoUrl(entry.url)) errors.push(`${mLabel}：视频 url 需为合法 http(s) 来源页或 /videos/ 本地路径`);
+              if (entry.poster !== undefined && !isImageSource(entry.poster)) {
+                errors.push(`${mLabel}：poster 需为 / 本地路径或 https 外链`);
+              }
+            } else {
+              errors.push(`${mLabel}：必须是图片字符串或视频对象`);
+            }
+          });
         }
       });
     }
-    if (!isImageSource(item.characterPhoto, { localOnly: true })) {
-      errors.push(`${label}：characterPhoto 需为本地路径`);
-    }
-  } else if (item.kind === 'variety') {
+  }
+
+  if (type === 'variety') {
     if (!isImageSource(item.cover, { localOnly: true })) {
       errors.push(`${label}：cover 需为本地路径`);
     }
-    // 综艺海报/花絮可为空，但一旦填写需合法（图片路径或视频对象）
+    ['roleName', 'characterPhoto', 'spineImage', 'backgroundColor', 'backgroundImage'].forEach(
+      (forbidden) => {
+        if (item[forbidden] !== undefined && item[forbidden] !== '') {
+          errors.push(`${label}：综艺条目不得出现 ${forbidden}`);
+        }
+      },
+    );
     if (item.poster !== undefined) {
       if (!Array.isArray(item.poster)) {
         errors.push(`${label}：poster 需为数组`);
@@ -149,22 +229,27 @@ export function validateWorksItem(item, label, tagRegistry) {
         });
       }
     }
-    if (item.behindScenes !== undefined) {
-      if (!Array.isArray(item.behindScenes)) {
-        errors.push(`${label}：behindScenes 需为数组`);
-      } else {
-        item.behindScenes.forEach((entry, i) => {
-          const scene = typeof entry === 'string' ? { kind: 'image', url: entry } : entry;
-          if (scene.kind === 'image' && !isImageSource(scene.url)) {
-            errors.push(`${label} behindScenes[${i}]：图片路径非法`);
-          }
-        });
-      }
-    }
   } else {
-    errors.push(`${label}：kind 需为 film-tv 或 variety`);
+    if (!item.roleName) errors.push(`${label}：缺少 roleName`);
+    if (!Array.isArray(item.poster) || item.poster.length === 0) {
+      errors.push(`${label}：poster 至少需 1 项`);
+    } else {
+      item.poster.forEach((p, i) => {
+        if (!isImageSource(p)) errors.push(`${label} poster[${i}]：图片路径非法`);
+      });
+    }
+    if (!isImageSource(item.characterPhoto, { localOnly: true })) {
+      errors.push(`${label}：characterPhoto 需为本地路径`);
+    }
+    if (item.cover !== undefined && item.cover !== '') {
+      errors.push(`${label}：影视条目不得出现 cover`);
+    }
+    if (item.spineImage !== undefined && item.spineImage !== '' && !isImageSource(item.spineImage, { localOnly: true })) {
+      errors.push(`${label}：spineImage 需为本地路径`);
+    }
   }
-  if (item.sourceUrl !== undefined && !isValidUrl(item.sourceUrl)) {
+
+  if (item.sourceUrl !== undefined && item.sourceUrl !== '' && !isValidUrl(item.sourceUrl)) {
     errors.push(`${label}：sourceUrl 不是合法 http(s) URL`);
   }
   return errors;
@@ -199,7 +284,7 @@ export function validateBlockItem(block, label, tagRegistry) {
         if (typeof entry === 'string') {
           if (!isImageSource(entry)) errors.push(`${sLabel} media[${j}]：图片路径非法`);
         } else if (isVideo(entry)) {
-          if (!isValidUrl(entry.url)) errors.push(`${sLabel} media[${j}]：视频 url 非法`);
+          if (!isValidVideoUrl(entry.url)) errors.push(`${sLabel} media[${j}]：视频 url 需为合法 http(s) 来源页或 /videos/ 本地路径`);
           if (entry.poster !== undefined && !isImageSource(entry.poster)) {
             errors.push(`${sLabel} media[${j}]：poster 路径非法`);
           }
@@ -217,9 +302,13 @@ const BLOCK_CATEGORIES = ['events', 'magazine', 'fanmeeting', 'airport'];
 
 /**
  * 校验整个 payload（分类或作品）
+ * @param {object} payload { items: [...] }
+ * @param {string} category 分类 slug
+ * @param {Set<string>} tagRegistry 已注册标签
+ * @param {'film'|'tv'|'variety'} [workType] 作品类型目录（仅 works 使用，默认 tv）
  * @returns {{ valid: boolean, errors: string[] }}
  */
-export function validatePayload(payload, category, tagRegistry) {
+export function validatePayload(payload, category, tagRegistry, workType = 'tv') {
   const errors = [];
   const items = Array.isArray(payload) ? payload : payload?.items;
   if (!Array.isArray(items)) {
@@ -228,7 +317,7 @@ export function validatePayload(payload, category, tagRegistry) {
   items.forEach((item, i) => {
     const label = `${category}[${i}]`;
     let found;
-    if (category === 'works') found = validateWorksItem(item, label, tagRegistry);
+    if (category === 'works') found = validateWorksItem(item, label, tagRegistry, workType);
     else if (BLOCK_CATEGORIES.includes(category)) found = validateBlockItem(item, label, tagRegistry);
     else found = validateTimelineItem(item, label, tagRegistry);
     errors.push(...found);
@@ -267,31 +356,35 @@ export function blankTimelineItem() {
   };
 }
 
-/** 生成新条目的空白模板（作品） */
-export function blankWorksItem(kind = 'film-tv') {
-  if (kind === 'variety') {
+/**
+ * 生成新条目的空白模板（作品）
+ * v4.20：条目不含 kind，类型由目标类型目录决定。
+ * @param {'film'|'tv'|'variety'} type 作品类型目录
+ */
+export function blankWorksItem(type = 'tv') {
+  if (type === 'variety') {
     return {
-      kind: 'variety',
       date: '',
       title: { zh: '' },
+      slug: '',
       tags: [],
       cover: '',
       poster: [],
-      behindScenes: [],
+      behindSources: [],
       description: { zh: '' },
       sourceUrl: '',
     };
   }
   return {
-    kind: 'film-tv',
     date: '',
     title: { zh: '' },
+    slug: '',
     roleName: { zh: '' },
     tags: [],
     description: { zh: '' },
     sourceUrl: '',
     poster: [],
-    behindScenes: [],
+    behindSources: [],
     characterPhoto: '',
     backgroundColor: '',
     backgroundImage: '',

@@ -1,5 +1,5 @@
-import { readFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -156,18 +156,44 @@ function printReport(report) {
   }
 }
 
+/** 递归列出某集合目录下的全部数据 JSON（v4.20 年份/类型目录） */
+function listCollectionFiles(category) {
+  const base = join(root, 'src/content', category);
+  if (!existsSync(base)) return [];
+  const out = [];
+  const walkDir = (dir) => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const full = join(dir, entry.name);
+      if (entry.isDirectory()) walkDir(full);
+      else if (entry.isFile() && entry.name.endsWith('.json')) out.push(full);
+    }
+  };
+  walkDir(base);
+  return out.sort();
+}
+
 const targets = [
   { section: 'profile', file: 'src/data/profile.json' },
   ...categories.map((category) => ({
     section: category,
-    file: `src/content/${category}/${category}.json`,
+    file: `src/content/${category}/**`,
   })),
   { section: 'tags', file: 'src/data/tags.json' },
 ];
 
 const reports = targets.map(({ section, file }) => {
   const report = createReport(file, section);
-  walk(loadJson(file), '', {}, report);
+  if (categories.includes(section)) {
+    // 多文件聚合：路径前缀保留年份/类型目录，缺失项可直接定位到具体文件
+    for (const full of listCollectionFiles(section)) {
+      const id = relative(join(root, 'src/content', section), full)
+        .replaceAll('\\', '/')
+        .replace(/\.json$/, '');
+      walk(loadJson(relative(root, full)), `${id}`, {}, report);
+    }
+  } else {
+    walk(loadJson(file), '', {}, report);
+  }
   return report;
 });
 

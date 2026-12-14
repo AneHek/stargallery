@@ -4,6 +4,7 @@
 
 - 语言：简体中文（默认，无前缀）、English（`/en/`）、한국어（`/ko/`）
 - 分类：作品 `works`、活动 `events`、杂志 `magazine`、粉丝见面会 `fanmeeting`、机场照 `airport`、路人照 `candid`、日常照 `daily`
+- 数据组织：按**年份目录**存放（`src/content/<分类>/<YYYY>/<分类>.json`）；作品再加一层**类型目录**（`works/<film|tv|variety>/<YYYY>/works.json`）。**作品条目不含 `kind`，类型由所在类型目录决定**（电影与电视剧共用影视结构，当前无电影）
 - 页面规模：**3n + 28 个 HTML**＝9 个固定页 × 3 语言 + 作品详情 n × 3 + 1 个 404 ，当前仓内作品详情23个，共计97页。
 - 技术：Astro 4（SSG）+ TypeScript + 原生 Scoped CSS + 自建轻量 i18n + Zod 内容校验
 - 当前内容以**金智媛**为主。改用其他明星时，替换 `src/data/profile.json`、`src/content/**/*.json` 与 `public/images/` 下对应资源即可。
@@ -23,7 +24,7 @@
 npm install
 
 npm run dev       # 开发服务器（默认 http://localhost:4321）
-npm run build     # 校验数据 + 重建分片 + 输出静态站点到 dist/
+npm run build     # 类型检查 + 校验数据 + 重建分片 + 输出静态站点到 dist/
 npm run preview   # 预览 dist/ 产物
 ```
 
@@ -32,14 +33,15 @@ npm run preview   # 预览 dist/ 产物
 | 命令 | 作用 |
 |---|---|
 | `npm run dev` | 开发服务器；改 JSON / 组件后热更新 |
-| `npm run validate` | 校验日期、视频对象、图片存在性、works 必填项（`slug` 唯一、`watchLinks` 平台枚举、`tags` 三语格式）、外链协议等 |
+| `npm run validate` | 校验目录层级与年份一致性、日期（真实日历）、视频对象、图片存在性、作品必填项（`slug` 跨目录唯一、类型目录与形态匹配、不得含 `kind`）、`watchLinks` 平台枚举、`tags` 三语格式、外链协议等 |
 | `npm run check` | Astro / TypeScript 类型检查 |
-| `npm run i18n:report` | 三语翻译覆盖率与缺失清单（缺失按回退链处理，不阻塞构建） |
-| `npm run build:chunks` | 生成兼容用静态 JSON 分片到 `public/data/`（页面已不 fetch，`dev` / `build` 自动执行） |
-| `npm run build` | `validate` + `build:chunks` + `astro build` |
-| `npm run editor` | 本地填写服务，浏览器打开 `http://localhost:4329` |
-| `npm run fetch-media` | 外链图片下载为本地 WebP 并改写 JSON（先加 `-- --dry-run` 只看改动） |
+| `npm run i18n:report` | 三语翻译覆盖率与缺失清单（按年份目录展开；缺失按回退链处理，不阻塞构建） |
+| `npm run build:chunks` | 生成静态 JSON 分片到 `public/data/`（页面已不 fetch，`dev` / `build` 自动执行；构建后断言 `sourceId` 同分类唯一） |
+| `npm run build` | `check` + `validate` + `build:chunks` + `astro build` |
+| `npm run editor` | 本地填写服务，浏览器打开 `http://127.0.0.1:4329`（仅本机可访问；按「类型 + 年份」读写目录） |
+| `npm run fetch-media` | 递归扫描全部年份目录，外链图片（含作品 `behindSources[].media`）下载为本地 WebP 并改写 JSON（先加 `-- --dry-run` 只看改动） |
 | `npm run migrate` | 旧版扁平「四类」数据 → 显式区块结构（幂等，自动 `.bak`），用于旧版本迁移，新下的无须理会 |
+| `npm run migrate:split` | 单文件数据 → 「年份目录 / 作品类型目录」结构（默认 `--dry-run` 校验守恒，原文件转 `.bak`），v4.19 及更早版本升级时用一次，新下的无须理会 |
 | `node scripts/migrate-behind-sources.mjs` | 作品花絮 `behindScenes[]` → `behindSources[]`（按原帖分组，逐部对账，幂等），用于旧版本迁移，新下的无须理会|
 
 ### 1.4 部署前检查
@@ -64,8 +66,9 @@ public/
 src/
   data/profile.json             明星信息与首页轮播
   data/tags.json                全局标签注册表（slug → 三语 label；**作品 tags 不走这里**）
-  content/<slug>/<slug>.json    7 个分类的内容数据
-  content/config.ts             Zod schema（含 works 专用 schema）
+  content/<分类>/<YYYY>/<分类>.json 7 个分类的内容数据（按年份目录）
+  content/works/<film|tv|variety>/<YYYY>/works.json  作品（类型目录 + 年份目录，条目无 kind）
+  content/config.ts             Zod schema（works 为 z.union，类型不参与判别）
   i18n/{zh,en,ko}.ts            UI 文案字典（结构必须一致）
   lib/                          常量（分类 / 平台 / 播放源枚举）、数据读取、多语回退、日期与路径
   views/                        页面实现（Home / Works / WorkDetail / Category / Tags）
@@ -84,7 +87,9 @@ astro.config.mjs                site / base / i18n 配置
 
 ### 3.1 通用规则
 
-- 每个分类 JSON 顶层固定为 `_comment` + `items`；`_comment` 用字符串数组写说明，不要写 `//` 注释。
+- **目录结构（v4.20）**：数据文件落在 `src/content/<分类>/<YYYY>/<分类>.json`；作品为 `src/content/works/<film|tv|variety>/<YYYY>/works.json`。文件夹名是年份（条目 `date` 前 4 位），作品额外有一层类型目录；空年份 / 空类型不建目录，也不放 `.gitkeep`。
+- **每个 JSON 顶层只有 `{ "items": [...] }`**，不再写 `_comment`；字段含义见 `docs/技术选型方案文档-v4.20.md`（§5.2 schema、§5.8 目录与文件规范）。
+- 备份与迁移产物统一用 `.bak` 后缀（已 gitignore），不会被当作数据文件扫描。
 - 多语字段（`title` / `description` / `roleName` / `behindSources[].title` 等）：可写中文字符串，或 `{ "zh": "...", "en": "...", "ko": "..." }`；缺失语言按「当前语言 → 中文 → 首个非空值」回退。描述里的 `\n` 渲染为换行。
 - `date` 支持 `YYYY-MM-DD` 与 `YYYY-MM`；排序时 `YYYY-MM` 归一为当月 1 日，展示「yyyy 年 m 月」。
 - 媒体统一走 `media` 数组，至少 1 项：
@@ -157,13 +162,12 @@ astro.config.mjs                site / base / i18n 配置
 }
 ```
 
-### 3.4 作品（`src/content/works/works.json`）
+### 3.4 作品（`src/content/works/<film|tv|variety>/<YYYY>/works.json`）
 
-按 `kind` 区分：`film-tv` 走书脊卡片，`variety` 走网格卡片。**每一条都会生成独立详情页** `/works/{slug}/`。
+**类型由所在类型目录决定，条目不含 `kind`**：`works/film/`（电影）与 `works/tv/`（电视剧）走书脊卡片，`works/variety/`（综艺）走网格卡片；展示层把电影与电视剧合并为「影视」一区。**每一条都会生成独立详情页** `/works/{slug}/`。
 
 ```json
 {
-  "kind": "film-tv",
   "slug": "doctor-x-white-mafia",
   "date": "2026-10-09",
   "title": { "zh": "Doctor X：白色黑手党时代", "en": "Doctor X", "ko": "닥터 X" },
@@ -195,12 +199,12 @@ astro.config.mjs                site / base / i18n 配置
 }
 ```
 
-综艺（`kind: "variety"`）用 `cover` 代替 `characterPhoto`，`roleName` 不需要；`poster` 可为空数组。
+综艺（放 `works/variety/`）用 `cover` 代替 `characterPhoto`，`roleName` 不需要；`poster` 可为空数组。影视条目不得出现 `cover`，综艺条目不得出现 `roleName` / `characterPhoto` / `spineImage` 等影视专属字段（`validate` 会拦截）。
 
 | 字段 | 必填 | 说明 |
 |---|---|---|
-| `slug` | 是 | **kebab-case 拉丁字符**、全站唯一、三语共用，决定路由 `/works/{slug}/`；确定后不要改（改动等于换 URL） |
-| `kind` / `date` / `title` | 是 | 同通用规则 |
+| `slug` | 是 | **kebab-case 拉丁字符**、跨全部年份/类型目录唯一、三语共用，决定路由 `/works/{slug}/`；确定后不要改（改动等于换 URL） |
+| `date` / `title` | 是 | 同通用规则；`date` 年份必须等于所在年份目录 |
 | `tags[]` | 否 | **三语对象或纯字符串**（纯字符串按中文）；免注册；为空则详情页不显示标签行 |
 | `watchLinks[]` | 否 | 播放源 `{ platform, url }`；`platform` 取值见 `WATCH_PLATFORMS`（netflix / viki / disney / wavve / tving / iqiyi / tencent / youku / youtube / other）；为空则整行不渲染 |
 | `poster[]` | film-tv 必填 | 海报数组（可本地或 https 外链），详情页轮播 + 查看器的数据源 |
@@ -306,7 +310,7 @@ astro.config.mjs                site / base / i18n 配置
 以新增通用时间线分类 `interview`（采访）为例：
 
 1. 确定 slug（小写字母 / 数字 / 连字符），定下后不要改。
-2. 新建 `src/content/interview/interview.json`（`_comment` + `items`）：区块结构复制 `events`，扁平结构复制 `candid`。
+2. 新建 `src/content/interview/<YYYY>/interview.json`（顶层只有 `items`）：区块结构复制 `events/<YYYY>/events.json`，扁平结构复制 `candid/<YYYY>/candid.json`。**一开头只建实际有数据的年份目录即可**，后续按年新增。
 3. `src/content/config.ts` 的 `collections` 加入 `interview: defineCollection({ type: 'data', schema: blockListSchema })`（扁平则 `flatListSchema`）。
 4. `src/lib/constants.ts`：`CATEGORIES` 加入 `'interview'`；复用时间线布局时 `TIMELINE_CATEGORIES` 也加；`CATEGORY_META` 增加图标与三语名称。
 5. 新增 `public/images/icons/interview.svg`（24×24 线性）。
@@ -322,6 +326,8 @@ astro.config.mjs                site / base / i18n 配置
 
 ## 七、注意事项
 
+- **数据按年份目录维护**：一个年份一个文件夹（`<分类>/<YYYY>/`），文件夹名必须等于条目 `date` 的年份；作品另有一层类型目录 `<film|tv|variety>`。
+- **作品类型＝目录**：条目不再写 `kind`；影视条目与综艺条目分别放 `works/tv|film/` 与 `works/variety/`，字段形态不对会被 `validate` 拦截。电影与电视剧在页面上合并展示。
 - **作品是唯一例外**：作品有独立详情页；其余分类的单条内容仍通过弹窗查看，不要再给活动/杂志等新增详情页。
 - **UI 文案统一走多语字典**：改文案必须同步三个 `i18n/*.ts`，结构保持一致。
 - **分类 slug 与作品 `slug` 确定后不要更改**（后者等于换 URL）。

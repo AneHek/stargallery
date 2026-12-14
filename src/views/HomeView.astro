@@ -11,7 +11,7 @@ import {
 } from '../lib/constants';
 import { createT } from '../i18n';
 import { pickText, type LocalizedString } from '../lib/i18n-content';
-import { assetPath } from '../lib/paths';
+import { assetPath, EMPTY_IMAGE } from '../lib/paths';
 
 interface Props {
   lang: Locale;
@@ -82,7 +82,7 @@ const socialLinks = (data.socialLinks ?? []).map((link) => {
       <div class="home-second__card">
         <div class="home-second__visual">
           <img
-            src={assetPath('/images/thumbs/placeholder.svg')}
+            src={EMPTY_IMAGE}
             data-src={heroImages[1] ?? heroImages[0]}
             alt={celebrityName}
             loading="lazy"

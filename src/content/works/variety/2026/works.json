@@ -1,0 +1,59 @@
+{
+  "items": [
+    {
+      "date": "2026-09-29",
+      "title": {
+        "zh": "Salon Drip 2",
+        "en": "Salon Drip 2",
+        "ko": "살롱드립2"
+      },
+      "slug": "salon-drip-2",
+      "tags": [],
+      "poster": [
+        "https://i.ytimg.com/vi/l9mTm95kW1w/hq720.jpg"
+      ],
+      "watchLinks": [
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/watch?v=l9mTm95kW1w"
+        },
+        {
+          "platform": "bilibili",
+          "url": "https://www.bilibili.com/video/BV1PsaH6EEpe/"
+        }
+      ],
+      "description": {
+        "zh": "YouTube 频道《Salon Drip 2》，播出日期：2026-09-29。",
+        "en": "YouTube channel Salon Drip 2, aired on September 29, 2026.",
+        "ko": "유튜브 채널 〈Salon Drip 2〉, 방송일: 2026-09-29."
+      },
+      "cover": "/images/works/salondrip.jpg"
+    },
+    {
+      "date": "2026-10-07",
+      "title": {
+        "zh": "刘QUIZ ON THE BLOCK",
+        "en": "You Quiz on the Block",
+        "ko": "유 퀴즈 온 더 블럭"
+      },
+      "slug": "you-quiz-on-the-block",
+      "tags": [],
+      "watchLinks": [
+        {
+          "platform": "tvn官网",
+          "url": "https://tvn.cjenm.com/ko/youquizontheblock/"
+        },
+        {
+          "platform": "bilibili",
+          "url": "https://www.bilibili.com/video/BV13dHU61EN9/"
+        }
+      ],
+      "description": {
+        "zh": "tvN 综艺节目，播出日期：2026-10-07。",
+        "en": "tvN variety show, aired on October 7, 2026.",
+        "ko": "tvN 예능 프로그램, 방송일: 2026-10-07."
+      },
+      "cover": "/images/works/You_Quiz_on_the_Block_POST.jpg"
+    }
+  ]
+}

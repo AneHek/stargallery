@@ -1,0 +1,26 @@
+{
+  "items": [
+    {
+      "date": "2013-12-29",
+      "title": {
+        "zh": "K.Will的YoungStreet",
+        "en": "K.Will's Young Street",
+        "ko": "K.Will의 영스트리트"
+      },
+      "slug": "k-wills-young-street",
+      "tags": [],
+      "watchLinks": [
+        {
+          "platform": "tencent",
+          "url": "https://v.qq.com/x/page/l0553xwn7uo.html"
+        }
+      ],
+      "description": {
+        "zh": "电台节目，播出日期：2013-12-29。",
+        "en": "Radio program, aired on December 29, 2013.",
+        "ko": "라디오 프로그램, 방송일: 2013-12-29."
+      },
+      "cover": "/images/works/kwill.png"
+    }
+  ]
+}

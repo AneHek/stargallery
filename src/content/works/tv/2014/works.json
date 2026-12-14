@@ -1,0 +1,94 @@
+{
+  "items": [
+    {
+      "date": "2014-12-19",
+      "title": {
+        "zh": "好日子",
+        "en": "One Sunny Day",
+        "ko": "좋은 날"
+      },
+      "slug": "one-sunny-day",
+      "roleName": {
+        "zh": "金芝昊",
+        "en": "Kim Ji-ho",
+        "ko": "김지호"
+      },
+      "tags": [],
+      "watchLinks": [
+        {
+          "platform": "coupangplay",
+          "url": "https://coupangplay.app.link/KNlY2qcF7xb"
+        },
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/results?search_query=One%20Sunny%20Day"
+        },
+        {
+          "platform": "bilibili",
+          "url": "https://search.bilibili.com/all?keyword=%E5%A5%BD%E6%97%A5%E5%AD%90"
+        }
+      ],
+      "description": {
+        "zh": "与苏志燮联袂主演，济州岛与首尔取景。失恋的演出策划人与丢失物品的旅行书籍编辑在济州岛民宿相遇，结伴勘景渐生情愫，历经误会后在首尔重逢、最终解开「同名误会」再续前缘。金智媛饰出版社编辑金芝昊。",
+        "en": "A web drama co-starring So Ji-sub, shot in Jeju and Seoul. A heartbroken concert planner and a travel-book editor meet at a Jeju guesthouse, grow close while scouting locations, drift apart through misunderstandings, and reunite in Seoul. Kim Ji-won plays the editor Kim Ji-ho.",
+        "ko": "소지섭과 공동 주연한 웹드라마. 제주도와 서울을 배경으로, 실연한 공연 기획자와 여행서 편집자가 게스트하우스에서 만나 사랑에 빠지고 오해와 재회를 겪는 이야기. 김지원은 편집자 '김지호' 역."
+      },
+      "poster": [
+        "https://image.tmdb.org/t/p/original/qlNfOxGiKTkQ99XqzuMYYksCjty.jpg",
+        "https://image.tmdb.org/t/p/original/6WPvYx21HQEcZbCtNqChKUhHBn.jpg"
+      ],
+      "characterPhoto": "/images/works/role.svg",
+      "spineImage": "/images/works/08.png"
+    },
+    {
+      "date": "2014-04-11",
+      "title": {
+        "zh": "岬童夷",
+        "en": "Gab Dong",
+        "ko": "갑동이"
+      },
+      "slug": "gab-dong",
+      "roleName": {
+        "zh": "马智郁",
+        "en": "Ma Ji-wool",
+        "ko": "마지욱"
+      },
+      "tags": [],
+      "watchLinks": [
+        {
+          "platform": "tving",
+          "url": "https://www.tving.com/contents/P000135054"
+        },
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/results?search_query=Gab%20Dong"
+        },
+        {
+          "platform": "bilibili",
+          "url": "https://search.bilibili.com/all?keyword=%E5%B2%AC%E7%AB%A5%E5%A4%B7"
+        }
+      ],
+      "description": {
+        "zh": "以韩国悬案「华城连环杀人案」为原型的悬疑剧。金智媛饰演笔名 Mathilda 的网络漫画家马智郁。",
+        "en": "A mystery thriller inspired by Korea's unsolved Hwaseong serial murders. She played webtoon artist Ma Ji-wool, pen name 'Mathilda.'",
+        "ko": "화성 연쇄살인 사건을 모티브로 한 미스터리 스릴러. 필명 '마틸다'의 웹툰 작가 '마지욱' 역."
+      },
+      "sourceUrl": "https://tvn.cjenm.com/ko/gabdong2/",
+      "poster": [
+        "https://image.tmdb.org/t/p/original/bYJezYcA2AKdVrRnUOW3ZYZDVJq.jpg",
+        "https://image.tmdb.org/t/p/original/uZr67Zr8tkApy90kSrgNn1fl4dl.jpg",
+        "https://poc-cf-image.cjenm.com/resize/1076/public/pcms/photogroup/B120141898/kr/B120141898_photogroup_1667984563534.jpg",
+        "https://poc-cf-image.cjenm.com/resize/1076/public/pcms/photogroup/B120141898/kr/B120141898_photogroup_1667984563533.jpg",
+        "https://poc-cf-image.cjenm.com/resize/1076/public/pcms/photogroup/B120141898/kr/B120141898_photogroup_1667984563469.jpg",
+        "https://poc-cf-image.cjenm.com/resize/1076/public/pcms/photogroup/B120141898/kr/B120141898_photogroup_1667984563468.jpg",
+        "https://poc-cf-image.cjenm.com/resize/1076/public/pcms/photogroup/B120141898/kr/B120141898_photogroup_1667984563467.jpg",
+        "https://poc-cf-image.cjenm.com/resize/1076/public/pcms/photogroup/B120141898/kr/B120141898_photogroup_1667984563546.jpg",
+        "https://poc-cf-image.cjenm.com/resize/1076/public/pcms/photogroup/B120141898/kr/B120141898_photogroup_1667984563650.jpg",
+        "https://poc-cf-image.cjenm.com/resize/1076/public/pcms/photogroup/B120141898/kr/B120141898_photogroup_1667984563663.jpg",
+        "https://poc-cf-image.cjenm.com/public/pcms/character/B120141898/kr/B120141898_character_1669718612776.png?v=1716957266"
+      ],
+      "characterPhoto": "/images/works/role.svg",
+      "spineImage": "/images/works/09.png"
+    }
+  ]
+}

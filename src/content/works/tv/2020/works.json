@@ -1,0 +1,140 @@
+{
+  "items": [
+    {
+      "date": "2020-12-22",
+      "title": {
+        "zh": "都市男女的爱情法",
+        "en": "Lovestruck in the City",
+        "ko": "도시남녀의 사랑법"
+      },
+      "slug": "lovestruck-in-the-city",
+      "roleName": {
+        "zh": "李恩梧",
+        "en": "Lee Eun-oh",
+        "ko": "이은오"
+      },
+      "tags": [],
+      "watchLinks": [
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/81340910"
+        },
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/results?search_query=Lovestruck%20in%20the%20City"
+        },
+        {
+          "platform": "bilibili",
+          "url": "https://search.bilibili.com/all?keyword=%E9%83%BD%E5%B8%82%E7%94%B7%E5%A5%B3%E7%9A%84%E7%88%B1%E6%83%85%E6%B3%95"
+        }
+      ],
+      "description": {
+        "zh": "与池昌旭合作的浪漫爱情剧，采用访谈式叙事。金智媛饰随心所欲、性格冲动的营销代理公司代表李恩梧，在旅行中以「尹善雅」的身份生活并展开恋情。",
+        "en": "A romance with Ji Chang-wook told partly through mock-interview segments. She played Lee Eun-oh, a free-spirited, impulsive marketing-agency CEO who lives under the alias 'Yoon Seon-a' while traveling.",
+        "ko": "지창욱과 호흡을 맞춘 로맨스. 인터뷰 형식의 연출이 특징으로, 자유분방하고 충동적인 마케팅 대행사 대표 '이은오'(여행 중 '윤선아'로 생활하며 사랑을 시작한다) 역."
+      },
+      "poster": [
+        "/images/works/lovestruck1.jpg",
+        "/images/works/lovestruck2.jpg",
+        "/images/works/lovestruck3.jpg",
+        "/images/works/lovestruck4.jpg",
+        "/images/works/lovestruck5.jpg",
+        "/images/works/lovestruck6.jpg",
+        "/images/works/lovestruck7.jpg",
+        "/images/works/lovestruck8.jpg",
+        "/images/works/lovestruck9.jpg",
+        "/images/works/lovestruck10.jpg",
+        "/images/works/lovestruck11.jpg",
+        "/images/works/lovestruck12.jpg",
+        "/images/works/lovestruck13.jpg",
+        "https://image.tmdb.org/t/p/original/qT2Fk2irG7cSb0HXH4c7OurjbiU.jpg",
+        "https://image.tmdb.org/t/p/original/cv9gYI0XyLfNJzqJjMEc5lTyxVG.jpg"
+      ],
+      "behindSources": [
+        {
+          "date": "2021-01-30",
+          "title": {
+            "zh": "池昌旭和金智媛玩叠叠乐（Jenga）",
+            "en": "Ji Chang-wook and Kim Ji-won play Jenga",
+            "ko": "지창욱과 김지원의 젠가 게임"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=MI20VqMrmyk",
+              "embed": "https://www.youtube.com/embed/MI20VqMrmyk?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/MI20VqMrmyk/maxresdefault.jpg"
+            }
+          ]
+        },
+        {
+          "date": "2021-01-20",
+          "title": {
+            "zh": "池昌旭和金智媛因粉丝们的赞赏而慌乱万分",
+            "en": "Ji Chang-wook and Kim Ji-won flustered by fans’ praise",
+            "ko": "지창욱과 김지원, 팬들의 칭찬에 당황하다"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=9tdnG-lbFUI",
+              "embed": "https://www.youtube.com/embed/9tdnG-lbFUI?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/9tdnG-lbFUI/maxresdefault.jpg"
+            }
+          ]
+        },
+        {
+          "date": "2021-01-09",
+          "title": {
+            "zh": "池昌旭和金智媛谈梦想、成功与重温回忆｜沙发上聊天",
+            "en": "Ji Chang-wook and Kim Ji-won talk about dreams, success and memories | Sofa Talk",
+            "ko": "지창욱과 김지원이 꿈, 성공, 추억을 이야기하다 | 소파에서 이야기"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=zO_d24Ed0pg",
+              "embed": "https://www.youtube.com/embed/zO_d24Ed0pg?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/zO_d24Ed0pg/maxresdefault.jpg"
+            }
+          ]
+        },
+        {
+          "date": "2020-12-22",
+          "title": {
+            "zh": "池昌旭 x 金智媛《爱在大都会》Kakao Live Talk",
+            "en": "Ji Chang-wook x Kim Ji-won \"Lovestruck in the City\" Kakao Live Talk",
+            "ko": "지창욱 x 김지원 〈도시남녀의 사랑법〉 카카오 라이브 톡"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=VxSIipLj7iE",
+              "embed": "https://www.youtube.com/embed/VxSIipLj7iE?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/VxSIipLj7iE/maxresdefault.jpg"
+            }
+          ]
+        },
+        {
+          "title": {
+            "zh": "花絮合集",
+            "en": "All behind-the-scenes",
+            "ko": "비하인드 모음"
+          },
+          "media": [
+            {
+              "url": "https://www.bilibili.com/video/BV1sA411s7Ng/"
+            },
+            {
+              "url": "https://www.bilibili.com/video/BV1uz4y127gm/"
+            },
+            {
+              "url": "https://www.bilibili.com/video/BV1xT4y1P7it/"
+            },
+            {
+              "url": "https://www.bilibili.com/video/BV1xp4y1x7A7"
+            }
+          ]
+        }
+      ],
+      "characterPhoto": "/images/works/role.svg",
+      "spineImage": "/images/works/04.png"
+    }
+  ]
+}

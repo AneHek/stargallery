@@ -1,20 +1,22 @@
 /**
- * 构建静态 JSON 分片（v6）：首批之外的条目切分为 ≤30KB 分片滚动 fetch 追加。
+ * 构建静态 JSON 分片（v4.20）：首批之外的条目切分为 ≤30KB 分片。
  *
  * 输出：
  *   public/data/<category>-<lang>-<n>.json   本地化后的 ClientItem 数组（n 从 1 开始）
  *   public/data/<category>-manifest.json     首批数量、分片数
  *
- * v6 结构：
- *   四类（block）：每个来源展开为一个 ClientItem，sourceId=`blockIndex-sourceIndex`，title/date 继承区块
- *   两类（flat）：每个条目自身即来源，sourceId=`f-index`
- * 序列化逻辑与 src/lib/data.ts 一致。
+ * 数据来源（v4.20）：src/content/<category>/<YYYY>/<category>.json 按 entry id 合并后统一排序。
+ * 结构：
+ *   四类（block）：每个来源展开为一个 ClientItem，sourceId=`<entryKey>:<blockIndex>-<sourceIndex>`
+ *   两类（flat）：每个条目自身即来源，sourceId=`<entryKey>:f-<index>`
+ * 序列化逻辑与 src/lib/data.ts 一致；构建后断言 sourceId 全站无重复。
  */
 import { mkdirSync, readFileSync, writeFileSync, readdirSync, rmSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const contentDir = join(root, 'src/content');
 const blockCategories = ['events', 'magazine', 'fanmeeting', 'airport'];
 const flatCategories = ['candid', 'daily'];
 const categories = [...blockCategories, ...flatCategories];
@@ -22,6 +24,7 @@ const LANGS = ['zh', 'en', 'ko'];
 const OUT = join(root, 'public/data');
 const MAX_BYTES = 30 * 1024;
 const MAX_ITEMS = 12;
+const INITIAL = 12;
 const BASE = '/Wiki/stargallery_geewonii';
 
 if (existsSync(OUT)) {
@@ -46,6 +49,10 @@ function assetPath(path) {
 function normalizeDateKey(date) {
   return /^\d{4}-\d{2}$/.test(date) ? `${date}-01` : date;
 }
+/** entry id 含路径（2026/events）→ DOM / 排序用 key（2026-events） */
+function entryKey(id) {
+  return id.replaceAll('/', '-');
+}
 function derivePlatform(url) {
   if (!url) return 'other';
   try {
@@ -63,7 +70,8 @@ function serializeMedia(raw) {
   if (typeof raw === 'string') return { kind: 'image', url: assetPath(raw) };
   return {
     kind: 'video',
-    url: raw.url,
+    // 本地视频路径（/videos/...）套 base；http(s) 来源页原样输出
+    url: raw.url.startsWith('/') ? assetPath(raw.url) : raw.url,
     ...(raw.poster ? { poster: assetPath(raw.poster) } : {}),
     ...(raw.embed ? { embed: raw.embed } : {}),
     ...(raw.duration ? { duration: raw.duration } : {}),
@@ -100,64 +108,110 @@ function serializeSource(source, meta, lang) {
   };
 }
 
+/** 递归列出某集合目录下的全部 .json（.bak 自动跳过） */
+function listJsonFiles(category) {
+  const base = join(contentDir, category);
+  if (!existsSync(base)) return [];
+  const out = [];
+  const walk = (dir) => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const full = join(dir, entry.name);
+      if (entry.isDirectory()) walk(full);
+      else if (entry.isFile() && entry.name.endsWith('.json')) out.push(full);
+    }
+  };
+  walk(base);
+  return out.sort();
+}
+
+/** entry id = 相对集合目录的路径去扩展名（2026/events） */
+function entryIdOf(category, file) {
+  const rel = file.slice(join(contentDir, category).length + 1).replaceAll('\\', '/');
+  return rel.replace(/\.json$/, '');
+}
+
 /** 读取源数据 → 展平为 { source, meta } 列表，按排序键倒序 */
 function loadOrdered(category) {
-  const payload = JSON.parse(
-    readFileSync(join(root, 'src/content', category, `${category}.json`), 'utf8'),
-  );
-  const rawItems = Array.isArray(payload) ? payload : payload.items ?? [];
   const entries = [];
+  let groupIndex = 0;
 
-  if (blockCategories.includes(category)) {
-    rawItems.forEach((block, bIndex) => {
-      block.sources.forEach((source, sIndex) => {
+  for (const file of listJsonFiles(category)) {
+    const id = entryIdOf(category, file);
+    const key = entryKey(id);
+    const payload = JSON.parse(readFileSync(file, 'utf8'));
+    const rawItems = Array.isArray(payload) ? payload : payload.items ?? [];
+
+    if (blockCategories.includes(category)) {
+      rawItems.forEach((block, bIndex) => {
+        block.sources.forEach((source, sIndex) => {
+          entries.push({
+            source,
+            // 区块原始标题，按语言序列化时用
+            rawTitle: block.title,
+            meta: {
+              sourceId: `${key}:${bIndex}-${sIndex}`,
+              groupIndex: groupIndex++,
+              title: pickText(block.title, 'zh'),
+              date: block.date,
+              category,
+            },
+          });
+        });
+      });
+    } else {
+      rawItems.forEach((item, index) => {
         entries.push({
-          source,
-          // 区块原始标题，按语言序列化时用
-          rawTitle: block.title,
+          source: item,
+          rawTitle: item.title,
           meta: {
-            sourceId: `${bIndex}-${sIndex}`,
-            groupIndex: bIndex,
-            title: pickText(block.title, 'zh'),
-            date: block.date,
+            sourceId: `${key}:f-${index}`,
+            groupIndex: groupIndex++,
+            title: pickText(item.title, 'zh'),
+            date: item.date,
             category,
           },
         });
       });
-    });
-  } else {
-    rawItems.forEach((item, index) => {
-      entries.push({
-        source: item,
-        rawTitle: item.title,
-        meta: {
-          sourceId: `f-${index}`,
-          groupIndex: index,
-          title: pickText(item.title, 'zh'),
-          date: item.date,
-          category,
-        },
-      });
-    });
+    }
   }
 
   return entries.sort((a, b) => {
     const ka = normalizeDateKey(a.meta.date);
     const kb = normalizeDateKey(b.meta.date);
-    return kb.localeCompare(ka) || a.meta.sourceId.localeCompare(b.meta.sourceId, undefined, { numeric: true });
+    return (
+      kb.localeCompare(ka) ||
+      a.meta.sourceId.localeCompare(b.meta.sourceId, undefined, { numeric: true })
+    );
   });
 }
 
 let totalChunks = 0;
+const duplicateIds = [];
+
+/**
+ * 断言某个分类的 sourceId 在「首批 + 全部分片」范围内唯一。
+ * 注意：sourceId 与语言无关，所以只在分类内部断言，不跨语言比较。
+ */
+function assertUniqueCategory(category, ids) {
+  const seen = new Set();
+  for (const id of ids) {
+    if (seen.has(id)) duplicateIds.push(`${id}（${category}）`);
+    else seen.add(id);
+  }
+}
+
 for (const category of categories) {
   const ordered = loadOrdered(category);
-  const rest = ordered.slice(12); // 首批 12 条已内嵌 HTML
+  const initial = ordered.slice(0, INITIAL); // 首批 12 条由页面内嵌
+  const rest = ordered.slice(INITIAL); // 其余进分片
   const manifest = {
     category,
     total: ordered.length,
-    initial: Math.min(12, ordered.length),
+    initial: Math.min(INITIAL, ordered.length),
     chunkCount: {},
   };
+
+  assertUniqueCategory(category, ordered.map((entry) => entry.meta.sourceId));
 
   for (const lang of LANGS) {
     // 按当前语言重算 title
@@ -189,10 +243,25 @@ for (const category of categories) {
       totalChunks += 1;
     });
     manifest.chunkCount[lang] = chunks.length;
+
+    // 分片条目必须等于「非首批」部分，且不与首批重复（语言间同一 sourceId 属正常）
+    if (serialized.length !== rest.length) {
+      duplicateIds.push(`${category}-${lang} 分片条数 ${serialized.length} ≠ 非首批 ${rest.length}`);
+    }
+    assertUniqueCategory(category, serialized.map((entry) => entry.sourceId));
   }
 
   writeFileSync(join(OUT, `${category}-manifest.json`), JSON.stringify(manifest), 'utf8');
-  console.log(`📦 ${category}: ${ordered.length} 个来源（首批 ${manifest.initial}）→ 分片 ${JSON.stringify(manifest.chunkCount)}`);
+  console.log(
+    `📦 ${category}: ${ordered.length} 个来源（首批 ${manifest.initial}）→ 分片 ${JSON.stringify(manifest.chunkCount)}`,
+  );
+}
+
+if (duplicateIds.length) {
+  console.error(`\n❌ sourceId 重复 ${duplicateIds.length} 项（同分类内必须唯一）：`);
+  duplicateIds.slice(0, 20).forEach((d) => console.error(`  - ${d}`));
+  process.exit(1);
 }
 
 console.log(`\n分片生成完成：共 ${totalChunks} 个分片，输出至 public/data/。`);
+console.log('✅ sourceId 唯一性断言通过（按分类校验，不跨语言比较）。');

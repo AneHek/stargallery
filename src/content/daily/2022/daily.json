@@ -1,0 +1,62 @@
+{
+  "items": [
+    {
+      "date": "2022-10-28",
+      "title": {
+        "zh": "[YOUTUBE] Hi_High 金智媛的日常",
+        "ko": "[YOUTUBE] Hi_High 김지원의 일상"
+      },
+      "description": {
+        "zh": "HighZium Studio官方YouTube视频：Hi_High 金智媛的日常",
+        "ko": "하이지음스튜디오 공식 유튜브 영상: Hi_High 김지원의 일상"
+      },
+      "sourceUrl": "https://www.highziumstudio.com/아카이브/youtube-hi_high-김지원의-일상/",
+      "media": [
+        {
+          "url": "https://www.youtube.com/watch?v=vd1tspkb1rI",
+          "embed": "https://www.youtube.com/embed/vd1tspkb1rI?cc_load_policy=1",
+          "poster": "https://img.youtube.com/vi/vd1tspkb1rI/maxresdefault.jpg"
+        }
+      ]
+    },
+    {
+      "date": "2022-10-28",
+      "title": {
+        "zh": "[Hi_High] 金智媛的日常 Interview",
+        "ko": "[Hi_High] 김지원의 일상 Interview"
+      },
+      "description": {
+        "zh": "坚实而淡然。就像《我的解放日志》的'廉美贞'给我们带来安慰一样。从这一页开始，展开普通的金智媛。这里也没有定下什么标准。出于想等待这双深邃眼睛注视的面孔会讲述什么故事的心。今天拍摄怎么样？今天拍了新简历照，能展现比以前更多样的样子，拍摄真的很开心。很有趣。平时喜欢拍照吗？……",
+        "ko": "단단하고 담담하다. 〈나의 해방일지〉의 ‘염미정’ 이 우리에게 위로를 안겼던 것처럼. 이 페이지부터는 보통의 김지원이 펼쳐진다. 여기엔 이렇다 할 기준도 정하지 않았다. 깊은 눈으로 응시하는 이 얼굴이 들려줄 이야기를 기다리는 마음에서. 오늘 촬영 어떠셨어요? 오늘 새 프로필 촬영을 했는데, 전보다 다양한 모습들을 보여드릴 수 있어서 진짜 즐겁게 촬영한 것 같아요. 재밌었습니다. 평소에 사진 찍는 거 좋아하세요? […]"
+      },
+      "sourceUrl": "https://www.highziumstudio.com/아카이브/hi_high-김지원의-일상-interview/",
+      "media": [
+        "https://www.highziumstudio.com/wp-content/uploads/2022/12/하이하이_커버221024-1.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2022/11/01_0455-copy-1280x853-1.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2022/11/03_1345-copy-scaled-1.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2022/11/01_0418-copy-scaled-1.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2022/11/04_1718-copy-1280x853-1.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2022/11/05_2122-copy-1280x853-1.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2022/11/07_2611-copy-853x1280-1.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2022/11/05_1944-copy-853x1280-1.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2022/10/김지원-1352x2048.png"
+      ]
+    },
+    {
+      "date": "2022-10-28",
+      "title": {
+        "zh": "金智媛，公开凸显自然氛围的新简历画报",
+        "ko": "김지원, 내추럴 무드 돋보이는 새 프로필 화보 공개"
+      },
+      "description": {
+        "zh": "演员金智媛通过简历画报展现清亮干净的视觉。HighZium Studio于28日通过官方网站公开金智媛的简历画报和采访。金智媛在蕴含日常舒适感的自然氛围与经典又感性的概念之间来回，展现新面貌。公开照片中金智媛散发清雅魅力，吸引视线。可爱的脸庞和自然凌乱的头发与舒适氛围融合，倍增清爽能量。天蓝色衬衫展现端庄魅力……",
+        "ko": "배우 김지원이 프로필 화보로 맑고 깨끗한 비주얼을 뽐냈다. 하이지음스튜디오는 28일 공식 홈페이지를 통해 김지원의 프로필 화보와 인터뷰를 공개했다. 김지원은 일상의 편안함을 담은 내추럴 무드와 클래식하면서도 감각적인 컨셉을 오가며 새로운 모습을 선보였다. 공개된 사진 속 김지원은 청아한 매력을 발산하며 시선을 집중시킨다. 사랑스러운 얼굴과 자연스레 헝클어진 머리카락은 편안한 분위기와 어우러지며 청량한 에너지를 배가시킨다. 하늘색 셔츠로는 단정한 매력을 […]"
+      },
+      "sourceUrl": "https://www.highziumstudio.com/어노운스/김지원-내추럴-무드-돋보이는-새-프로필-화보-공개/",
+      "media": [
+        "https://www.highziumstudio.com/wp-content/uploads/2022/11/합본-김지원_221028-1-875x1280-1.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2022/11/합본-김지원_221028-2-960x1280-1.jpg"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "items": [
+    {
+      "date": "2017-05-22",
+      "title": {
+        "zh": "三流之路",
+        "en": "Fight for My Way",
+        "ko": "쌈, 마이웨이"
+      },
+      "slug": "fight-for-my-way",
+      "roleName": {
+        "zh": "崔爱拉",
+        "en": "Choi Ae-ra",
+        "ko": "최애라"
+      },
+      "tags": [],
+      "watchLinks": [
+        {
+          "platform": "coupangplay",
+          "url": "https://www.coupangplay.com/content/d0009b22-60d3-4a40-a2ea-cf9626a70d2e"
+        },
+        {
+          "platform": "watcha",
+          "url": "https://watcha.com/contents/tPrOzVl?tab=content_info"
+        },
+        {
+          "platform": "wavve",
+          "url": "https://www.wavve.com/player/vod?programid=K02_T2017-0174&landing=season&page=1"
+        },
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/results?search_query=Fight%20for%20My%20Way"
+        },
+        {
+          "platform": "bilibili",
+          "url": "https://search.bilibili.com/all?keyword=%E4%B8%89%E6%B5%81%E4%B9%8B%E8%B7%AF"
+        }
+      ],
+      "description": {
+        "zh": "金智媛首次担纲女主角的代表作之一，饰崔爱拉，讲述没有背景的年轻人追梦与恋爱的故事；其女主表现获观众认可，并在 2017 KBS 演技大赏上受关注。",
+        "en": "One of her breakout leading roles, as Choi Ae-ra — a story of ordinary young people chasing dreams and love without privilege. Her performance was widely praised (2017 KBS Drama Awards).",
+        "ko": "'최애라' 역을 맡은 첫 주연급 대표작. 배경 없는 청춘들의 꿈과 사랑을 그리며 호평을 받았다(2017 KBS 연기대상)."
+      },
+      "sourceUrl": "https://program.kbs.co.kr/2tv/drama/ssam/pc/index.html",
+      "poster": [
+        "https://padmin.static.kbs.co.kr/2017/12/20/1513747608364_82156.jpg",
+        "https://padmin.static.kbs.co.kr/2017/12/20/1513747608755_82189.jpg",
+        "https://padmin.static.kbs.co.kr/2017/12/20/1513747609218_82214.jpg",
+        "https://image.tmdb.org/t/p/original/cUDGmEZ4ZG8lVyk3pV4oC9ds6Gi.jpg",
+        "https://image.tmdb.org/t/p/original/pADDxJ0He5KgXWMc7jcwXlRw6Xy.jpg",
+        "https://image.tmdb.org/t/p/original/3pJr9vrNegI3l3GvGT4lfoCQ3Fo.jpg",
+        "/images/works/fightformyway.awebp"
+      ],
+      "characterPhoto": "/images/works/role.svg",
+      "spineImage": "/images/works/06.png",
+      "behindSources": [
+        {
+          "date": "2017-06-19",
+          "title": {
+            "zh": "拿着没送出的鸡蛋粥·片场认证照",
+            "en": "Egg porridge that never arrived — on-set snapshot",
+            "ko": "전하지 못한 계란죽 인증샷"
+          },
+          "sourceUrl": "https://weibo.com/5866098395/F8xiM96G6",
+          "description": {
+            "zh": "拿着没能送到的鸡蛋粥拍了认证照..呜呜",
+            "ko": "전해지지 못한 계란죽을 들고 인증샷..유유"
+          },
+          "media": [
+            "/images/weibo/2017-06/20170619_133636_4120346402170626_1.jpg"
+          ]
+        },
+        {
+          "date": "2017-06-05",
+          "title": {
+            "zh": "《三流之路》双麻花辫造型",
+            "en": "Twin-braid look from \"Fight for My Way\"",
+            "ko": "쌈마이웨이 양갈래 머리"
+          },
+          "sourceUrl": "https://weibo.com/5866098395/F6qzLzEI0",
+          "description": {
+            "zh": "扎双麻花辫的时候!",
+            "ko": "양갈래 머리 했을 때!"
+          },
+          "media": [
+            "/images/weibo/2017-06/20170605_164839_4115321298497968_1.jpg"
+          ]
+        },
+        {
+          "date": "2017-05-22",
+          "title": {
+            "zh": "《三流之路》",
+            "en": "Fight for My Way",
+            "ko": "쌈마이웨이"
+          },
+          "sourceUrl": "https://weibo.com/5866098395/F4jOfBubs",
+          "description": {
+            "ko": "쌈마이웨이#"
+          },
+          "media": [
+            "/images/weibo/2017-05/20170522_195430_4110294638934166_1.jpg"
+          ]
+        }
+      ]
+    }
+  ]
+}

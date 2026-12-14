@@ -1,0 +1,368 @@
+{
+  "items": [
+    {
+      "date": "2026-10-09",
+      "title": {
+        "zh": "Doctor X：白色黑手党时代",
+        "en": "Doctor X: The Age of the White Mafia",
+        "ko": "닥터 X: 하얀 마피아의 시대"
+      },
+      "slug": "doctor-x-white-mafia",
+      "roleName": {
+        "zh": "桂秀晶",
+        "en": "Gye Soo-jung",
+        "ko": "계수정"
+      },
+      "tags": [],
+      "watchLinks": [
+        {
+          "platform": "netflix",
+          "url": "https://www.netflix.com/title/82682379"
+        },
+        {
+          "platform": "youtube",
+          "url": "https://www.youtube.com/results?search_query=Doctor%20X%3A%20The%20Age%20of%20the%20White%20Mafia"
+        },
+        {
+          "platform": "bilibili",
+          "url": "https://search.bilibili.com/all?keyword=Doctor%20X%EF%BC%9A%E7%99%BD%E8%89%B2%E9%BB%91%E6%89%8B%E5%85%9A%E6%97%B6%E4%BB%A3"
+        }
+      ],
+      "description": {
+        "zh": "改编自日本朝日电视台《派遣女医X／X医生：外科医生大门未知子》。天才派遣外科医生桂秀晶，人称「手术室疯狗」，职业生涯零失败、零妥协，只靠手术实力说话，一人颠覆腐败横行的大学医院阶级秩序，对抗不合理的现实与医疗权力体系，逐步揭开院内权力内斗与黑幕。相较米仓凉子版「大门未知子」的直接强势，金智媛版更木讷寡言，以沉默与固执的行为表达立场。",
+        "en": "Adapted from TV Asahi's Doctor-X: Surgeon Michiko Shiraki. Gye Soo-jung, a genius freelance surgeon nicknamed 'the mad dog of the operating room,' has never failed and never compromises. Dispatched to a corruption-ridden university hospital, she single-handedly upends its hierarchy and exposes the medical power structure. Compared with Ryoko Yonekura's blunt original, Kim Ji-won's version is taciturn, stating her stance through silence and stubborn action rather than words.",
+        "ko": "일본 TV아사히 〈닥터-X~외과의 다이몬 미치코~〉 리메이크. 실패도 타협도 없는 천재 파견 외과의 '계수정', 별명은 '수술실 미친개'. 부패한 대학병원의 위계를 홀로 무너뜨리며 의료 권력의 비리를 파헤친다. 요네쿠라 료코의 직설적인 원작과 달리, 김지원은 말수가 적고 침묵과 고집스러운 행동으로 자신의 입장을 드러낸다."
+      },
+      "sourceUrl": "https://www.highziumstudio.com/%EC%95%84%EC%B9%B4%EC%9D%B4%EB%B8%8C/behind-%EB%B3%B8%EB%B0%A9%EC%82%AC%EC%88%98-%EC%8B%A4%ED%8C%A8%ED%95%98%EC%A7%80-%EC%95%8A%EC%8A%B5%EB%8B%88%EB%8B%A4/",
+      "poster": [
+        "/images/works/doctorx.jpg",
+        "https://img2.sbs.co.kr/img/sbs_cms/WE/2026/09/16/zAR1789546141959-666-968.jpg",
+        "https://photocloud.sbs.co.kr/origin/edit/S01_P477473588/6aeac61a98ac1ba5389c1807-p.jpg",
+        "https://photocloud.sbs.co.kr/origin/edit/S01_P477473588/6aeac61b6dea30d58dca32d5-p.jpg",
+        "https://photocloud.sbs.co.kr/origin/edit/S01_P477473588/6aeac61b0cc3e0aae3737c2f-p.jpg",
+        "https://photocloud.sbs.co.kr/origin/edit/S01_P477473588/6aeac61bc3a71f54d467a9e8-p.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2026/10/%EA%B9%80%EC%A7%80%EC%9B%901-853x1280.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2026/10/%EA%B9%80%EC%A7%80%EC%9B%902-853x1280.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2026/10/%EA%B9%80%EC%A7%80%EC%9B%903-853x1280.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2026/10/%EA%B9%80%EC%A7%80%EC%9B%908-1280x853.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2026/10/%EA%B9%80%EC%A7%80%EC%9B%904-1280x853.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2026/10/%EA%B9%80%EC%A7%80%EC%9B%905-853x1280.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2026/10/%EA%B9%80%EC%A7%80%EC%9B%906-853x1280.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2026/10/%EA%B9%80%EC%A7%80%EC%9B%907-853x1280.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2026/10/%EA%B9%80%EC%A7%80%EC%9B%909-853x1280.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2026/10/%EA%B9%80%EC%A7%80%EC%9B%9010-853x1280.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2026/10/%EA%B9%80%EC%A7%80%EC%9B%9011-853x1280.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2026/10/%EA%B9%80%EC%A7%80%EC%9B%9012-2-1280x853.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2026/10/%EA%B9%80%EC%A7%80%EC%9B%9013-3-853x1280.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2026/10/%EA%B9%80%EC%A7%80%EC%9B%9014-2-853x1280.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2026/10/%EA%B9%80%EC%A7%80%EC%9B%9015-853x1280.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2026/10/%EA%B9%80%EC%A7%80%EC%9B%9016-853x1280.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2026/10/%EA%B9%80%EC%A7%80%EC%9B%9017-853x1280.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2026/10/%EA%B9%80%EC%A7%80%EC%9B%9018-853x1280.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2026/10/%EA%B9%80%EC%A7%80%EC%9B%9019-1280x853.jpg",
+        "https://www.highziumstudio.com/wp-content/uploads/2026/10/%EA%B9%80%EC%A7%80%EC%9B%9020-853x1280.jpg",
+        "https://www.instagram.com/p/Df9YTG4lKbU/"
+      ],
+      "characterPhoto": "/images/works/role.svg",
+      "spineImage": "/images/works/01.png",
+      "behindSources": [
+        {
+          "date": "2026-11-16",
+          "title": {
+            "zh": "[BEHIND] Doctor X 最终回 来了",
+            "ko": "[BEHIND] 닥터X 최종회 와졌어"
+          },
+          "description": {
+            "zh": "Doctor X最终回来了😢不想到来的与桂秀晶的最后时刻还是来了《Doctor X：白色黑手党的时代》第11、12集幕后👩🏻‍🌾",
+            "ko": "닥터X 최종회 와졌어😢오지 않았으면 했던 계수정과의 마지막이 오고야 말았어<닥터X: 하얀 마피아의 시대> 11,12회 비하인드👩🏻‍🌾"
+          },
+          "sourceUrl": "https://www.highziumstudio.com/아카이브/behind-닥터x-최종회-와졌어/",
+          "media": [
+            "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X막_1-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X막_2-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X막_3-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X막_4-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X막_5-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X막_6-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X막_7-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X막_8-scaled.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X막_9-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X막_10-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X막_11-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X막_12-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X막_13-scaled.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X막_14-scaled.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X막_15-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X막_16-scaled.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X막_17-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X막_18-scaled.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X막_19-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X막_20-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X막_21-scaled.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X막_22-2048x1365.jpg"
+          ]
+        },
+        {
+          "date": "2026-11-11",
+          "title": {
+            "zh": "[BEHIND] 话说~ 不觉得可爱吗？我说的是桂秀晶！",
+            "ko": "[BEHIND] 있잖아~ 귀엽지 않아? 계수정 말이야!"
+          },
+          "description": {
+            "zh": "话说~ 不觉得可爱吗？我说的是桂秀晶！😻《Doctor X：白色黑手党的时代》第9、10集幕后，快来看！🎓",
+            "ko": "있잖아~ 귀엽지 않아? 계수정 말이야!😻<닥터X: 하얀 마피아의 시대> 9,10회 비하인드 보고가자!🎓"
+          },
+          "sourceUrl": "https://www.highziumstudio.com/아카이브/behind-있잖아-귀엽지-않아-계수정-말이야/",
+          "media": [
+            "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X910_1-1-scaled.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X910_2-1-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X910_3-1-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X910_4-1-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X910_5-1-scaled.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X910_6-1-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X910_7-1-scaled.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X910_8-1-scaled.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X910_9-1-scaled.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X910_10-1-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X910_11-1-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X910_12-1-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X910_13-1-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X910_14-1-scaled.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X910_15-1-scaled.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X910_16-1-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X910_17-1-scaled.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/11/김지원_닥터X910_18-1-2048x1365.jpg"
+          ]
+        },
+        {
+          "date": "2026-11-06",
+          "title": {
+            "zh": "[YOUTUBE] 桂秀晶 3日",
+            "ko": "[YOUTUBE] 계수정 3일"
+          },
+          "sourceUrl": "https://www.highziumstudio.com/아카이브/youtube-계수정-3일/",
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=hH12HoNrXME",
+              "embed": "https://www.youtube.com/embed/hH12HoNrXME?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/hH12HoNrXME/maxresdefault.jpg"
+            }
+          ]
+        },
+        {
+          "date": "2026-11-04",
+          "title": {
+            "zh": "[BEHIND] 这是桂秀晶表情符号 👩🏻‍⚕️",
+            "ko": "[BEHIND] 이거 계수정 이모지야 👩🏻‍⚕️"
+          },
+          "description": {
+            "zh": "这是桂秀晶表情符号 👩🏻‍⚕️ 这不就是专为桂秀晶而生的表情符号嘛！！《Doctor X：白色黑手党的时代》第8集、拍摄日幕后请看！",
+            "ko": "이거 계수정 이모지야 👩🏻‍⚕️ 이건 그냥 계수정을 위한 이모지잖아!! <닥터X: 하얀 마피아의 시대> 8회, 슛데이 비하인드 보고가세요!"
+          },
+          "sourceUrl": "https://www.highziumstudio.com/아카이브/behind-이거-계수정-이모지야-👩🏻⚕️/",
+          "media": [
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X8_1-scaled.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X8_2-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X8_3-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X8_4-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X8_5-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X8_6-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X8_7-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X8_8-scaled.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X8_9-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X8_10-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X8_11-scaled.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X8_12-scaled.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X8_13-scaled.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X8_14-scaled.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X8_15-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X8_16-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X8_17-2048x1365.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X8_18-2048x1365.jpg"
+          ]
+        },
+        {
+          "date": "2026-10-28",
+          "title": {
+            "zh": "[BEHIND] 想知道这个幕后的话，请输入桂秀晶！！！",
+            "ko": "[BEHIND] 이 비하인드가 궁금하다면 계수정!!!을 입력하세요"
+          },
+          "description": {
+            "zh": "想知道这个幕后的话，请输入桂秀晶！！！其他回答将被视为拒绝。输入的人快去看幕后吧💛",
+            "ko": "이 비하인드가 궁금하다면 계수정!!!을 입력하세요 이외의 답변은 거절로 인식됩니다 입력하신 분들은 비하인드 보고 가세요💛"
+          },
+          "sourceUrl": "https://www.highziumstudio.com/아카이브/behind-이-비하인드가-궁금하다면-계수정을-입력하세요/",
+          "media": [
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X56_1.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X56_2.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X56_3.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X56_4.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X56_5.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X56_6.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X56_7.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X56_8.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X56_9.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X56_10.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X56_11.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X56_12.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X56_13.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X56_14.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X56_15.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X56_16.jpg"
+          ]
+        },
+        {
+          "date": "2026-10-22",
+          "title": {
+            "zh": "《Doctor X》金智媛，桂秀晶 ON/OFF 幕后公开！反转魅力引发'入坑'",
+            "ko": "‘닥터X’ 김지원, 계수정 ON/OFF 비하인드 공개!반전 매력으로 ‘입덕 유발’"
+          },
+          "description": {
+            "zh": "演员金智媛展现了反转温差魅力。金智媛在热播的SBS金土剧《Doctor X：白色黑手党的时代》中饰演没有失败、没有妥协的魅力女主角'桂秀晶'，表现活跃。尤其是每集痛快的爽快台词和扎实演技，让她完全融入角色，提升剧情沉浸度。公开的幕后照片中，金智媛在ON与OFF之间切换的反转……",
+            "ko": "배우 김지원이 반전 온도차 매력을 선보였다. 김지원은 뜨거운 화제 속에 방영 중인 SBS 금토드라마 ‘닥터X : 하얀 마피아의 시대’에서 실패도, 타협도 없는 카리스마 히로인 ‘계수정’ 역으로 분해 활약을 펼치고 있다. 특히 매회 통쾌한 사이다 대사와 탄탄한 연기력으로 캐릭터에 완전히 녹아들며 극의 몰입도를 높이고 있다. 이 가운데 공개된 비하인드 사진 속 김지원은 ON과 OFF를 오가는 반전 […]"
+          },
+          "sourceUrl": "https://www.highziumstudio.com/어노운스/닥터x-김지원-계수정-on-off-비하인드-공개반전-매력으로/",
+          "media": [
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/하이지음스튜디오-닥터X-김지원-계수정-ON-OFF-비하인드-공개-반전-매력으로-입덕-유발_261022.jpg"
+          ]
+        },
+        {
+          "date": "2026-10-21",
+          "title": {
+            "zh": "[BEHIND] 我直觉一阵酥麻，这里再也不会有这样的医生了",
+            "ko": "[BEHIND] 난 필이 짜르르 왔어 다시는 이런 의사 여긴 없어"
+          },
+          "description": {
+            "zh": "我直觉一阵酥麻，这里再也不会有这样的医生了 请看天才医生'桂秀晶'的幕后吧 ✨",
+            "ko": "난 필이 짜르르 왔어 다시는 이런 의사 여긴 없어 천재의사 ‘계수정’ 비하인드 보고가세요 ✨"
+          },
+          "sourceUrl": "https://www.highziumstudio.com/아카이브/behind-난-필이-짜르르-왔어-다시는-이런-의사-여긴-없어/",
+          "media": [
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X34_1.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X34_2.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X34_3.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X34_4.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X34_5.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X34_6.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X34_7.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X34_8.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X34_9.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X34_10.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X34_11.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X34_12.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X34_13.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X34_14.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X34_15.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X34_16.jpg"
+          ]
+        },
+        {
+          "date": "2026-10-16",
+          "title": {
+            "zh": "[YOUTUBE] 本职是天才外科医生，副业是宣传精灵🧚金智媛的《Doctor X：白色黑手党的时代》宣传幕后",
+            "ko": "[YOUTUBE] 본업은 천재 외과의, 부업은 홍보 요정🧚김지원의 〈닥터X : 하얀 마피아의 시대〉 홍보 비하인드"
+          },
+          "description": {
+            "zh": "HighZium Studio官方YouTube视频：本职是天才外科医生，副业是宣传精灵 金智媛的《Doctor X：白色黑手党的时代》宣传幕后",
+            "ko": "하이지음스튜디오 공식 유튜브 영상: 본업은 천재 외과의, 부업은 홍보 요정김지원의 〈닥터X : 하얀 마피아의 시대〉 홍보 비하인드"
+          },
+          "sourceUrl": "https://www.highziumstudio.com/아카이브/youtube-본업은-천재-외과의-부업은-홍보-요정🧚김지원의/",
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=jLWkzelHxF0",
+              "embed": "https://www.youtube.com/embed/jLWkzelHxF0?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/jLWkzelHxF0/maxresdefault.jpg"
+            }
+          ]
+        },
+        {
+          "date": "2026-10-16",
+          "title": {
+            "zh": "[BEHIND] 九西大学医院手术室里'桂秀晶'登场",
+            "ko": "[BEHIND] 구서대병원 수술방에 ‘계수정’ 의 등장이라"
+          },
+          "description": {
+            "zh": "九西大学医院手术室里桂秀晶登场🏥《Doctor X：白色黑手党的时代》幕后登场🖤",
+            "ko": "구서대병원 수술방에 계수정의 등장이라🏥<닥터X: 하얀 마피아의 시대> 비하인드 등장🖤"
+          },
+          "sourceUrl": "https://www.highziumstudio.com/아카이브/behind-구서대병원-수술방에-계수정-의-등장이라/",
+          "media": [
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/kimjiwon1.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/kimjiwon2.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/kimjiwon3.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/kimjiwon4.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/kimjiwon5.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/kimjiwon6.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/kimjiwon7.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/kimjiwon8.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/kimjiwon9.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/kimjiwon10.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/kimjiwon11.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/kimjiwon12.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/kimjiwon13.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/kimjiwon14.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/kimjiwon15.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/kimjiwon16.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/kimjiwon17.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/kimjiwon18.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/kimjiwon19.jpg"
+          ]
+        },
+        {
+          "date": "2026-10-14",
+          "title": {
+            "zh": "[BEHIND] 如果是这么漂亮的桂秀晶……（无需苦恼 ❌）",
+            "ko": "[BEHIND] 이렇게 예쁜 계수정이라면…(고민은 ❌)"
+          },
+          "description": {
+            "zh": "如果是这么漂亮的桂秀晶……（无需苦恼 ❌）别苦恼，快去看《Doctor X：白色黑手党的时代》制作发布会幕后！！",
+            "ko": "이렇게 예쁜 계수정이라면…(고민은 ❌)고민 말고 <닥터X: 하얀 마피아의 시대> 제작발표회 비하인드 보고 가세요!!"
+          },
+          "sourceUrl": "https://www.highziumstudio.com/아카이브/behind-이렇게-예쁜-계수정이라면고민은-❌/",
+          "media": [
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X_제발회_1.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X_제발회_2.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X_제발회_3.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X_제발회_4.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X_제발회_5.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X_제발회_6.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X_제발회_7.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X_제발회_8.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X_제발회_9.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X_제발회_10.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X_제발회_11.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X_제발회_12.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X_제발회_13.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X_제발회_14.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X_제발회_15.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X_제발회_16.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X_제발회_17.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X_제발회_18.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X_제발회_19.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X_제발회_20.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X_제발회_21.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X_제발회_22.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X_제발회_23.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X_제발회_24.jpg",
+            "https://www.highziumstudio.com/wp-content/uploads/2026/10/김지원_닥터X_제발회_25.jpg"
+          ]
+        },
+        {
+          "date": "2026-09-25",
+          "title": {
+            "zh": "金智媛为何突然给《Doctor X：白色黑手党的时代》前辈演员们留下视频信？",
+            "en": "Why did Kim Ji-won suddenly leave a video letter for her senior co-stars of \"Doctor X: The Age of the White Mafia\"?",
+            "ko": "김지원이 ‘닥터X : 하얀 마피아의 시대’ 선배 배우들에게 갑자기 영상편지를 남긴 이유는?"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=k9PyNgez-74",
+              "embed": "https://www.youtube.com/embed/k9PyNgez-74?cc_load_policy=1",
+              "poster": "https://i.ytimg.com/vi/k9PyNgez-74/hqdefault.jpg"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
