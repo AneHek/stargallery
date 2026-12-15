@@ -20,6 +20,44 @@ interface ProviderRule {
   build: (id: string) => string;
 }
 
+/** YouTube 默认封面规格：sddefault（640×480）体积明显小于 maxresdefault，可降低外链加载耗时 */
+export const YOUTUBE_POSTER_VARIANT = 'sddefault';
+
+/**
+ * 从 YouTube 来源页 url 提取视频 ID。
+ * 支持 youtu.be/<id>、youtube.com/watch?v=<id>、/embed/<id>、/shorts/<id>、/v/<id>；
+ * 非 YouTube 域名或无法识别时返回 null。
+ * @param url 来源页地址
+ * @returns 视频 ID 或 null
+ */
+export function extractYouTubeVideoId(url: string): string | null {
+  if (!url) return null;
+  try {
+    const parsed = new URL(url);
+    const host = parsed.hostname.replace(/^www\./, '');
+    if (host === 'youtu.be') return parsed.pathname.split('/').filter(Boolean)[0] ?? null;
+    if (host !== 'youtube.com' && !host.endsWith('.youtube.com')) return null;
+    const v = parsed.searchParams.get('v');
+    if (v) return v;
+    const match = parsed.pathname.match(/^\/(?:embed|shorts|v)\/([^/?#]+)/i);
+    return match?.[1] ?? null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * 生成 YouTube 视频默认封面地址（poster 缺失时自动补充）。
+ * @param url 来源页地址
+ * @returns `https://img.youtube.com/vi/<id>/sddefault.jpg`；非 YouTube 返回 null
+ */
+export function youtubeDefaultPoster(url: string): string | null {
+  const id = extractYouTubeVideoId(url);
+  return id
+    ? `https://img.youtube.com/vi/${encodeURIComponent(id)}/${YOUTUBE_POSTER_VARIANT}.jpg`
+    : null;
+}
+
 /** 提取 URL 查询参数 */
 function queryParam(url: string, key: string): string | null {
   try {
@@ -33,12 +71,7 @@ const RULES: ProviderRule[] = [
   {
     // youtu.be/<id> 或 youtube.com/watch?v=<id> 或 /embed/<id> / /shorts/<id>
     pattern: /(?:youtube\.com|youtu\.be)\/(?:watch\?|embed\/|shorts\/)?([^/?&#]+)/i,
-    extract: (raw) => {
-      const v = queryParam(raw, 'v');
-      if (v) return v;
-      const m = raw.match(/(?:youtu\.be\/|youtube\.com\/(?:embed\/|shorts\/|v\/))([^/?&#]+)/i);
-      return m?.[1] ?? null;
-    },
+    extract: (raw) => extractYouTubeVideoId(raw),
     build: (id) => `https://www.youtube.com/embed/${encodeURIComponent(id)}`,
   },
   {

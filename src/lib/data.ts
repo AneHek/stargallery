@@ -12,6 +12,7 @@ import {
 import { pickText, type LocalizedString } from './i18n-content';
 import { assetPath } from './paths';
 import { isInstagramPost } from '../scripts/instagram-embed';
+import { youtubeDefaultPoster } from './video-providers';
 
 /** 媒体项：图片直链或视频对象（已在服务端本地化） */
 export interface MediaItem {
@@ -332,11 +333,13 @@ function serializeMedia(raw: RawMedia): MediaItem {
   if (typeof raw === 'string') {
     return { kind: 'image', url: assetPath(raw) };
   }
+  // 未显式填写 poster 的 YouTube 视频按视频 ID 自动补充 sddefault 封面（显式 poster 优先）
+  const poster = raw.poster || youtubeDefaultPoster(raw.url);
   return {
     kind: 'video',
     // 本地视频（/videos/...）需套 base 前缀；http(s) 来源页原样输出
     url: raw.url.startsWith('/') ? assetPath(raw.url) : raw.url,
-    ...(raw.poster ? { poster: assetPath(raw.poster) } : {}),
+    ...(poster ? { poster: assetPath(poster) } : {}),
     ...(raw.embed ? { embed: raw.embed } : {}),
     ...(raw.duration ? { duration: raw.duration } : {}),
   };

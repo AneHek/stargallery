@@ -66,13 +66,36 @@ function derivePlatform(url) {
   }
   return 'other';
 }
+/** 从 YouTube 来源页提取视频 ID（与 src/lib/video-providers.ts 保持一致） */
+function extractYoutubeVideoId(url) {
+  if (!url) return null;
+  try {
+    const parsed = new URL(url);
+    const host = parsed.hostname.replace(/^www\./, '');
+    if (host === 'youtu.be') return parsed.pathname.split('/').filter(Boolean)[0] ?? null;
+    if (host !== 'youtube.com' && !host.endsWith('.youtube.com')) return null;
+    const v = parsed.searchParams.get('v');
+    if (v) return v;
+    const match = parsed.pathname.match(/^\/(?:embed|shorts|v)\/([^/?#]+)/i);
+    return match?.[1] ?? null;
+  } catch {
+    return null;
+  }
+}
+
+/** 未显式填 poster 的 YouTube 视频自动补充 sddefault 封面（体积更小、加载更快） */
+function youtubeDefaultPoster(url) {
+  const id = extractYoutubeVideoId(url);
+  return id ? `https://img.youtube.com/vi/${encodeURIComponent(id)}/sddefault.jpg` : null;
+}
 function serializeMedia(raw) {
   if (typeof raw === 'string') return { kind: 'image', url: assetPath(raw) };
+  const poster = raw.poster || youtubeDefaultPoster(raw.url);
   return {
     kind: 'video',
     // 本地视频路径（/videos/...）套 base；http(s) 来源页原样输出
     url: raw.url.startsWith('/') ? assetPath(raw.url) : raw.url,
-    ...(raw.poster ? { poster: assetPath(raw.poster) } : {}),
+    ...(poster ? { poster: assetPath(poster) } : {}),
     ...(raw.embed ? { embed: raw.embed } : {}),
     ...(raw.duration ? { duration: raw.duration } : {}),
   };

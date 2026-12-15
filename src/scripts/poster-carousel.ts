@@ -12,6 +12,7 @@
 import type { ModalApi } from './modal';
 import type { MediaItem } from './types';
 import { createLightbox } from './lightbox';
+import { enqueueImageLoad } from './image-queue';
 
 export interface PosterCarouselOptions {
   /** 通用弹窗 API：主图点击 → 查看器 */
@@ -62,22 +63,13 @@ export function initPosterCarousel(options: PosterCarouselOptions): void {
    */
   const preloaded = new Map<string, HTMLImageElement>();
 
-  /** 把第 target 张缩略图从占位 SVG 提前换成真实图（全局懒加载已接管时这里只是更早一步） */
+  /** 把第 target 张缩略图交给统一图片队列（最多 4 并发；已入队节点自动去重） */
   const promoteThumb = (target: number): void => {
     const thumbImg = thumbs[target]?.querySelector('img');
     if (!thumbImg) return;
-    const pending = thumbImg.dataset.src;
-    if (!pending || pending !== media[target]?.url) return;
-    // 与全局懒加载同一套约定：load 后移除 data-src 并标 loaded，避免占位图闪一下白
-    thumbImg.addEventListener(
-      'load',
-      () => {
-        thumbImg.classList.add('loaded');
-        thumbImg.removeAttribute('data-src');
-      },
-      { once: true },
-    );
-    thumbImg.src = pending;
+    // 仅当仍是同一张待加载图时入队：避免与全局懒加载 / 预取重复触发
+    if (thumbImg.dataset.src !== media[target]?.url) return;
+    enqueueImageLoad(thumbImg);
   };
 
   /** 静默预取第 target 张：失败不抛错、不影响当前张 */

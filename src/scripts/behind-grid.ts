@@ -4,8 +4,8 @@
  * - 卡片数量 = 来源数量，SSR 全量渲染（无 JS 时仍有首屏 4 张可读内容）；
  * - 首屏 4 张由 SSR 直出真实 `src`，第 5 张起带 `is-pending` + `data-src` 待解锁；
  * - 网格底部哨兵进入视窗（提前 200px）→ 解锁下一批，每批 8 张；
- * - 解锁时同步把 `data-src` 换成真实 `src`（全局懒加载只在初始化时扫一遍节点，
- *   新解锁的图不会再被它捡到，所以必须在这里自己切换）；
+ * - 解锁后把卡片内图片交给统一图片队列（最多 4 并发；全局懒加载初始化时 pending 卡片处于
+ *   display:none 未触发 IO，解锁后主动入队，队列内部会做去重）；
  * - 仅当来源总数 > 阈值（详情页传入的 `batch`，即 24）时 SSR 才输出「加载更多」按钮，
  *   每点一次同样解锁 8 张，文案由 `data-more-template` 下发、脚本只替换 `{n}`；
  * - 不支持 IntersectionObserver / 找不到哨兵时一次性全部解锁；
@@ -13,6 +13,7 @@
  */
 import type { ModalApi } from './modal';
 import type { ClientItem } from './types';
+import { enqueueImageLoad } from './image-queue';
 
 /** 首屏直出的卡片数（与 BehindSourceGrid.astro 的 INITIAL_VISIBLE 一致） */
 const INITIAL_VISIBLE = 4;
@@ -50,37 +51,14 @@ export function initBehindGrid(options: BehindGridOptions): void {
   let shown = Math.min(INITIAL_VISIBLE, total);
 
   /**
-   * 单卡解锁：把 `data-src` 换成真实 `src`，并沿用全局懒加载的约定
-   * （load → `.loaded` 并移除 `data-src`；error → `.error` 并换三语占位图）。
+   * 单卡解锁：取消隐藏后把图片交给统一队列（最多 4 并发）。
+   * load/error 约定与全局懒加载一致（.loaded / .error、移除 data-src、失败落兜底图）。
    */
   const revealCard = (card: HTMLElement): void => {
     card.classList.remove('is-pending');
     card.hidden = false;
     const img = card.querySelector<HTMLImageElement>('img[data-src]');
-    const src = img?.dataset.src;
-    if (!img || !src) return;
-    img.addEventListener(
-      'load',
-      () => {
-        img.classList.add('loaded');
-        img.removeAttribute('data-src');
-      },
-      { once: true },
-    );
-    img.addEventListener(
-      'error',
-      () => {
-        img.classList.add('error');
-        img.removeAttribute('data-src');
-        const fallback = img.dataset.fallback;
-        if (fallback && img.src !== fallback) {
-          img.dataset.fallbackApplied = '1';
-          img.src = fallback;
-        }
-      },
-      { once: true },
-    );
-    img.src = src;
+    if (img) enqueueImageLoad(img);
   };
 
   /** 解锁到 `count` 张，返回是否真的解锁了新卡片 */

@@ -74,7 +74,7 @@ src/
   views/                        页面实现（Home / Works / WorkDetail / Category / Tags）
   pages/                        薄路由壳；[lang]/ 只生成 en / ko；works/{slug} 为详情页
   components/                   Header、抽屉、书脊卡、海报轮播、花絮卡、弹窗、返回顶部、进度线…
-  scripts/                      原生 TS 交互（筛选排序、分组加载、弹窗、海报轮播、拖拽、视频、懒加载、头像随机/轮播）
+  scripts/                      原生 TS 交互（筛选排序、分组加载、弹窗、海报轮播、拖拽、视频、懒加载与图片并发队列、头像随机/轮播）
   styles/global.css             全局样式、断点、层级与色板令牌
 scripts/                        数据校验、分片构建、迁移、外链本地化、花絮来源迁移
 tools/                          本地填写表单与服务
@@ -96,6 +96,7 @@ astro.config.mjs                site / base / i18n 配置
   - 图片：直接写 URL 字符串；本地路径以 `/` 开头且文件存在于 `public/`，或 `https://` 外链。
   - **Instagram 帖子**：图片位置直接填 `https://www.instagram.com/p/<短码>/`（兼容 `/reel/`、`/tv/`），弹窗自动换成官方 embed 并裁顶栏、回填高度；卡片首图会跳过它取后面的普通图片。
   - 视频：对象 `{ "url": "...", "poster": "...", "embed": "...", "duration": "03:25" }`；`url` 是来源页（用于匹配播放器与原始来源），`poster` 封面，`embed` 手动指定播放器（优先级最高），`duration` 卡片角标。
+  - **YouTube 封面自动补充**：视频对象 `url` 为 YouTube 来源页且未填 `poster` 时，自动补 `https://img.youtube.com/vi/<id>/sddefault.jpg`（`sddefault` 体积更小、加载更快，不再使用 `maxresdefault`）；显式 `poster` 仍优先。
   - `media[0]` 自动作卡片首图：图片取 URL，视频取 `poster`；无 poster 用失败占位图。
 - `sourceUrl` 必须是合法 `http(s)`；平台名由域名自动推导，不再存 `platform`。
 - **标签有两套语义，别混用**：
@@ -235,6 +236,7 @@ astro.config.mjs                site / base / i18n 配置
 - **Header**：首页只显示首屏大字、不显示 Header 名字；内页显示「明星名 + 换行小字（个人光影收藏馆）」两行。名字左侧有圆形头像（34×34），与抽屉头像同步随机取 `avatars[]` 一张。
 - **抽屉导航**：左侧滑出，当前页高亮；`/works/{slug}/` 也会高亮「作品」；ESC / 遮罩 / 关闭按钮 / 点击链接关闭。头部名字左侧有圆形头像（40×40），与 Header 同步。
 - **头像展示**：导航条头像每次打开页面随机取一张、Header 与抽屉两处同步；首页信息卡标题左侧三张头像 4s 轮播（与标题间距 8px）；站点图标取第一张头像。数据源均为 `avatars[]`，后台标签页与 `prefers-reduced-motion` 下不自动轮播。
+- **图片加载**：列表与卡片图片懒加载统一走并发队列，**最多 4 个并行请求**（外链同源并发过高易导致部分请求失败，而 `<img>` 失败不会自动重试）；`load` / `error` 后释放槽位再取下一个，失败仍落占位图。
 - **无障碍不是本项目目标**：不做 WCAG 达标、不写 `aria-*`、不做焦点陷阱与对比度分级，交互以视觉与鼠标/触屏操作为准。仅保留 `prefers-reduced-motion` 降级、图片 `alt` 与 `<html lang>` 这类渲染正确性所需的部分。
 
 ### 4.2 首页
@@ -273,7 +275,7 @@ astro.config.mjs                site / base / i18n 配置
 - 双击媒体进入全屏，再次双击 / `Esc` 退出；桌面端弹窗底部固定显示「双击全屏查看」（挂在 `.modal__dialog` 上，不占媒体高度；≤1023px 隐藏）。
 - **懒加载流水线**：当前媒体显示后立即预取下一张（`Map` 去重、失败静默、末张不回头），切换后再预取再下一张。
 - **Instagram 帖子内嵌**：外层 `width: calc(100% - 112px)`（左右 44px 按钮 + 各 12px 内距；单媒体 100%），iframe `width:100%; margin-top:-54px` 裁顶栏，高度由 `public/scripts/embed-min.js` 监听 `postMessage` 回填；5s 内仍未回填则保留 180px 并露出「查看原始来源」。
-- 图片使用 `data-src` + IntersectionObserver 懒加载（`referrerpolicy="no-referrer"`），容器固定 `aspect-ratio` 防抖动，失败显示三语占位图。
+- 图片使用 `data-src` + IntersectionObserver 懒加载（`referrerpolicy="no-referrer"`），容器固定 `aspect-ratio` 防抖动，失败显示三语占位图；列表图片由统一队列限制最多 4 个并行请求。
 
 ### 4.7 视频加载（四级降级）
 
