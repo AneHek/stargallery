@@ -40,9 +40,6 @@ npm run preview   # 预览 dist/ 产物（http://localhost:4321/Wiki/stargallery
 | `npm run build` | `check` + `validate` + `build:chunks` + `astro build` |
 | `npm run editor` | 本地填写服务，浏览器打开 `http://127.0.0.1:4329`（仅本机可访问；按「类型 + 年份」读写目录） |
 | `npm run fetch-media` | 递归扫描全部年份目录，外链图片（含作品 `behindSources[].media`）下载为本地 WebP 并改写 JSON（先加 `-- --dry-run` 只看改动） |
-| `npm run migrate` | 旧版扁平「四类」数据 → 显式区块结构（幂等，自动 `.bak`），用于旧版本迁移，新下的无须理会 |
-| `npm run migrate:split` | 单文件数据 → 「年份目录 / 作品类型目录」结构（默认 `--dry-run` 校验守恒，原文件转 `.bak`），v4.19 及更早版本升级时用一次，新下的无须理会 |
-| `node scripts/migrate-behind-sources.mjs` | 作品花絮 `behindScenes[]` → `behindSources[]`（按原帖分组，逐部对账，幂等），用于旧版本迁移，新下的无须理会|
 
 ### 1.4 部署前检查
 
@@ -217,7 +214,7 @@ astro.config.mjs                site / base / i18n 配置
 | `backgroundColor` | 否 | 3/6 位 hex |
 
 - 书脊：填了 `spineImage` 走「直接图」，否则用 `characterPhoto` + `backgroundColor` / `backgroundImage` 组合。
-- **旧字段 `behindScenes[]`（扁平媒体数组）已废弃**，由 `behindSources[]` 取代；历史数据用 `node scripts/migrate-behind-sources.mjs` 迁移（按原帖分组、未命中并入「花絮合集」兜底、逐部对账媒体数、幂等）。
+- **旧字段 `behindScenes[]`（扁平媒体数组）已废弃**，由 `behindSources[]` 取代（一个来源一个对象，按原帖分组）。
 - 播放源当前统一填平台**检索入口**（官方搜索页），不是剧集直链，`_comment` 已注明；补到官方直链后直接替换 `url` 即可。
 
 ### 3.5 首页个人信息（`src/data/profile.json`）
