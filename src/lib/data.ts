@@ -50,7 +50,7 @@ interface CollectionEntryData<T> {
 
 /**
  * 读取集合全部 entry 的 items，并按 entry id 字典序稳定排序。
- * Astro 4 的 data 集合一个文件一个 entry；同集合跨年/跨类型文件在此合并。
+ * Content Layer 的 glob loader 每个 JSON 分片为一个 entry；同集合跨年/跨类型文件在此合并。
  */
 async function loadCollection<T>(collection: Category): Promise<CollectionEntryData<T>[]> {
   const entries = await getCollection(collection);

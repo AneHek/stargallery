@@ -17,10 +17,10 @@
     "i18n:report": "node scripts/i18n-coverage.mjs"
   },
   "dependencies": {
-    "astro": "^4.16.18"
+    "astro": "^6.4.8"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.4",
+    "@astrojs/check": "^0.9.12",
     "typescript": "^5.7.3"
   }
 }

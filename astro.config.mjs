@@ -12,7 +12,6 @@ export default defineConfig({
     defaultLocale: 'zh',
     routing: {
       prefixDefaultLocale: false,
-      redirectToDefaultLocale: true,
     },
   },
   build: {

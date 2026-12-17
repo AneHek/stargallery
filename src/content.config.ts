@@ -1,6 +1,8 @@
-import { defineCollection, z } from 'astro:content';
-import { WATCH_PLATFORMS } from '../lib/constants';
-import { isInstagramPost } from '../lib/instagram';
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+import { WATCH_PLATFORMS } from './lib/constants';
+import { isInstagramPost } from './lib/instagram';
 
 /** 多语字符串：纯字符串（视为中文）或部分语言对象 */
 const localizedString = z.union([
@@ -18,7 +20,7 @@ const localImagePath = z.string().regex(/^\//, '本地图片路径需以 / 开�
 /** 图片来源：本地路径或 https 外链 */
 const localOrRemoteImage = z.union([
   localImagePath,
-  z.string().url().refine((url) => url.startsWith('https://'), '外链需为 https'),
+  z.url().refine((url) => url.startsWith('https://'), '外链需为 https'),
 ]);
 
 /** 书脊背景纯色：只接受 3/6 位 hex */
@@ -45,12 +47,11 @@ const videoItem = z
     url: z.union([
       localVideoPath,
       z
-        .string()
         .url()
         .refine((url) => /^https?:\/\//.test(url), '视频来源需为 http(s) 来源页或 /videos/ 本地路径'),
     ]),
     poster: localOrRemoteImage.optional(),
-    embed: z.string().url().optional(),
+    embed: z.url().optional(),
     duration: z.string().optional(),
   })
   .refine((item) => !isInstagramPost(item.url), 'IG 帖子请使用 { url, poster } 入参，不支持作为视频项');
@@ -62,7 +63,6 @@ const videoItem = z
 const instagramItem = z
   .object({
     url: z
-      .string()
       .url()
       .refine(isInstagramPost, '需为 Instagram 帖子链接（/p/、/reel/、/tv/）'),
     poster: localOrRemoteImage.optional(),
@@ -78,14 +78,14 @@ const workSlug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'slug 需为 keb
 /** 播放源：去哪看这部作品（与花絮来源的 sourceUrl 严格区分） */
 const watchLinkSchema = z.object({
   platform: z.enum(WATCH_PLATFORMS),
-  url: z.string().url(),
+  url: z.url(),
 });
 
 /** 花絮来源：一条来源一个对象，media 为图片/视频混排 */
 const behindSourceSchema = z.object({
   date: contentDate.optional(),
   title: localizedString.optional(),
-  sourceUrl: z.string().url().optional(),
+  sourceUrl: z.url().optional(),
   description: localizedString.optional(),
   media: z.array(mediaItem).min(1, '来源 media 至少需 1 项'),
 });
@@ -97,7 +97,7 @@ const behindSourceSchema = z.object({
  * 一个来源一个框，媒体可多张（图片/视频混排）。
  */
 const sourceSchema = z.object({
-  sourceUrl: z.string().url().optional(),
+  sourceUrl: z.url().optional(),
   tags: z.array(z.string()).default([]),
   description: localizedString.optional(),
   media: z.array(mediaItem).min(1, '来源 media 至少需 1 项'),
@@ -118,7 +118,7 @@ const flatItemSchema = z.object({
   title: localizedString,
   tags: z.array(z.string()).default([]),
   description: localizedString.optional(),
-  sourceUrl: z.string().url().optional(),
+  sourceUrl: z.url().optional(),
   media: z.array(mediaItem).min(1, 'media 至少需 1 项'),
 });
 const flatListSchema = z.object({ items: z.array(flatItemSchema) });
@@ -135,7 +135,7 @@ const worksFilmTv = z.object({
   /** 播放源：平台 + 链接，空数组时 Hero 不渲染整行 */
   watchLinks: z.array(watchLinkSchema).default([]),
   description: localizedString.optional(),
-  sourceUrl: z.string().url().optional(),
+  sourceUrl: z.url().optional(),
   poster: z.array(localOrRemoteImage).min(1),
   /** 花絮来源：一来源一卡（取代旧 behindScenes 扁平数组） */
   behindSources: z.array(behindSourceSchema).default([]),
@@ -161,7 +161,7 @@ const worksVariety = z.object({
   /** 花絮来源：一来源一卡（取代旧 behindScenes 扁平数组） */
   behindSources: z.array(behindSourceSchema).default([]),
   description: localizedString.optional(),
-  sourceUrl: z.string().url().optional(),
+  sourceUrl: z.url().optional(),
 });
 
 /**
@@ -172,14 +172,40 @@ const worksVariety = z.object({
 const worksSchema = z.union([worksFilmTv, worksVariety]);
 const worksListSchema = z.object({ items: z.array(worksSchema) });
 
+/**
+ * 内容集合（Astro 6 Content Layer）：
+ * 每个集合用 glob loader 加载 src/content/<集合名>/ 下的 JSON 分片，
+ * entry id 为相对集合目录的路径（如 `tv/2026/works`、`2026/events`），与旧 data 集合保持一致。
+ */
 export const collections = {
-  works: defineCollection({ type: 'data', schema: worksListSchema }),
+  works: defineCollection({
+    loader: glob({ pattern: '**/*.json', base: './src/content/works' }),
+    schema: worksListSchema,
+  }),
   // 四类：显式区块
-  events: defineCollection({ type: 'data', schema: blockListSchema }),
-  magazine: defineCollection({ type: 'data', schema: blockListSchema }),
-  fanmeeting: defineCollection({ type: 'data', schema: blockListSchema }),
-  airport: defineCollection({ type: 'data', schema: blockListSchema }),
+  events: defineCollection({
+    loader: glob({ pattern: '**/*.json', base: './src/content/events' }),
+    schema: blockListSchema,
+  }),
+  magazine: defineCollection({
+    loader: glob({ pattern: '**/*.json', base: './src/content/magazine' }),
+    schema: blockListSchema,
+  }),
+  fanmeeting: defineCollection({
+    loader: glob({ pattern: '**/*.json', base: './src/content/fanmeeting' }),
+    schema: blockListSchema,
+  }),
+  airport: defineCollection({
+    loader: glob({ pattern: '**/*.json', base: './src/content/airport' }),
+    schema: blockListSchema,
+  }),
   // 两类：扁平条目
-  candid: defineCollection({ type: 'data', schema: flatListSchema }),
-  daily: defineCollection({ type: 'data', schema: flatListSchema }),
+  candid: defineCollection({
+    loader: glob({ pattern: '**/*.json', base: './src/content/candid' }),
+    schema: flatListSchema,
+  }),
+  daily: defineCollection({
+    loader: glob({ pattern: '**/*.json', base: './src/content/daily' }),
+    schema: flatListSchema,
+  }),
 };

@@ -19,3 +19,6 @@ tsc_out.txt
 RogueZombie
 # 迁移/本地化备份
 *.json.bak
+
+# Astro 内容层运行时缓存
+.astro/data-store.json

@@ -6,7 +6,7 @@
 - 分类：作品 `works`、活动 `events`、杂志 `magazine`、粉丝见面会 `fanmeeting`、机场照 `airport`、路人照 `candid`、日常照 `daily`
 - 数据组织：按**年份目录**存放（`src/content/<分类>/<YYYY>/<分类>.json`）；作品再加一层**类型目录**（`works/<film|tv|variety>/<YYYY>/works.json`）。**作品条目不含 `kind`，类型由所在类型目录决定**（电影与电视剧共用影视结构，当前无电影）
 - 页面规模：**3n + 28 个 HTML**＝9 个固定页 × 3 语言 + 作品详情 n × 3 + 1 个 404 ，当前仓内作品详情23个，共计97页。
-- 技术：Astro 4（SSG）+ TypeScript + 原生 Scoped CSS + 自建轻量 i18n + Zod 内容校验
+- 技术：Astro 6（SSG）+ TypeScript + 原生 Scoped CSS + 自建轻量 i18n + Zod 内容校验
 - 当前内容以**金智媛**为主。改用其他明星时，替换 `src/data/profile.json`、`src/content/**/*.json` 与 `public/images/` 下对应资源即可。
 
 ---
@@ -69,7 +69,7 @@ src/
   data/tags.json                全局标签注册表（slug → 三语 label；**作品 tags 不走这里**）
   content/<分类>/<YYYY>/<分类>.json 7 个分类的内容数据（按年份目录）
   content/works/<film|tv|variety>/<YYYY>/works.json  作品（类型目录 + 年份目录，条目无 kind）
-  content/config.ts             Zod schema（works 为 z.union，类型不参与判别）
+  content.config.ts             Content Layer 集合定义 + Zod schema（works 为 z.union，类型不参与判别）
   i18n/{zh,en,ko}.ts            UI 文案字典（结构必须一致）
   lib/                          常量（分类 / 平台 / 播放源枚举）、数据读取、多语回退、日期与路径
   views/                        页面实现（Home / Works / WorkDetail / Category / Tags）
@@ -298,7 +298,7 @@ astro.config.mjs                site / base / i18n 配置
 5. `src/lib/date.ts` 的 `LOCALE_MAP` 加 `ja: 'ja-JP'`，年月后缀映射加 `ja`。
 6. 按需在 `global.css` 加 `html[lang='ja']` 的字体栈与 `--line-height-base`。
 7. `src/data/tags.json` 每个标签补 `ja`；`profile.json` 的 `name` / `label` / `fields[]` 补 `ja`。
-8. `src/content/config.ts` 的 `localizedString` 加 `ja: z.string().optional()`（否则 Zod 会剥离该字段）；作品 `tags[]` 用的是同一个 `localizedString`，自动生效。
+8. `src/content.config.ts` 的 `localizedString` 加 `ja: z.string().optional()`（否则 Zod 会剥离该字段）；作品 `tags[]` 用的是同一个 `localizedString`，自动生效。
 9. 内容 JSON 逐步补 `ja`，未补字段自动回退中文。
 10. `scripts/i18n-coverage.mjs`、`scripts/validate-data.mjs` 的语言循环加入 `'ja'`。
 11. `src/pages/[lang]/**` 中写死的 `as 'en' | 'ko'` 改为 `as Locale`；`getStaticPaths()` 已读 `NON_DEFAULT_LOCALES`，无需新建页面文件（作品详情页会自动多出 23 条路径）。
@@ -314,7 +314,7 @@ astro.config.mjs                site / base / i18n 配置
 
 1. 确定 slug（小写字母 / 数字 / 连字符），定下后不要改。
 2. 新建 `src/content/interview/<YYYY>/interview.json`（顶层只有 `items`）：区块结构复制 `events/<YYYY>/events.json`，扁平结构复制 `candid/<YYYY>/candid.json`。**一开头只建实际有数据的年份目录即可**，后续按年新增。
-3. `src/content/config.ts` 的 `collections` 加入 `interview: defineCollection({ type: 'data', schema: blockListSchema })`（扁平则 `flatListSchema`）。
+3. `src/content.config.ts` 的 `collections` 加入 `interview: defineCollection({ loader: glob({ pattern: '**/*.json', base: './src/content/interview' }), schema: blockListSchema })`（扁平则 `flatListSchema`）；`glob` 从 `astro/loaders` 导入。
 4. `src/lib/constants.ts`：`CATEGORIES` 加入 `'interview'`；复用时间线布局时 `TIMELINE_CATEGORIES` 也加；`CATEGORY_META` 增加图标与三语名称。
 5. 新增 `public/images/icons/interview.svg`（24×24 线性）。
 6. 三个 `i18n/*.ts` 的 `nav` 段增加 `interview`。
@@ -323,7 +323,7 @@ astro.config.mjs                site / base / i18n 配置
 9. 需要专用布局时新建 `src/views/InterviewView.astro`，让路由薄壳指向它。
 10. 验证：`npm run check && npm run validate && npm run build`，确认三语目录都已生成。
 
-作品 `works` 是唯一带**详情页**的分类：新增同类「专用布局 + 详情页」时，参考 `src/content/config.ts` 的 `worksSchema`、`src/views/WorkDetailView.astro` 与 `src/pages/works/[slug].astro` / `src/pages/[lang]/works/[slug].astro` 这一对路由（中文无前缀、en/ko 走 `[lang]`，所以详情路由必须拆两个文件）。
+作品 `works` 是唯一带**详情页**的分类：新增同类「专用布局 + 详情页」时，参考 `src/content.config.ts` 的 `worksSchema`、`src/views/WorkDetailView.astro` 与 `src/pages/works/[slug].astro` / `src/pages/[lang]/works/[slug].astro` 这一对路由（中文无前缀、en/ko 走 `[lang]`，所以详情路由必须拆两个文件）。
 
 ---
 
