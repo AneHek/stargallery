@@ -38,7 +38,8 @@
         "https://image.tmdb.org/t/p/original/6WPvYx21HQEcZbCtNqChKUhHBn.jpg"
       ],
       "characterPhoto": "/images/works/role.svg",
-      "spineImage": "/images/works/08.png"
+      "spineImage": "/images/works/08.png",
+      "behindSources": []
     },
     {
       "date": "2014-04-11",
@@ -88,7 +89,8 @@
         "https://poc-cf-image.cjenm.com/public/pcms/character/B120141898/kr/B120141898_character_1669718612776.png?v=1716957266"
       ],
       "characterPhoto": "/images/works/role.svg",
-      "spineImage": "/images/works/09.png"
+      "spineImage": "/images/works/09.png",
+      "behindSources": []
     }
   ]
 }

@@ -113,11 +113,6 @@
     "en": "Airport",
     "ko": "공항"
   },
-  "aro-gold-d": {
-    "zh": "日东制药 Aro Gold D",
-    "en": "Aro Gold D",
-    "ko": "아로골드D"
-  },
   "arrival": {
     "zh": "入境",
     "en": "Arrival",
@@ -133,15 +128,10 @@
     "en": "Bare-face Makeup",
     "ko": "쌩얼 메이크업"
   },
-  "barrier-activator-cream": {
-    "zh": "屏障修护面霜",
-    "en": "Barrier Activator Cream",
-    "ko": "배리어 액티베이터 크림"
-  },
   "beanpole": {
-    "zh": "Beanpole 联名",
-    "en": "Beanpole Collaboration",
-    "ko": "빈폴 협업"
+    "zh": "Beanpole",
+    "en": "Beanpole",
+    "ko": "빈폴"
   },
   "binggrae": {
     "zh": "Binggrae",
@@ -153,18 +143,8 @@
     "en": "BNT International",
     "ko": "BNT 인터내셔널"
   },
-  "brightening-up-cushion": {
-    "zh": "Dr.G 提亮气垫",
-    "en": "Brightening Up Cushion",
-    "ko": "브라이트닝 업 쿠션"
-  },
-  "brightening-up-sun": {
-    "zh": "Dr.G 提亮防晒霜",
-    "en": "Brightening Up Sun",
-    "ko": "브라이트닝 업 선"
-  },
   "bvlgari": {
-    "zh": "BVLGARI 宝格丽",
+    "zh": "BVLGARI",
     "en": "BVLGARI",
     "ko": "불가리"
   },
@@ -213,26 +193,6 @@
     "en": "Dr.G",
     "ko": "Dr.G"
   },
-  "dr-g-cream": {
-    "zh": "Dr.G 面霜",
-    "en": "Dr.G Cream",
-    "ko": "닥터지 크림"
-  },
-  "dr-g-moisture-cream": {
-    "zh": "Dr.G 水润面霜",
-    "en": "Dr.G Moisture Cream",
-    "ko": "닥터지 수분크림"
-  },
-  "dr-g-nutrition-cream": {
-    "zh": "Dr.G 营养面霜",
-    "en": "Dr.G Nutrition Cream",
-    "ko": "닥터지 영양크림"
-  },
-  "dr-g-up-cushion": {
-    "zh": "Dr.G Up Cushion",
-    "en": "Dr.G Up Cushion",
-    "ko": "닥터지 업쿠션"
-  },
   "duvetica": {
     "zh": "Duvetica",
     "en": "Duvetica",
@@ -268,11 +228,6 @@
     "en": "Filming",
     "ko": "촬영"
   },
-  "gak-bo-ja": {
-    "zh": "Dr.G「각보자」企划",
-    "en": "Gakboja (Dr.G slogan)",
-    "ko": "각보자"
-  },
   "gaming": {
     "zh": "手游",
     "en": "Mobile Game",
@@ -302,11 +257,6 @@
     "zh": "Girl Crush",
     "en": "Girl Crush",
     "ko": "걸크러쉬"
-  },
-  "good-base": {
-    "zh": "正官庄 Good Base",
-    "en": "Good Base",
-    "ko": "굿베이스"
   },
   "good-feel": {
     "zh": "Good Feel",
@@ -344,8 +294,8 @@
     "ko": "제이에스티나"
   },
   "k-hawah": {
-    "zh": "K'hawah Coffee",
-    "en": "K'hawah Coffee",
+    "zh": "K'hawah",
+    "en": "K'hawah",
     "ko": "카와"
   },
   "kia": {
@@ -414,8 +364,8 @@
     "ko": "보습크림"
   },
   "mollis": {
-    "zh": "Mollis 珠宝",
-    "en": "Mollis Jewelry",
+    "zh": "Mollis",
+    "en": "Mollis",
     "ko": "몰리즈"
   },
   "mukbang": {
@@ -444,7 +394,7 @@
     "ko": "현장"
   },
   "oran-c": {
-    "zh": "ORAN-C 橙汁",
+    "zh": "ORAN-C",
     "en": "ORAN-C",
     "ko": "오란씨"
   },
@@ -459,7 +409,7 @@
     "ko": "파티"
   },
   "paul-hueman": {
-    "zh": "PAUL HUEMAN 眼镜",
+    "zh": "PAUL HUEMAN",
     "en": "PAUL HUEMAN",
     "ko": "폴휴먼"
   },
@@ -472,11 +422,6 @@
     "zh": "拍照环节",
     "en": "Photocall",
     "ko": "포토콜"
-  },
-  "phyllagreen": {
-    "zh": "Dr.G 鱼腥草系列",
-    "en": "Phyllagreen",
-    "ko": "필라그린"
   },
   "press-conference": {
     "zh": "记者座谈会",
@@ -494,14 +439,9 @@
     "ko": "라면"
   },
   "ravenova": {
-    "zh": "Ravenova 饰品",
+    "zh": "Ravenova",
     "en": "Ravenova",
     "ko": "라베노바"
-  },
-  "red-blemish-ampoule": {
-    "zh": "红绷带修护安瓶",
-    "en": "Red Blemish Ampoule",
-    "ko": "레드블레미쉬 앰플"
   },
   "rehearsal": {
     "zh": "彩排",
@@ -518,18 +458,13 @@
     "en": "SBS Drama Awards",
     "ko": "SBS 연기대상"
   },
-  "shin-ramyun-non-fried": {
-    "zh": "农心非油炸辛拉面",
-    "en": "Shin Ramyun Non-Fried",
-    "ko": "신라면 건면"
-  },
   "shinhan-card": {
     "zh": "新韩卡",
     "en": "Shinhan Card",
     "ko": "신한카드"
   },
   "singles": {
-    "zh": "Singles 杂志",
+    "zh": "Singles",
     "en": "Singles",
     "ko": "싱글즈"
   },
@@ -583,11 +518,6 @@
     "en": "Talking Mirror",
     "ko": "토킹미러"
   },
-  "taom": {
-    "zh": "Binggrae T'aom 果汁",
-    "en": "T'aom Juice",
-    "ko": "따옴"
-  },
   "teaching-a-lesson": {
     "zh": "教科书式教训",
     "en": "Teaching a Lesson",
@@ -599,12 +529,12 @@
     "ko": "티저"
   },
   "the-star": {
-    "zh": "the Star 杂志",
+    "zh": "the Star",
     "en": "the Star",
     "ko": "더스타"
   },
   "the-whoo": {
-    "zh": "后（The Whoo）",
+    "zh": "The Whoo",
     "en": "The Whoo",
     "ko": "더후"
   },
@@ -647,5 +577,15 @@
     "zh": "收官宴",
     "en": "Wrap Party",
     "ko": "종방연"
+  },
+  "nongshim": {
+    "zh": "农心",
+    "en": "Nongshim",
+    "ko": "농심"
+  },
+  "ildong-pharm": {
+    "zh": "日东制药",
+    "en": "ILDONG",
+    "ko": "일동제약"
   }
 }

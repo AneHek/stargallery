@@ -1,24 +1,48 @@
 {
   "items": [
     {
-      "date": "2020-06-02",
+      "date": "2020-12-21",
       "title": {
-        "zh": "影棚写真「分享图片」",
-        "en": "Studio portrait (\"sharing a photo\")",
-        "ko": "스튜디오 화보"
+        "zh": "棚拍写真"
       },
       "sources": [
         {
-          "sourceUrl": "https://weibo.com/5866098395/J4NRgDRRN",
-          "tags": [
-            "magazine-shoot",
-            "studio"
-          ],
+          "sourceUrl": "https://www.instagram.com/p/CJDsYMNhrhW/",
           "description": {
-            "zh": "分享图片"
+            "zh": "🤍"
           },
           "media": [
-            "/images/weibo/2020-06/20200602_192132_4511449709501859_1.jpg"
+            {
+              "url": "https://www.instagram.com/p/CJDsYMNhrhW/",
+              "poster": "/images/ig/2020-12/ig_geewonii_2020-12-21_CJDsYMNhrhW_0.jpg"
+            }
+          ],
+          "tags": [
+            "magazine-shoot"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2020-09-21",
+      "title": {
+        "zh": "Marie Claire 2020年9月号 画报"
+      },
+      "sources": [
+        {
+          "sourceUrl": "https://www.instagram.com/p/CFY6eMIBLgT/",
+          "description": {
+            "zh": "marieclairekorea 🌾"
+          },
+          "media": [
+            {
+              "url": "https://www.instagram.com/p/CFY6eMIBLgT/",
+              "poster": "/images/ig/2020-09/ig_geewonii_2020-09-21_CFY6eMIBLgT_0.jpg"
+            }
+          ],
+          "tags": [
+            "marie-claire",
+            "magazine-shoot"
           ]
         }
       ]
@@ -32,16 +56,18 @@
       },
       "sources": [
         {
-          "sourceUrl": "https://weibo.com/5866098395/J36MKB4DF",
-          "tags": [
-            "magazine-shoot"
-          ],
+          "sourceUrl": "https://www.instagram.com/p/CAe1zJkpqln/",
           "description": {
-            "en": "harpersbazaar 💙"
+            "zh": "harpersbazaarkorea 💙"
           },
           "media": [
-            "/images/weibo/2020-05/20200522_155159_4507410708835971_1.jpg",
-            "/images/weibo/2020-05/20200522_155159_4507410708835971_2.jpg"
+            {
+              "url": "https://www.instagram.com/p/CAe1zJkpqln/",
+              "poster": "/images/ig/2020-05/ig_geewonii_2020-05-22_CAe1zJkpqln_0.jpg"
+            }
+          ],
+          "tags": [
+            "magazine-shoot"
           ]
         }
       ]

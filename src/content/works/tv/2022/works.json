@@ -52,7 +52,57 @@
         "https://img9.doubanio.com/view/photo/l/public/p2887911426.webp"
       ],
       "characterPhoto": "/images/works/role.svg",
-      "spineImage": "/images/works/03.png"
+      "spineImage": "/images/works/03.png",
+      "behindSources": [
+        {
+          "date": "2022-05-30",
+          "title": {
+            "zh": "这是一段心灵得到滋养的时光。"
+          },
+          "description": {
+            "zh": "这是一段心灵得到滋养的时光。感谢您这段时间以来对《我的解放日志》的支持。🐥❤️"
+          },
+          "sourceUrl": "https://www.instagram.com/p/CeJeON8P2Kj/",
+          "media": [
+            {
+              "url": "https://www.instagram.com/p/CeJeON8P2Kj/",
+              "poster": "/images/ig/2022-05/ig_geewonii_2022-05-30_CeJeON8P2Kj_0.jpg"
+            }
+          ]
+        },
+        {
+          "date": "2022-04-16",
+          "title": {
+            "zh": "今天是解放日🥚 敬请关注"
+          },
+          "description": {
+            "zh": "今天是解放日🥚 敬请关注，非常感谢🍀"
+          },
+          "sourceUrl": "https://www.instagram.com/p/CcaTn5MvU8V/",
+          "media": [
+            {
+              "url": "https://www.instagram.com/p/CcaTn5MvU8V/",
+              "poster": "/images/ig/2022-04/ig_geewonii_2022-04-16_CcaTn5MvU8V_0.jpg"
+            }
+          ]
+        },
+        {
+          "date": "2022-04-09",
+          "title": {
+            "zh": "JTBC《我的解放日記》今晚 10:30 首播🥚💕"
+          },
+          "description": {
+            "zh": "JTBC《我的解放日記》今晚 10:30 首播🥚💕"
+          },
+          "sourceUrl": "https://www.instagram.com/p/CcHhzL4PqfG/",
+          "media": [
+            {
+              "url": "https://www.instagram.com/p/CcHhzL4PqfG/",
+              "poster": "/images/ig/2022-04/ig_geewonii_2022-04-09_CcHhzL4PqfG_0.jpg"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

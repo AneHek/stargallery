@@ -1,6 +1,29 @@
 {
   "items": [
     {
+      "date": "2024-12-01",
+      "title": {
+        "zh": "粉丝见面会约定后续"
+      },
+      "sources": [
+        {
+          "sourceUrl": "https://www.instagram.com/reel/DDBuT1jSUkA/",
+          "description": {
+            "zh": "尤克里里初学者的手忙脚乱.. 还记得我们在粉丝见面会上的约定吗？这是送给你们的 🫣🌹"
+          },
+          "media": [
+            {
+              "url": "https://www.instagram.com/reel/DDBuT1jSUkA/",
+              "poster": "/images/ig/2024-12/ig_geewonii_2024-12-01_DDBuT1jSUkA_0.jpg"
+            }
+          ],
+          "tags": [
+            "fan-interaction"
+          ]
+        }
+      ]
+    },
+    {
       "date": "2024-11-28",
       "title": {
         "zh": "[YOUTUBE] Beehind EP.3 | 金智媛",

@@ -192,6 +192,11 @@ declare module 'astro:content' {
   collection: "daily";
   data: InferEntrySchema<"daily">
 };
+"2021/daily": {
+	id: "2021/daily";
+  collection: "daily";
+  data: InferEntrySchema<"daily">
+};
 "2022/daily": {
 	id: "2022/daily";
   collection: "daily";

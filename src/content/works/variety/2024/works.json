@@ -27,7 +27,8 @@
         "en": "YouTube channel Salon Drip, aired on March 29, 2024.",
         "ko": "유튜브 채널 〈Salon Drip〉, 방송일: 2024-03-29."
       },
-      "cover": "/images/works/salondrip.jpg"
+      "cover": "/images/works/salondrip.jpg",
+      "behindSources": []
     },
     {
       "date": "2024-03-23",

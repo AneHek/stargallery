@@ -1,6 +1,29 @@
 {
   "items": [
     {
+      "date": "2022-09-03",
+      "title": {
+        "zh": "Cosmopolitan 画报"
+      },
+      "sources": [
+        {
+          "sourceUrl": "https://www.instagram.com/p/CiCQKWwJJ2j/",
+          "description": {
+            "zh": "cosmopolitankorea"
+          },
+          "media": [
+            {
+              "url": "https://www.instagram.com/p/CiCQKWwJJ2j/",
+              "poster": "/images/ig/2022-09/ig_geewonii_2022-09-03_CiCQKWwJJ2j_0.jpg"
+            }
+          ],
+          "tags": [
+            "magazine-shoot"
+          ]
+        }
+      ]
+    },
+    {
       "date": "2022-08-01",
       "title": {
         "zh": "Marie Claire 2022年8月号（《我的解放日志》专访）"
@@ -76,6 +99,75 @@
               "poster": "https://img.youtube.com/vi/85WfqH7gdYc/sddefault.jpg",
               "duration": "00:02:57"
             }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2022-07-05",
+      "title": {
+        "zh": "Marie Claire 2022年7月号 画报"
+      },
+      "sources": [
+        {
+          "sourceUrl": "https://www.instagram.com/p/CfokKVhPfQo/",
+          "description": {
+            "zh": "韩国《嘉人》"
+          },
+          "media": [
+            {
+              "url": "https://www.instagram.com/p/CfokKVhPfQo/",
+              "poster": "/images/ig/2022-07/ig_geewonii_2022-07-05_CfokKVhPfQo_0.jpg"
+            }
+          ],
+          "tags": [
+            "magazine-shoot"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2022-06-01",
+      "title": {
+        "zh": "Big Issue 画报"
+      },
+      "sources": [
+        {
+          "sourceUrl": "https://www.instagram.com/p/CeQWbyzvpHZ/",
+          "description": {
+            "zh": "bigissuekorea 💕"
+          },
+          "media": [
+            {
+              "url": "https://www.instagram.com/p/CeQWbyzvpHZ/",
+              "poster": "/images/ig/2022-06/ig_geewonii_2022-06-01_CeQWbyzvpHZ_0.jpg"
+            }
+          ],
+          "tags": [
+            "magazine-shoot"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2022-04-27",
+      "title": {
+        "zh": "Singles 画报"
+      },
+      "sources": [
+        {
+          "sourceUrl": "https://www.instagram.com/p/Cc2fikKv1fC/",
+          "description": {
+            "zh": "《单身杂志》✨"
+          },
+          "media": [
+            {
+              "url": "https://www.instagram.com/p/Cc2fikKv1fC/",
+              "poster": "/images/ig/2022-04/ig_geewonii_2022-04-27_Cc2fikKv1fC_0.jpg"
+            }
+          ],
+          "tags": [
+            "magazine-shoot"
           ]
         }
       ]

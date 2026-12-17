@@ -50,6 +50,24 @@
               "duration": "00:03:18"
             }
           ]
+        },
+        {
+          "sourceUrl": "https://www.instagram.com/p/DgPaHeREWPc/",
+          "description": {
+            "zh": "- ✔ 金智媛 (KIM JIWON) ✔ 仁川国际机场出境 ✔ 2026年 11. 27 金智媛 KimJiwon DIPE 派车 dispatch"
+          },
+          "media": [
+            {
+              "url": "https://www.instagram.com/p/DgPaHeREWPc/",
+              "poster": "/images/ig/2026-11/ig_koreadispatch_2026-11-27_DgPaHeREWPc_0.jpg"
+            }
+          ],
+          "tags": [
+            "airport-look",
+            "airport",
+            "departure",
+            "fashion"
+          ]
         }
       ]
     },
@@ -102,6 +120,42 @@
               "poster": "https://img.youtube.com/vi/XFLX-_dvnlg/sddefault.jpg",
               "duration": "00:03:27"
             }
+          ]
+        },
+        {
+          "sourceUrl": "https://www.instagram.com/reel/Df9U8AugV26/",
+          "description": {
+            "zh": "今天出国的演员金智媛✈️ geewonii 演员金智媛 出国 粉丝服务 机场时尚"
+          },
+          "media": [
+            {
+              "url": "https://www.instagram.com/reel/Df9U8AugV26/",
+              "poster": "/images/ig/2026-11/ig_colaciaga_2026-11-20_Df9U8AugV26_0.jpg"
+            }
+          ],
+          "tags": [
+            "airport-look",
+            "airport",
+            "departure",
+            "fashion"
+          ]
+        },
+        {
+          "sourceUrl": "https://www.instagram.com/reel/Df9VebThCgy/",
+          "description": {
+            "zh": "今天出国的金智媛演员✈️ geewonii 金智媛演员 出国 粉丝服务 机场时尚"
+          },
+          "media": [
+            {
+              "url": "https://www.instagram.com/reel/Df9VebThCgy/",
+              "poster": "/images/ig/2026-11/ig_colaciaga_2026-11-20_Df9VebThCgy_0.jpg"
+            }
+          ],
+          "tags": [
+            "airport-look",
+            "airport",
+            "departure",
+            "fashion"
           ]
         }
       ]
@@ -185,6 +239,49 @@
               "poster": "https://img.youtube.com/vi/dKqpy7ULPFQ/sddefault.jpg",
               "duration": "00:03:21"
             }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-11-07",
+      "title": {
+        "zh": "仁川国际机场出境"
+      },
+      "sources": [
+        {
+          "sourceUrl": "https://www.instagram.com/reel/DfbgRZIARS6/",
+          "description": {
+            "zh": "今天，金智媛演员在机场的真实现场😁 geewonii 金智媛演员 粉丝服务 机场时尚 出国"
+          },
+          "media": [
+            {
+              "url": "https://www.instagram.com/reel/DfbgRZIARS6/",
+              "poster": "/images/ig/2026-11/ig_colaciaga_2026-11-07_DfbgRZIARS6_0.jpg"
+            }
+          ],
+          "tags": [
+            "airport-look",
+            "airport",
+            "departure",
+            "fashion"
+          ]
+        },
+        {
+          "sourceUrl": "https://www.instagram.com/reel/Dfbh99Zzvsd/",
+          "description": {
+            "zh": "Doctor X 😍🥰❤️ kimjiwon 金智媛 doctorx queenoftears"
+          },
+          "media": [
+            {
+              "url": "https://www.instagram.com/reel/Dfbh99Zzvsd/",
+              "poster": "/images/ig/2026-11/ig_jeeymsuu_2026-11-07_Dfbh99Zzvsd_0.jpg"
+            }
+          ],
+          "tags": [
+            "airport-look",
+            "airport",
+            "fashion"
           ]
         }
       ]

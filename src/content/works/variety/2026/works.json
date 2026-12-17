@@ -27,7 +27,8 @@
         "en": "YouTube channel Salon Drip 2, aired on September 29, 2026.",
         "ko": "유튜브 채널 〈Salon Drip 2〉, 방송일: 2026-09-29."
       },
-      "cover": "/images/works/salondrip.jpg"
+      "cover": "/images/works/salondrip.jpg",
+      "behindSources": []
     },
     {
       "date": "2026-10-07",
@@ -53,7 +54,25 @@
         "en": "tvN variety show, aired on October 7, 2026.",
         "ko": "tvN 예능 프로그램, 방송일: 2026-10-07."
       },
-      "cover": "/images/works/You_Quiz_on_the_Block_POST.jpg"
+      "cover": "/images/works/You_Quiz_on_the_Block_POST.jpg",
+      "behindSources": [
+        {
+          "date": "2026-10-01",
+          "title": {
+            "zh": "⠀ 金智媛"
+          },
+          "description": {
+            "zh": "⠀ 金智媛，不是装漂亮，而是天生丽质，将做客《刘QUIZ》✨️ 10月7日（周三）晚8:45，《刘QUIZ》首播，敬请收看💚"
+          },
+          "sourceUrl": "https://www.instagram.com/reel/Dd7ujdSTNCL/",
+          "media": [
+            {
+              "url": "https://www.instagram.com/reel/Dd7ujdSTNCL/",
+              "poster": "/images/ig/2026-10/ig_youquizontheblock_2026-10-01_Dd7ujdSTNCL_0.jpg"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

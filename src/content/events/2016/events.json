@@ -611,14 +611,13 @@
           "sourceUrl": "https://www.youtube.com/watch?v=s9ahqg26l5I",
           "tags": [
             "dr-g",
-            "brightening-up-cushion",
             "sunscreen",
             "summer-cosmetics",
             "skincare",
             "cosmetics"
           ],
           "description": {
-            "zh": "[博士。G\nDr.G Brightening Up Cushion 让您的肤色更加充满活力！保持你的隐藏语气健康！贴合肌肤的 3-UP 坐垫"
+            "zh": "[Dr.G X 金智媛] 金智媛的 Brightening Up Cushion 拍摄现场\nDr.G Brightening Up Cushion\n可见肤色焕发生机！隐藏肤色保持健康！贴合肌肤的 3-UP 气垫"
           },
           "media": [
             {
@@ -639,20 +638,6 @@
         "ko": "토끼와 함께한 광고 촬영장"
       },
       "sources": [
-        {
-          "sourceUrl": "https://weibo.com/5866098395/DBIPlerDB",
-          "tags": [
-            "behind-scenes"
-          ],
-          "description": {
-            "ko": "얍!!😁  ."
-          },
-          "media": [
-            {
-              "url": "/videos/weibo/2016-06/20160624_144717_3989904553442835_1.mp4"
-            }
-          ]
-        },
         {
           "sourceUrl": "https://weibo.com/5866098395/DCKPs80DA",
           "tags": [
@@ -683,20 +668,6 @@
       },
       "sources": [
         {
-          "sourceUrl": "https://weibo.com/5866098395/DzNbJx6Ud",
-          "tags": [
-            "red-carpet"
-          ],
-          "description": {
-            "zh": "太开心]❤️ # 太开心]❤️ #上海国际电影节#",
-            "ko": "상해국제영화제#\n["
-          },
-          "media": [
-            "/images/weibo/2016-06/20160611_221250_3985305637891373_1.jpg",
-            "/images/weibo/2016-06/20160611_221250_3985305637891373_2.jpg"
-          ]
-        },
-        {
           "sourceUrl": "https://weibo.com/5866098395/DzNg1ayQE",
           "tags": [
             "red-carpet"
@@ -707,6 +678,18 @@
           },
           "media": [
             "/images/weibo/2016-06/20160611_222323_3985308292517240_1.jpg"
+          ]
+        },
+        {
+          "sourceUrl": "https://www.instagram.com/p/BGhEEx-vQKB/",
+          "description": {
+            "zh": "🤗❤️ 上海国际电影节"
+          },
+          "media": [
+            {
+              "url": "https://www.instagram.com/p/BGhEEx-vQKB/",
+              "poster": "/images/ig/2016-06/ig_geewonii_2016-06-11_BGhEEx-vQKB_0.jpg"
+            }
           ]
         }
       ]
@@ -744,7 +727,7 @@
             "behind-scenes",
             "filming",
             "magazine-shoot",
-            "aro-gold-d"
+            "ildong-pharm"
           ],
           "description": {
             "zh": "[演员金智媛]你是我的阳光~Arogold广告制作视频"
@@ -788,13 +771,11 @@
             "talking-mirror",
             "uv-protection",
             "sunscreen",
-            "brightening-up-sun",
-            "red-blemish-ampoule",
             "skin",
             "cosmetics"
           ],
           "description": {
-            "zh": "[博士。G\n“抗紫外线屏障女人”金智媛公开了抵御紫外线的美容产品！美容单品 1. Dr.G 亮白 Upsun 美容单品 2. 红斑舒缓安瓶 远离紫外线，消除肌肤烦恼！与Dr. G一起拥有健康肌肤！"
+            "zh": "[Dr.G X 金智媛] 2016《Get It Beauty》Talking Mirror Dr.G 缪斯“金智媛”篇\n“紫外线铁壁女”金智媛公开紫外线防护美妆好物！\n美妆好物 1：Dr.G Brightening Up Sun 防晒霜\n美妆好物 2：Dr.G Red Blemish Soothing Ampoule 舒缓安瓶\n从紫外线到肌肤烦恼！和 Dr.G 一起打造健康肌肤吧！"
           },
           "media": [
             {
@@ -977,7 +958,7 @@
             "dr-g"
           ],
           "description": {
-            "zh": "[博士。G"
+            "zh": "[Dr.G X 金智媛] 金智媛的 Dr.G CF"
           },
           "media": [
             {
@@ -994,7 +975,7 @@
             "dr-g"
           ],
           "description": {
-            "zh": "[博士。G"
+            "zh": "[Dr.G X 金智媛] 金智媛平面广告制作花絮公开！"
           },
           "media": [
             {
@@ -1011,7 +992,7 @@
             "dr-g"
           ],
           "description": {
-            "zh": "[博士。G"
+            "zh": "[Dr.G X 金智媛] 金智媛的 Dr.G CF 制作花絮"
           },
           "media": [
             {
@@ -1032,7 +1013,7 @@
             "sunscreen"
           ],
           "description": {
-            "zh": "[博士。G"
+            "zh": "[Dr.G X 金智媛] 金智媛 CF 视频《Get It Beauty》"
           },
           "media": [
             {
@@ -1258,11 +1239,12 @@
         {
           "sourceUrl": "https://www.youtube.com/watch?v=A6NwFnV2hfo",
           "tags": [
+            "dr-g",
             "sunscreen",
             "cosmetics"
           ],
           "description": {
-            "zh": "[博士。G\nGO GO 太阳的后裔拍摄地希腊！带着Jiwon Kim的防晒霜去希腊吧！当您在Dr.G购物中心购买美白产品时，您将通过绘画获得一次希腊之旅。如果您现在访问Dr.G购物中心，将会有丰富多彩的活动和奖品！请查看下面的链接了解更多详情！▶▶▶"
+            "zh": "[Dr.G X 金智媛]《太阳的后裔》“金智媛防晒霜”涂好，出发去希腊吧！\nGOGO 前往《太阳的后裔》拍摄地希腊！\n和金智媛防晒霜一起出发去希腊吧！\n在 Dr.G 商城购买 Brightening Up Sun 防晒霜，即有机会抽奖赢取希腊旅行券。\n现在访问 Dr.G 商城，还有丰富活动与奖品等你来拿！\n详情请查看下方链接！\n▶▶▶http://goo.gl/rBJ1Nw"
           },
           "media": [
             {
@@ -1280,7 +1262,7 @@
             "sunscreen"
           ],
           "description": {
-            "zh": "[博士。G金智媛的防晒\n即使在阳光下也要骄傲！金智媛的防晒霜 Dr. G Brightening Up Sun"
+            "zh": "[Dr.G X 金智媛] 在太阳面前也从容自信！金智媛的防晒护理\n在太阳面前也从容自信！金智媛的防晒护理\nDr.G Brightening Up Sun 防晒霜"
           },
           "media": [
             {
@@ -1499,11 +1481,12 @@
         {
           "sourceUrl": "https://www.youtube.com/watch?v=OJEx27mGdcc",
           "tags": [
+            "dr-g",
             "uv-protection",
             "bare-face-makeup"
           ],
           "description": {
-            "zh": "[博士。G\nDr.G模特兼演员金智媛的KBS2电视剧《太阳的后裔》明天首播！一想到时隔这么久还能在电视上见到金智媛，我就开始兴奋起来。我们先来看看因皮肤白皙而备受瞩目的演员金智媛介绍的Dr.G美容课程吧？我们将向您介绍保护自己免受紫外线伤害的秘诀（这一点全年都很重要），以及让您的脸看起来完美无瑕。Kim Ji-won介绍Dr. G Brightening Upsun和Brightening Balm的使用技巧"
+            "zh": "[Dr.G X 金智媛]《太阳的后裔》金智媛的美妆课堂“打造在太阳下也自信的肌肤”\nDr.G 模特兼演员金智媛出演的 KBS2 电视剧《太阳的后裔》明天即将首播！\n一想到久违地在电视上见到金智媛，就已经开始期待了。\n先来看看以闪亮肌肤吸引视线的演员金智媛分享的 Dr.G 美妆课堂吧？\n她将分享四季都重要的防晒护理，以及如素颜般自然的裸妆秘诀。\n金智媛分享的\nDr.G Brightening Up Sun 与 Brightening Balm 使用小贴士"
           },
           "media": [
             {
@@ -1521,7 +1504,7 @@
             "dr-g"
           ],
           "description": {
-            "zh": "[博士。G\nGO GO 太阳的后裔拍摄地希腊！带着Jiwon Kim的防晒霜去希腊吧！当您在Dr.G购物中心购买美白产品时，您将通过绘画获得一次希腊之旅。如果您现在访问Dr.G购物中心，将会有丰富多彩的活动和奖品！请查看下面的链接了解更多详情！▶▶▶"
+            "zh": "[Dr.G X 金智媛]《太阳的后裔》“金智媛防晒霜”涂好，出发去希腊吧！\nGOGO 前往《太阳的后裔》拍摄地希腊！\n和金智媛防晒霜一起出发去希腊吧！\n在 Dr.G 商城购买 Brightening Up Sun 防晒霜，即有机会抽奖赢取希腊旅行券。\n现在访问 Dr.G 商城，还有丰富活动与奖品等你来拿！\n详情请查看下方链接！\n▶▶▶http://goo.gl/rBJ1Nw"
           },
           "media": [
             {

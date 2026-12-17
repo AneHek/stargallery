@@ -27,12 +27,10 @@
         {
           "sourceUrl": "https://www.youtube.com/watch?v=Qj4CRp5v6bM",
           "tags": [
-            "dr-g",
-            "brightening-up-cushion",
-            "dr-g-up-cushion"
+            "dr-g"
           ],
           "description": {
-            "zh": "[博士。G\n金智媛粉丝签名会现场公开"
+            "zh": "[Dr.G X 金智媛] 金智媛粉丝签名会制作花絮\n公开金智媛粉丝签名会现场"
           },
           "media": [
             {
@@ -41,6 +39,29 @@
               "poster": "https://img.youtube.com/vi/Qj4CRp5v6bM/sddefault.jpg",
               "duration": "00:00:42"
             }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2016-04-30",
+      "title": {
+        "zh": "粉丝签名会"
+      },
+      "sources": [
+        {
+          "sourceUrl": "https://www.instagram.com/p/BE0VltLvQMZ/",
+          "description": {
+            "zh": "感谢您今天的光临！下次再见❤️ 希望能有签售会ㅠㅠ 我会上传一张正常的照片。"
+          },
+          "media": [
+            {
+              "url": "https://www.instagram.com/p/BE0VltLvQMZ/",
+              "poster": "/images/ig/2016-04/ig_geewonii_2016-04-30_BE0VltLvQMZ_0.jpg"
+            }
+          ],
+          "tags": [
+            "fan-interaction"
           ]
         }
       ]

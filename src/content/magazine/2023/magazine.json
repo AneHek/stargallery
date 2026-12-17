@@ -64,6 +64,29 @@
           ]
         }
       ]
+    },
+    {
+      "date": "2023-12-15",
+      "title": {
+        "zh": "Y Magazine 画报"
+      },
+      "sources": [
+        {
+          "sourceUrl": "https://www.instagram.com/p/C03lni9SBhg/",
+          "description": {
+            "zh": "ymagazine_official ❣️"
+          },
+          "media": [
+            {
+              "url": "https://www.instagram.com/p/C03lni9SBhg/",
+              "poster": "/images/ig/2023-12/ig_geewonii_2023-12-15_C03lni9SBhg_0.jpg"
+            }
+          ],
+          "tags": [
+            "magazine-shoot"
+          ]
+        }
+      ]
     }
   ]
 }

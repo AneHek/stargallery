@@ -20,6 +20,81 @@
       ]
     },
     {
+      "date": "2022-07-06",
+      "title": {
+        "zh": "Burberry 广告宣传"
+      },
+      "sources": [
+        {
+          "sourceUrl": "https://www.instagram.com/p/CfqZ8tMPJcv/",
+          "description": {
+            "zh": "博柏利博柏利 TB Monogram 广告"
+          },
+          "media": [
+            {
+              "url": "https://www.instagram.com/p/CfqZ8tMPJcv/",
+              "poster": "/images/ig/2022-07/ig_geewonii_2022-07-06_CfqZ8tMPJcv_0.jpg"
+            }
+          ]
+        },
+        {
+          "sourceUrl": "https://www.instagram.com/p/Cfvo4qxv4hT/",
+          "description": {
+            "zh": "博柏利博柏利 TB Monogram 广告"
+          },
+          "media": [
+            {
+              "url": "https://www.instagram.com/p/Cfvo4qxv4hT/",
+              "poster": "/images/ig/2022-07/ig_geewonii_2022-07-08_Cfvo4qxv4hT_0.jpg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2022-06-09",
+      "title": {
+        "zh": "Gucci x Adidas 广告宣传"
+      },
+      "sources": [
+        {
+          "sourceUrl": "https://www.instagram.com/p/CelStb_vSni/",
+          "description": {
+            "zh": "Gucci adidasxGucci 古驰 阿迪达斯x古驰 Gucci ad"
+          },
+          "media": [
+            {
+              "url": "https://www.instagram.com/p/CelStb_vSni/",
+              "poster": "/images/ig/2022-06/ig_geewonii_2022-06-09_CelStb_vSni_0.jpg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2022-01-19",
+      "title": {
+        "zh": "正官庄 2022 应援活动"
+      },
+      "sources": [
+        {
+          "sourceUrl": "https://www.instagram.com/p/CY6UAbUv9h5/",
+          "description": {
+            "zh": "为正官庄加油2022 ❤️"
+          },
+          "media": [
+            {
+              "url": "https://www.instagram.com/p/CY6UAbUv9h5/",
+              "poster": "/images/ig/2022-01/ig_geewonii_2022-01-19_CY6UAbUv9h5_0.jpg"
+            }
+          ],
+          "tags": [
+            "korean-red-ginseng"
+          ]
+        }
+      ]
+    },
+    {
       "date": "2022",
       "title": {
         "zh": "POST广告拍摄"
