@@ -15,17 +15,17 @@
 
 ### 1.1 环境要求
 
-- Node.js 18.17.1+（推荐 20 LTS）
-- npm（项目使用 `package-lock.json`）
+- Node.js 22.12.0+（推荐 22 LTS；Astro 6 最低要求）
+- npm 9.6.5+（项目使用 `package-lock.json`）
 
 ### 1.2 安装与启动
 
 ```bash
 npm install
 
-npm run dev       # 开发服务器（默认 http://localhost:4321）
+npm run dev       # 开发服务器（http://localhost:4321/Wiki/stargallery_geewonii/，路径带 base）
 npm run build     # 类型检查 + 校验数据 + 重建分片 + 输出静态站点到 dist/
-npm run preview   # 预览 dist/ 产物
+npm run preview   # 预览 dist/ 产物（http://localhost:4321/Wiki/stargallery_geewonii/）
 ```
 
 ### 1.3 常用命令
@@ -89,6 +89,8 @@ astro.config.mjs                site / base / i18n 配置
 ### 3.1 通用规则
 
 - **目录结构（v4.20）**：数据文件落在 `src/content/<分类>/<YYYY>/<分类>.json`；作品为 `src/content/works/<film|tv|variety>/<YYYY>/works.json`。文件夹名是年份（条目 `date` 前 4 位），作品额外有一层类型目录；空年份 / 空类型不建目录，也不放 `.gitkeep`。
+- **集合加载（Content Layer）**：`src/content.config.ts` 为每个分类声明 `glob` loader，扫描 `src/content/<分类>/**/*.json`；每个 JSON 分片是一个 entry（id 为相对集合目录的路径，如 `tv/2026/works`），新增年份 / 类型目录无需改配置。
+- **空集合警告**：某分类目录没有任何 JSON（当前 `candid` 无数据）时，`check` / `build` / `dev` 会打印 `[glob-loader] No files found...` 与 `The collection "candid" does not exist or is empty` 警告；这是 Content Layer 对空集合的提示，不影响退出码与页面生成，放入数据后自动消失。
 - **每个 JSON 顶层只有 `{ "items": [...] }`**，不再写 `_comment`；字段含义见 `docs/技术选型方案文档-v4.20.md`（§5.2 schema、§5.8 目录与文件规范）。
 - 备份与迁移产物统一用 `.bak` 后缀（已 gitignore），不会被当作数据文件扫描。
 - 多语字段（`title` / `description` / `roleName` / `behindSources[].title` 等）：可写中文字符串，或 `{ "zh": "...", "en": "...", "ko": "..." }`；缺失语言按「当前语言 → 中文 → 首个非空值」回退。描述里的 `\n` 渲染为换行。
