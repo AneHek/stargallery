@@ -39,7 +39,28 @@
         "https://image.tmdb.org/t/p/original/kltutuHuFMzvQ3LWbDFcOAebC12.jpg"
       ],
       "characterPhoto": "/images/works/role.svg",
-      "spineImage": "/images/works/11.png"
+      "spineImage": "/images/works/11.png",
+      "behindSources": [
+        {
+          "date": "2012-08-28",
+          "title": {
+            "zh": "SBS《致美丽的你》记者座谈会"
+          },
+          "sourceUrl": "https://www.youtube.com/watch?v=OiQDETZNsBE",
+          "description": {
+            "zh": "SBS《致美丽的你》记者座谈会现场。",
+            "ko": "SBS 아름다운그대에게 _ 기자간담회"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=OiQDETZNsBE",
+              "embed": "https://www.youtube.com/embed/OiQDETZNsBE?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/OiQDETZNsBE/sddefault.jpg",
+              "duration": "00:03:34"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

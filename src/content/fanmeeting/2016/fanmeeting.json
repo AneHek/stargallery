@@ -1,0 +1,49 @@
+{
+  "items": [
+    {
+      "date": "2016-07-09",
+      "title": {
+        "zh": "Dr.G 粉丝签名会"
+      },
+      "sources": [
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=0vvJd4Vtlx4",
+          "tags": [
+            "dr-g",
+            "fan-signing"
+          ],
+          "description": {
+            "zh": "金智媛 - Dr.G 弘大屈臣氏签名会 20160709 - 今日亚洲"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=0vvJd4Vtlx4",
+              "embed": "https://www.youtube.com/embed/0vvJd4Vtlx4?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/0vvJd4Vtlx4/sddefault.jpg",
+              "duration": "00:01:58"
+            }
+          ]
+        },
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=Qj4CRp5v6bM",
+          "tags": [
+            "dr-g",
+            "brightening-up-cushion",
+            "dr-g-up-cushion"
+          ],
+          "description": {
+            "zh": "[博士。G\n金智媛粉丝签名会现场公开"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=Qj4CRp5v6bM",
+              "embed": "https://www.youtube.com/embed/Qj4CRp5v6bM?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/Qj4CRp5v6bM/sddefault.jpg",
+              "duration": "00:00:42"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

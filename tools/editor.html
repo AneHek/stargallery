@@ -106,7 +106,7 @@
 <script type="module">
 import {
   packLocalized, validatePayload, blankBlockItem, blankSource,
-  blankTimelineItem, blankWorksItem, WORK_TYPES,
+  blankTimelineItem, blankWorksItem, WORK_TYPES, isInstagramPostUrl,
 } from './editor-core.js';
 
 const CATEGORIES = ['works', 'events', 'magazine', 'fanmeeting', 'airport', 'candid', 'daily'];
@@ -228,13 +228,24 @@ function localizedFields(prefix, value, path) {
 }
 
 function mediaRowHtml(entry) {
-  const v = typeof entry === 'string' ? { kind: 'image', url: entry } : (entry || { kind: 'image' });
+  const isObj = Boolean(entry) && typeof entry === 'object' && !Array.isArray(entry);
+  // 对象项无 kind 时：IG 帖子链接识别为 ig；含 embed / duration / poster 按视频对象；其余按图片
+  const inferredKind = isInstagramPostUrl(entry?.url)
+    ? 'ig'
+    : entry?.embed !== undefined || entry?.duration !== undefined || entry?.poster !== undefined
+      ? 'video'
+      : 'image';
+  const v = typeof entry === 'string'
+    ? { kind: 'image', url: entry }
+    : isObj
+      ? { ...entry, kind: entry.kind || inferredKind }
+      : { kind: 'image', url: '' };
   return `
     <div class="media-row" data-media-row>
-      <input data-m-kind value="${v.kind}" placeholder="image/video" title="image 或 video" />
-      <input data-m-url value="${escapeHtml(v.url || '')}" placeholder="图片URL / 视频url" />
-      <input data-m-poster value="${escapeHtml(v.poster || '')}" placeholder="poster(视频)" />
-      <input data-m-embed value="${escapeHtml(v.embed || '')}" placeholder="embed(视频)" />
+      <input data-m-kind value="${v.kind}" placeholder="image/ig/video" title="image / ig / video" />
+      <input data-m-url value="${escapeHtml(v.url || '')}" placeholder="图片URL / IG帖子 / 视频url" />
+      <input data-m-poster value="${escapeHtml(v.poster || '')}" placeholder="poster(视频/IG)" />
+      <input data-m-embed value="${escapeHtml(v.embed || '')}" placeholder="embed(视频，IG 不填)" />
       <input data-m-duration value="${escapeHtml(v.duration || '')}" placeholder="时长" />
       <button class="danger small" data-media-remove title="删除">×</button>
     </div>`;
@@ -249,7 +260,7 @@ function sourceFields(source, path, { withTags = true } = {}) {
     <div class="row">${localizedFields('description', source.description, path + '.description')}</div>
     <label>原始链接 sourceUrl</label>
     <input data-path="${path}.sourceUrl" value="${escapeHtml(source.sourceUrl || '')}" />
-    <label>媒体（image 字符串 / video 对象）</label>
+    <label>媒体（image 字符串 / ig 对象 {url, poster} / video 对象）</label>
     <div data-media-list="${path}.media">${(source.media || []).map(mediaRowHtml).join('')}</div>
     <button class="small" data-media-add="${path}.media">+ 媒体</button>
   `;
@@ -307,7 +318,7 @@ function behindHtml(behind, index) {
       <input data-path="sourceUrl" value="${escapeHtml(behind.sourceUrl || '')}" />
       <label>描述（三语，可空）</label>
       <div class="row">${localizedFields('description', behind.description, 'description')}</div>
-      <label>媒体（至少 1 项：图片字符串 / 视频对象）</label>
+      <label>媒体（至少 1 项：图片字符串 / IG 帖子对象 / 视频对象）</label>
       <div data-media-list="media">${(behind.media || []).map(mediaRowHtml).join('')}</div>
       <button class="small" data-media-add="media">+ 媒体</button>
     </div>`;
@@ -455,6 +466,12 @@ function readMediaIn(root, listName) {
         if (poster) out.poster = poster;
         if (embed) out.embed = embed;
         if (duration) out.duration = duration;
+        return out;
+      }
+      // v4.24：IG 帖子对象 { url, poster? }，无 embed / duration
+      if (kind === 'ig') {
+        const out = { url };
+        if (poster) out.poster = poster;
         return out;
       }
       return url;

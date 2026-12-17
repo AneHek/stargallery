@@ -1,5 +1,6 @@
 import { defineCollection, z } from 'astro:content';
 import { WATCH_PLATFORMS } from '../lib/constants';
+import { isInstagramPost } from '../lib/instagram';
 
 /** 多语字符串：纯字符串（视为中文）或部分语言对象 */
 const localizedString = z.union([
@@ -25,32 +26,51 @@ const cssColor = z
   .string()
   .regex(/^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/, '背景纯色需为 3/6 位 hex');
 
-/** 日期：YYYY-MM-DD 或 YYYY-MM（月刊等无具体日） */
+/** 日期：YYYY-MM-DD 或 YYYY-MM（月刊等无具体日）或 YYYY（仅知年份） */
 const contentDate = z
   .string()
-  .regex(/^\d{4}-\d{2}(?:-\d{2})?$/, '日期需为 YYYY-MM-DD 或 YYYY-MM');
+  .regex(/^\d{4}(?:-\d{2}(?:-\d{2})?)?$/, '日期需为 YYYY-MM-DD、YYYY-MM 或 YYYY');
 
 /** 本地视频路径：/videos/ 下的 mp4 / webm（落盘到 public/videos，须真实存在） */
 const localVideoPath = z
   .string()
   .regex(/^\/videos\/.+\.(?:mp4|webm)$/, '本地视频需为 /videos/ 下的 mp4 / webm');
 
-/** 视频项：url=本地视频路径（直接播放）或 http(s) 来源页（四级播放器兜底），poster=封面，embed=手动播放器 */
-const videoItem = z.object({
-  url: z.union([
-    localVideoPath,
-    z
+/**
+ * 视频项：url=本地视频路径（直接播放）或 http(s) 来源页（四级播放器兜底），poster=封面，embed=手动播放器。
+ * IG 帖子链接不允许作为视频项（走 instagramItem，不接受 embed）。
+ */
+const videoItem = z
+  .object({
+    url: z.union([
+      localVideoPath,
+      z
+        .string()
+        .url()
+        .refine((url) => /^https?:\/\//.test(url), '视频来源需为 http(s) 来源页或 /videos/ 本地路径'),
+    ]),
+    poster: localOrRemoteImage.optional(),
+    embed: z.string().url().optional(),
+    duration: z.string().optional(),
+  })
+  .refine((item) => !isInstagramPost(item.url), 'IG 帖子请使用 { url, poster } 入参，不支持作为视频项');
+
+/**
+ * Instagram 帖子项（v4.24）：类似视频项但**无 embed**。
+ * url 必须是 IG 帖子链接；poster 可选（本地路径或 https），供卡片首图使用；strict 拒绝 embed / duration。
+ */
+const instagramItem = z
+  .object({
+    url: z
       .string()
       .url()
-      .refine((url) => /^https?:\/\//.test(url), '视频来源需为 http(s) 来源页或 /videos/ 本地路径'),
-  ]),
-  poster: localOrRemoteImage.optional(),
-  embed: z.string().url().optional(),
-  duration: z.string().optional(),
-});
+      .refine(isInstagramPost, '需为 Instagram 帖子链接（/p/、/reel/、/tv/）'),
+    poster: localOrRemoteImage.optional(),
+  })
+  .strict();
 
-/** 媒体项：字符串为图片直链，对象为视频 */
-const mediaItem = z.union([localOrRemoteImage, videoItem]);
+/** 媒体项：字符串为图片直链，对象为 IG 帖子项或视频项 */
+const mediaItem = z.union([localOrRemoteImage, instagramItem, videoItem]);
 
 /** 作品 slug：kebab-case 拉丁字符，三语共用，作为 /works/{slug}/ 路由 */
 const workSlug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'slug 需为 kebab-case 拉丁字符');

@@ -37,7 +37,27 @@
         "/images/works/whatsup3.webp"
       ],
       "characterPhoto": "/images/works/role.svg",
-      "spineImage": "/images/works/12.png"
+      "spineImage": "/images/works/12.png",
+      "behindSources": [
+        {
+          "date": "2025-04-25",
+          "title": {
+            "zh": "金智媛《What’s Up》唱歌片段"
+          },
+          "sourceUrl": "https://www.youtube.com/watch?v=dVwVesgYV-U",
+          "description": {
+            "zh": "🎤 《What’s Up》！ 💿 这部戏是智媛初期的作品 🦭海豹媛 如果哪天你去演舞台歌剧，大家一定场场都冲第一排！！🔥🔥"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=dVwVesgYV-U",
+              "embed": "https://www.youtube.com/embed/dVwVesgYV-U?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/dVwVesgYV-U/sddefault.jpg",
+              "duration": "00:00:21"
+            }
+          ]
+        }
+      ]
     },
     {
       "date": "2011-09-19",
@@ -84,6 +104,24 @@
         "https://imbbsfile.imbc.com/entertain07/highkick3_photo/201203/highkick3_photo120302112251entertain2.jpg"
       ],
       "behindSources": [
+        {
+          "date": "2025-09-21",
+          "title": {
+            "zh": "金智媛的经典外貌"
+          },
+          "sourceUrl": "https://www.youtube.com/watch?v=OiVTzuG9-18",
+          "description": {
+            "zh": "从《短腿的反击》到《泪之女王》， 每一部作品都留下了属于智媛的痕迹。 有时是俏皮可爱的女孩，有时是勇敢坚定的女人， 每一个角色都让我们再次爱上她。 这些角色不只是作品，更是我们与智媛一起走过的时光。💙"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=OiVTzuG9-18",
+              "embed": "https://www.youtube.com/embed/OiVTzuG9-18?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/OiVTzuG9-18/sddefault.jpg",
+              "duration": "00:00:36"
+            }
+          ]
+        },
         {
           "title": {
             "zh": "花絮合集",

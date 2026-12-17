@@ -1,6 +1,29 @@
 {
   "items": [
     {
+      "date": "2016-08",
+      "title": {
+        "zh": "SURE 2016年8月号 封面"
+      },
+      "sources": [
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=Begyna0sEpQ",
+          "tags": [],
+          "description": {
+            "zh": "SURE 杂志 - 八月封面女郎 - 女演员金智媛写真拍摄"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=Begyna0sEpQ",
+              "embed": "https://www.youtube.com/embed/Begyna0sEpQ?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/Begyna0sEpQ/sddefault.jpg",
+              "duration": "00:00:36"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2016-05-20",
       "title": {
         "zh": "穿婚纱拍的画报",
@@ -55,6 +78,122 @@
       ]
     },
     {
+      "date": "2016-05-09",
+      "title": {
+        "zh": "Singles 2016年5月号 画报"
+      },
+      "sources": [
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=62GZ_22sAVY",
+          "tags": [
+            "singles",
+            "magazine-shoot",
+            "behind-scenes",
+            "making"
+          ],
+          "description": {
+            "zh": "[演员金智媛]女神粉红画报的幕后花絮\n《Singles》五月号的幕后花絮"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=62GZ_22sAVY",
+              "embed": "https://www.youtube.com/embed/62GZ_22sAVY?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/62GZ_22sAVY/sddefault.jpg",
+              "duration": "00:00:20"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2016-05-04",
+      "title": {
+        "zh": "InStyle 2016年5月号（× Beanpole）"
+      },
+      "sources": [
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=kQr4QjE_EDY",
+          "tags": [
+            "instyle",
+            "beanpole",
+            "fashion"
+          ],
+          "description": {
+            "zh": "金智媛为 InStyle 韩国拍摄\n女演员金智媛 (Kim Ji Won) 登上 Beanpole + Instyle 韩国杂志 2016 年 5 月号广告"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=kQr4QjE_EDY",
+              "embed": "https://www.youtube.com/embed/kQr4QjE_EDY?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/kQr4QjE_EDY/sddefault.jpg",
+              "duration": "00:00:34"
+            }
+          ]
+        },
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=wyoQFlTNw_I",
+          "tags": [
+            "instyle",
+            "beanpole",
+            "behind-scenes",
+            "making"
+          ],
+          "description": {
+            "zh": "[演员金智媛] 美丽绽放的春天女神登场！\n与 INSTYLE、Beanpole Ladies 合作"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=wyoQFlTNw_I",
+              "embed": "https://www.youtube.com/embed/wyoQFlTNw_I?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/wyoQFlTNw_I/sddefault.jpg",
+              "duration": "00:00:51"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2016-05-04",
+      "title": {
+        "zh": "BNT International 2016年5月号 画报"
+      },
+      "sources": [
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=IvPX9TEY-_I",
+          "tags": [
+            "bnt-international",
+            "magazine-shoot"
+          ],
+          "description": {
+            "zh": "BNT International 的 Kim Ji Won\nBNT International 的女演员金智媛（2016 年 5 月）"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=IvPX9TEY-_I",
+              "embed": "https://www.youtube.com/embed/IvPX9TEY-_I?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/IvPX9TEY-_I/sddefault.jpg",
+              "duration": "00:00:18"
+            }
+          ]
+        },
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=Bc52u41Qt3E",
+          "tags": [],
+          "description": {
+            "zh": "BNT International 的 Kim Ji Won\n女演员金智媛为 BNT 国际金智媛制作故事（2016 年 5 月）"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=Bc52u41Qt3E",
+              "embed": "https://www.youtube.com/embed/Bc52u41Qt3E?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/Bc52u41Qt3E/sddefault.jpg",
+              "duration": "00:01:40"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2016-04-28",
       "title": {
         "zh": "室外画报拍摄",
@@ -78,6 +217,109 @@
             "/images/weibo/2016-04/20160428_094639_3969172788773985_4.jpg",
             "/images/weibo/2016-04/20160428_094639_3969172788773985_5.jpg",
             "/images/weibo/2016-04/20160428_094639_3969172788773985_6.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2016-04-12",
+      "title": {
+        "zh": "the Star 2016年4月号 画报"
+      },
+      "sources": [
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=Ic2ej2roO6E",
+          "tags": [
+            "the-star"
+          ],
+          "description": {
+            "zh": "Kim Ji Won 为《Star》杂志制作故事\n女演员金智媛 (Kim Ji Won) 为《明星》杂志创作故事 2016 年 4 月"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=Ic2ej2roO6E",
+              "embed": "https://www.youtube.com/embed/Ic2ej2roO6E?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/Ic2ej2roO6E/sddefault.jpg",
+              "duration": "00:01:24"
+            }
+          ]
+        },
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=g2yy-8VIxqI",
+          "tags": [],
+          "description": {
+            "zh": "金智媛接受《韩国明星》采访\n演员金智媛2016年4月接受韩国明星采访"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=g2yy-8VIxqI",
+              "embed": "https://www.youtube.com/embed/g2yy-8VIxqI?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/g2yy-8VIxqI/sddefault.jpg",
+              "duration": "00:05:11"
+            }
+          ]
+        },
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=qq0xYsoKH6U",
+          "tags": [
+            "the-star",
+            "magazine-shoot",
+            "behind-scenes",
+            "ad",
+            "making"
+          ],
+          "description": {
+            "zh": "[演员金智媛]即使在黑暗中也能发光的荧光美人\n演员金智媛为《The Star》4月号拍摄写真《啊！真是眼花缭乱啊！！"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=qq0xYsoKH6U",
+              "embed": "https://www.youtube.com/embed/qq0xYsoKH6U?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/qq0xYsoKH6U/sddefault.jpg",
+              "duration": "00:00:35"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2016-04-03",
+      "title": {
+        "zh": "Grazia 2016年4月号 画报"
+      },
+      "sources": [
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=eeARb-mreE0",
+          "tags": [
+            "grazia"
+          ],
+          "description": {
+            "zh": "金智媛和珍九出演《Grazia Making Story 2》\n女演员金智媛和演员金九为《Grazia》杂志制作故事《太阳的后裔》2016 年 4 月拍摄的 Goowon 情侣"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=eeARb-mreE0",
+              "embed": "https://www.youtube.com/embed/eeARb-mreE0?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/eeARb-mreE0/sddefault.jpg",
+              "duration": "00:00:22"
+            }
+          ]
+        },
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=41OeIErxhCs",
+          "tags": [
+            "grazia"
+          ],
+          "description": {
+            "zh": "金智媛和珍久为 Grazia 制作故事 1\n女演员金智媛和演员金九为《Grazia》杂志制作故事《太阳的后裔》2016 年 4 月拍摄的 Goowon 情侣"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=41OeIErxhCs",
+              "embed": "https://www.youtube.com/embed/41OeIErxhCs?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/41OeIErxhCs/sddefault.jpg",
+              "duration": "00:00:18"
+            }
           ]
         }
       ]

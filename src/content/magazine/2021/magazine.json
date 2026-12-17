@@ -1,0 +1,27 @@
+{
+  "items": [
+    {
+      "date": "2021",
+      "title": {
+        "zh": "杂志访谈 2021年（50问50答）"
+      },
+      "sources": [
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=yzJ1ilLum20",
+          "tags": [],
+          "description": {
+            "zh": "金智媛50问50答\n回顾2021年智媛的50问50答影片~ 果然是充满智慧又越来越美的智媛❤️ 每个回答反应又真实又可爱，看着看着嘴角会不自觉上扬😊 周末就需要用美好的画面好好放松一下吧😊"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=yzJ1ilLum20",
+              "embed": "https://www.youtube.com/embed/yzJ1ilLum20?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/yzJ1ilLum20/sddefault.jpg",
+              "duration": "00:03:53"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

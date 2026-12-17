@@ -18,6 +18,64 @@
           ]
         }
       ]
+    },
+    {
+      "date": "2022",
+      "title": {
+        "zh": "POST广告拍摄"
+      },
+      "sources": [
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=lgTaDW63b28",
+          "description": {
+            "zh": "金智媛-2022年 POST 谷物麦片-美味升级篇\n2022｜ POST 谷物麦片-美味升级篇"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=lgTaDW63b28",
+              "poster": "https://img.youtube.com/vi/lgTaDW63b28/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/lgTaDW63b28?cc_load_policy=1",
+              "duration": "00:00:31"
+            }
+          ]
+        },
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=3QfS3AO8Rjs",
+          "description": {
+            "zh": "金智媛-2022年 POST 谷物麦片-大麦营养篇\n2022｜ POST 谷物麦片-大麦营养篇"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=3QfS3AO8Rjs",
+              "poster": "https://img.youtube.com/vi/3QfS3AO8Rjs/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/3QfS3AO8Rjs?cc_load_policy=1",
+              "duration": "00:00:07"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2022",
+      "title": {
+        "zh": "正官庄广告拍摄"
+      },
+      "sources": [
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=F5s9SY-METE",
+          "description": {
+            "zh": "金智媛-2022年正官庄 Good Base-新年应援篇\n2022｜正官庄 Good Base－新年应援篇"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=F5s9SY-METE",
+              "poster": "https://img.youtube.com/vi/F5s9SY-METE/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/F5s9SY-METE?cc_load_policy=1",
+              "duration": "00:01:01"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

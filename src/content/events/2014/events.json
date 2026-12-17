@@ -1,0 +1,49 @@
+{
+  "items": [
+    {
+      "date": "2014-05",
+      "title": {
+        "zh": "Dr.G广告拍摄"
+      },
+      "sources": [
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=UbFDLYIS6RQ",
+          "tags": [
+            "dr-g",
+            "making"
+          ],
+          "description": {
+            "zh": "[G博士\n2014 Dr.G 拍摄现场，Dr.G 的新缪斯演员金智媛！看看视频G中的火爆拍摄场景吧！"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=UbFDLYIS6RQ",
+              "poster": "https://img.youtube.com/vi/UbFDLYIS6RQ/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/UbFDLYIS6RQ?cc_load_policy=1",
+              "duration": "00:01:44"
+            }
+          ]
+        },
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=_JICc6rXeto",
+          "tags": [
+            "get-it-beauty",
+            "get-it-beauty-self",
+            "dr-g"
+          ],
+          "description": {
+            "zh": "[博士。G\n2014 Dr. G 的新缪斯！演员金智媛的夏季特别护理秘诀！立即观看“Get It Beauty Self”视频 G："
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=_JICc6rXeto",
+              "poster": "https://img.youtube.com/vi/_JICc6rXeto/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/_JICc6rXeto?cc_load_policy=1",
+              "duration": "00:02:01"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

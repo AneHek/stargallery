@@ -47,6 +47,7 @@ function assetPath(path) {
   return `${BASE}${path}`;
 }
 function normalizeDateKey(date) {
+  if (/^\d{4}$/.test(date)) return `${date}-01-01`;
   return /^\d{4}-\d{2}$/.test(date) ? `${date}-01` : date;
 }
 /** entry id 含路径（2026/events）→ DOM / 排序用 key（2026-events） */
@@ -88,8 +89,24 @@ function youtubeDefaultPoster(url) {
   const id = extractYoutubeVideoId(url);
   return id ? `https://img.youtube.com/vi/${encodeURIComponent(id)}/sddefault.jpg` : null;
 }
+/** IG 帖子链接规则（与 src/lib/instagram.ts 保持一致） */
+const INSTAGRAM_POST_PATTERN =
+  /^https?:\/\/(?:www\.)?instagram\.com\/(p|reel|reels|tv)\/([A-Za-z0-9_-]+)/i;
+function isInstagramPost(url) {
+  return typeof url === 'string' && INSTAGRAM_POST_PATTERN.test(url);
+}
+/** 首项 IG 帖子无 poster 时的三语提示图（与 src/lib/instagram.ts 一致） */
+const IG_HINT_IMAGE = '/images/placeholder-ig-post.webp';
 function serializeMedia(raw) {
   if (typeof raw === 'string') return { kind: 'image', url: assetPath(raw) };
+  // IG 帖子对象：{ url, poster? } → 图片类媒体项，poster 仅用于卡片首图
+  if (isInstagramPost(raw.url)) {
+    return {
+      kind: 'image',
+      url: raw.url,
+      ...(raw.poster ? { poster: assetPath(raw.poster) } : {}),
+    };
+  }
   const poster = raw.poster || youtubeDefaultPoster(raw.url);
   return {
     kind: 'video',
@@ -101,16 +118,20 @@ function serializeMedia(raw) {
   };
 }
 
+/** 媒体数组 → 卡片首图（与 data.ts 的 deriveThumbnail 保持一致） */
+function deriveThumbnail(media) {
+  const first = media[0];
+  if (!first) return '';
+  if (first.kind === 'video') return first.poster ?? '';
+  if (isInstagramPost(first.url)) return first.poster ?? assetPath(IG_HINT_IMAGE);
+  return first.url;
+}
+
 /** 来源 → 本地化 ClientItem（与 data.ts serializeSource 一致） */
 function serializeSource(source, meta, lang) {
   const media = (source.media ?? []).map(serializeMedia);
   const sortKey = normalizeDateKey(meta.date);
-  const first = media[0];
-  const thumbnail = first
-    ? first.kind === 'image'
-      ? first.url
-      : first.poster ?? ''
-    : '';
+  const thumbnail = deriveThumbnail(media);
   const firstVideo = media.find((m) => m.kind === 'video');
   const platformSource = source.sourceUrl ?? firstVideo?.url;
   return {

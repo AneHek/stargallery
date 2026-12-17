@@ -1,0 +1,27 @@
+{
+  "items": [
+    {
+      "date": "2017-09-10",
+      "title": {
+        "zh": "粉丝签名会"
+      },
+      "sources": [
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=w1BVyvf9Hck",
+          "tags": [],
+          "description": {
+            "zh": "[失望写真]金智媛，“水汪汪的美”，充满成熟感的秋天女人\n【签名会】多样魅力越来越美的她~"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=w1BVyvf9Hck",
+              "embed": "https://www.youtube.com/embed/w1BVyvf9Hck?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/w1BVyvf9Hck/sddefault.jpg",
+              "duration": "00:01:59"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

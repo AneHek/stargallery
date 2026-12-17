@@ -1,0 +1,40 @@
+{
+  "items": [
+    {
+      "date": "2012",
+      "title": {
+        "zh": "Clean & Clear广告拍摄"
+      },
+      "sources": [
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=_NIz138eC-o",
+          "description": {
+            "zh": "金智媛-2012年与Krystal 水晶 Clean & Clear 水果洁面慕斯广告\n🍑2012｜Clean & Clear 水果洁面慕斯广告 智媛当时拍了好几支 Clean & Clear 广告 品牌因为看中她活泼干净、清新可爱的气质，才让她成为专属模特儿💖 回头看真的太正确了!!智媛的笑容就是最好的代言"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=_NIz138eC-o",
+              "poster": "https://img.youtube.com/vi/_NIz138eC-o/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/_NIz138eC-o?cc_load_policy=1",
+              "duration": "00:00:23"
+            }
+          ]
+        },
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=qegaB1-NWfc",
+          "description": {
+            "zh": "金智媛-2012年与Krystal 水晶 Clean & Clear 水果洁面慕斯广告幕后花絮\n🍑2012｜Clean & Clear 水果洁面慕斯广告幕后花絮 花絮真的比正片还要可爱💯 跟着做洗脸操可以跟智媛一样美吗😆"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=qegaB1-NWfc",
+              "poster": "https://img.youtube.com/vi/qegaB1-NWfc/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/qegaB1-NWfc?cc_load_policy=1",
+              "duration": "00:01:40"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

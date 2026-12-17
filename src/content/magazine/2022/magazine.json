@@ -1,0 +1,84 @@
+{
+  "items": [
+    {
+      "date": "2022-08-01",
+      "title": {
+        "zh": "Marie Claire 2022年8月号（《我的解放日志》专访）"
+      },
+      "sources": [
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=WQkOZqItl7A",
+          "tags": [
+            "marie-claire",
+            "character-view",
+            "oran-c",
+            "adoring-couple"
+          ],
+          "description": {
+            "zh": "《我的解放日记》廉美正那个杂菜，金智媛的人生性格是什么？🤔💙(Eng Sub)\n我们采访了演员金智媛过去扮演过的角色😚 从她的“生活角色”到激发她爱情细胞的角色！现在就看看他的视频，可见他对这个角色的深厚感情✨"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=WQkOZqItl7A",
+              "embed": "https://www.youtube.com/embed/WQkOZqItl7A?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/WQkOZqItl7A/sddefault.jpg",
+              "duration": "00:05:16"
+            }
+          ]
+        },
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=iCAG3jUFmzo",
+          "tags": [
+            "marie-claire",
+            "adoring-couple"
+          ],
+          "description": {
+            "zh": "《我的解放日记》结束后，孙锡九和金智媛重聚。\n曾在电视剧《我的解放日记》中合作的孙锡九和金智媛两位演员再次相遇。看看现在“庄夫妇”气氛深沉的视频吧"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=iCAG3jUFmzo",
+              "embed": "https://www.youtube.com/embed/iCAG3jUFmzo?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/iCAG3jUFmzo/sddefault.jpg",
+              "duration": "00:00:45"
+            }
+          ]
+        },
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=zHvvhwy1d5g",
+          "tags": [
+            "marie-claire"
+          ],
+          "description": {
+            "zh": "金智媛在智能手机上保存了孙锡九的什么信息？💘🔥 庄夫妇的手机昵称曝光！（英子）\n我们发布了《嘉人》8月号金智媛的采访视频❤ 现在就来认识一下庄夫妇的新面吧，从金智媛对孙锡九的第一印象到她智能手机上保存的昵称😊"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=zHvvhwy1d5g",
+              "embed": "https://www.youtube.com/embed/zHvvhwy1d5g?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/zHvvhwy1d5g/sddefault.jpg",
+              "duration": "00:02:55"
+            }
+          ]
+        },
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=85WfqH7gdYc",
+          "tags": [
+            "marie-claire"
+          ],
+          "description": {
+            "zh": "❤🔥孙锡九认为谁是最好的情侣？《我的解放日记》金智媛VS《犯罪城市2》马东锡🗳️孙锡九崩溃的任务箱🗳️（英文字幕）\n公开了孙锡九的Marie Claire 8月号采访视频❤🔥 从他对最佳情侣的看法到他的理想型！现在就来看看孙锡九的Udangtangtang Mission Box的成功故事吧"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=85WfqH7gdYc",
+              "embed": "https://www.youtube.com/embed/85WfqH7gdYc?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/85WfqH7gdYc/sddefault.jpg",
+              "duration": "00:02:57"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

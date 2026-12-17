@@ -1,0 +1,26 @@
+{
+  "items": [
+    {
+      "date": "2009",
+      "title": {
+        "zh": "LG Lollipop广告拍摄"
+      },
+      "sources": [
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=f6dnsYUejYw",
+          "description": {
+            "zh": "金智媛-2009年BIGBANG LG Lollipop 2广告\n2025.07.14 - 智媛广告回顾系列 📱2009｜智媛出道初广告！ 17岁的智媛与BIGBANG合作LG手机广告， 短短几幕却超吸睛，正式开启她的演艺之路✨ 📺偷偷说： 别忘了也可以去《Lollipop Pt.2》MV里寻找她的身影喔👀"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=f6dnsYUejYw",
+              "poster": "https://img.youtube.com/vi/f6dnsYUejYw/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/f6dnsYUejYw?cc_load_policy=1",
+              "duration": "00:00:31"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -28,7 +28,27 @@
         "en": "JTBC variety show, aired on January 28 and February 4, 2018.",
         "ko": "JTBC 예능 프로그램, 방송일: 2018-01-28, 2018-02-04."
       },
-      "cover": "/images/works/Jtbc_goblin.jpg"
+      "cover": "/images/works/Jtbc_goblin.jpg",
+      "behindSources": [
+        {
+          "date": "2018",
+          "title": {
+            "zh": "2018年韩综夜行鬼怪片段"
+          },
+          "sourceUrl": "https://www.youtube.com/watch?v=3-NfaB5_NPc",
+          "description": {
+            "zh": "✨金智媛的反差萌爆击💥💖 不想撒娇，选择直接惩罚！ 完全展现她率真的魅力～😍 这段反差萌让网友们讨论不停，自然流露的真性情可爱媛令人无法抗拒💕"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=3-NfaB5_NPc",
+              "embed": "https://www.youtube.com/embed/3-NfaB5_NPc?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/3-NfaB5_NPc/sddefault.jpg",
+              "duration": "00:00:13"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

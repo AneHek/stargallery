@@ -53,7 +53,27 @@
         "en": "tvN variety show, aired on March 23, 2024.",
         "ko": "tvN 예능 프로그램, 방송일: 2024-03-23."
       },
-      "cover": "/images/works/Amazing_Saturday_Poster.jpg"
+      "cover": "/images/works/Amazing_Saturday_Poster.jpg",
+      "behindSources": [
+        {
+          "date": "2025-09-20",
+          "title": {
+            "zh": "惊人的星期六EP384-听台词猜剧名片段"
+          },
+          "sourceUrl": "https://www.youtube.com/watch?v=G6M2eVoilAI",
+          "description": {
+            "zh": "一句崇拜 三年前的心动仍在 因为她是金智媛"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=G6M2eVoilAI",
+              "embed": "https://www.youtube.com/embed/G6M2eVoilAI?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/G6M2eVoilAI/sddefault.jpg",
+              "duration": "00:00:29"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

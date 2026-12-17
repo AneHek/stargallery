@@ -11,10 +11,13 @@ import {
 } from './constants';
 import { pickText, type LocalizedString } from './i18n-content';
 import { assetPath } from './paths';
-import { isInstagramPost } from '../scripts/instagram-embed';
+import { IG_HINT_IMAGE, isInstagramPost } from './instagram';
 import { youtubeDefaultPoster } from './video-providers';
 
-/** 媒体项：图片直链或视频对象（已在服务端本地化） */
+/**
+ * 媒体项：图片直链或视频对象（已在服务端本地化）。
+ * v4.24：IG 帖子项同样是 kind:'image'，url 为帖子链接，poster 为其卡片封面（非首项可省略）。
+ */
 export interface MediaItem {
   kind: 'image' | 'video';
   url: string;
@@ -230,7 +233,12 @@ interface RawVideo {
   embed?: string;
   duration?: string;
 }
-type RawMedia = string | RawVideo;
+/** IG 帖子项：url 为帖子链接，poster 可选（无 embed / duration） */
+interface RawInstagram {
+  url: string;
+  poster?: string;
+}
+type RawMedia = string | RawInstagram | RawVideo;
 
 interface RawSource {
   sourceUrl?: string;
@@ -305,6 +313,7 @@ type RawWorksItem = RawWorksFilmTv | RawWorksVariety;
 /* ── 日期与平台工具 ────────────────────────────────────────────── */
 
 export function normalizeDateKey(date: string): string {
+  if (/^\d{4}$/.test(date)) return `${date}-01-01`;
   return /^\d{4}-\d{2}$/.test(date) ? `${date}-01` : date;
 }
 
@@ -333,27 +342,40 @@ function serializeMedia(raw: RawMedia): MediaItem {
   if (typeof raw === 'string') {
     return { kind: 'image', url: assetPath(raw) };
   }
+  // v4.24：IG 帖子对象 { url, poster? } → 图片类媒体项，poster 仅用于卡片封面
+  if (isInstagramPost(raw.url)) {
+    const ig = raw as RawInstagram;
+    return {
+      kind: 'image',
+      url: ig.url,
+      ...(ig.poster ? { poster: assetPath(ig.poster) } : {}),
+    };
+  }
+  const video = raw as RawVideo;
   // 未显式填写 poster 的 YouTube 视频按视频 ID 自动补充 sddefault 封面（显式 poster 优先）
-  const poster = raw.poster || youtubeDefaultPoster(raw.url);
+  const poster = video.poster || youtubeDefaultPoster(video.url);
   return {
     kind: 'video',
     // 本地视频（/videos/...）需套 base 前缀；http(s) 来源页原样输出
-    url: raw.url.startsWith('/') ? assetPath(raw.url) : raw.url,
+    url: video.url.startsWith('/') ? assetPath(video.url) : video.url,
     ...(poster ? { poster: assetPath(poster) } : {}),
-    ...(raw.embed ? { embed: raw.embed } : {}),
-    ...(raw.duration ? { duration: raw.duration } : {}),
+    ...(video.embed ? { embed: video.embed } : {}),
+    ...(video.duration ? { duration: video.duration } : {}),
   };
 }
 
+/**
+ * 卡片首图推导（与 build-chunks.mjs 保持一致）。
+ * - 视频取 poster；
+ * - 首项为 IG 帖子：有 poster 用 poster，无 poster 用三语提示图（不再向后找普通图片）；
+ * - 其余图片取自身 url。
+ */
 function deriveThumbnail(media: MediaItem[]): string {
   const first = media[0];
   if (!first) return '';
   if (first.kind === 'video') return first.poster ?? '';
-  if (!isInstagramPost(first.url)) return first.url;
-  // IG 帖子链接不能作为 <img> 使用：优先取后面第一张普通图片，其次取视频封面
-  const image = media.find((item) => item.kind === 'image' && !isInstagramPost(item.url));
-  if (image) return image.url;
-  return media.find((item) => item.kind === 'video')?.poster ?? '';
+  if (isInstagramPost(first.url)) return first.poster ?? assetPath(IG_HINT_IMAGE);
+  return first.url;
 }
 
 /** 播放源 → 带当前语言平台名的 WatchLink[] */

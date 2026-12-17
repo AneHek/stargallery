@@ -1,0 +1,72 @@
+{
+  "items": [
+    {
+      "date": "2025-10-23",
+      "title": {
+        "zh": "HAPPY Ji-WONEDAY 生日咖啡厅"
+      },
+      "sources": [
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=IU4LJVvpPak",
+          "tags": [],
+          "description": {
+            "zh": "2025金智媛官方生咖影片\n看到你的留言真的好感动🥹 谢谢你的温暖和爱， 我们都在这里，好好感受着属于你的幸福时光💖"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=IU4LJVvpPak",
+              "embed": "https://www.youtube.com/embed/IU4LJVvpPak?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/IU4LJVvpPak/sddefault.jpg",
+              "duration": "00:00:20"
+            }
+          ]
+        },
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=L0eLxZPuT_E",
+          "tags": [],
+          "description": {
+            "zh": "[be(hi)nd]我是第一个🐾"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=L0eLxZPuT_E",
+              "embed": "https://www.youtube.com/embed/L0eLxZPuT_E?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/L0eLxZPuT_E/sddefault.jpg",
+              "duration": "00:01:23"
+            }
+          ]
+        },
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=A_h8sEzyhhc",
+          "tags": [],
+          "description": {
+            "zh": "2025 金智媛官方生咖 KIM JIWON BIRTHDAY CAFE - HAPPY Ji-WONEDAY\n2025金智媛官方生咖纪录 🎂☕️🐝 这是智媛出道以来第一次亲自参与筹办的官方生咖 从布置、音乐到每一个小细节 都能感受到她满满的诚意与想传递给粉丝的爱❤️ 短短50分钟根本逛不完，每个角落都想多停留一下🥹 ⚠️"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=A_h8sEzyhhc",
+              "embed": "https://www.youtube.com/embed/A_h8sEzyhhc?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/A_h8sEzyhhc/sddefault.jpg",
+              "duration": "00:02:57"
+            }
+          ]
+        },
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=UHkGyCV3Jrg",
+          "tags": [],
+          "description": {
+            "zh": "因为太喜欢智媛姐姊,所以除了我喜欢智媛姐姐以外的话都讲不出口\n智媛真的很贴心 把生咖面包纸条(留言)全都带回家了～🥹 还有那个警戒小表情也太太太可爱了吧 (那表情小编可以重播1019次哈哈哈)🩷 怎么有人可以这么温柔又这么可爱啦"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=UHkGyCV3Jrg",
+              "embed": "https://www.youtube.com/embed/UHkGyCV3Jrg?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/UHkGyCV3Jrg/sddefault.jpg",
+              "duration": "00:01:10"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -61,6 +61,7 @@ public/
   images/                       本地图片（可自行定义文件夹，placeholder-failed.webp和placeholder-video-failed.webp不要删除）
   images/placeholder-failed.webp        图片失败占位图（三语）
   images/placeholder-video-failed.webp  视频失败占位图（三语）
+  images/placeholder-ig-post.webp       首项 IG 帖子无 poster 的三语提示图（点击查看IG帖子详情）
   data/                         构建生成的分片（勿手改，页面不 fetch）
   scripts/embed-min.js          Instagram 官方 embed 高度回填脚本（原样放置；改后先 node --check）
 src/
@@ -94,7 +95,7 @@ astro.config.mjs                site / base / i18n 配置
 - `date` 支持 `YYYY-MM-DD` 与 `YYYY-MM`；排序时 `YYYY-MM` 归一为当月 1 日，展示「yyyy 年 m 月」。
 - 媒体统一走 `media` 数组，至少 1 项：
   - 图片：直接写 URL 字符串；本地路径以 `/` 开头且文件存在于 `public/`，或 `https://` 外链。
-  - **Instagram 帖子**：图片位置直接填 `https://www.instagram.com/p/<短码>/`（兼容 `/reel/`、`/tv/`），弹窗自动换成官方 embed 并裁顶栏、回填高度；卡片首图会跳过它取后面的普通图片。
+  - **Instagram 帖子**：图片位置可填 `https://www.instagram.com/p/<短码>/`（兼容 `/reel/`、`/tv/`），或对象 `{ "url": "https://www.instagram.com/p/<短码>/", "poster": "/images/..." }`（`poster` 可本地或 https，**无 `embed` / `duration`**）。弹窗自动换成官方 embed 并裁顶栏、回填高度；卡片首图取 `poster`，首项无 `poster` 时显示三语提示图 `placeholder-ig-post.webp`（点击查看IG帖子详情）；IG 不在数组首项时可省略 `poster` 只填帖子链接。
   - 视频：对象 `{ "url": "...", "poster": "...", "embed": "...", "duration": "03:25" }`；`url` 是来源页（用于匹配播放器与原始来源），`poster` 封面，`embed` 手动指定播放器（优先级最高），`duration` 卡片角标。
   - **YouTube 封面自动补充**：视频对象 `url` 为 YouTube 来源页且未填 `poster` 时，自动补 `https://img.youtube.com/vi/<id>/sddefault.jpg`（`sddefault` 体积更小、加载更快，不再使用 `maxresdefault`）；显式 `poster` 仍优先。
   - `media[0]` 自动作卡片首图：图片取 URL，视频取 `poster`；无 poster 用失败占位图。

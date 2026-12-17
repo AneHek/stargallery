@@ -13,9 +13,9 @@
                 "properties": {
                   "date": {
                     "type": "string",
-                    "pattern": "^\\d{4}-\\d{2}(?:-\\d{2})?$",
+                    "pattern": "^\\d{4}(?:-\\d{2}(?:-\\d{2})?)?$",
                     "errorMessage": {
-                      "pattern": "日期需为 YYYY-MM-DD 或 YYYY-MM"
+                      "pattern": "日期需为 YYYY-MM-DD、YYYY-MM 或 YYYY"
                     }
                   },
                   "title": {
@@ -147,6 +147,22 @@
                             "anyOf": [
                               {
                                 "$ref": "#/definitions/works/properties/items/items/anyOf/0/properties/poster/items"
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "url": {
+                                    "type": "string",
+                                    "format": "uri"
+                                  },
+                                  "poster": {
+                                    "$ref": "#/definitions/works/properties/items/items/anyOf/0/properties/poster/items"
+                                  }
+                                },
+                                "required": [
+                                  "url"
+                                ],
+                                "additionalProperties": false
                               },
                               {
                                 "type": "object",

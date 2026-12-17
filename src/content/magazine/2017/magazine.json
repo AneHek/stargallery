@@ -1,0 +1,77 @@
+{
+  "items": [
+    {
+      "date": "2017-09-01",
+      "title": {
+        "zh": "Marie Claire 2017年9月号 画报拍摄花絮"
+      },
+      "sources": [
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=8QAF6yMbxpM",
+          "tags": [
+            "marie-claire",
+            "magazine-shoot",
+            "making"
+          ],
+          "description": {
+            "zh": "金智媛登上《Marie Claire》韩国版\n为《Marie Claire》韩国版 2017 年 9 月号拍摄女演员金智媛的电影"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=8QAF6yMbxpM",
+              "embed": "https://www.youtube.com/embed/8QAF6yMbxpM?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/8QAF6yMbxpM/sddefault.jpg",
+              "duration": "00:00:52"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2017",
+      "title": {
+        "zh": "PAUL HUEMAN 2017年 品牌访谈"
+      },
+      "sources": [
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=DxoBl4072bY",
+          "tags": [],
+          "description": {
+            "zh": "金智媛-2017年 PAUL HUEMAN太阳眼镜-金智媛访谈2\n2017｜PAUL HUEMAN太阳眼镜-金智媛访谈2"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=DxoBl4072bY",
+              "embed": "https://www.youtube.com/embed/DxoBl4072bY?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/DxoBl4072bY/sddefault.jpg",
+              "duration": "00:00:36"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2017",
+      "title": {
+        "zh": "Star1 2017年冬季号（× J.ESTINA）"
+      },
+      "sources": [
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=SpzxP0DzJhs",
+          "tags": [],
+          "description": {
+            "zh": "金智媛-2017年 J.ESTINA × Star1 杂志 冬季拍摄花絮\n2017｜ J.ESTINA × Star1杂志 冬季拍摄花絮 不论从哪个角度，都闪闪发光的智媛✨ J.ESTINA 与 Star1杂志携手公开冬季画报拍摄花絮"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=SpzxP0DzJhs",
+              "embed": "https://www.youtube.com/embed/SpzxP0DzJhs?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/SpzxP0DzJhs/sddefault.jpg",
+              "duration": "00:00:58"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

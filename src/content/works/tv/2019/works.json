@@ -51,7 +51,47 @@
         "https://poc-cf-image.cjenm.com/resize/1076/public/pcms/photogroup/B120193215/kr/B120193215_photogroup_1667984551140.jpg"
       ],
       "characterPhoto": "/images/works/role.svg",
-      "spineImage": "/images/works/05.png"
+      "spineImage": "/images/works/05.png",
+      "behindSources": [
+        {
+          "date": "2019-06-16",
+          "title": {
+            "zh": "坦雅的容颜将拯救世界"
+          },
+          "sourceUrl": "https://www.youtube.com/watch?v=UNeG0C333Oc",
+          "description": {
+            "zh": "《阿斯达年代记》坦雅（金智媛）片场花絮。",
+            "ko": "#김지원 #KimJiWon #아스달연대기"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=UNeG0C333Oc",
+              "embed": "https://www.youtube.com/embed/UNeG0C333Oc?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/UNeG0C333Oc/sddefault.jpg",
+              "duration": "00:01:27"
+            }
+          ]
+        },
+        {
+          "date": "2019-05-30",
+          "title": {
+            "zh": "《阿斯达年代记》（张东健、金玉彬、金智媛）“正掠过岁月”[现场]"
+          },
+          "sourceUrl": "https://www.youtube.com/watch?v=ZPWoOhwOjVs",
+          "description": {
+            "zh": "Dispatch 记者报道：张东健、金玉彬、金智媛 30 日下午在首尔永登浦区汝矣岛某餐厅出席 tvN《阿斯达年代记》收官派对。",
+            "ko": "[Dispatch=전종혁기자] 배우 장동건, 김옥빈, 김지원이 30일 오후 서울 영등포구 여의도의 한 식당에서 열린 tvN 드라마 ‘아스달 연대기’ 쫑파티에 참석했다.\n\n#아스달연대기 #장동건 #JangDongGun #김지원 #KimJiwon #김옥빈 #KimOkvin #드라마 #Drama #디스패치 #Dispatch\n\n디스패치 구독 클릭! Dispatch Subscribe - http://goo.gl/qS0KrC"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=ZPWoOhwOjVs",
+              "embed": "https://www.youtube.com/embed/ZPWoOhwOjVs?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/ZPWoOhwOjVs/sddefault.jpg",
+              "duration": "00:01:57"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

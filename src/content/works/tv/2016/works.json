@@ -49,6 +49,114 @@
       "spineImage": "/images/works/07.png",
       "behindSources": [
         {
+          "date": "2025-09-28",
+          "title": {
+            "zh": "听别人说， 你真的很像军人-太阳的后裔穿军服的金智媛"
+          },
+          "sourceUrl": "https://www.youtube.com/watch?v=82HWYV78LLU",
+          "description": {
+            "zh": "军装一披，气势凌人却依旧温柔。 二十三岁的尹明珠，早已让人心动不已。 没有不适合的模样，唯有更惊艳的智媛"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=82HWYV78LLU",
+              "embed": "https://www.youtube.com/embed/82HWYV78LLU?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/82HWYV78LLU/sddefault.jpg",
+              "duration": "00:00:23"
+            }
+          ]
+        },
+        {
+          "date": "2025-09-01",
+          "title": {
+            "zh": "类似的台词，但完全不同的诠释这个就是专业演员！"
+          },
+          "sourceUrl": "https://www.youtube.com/watch?v=ry-ur5MALwk",
+          "description": {
+            "zh": "同样的台词，被演成不同灵魂。 心碎的明珠，颤抖的海仁。 这就是演员金智媛的重量"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=ry-ur5MALwk",
+              "embed": "https://www.youtube.com/embed/ry-ur5MALwk?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/ry-ur5MALwk/sddefault.jpg",
+              "duration": "00:00:32"
+            }
+          ]
+        },
+        {
+          "date": "2025-08-09",
+          "title": {
+            "zh": "陆士出生最美的军医官"
+          },
+          "sourceUrl": "https://www.youtube.com/watch?v=iO63LDiuaPY",
+          "description": {
+            "zh": "最美军医官尹明珠🌿 “不要受伤，这是命令”这句至今还在心上🥹 侧脸精致度1019分✨ 笑声＋脸蛋＝致命组合💘 下一部快点来吧，我们等不及了🙌"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=iO63LDiuaPY",
+              "embed": "https://www.youtube.com/embed/iO63LDiuaPY?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/iO63LDiuaPY/sddefault.jpg",
+              "duration": "00:00:21"
+            }
+          ]
+        },
+        {
+          "date": "2025-04-23",
+          "title": {
+            "zh": "金智媛太阳后裔读剧本片段"
+          },
+          "sourceUrl": "https://www.youtube.com/watch?v=LKKtpsaKKkg",
+          "description": {
+            "zh": "一秒切换专业mode，这反差太爱了！专业演媛 看剧本都这么可爱、这么美，是谁在发光？是金智媛！"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=LKKtpsaKKkg",
+              "embed": "https://www.youtube.com/embed/LKKtpsaKKkg?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/LKKtpsaKKkg/sddefault.jpg",
+              "duration": "00:00:35"
+            }
+          ]
+        },
+        {
+          "date": "2025-04-21",
+          "title": {
+            "zh": "金智媛太阳的后裔播毕后感言"
+          },
+          "sourceUrl": "https://www.youtube.com/watch?v=HlVqY9ZONmU",
+          "description": {
+            "zh": "想念尹明珠了吗？再去复习一下帅气的军医官海豹媛。 一部戏的结束代表下部戏的开始。 期待智媛的新戏😍"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=HlVqY9ZONmU",
+              "embed": "https://www.youtube.com/embed/HlVqY9ZONmU?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/HlVqY9ZONmU/sddefault.jpg",
+              "duration": "00:00:39"
+            }
+          ]
+        },
+        {
+          "date": "2025-04-06",
+          "title": {
+            "zh": "金智媛唱My House 韩网的反应"
+          },
+          "sourceUrl": "https://www.youtube.com/watch?v=gOJyPDI-fPI",
+          "description": {
+            "zh": "智媛 aka Jessica K idol歌手。 甜美嗓音中蕴含力量，每个音都直击心灵。 不只有精湛演技还有撩人的歌声，万能海豹媛 看西装媛让粉丝心动的每瞬间"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=gOJyPDI-fPI",
+              "embed": "https://www.youtube.com/embed/gOJyPDI-fPI?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/gOJyPDI-fPI/sddefault.jpg",
+              "duration": "00:00:23"
+            }
+          ]
+        },
+        {
           "date": "2016-05-17",
           "title": {
             "zh": "《太阳的后裔》OST 演唱会待机室",
@@ -65,6 +173,24 @@
             "/images/weibo/2016-05/20160517_205923_3976227456555655_2.jpg",
             "/images/weibo/2016-05/20160517_205923_3976227456555655_3.jpg",
             "/images/weibo/2016-05/20160517_205923_3976227456555655_4.jpg"
+          ]
+        },
+        {
+          "date": "2016-04-23",
+          "title": {
+            "zh": "金智媛 iQiYi 采访"
+          },
+          "sourceUrl": "https://www.youtube.com/watch?v=9JU3cWMU7k8",
+          "description": {
+            "zh": "金智媛 2016 年 4 月 23 日 iQiYi 采访。（英文原声/中字）"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=9JU3cWMU7k8",
+              "embed": "https://www.youtube.com/embed/9JU3cWMU7k8?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/9JU3cWMU7k8/sddefault.jpg",
+              "duration": "00:02:14"
+            }
           ]
         },
         {

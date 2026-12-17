@@ -1,0 +1,31 @@
+{
+  "items": [
+    {
+      "date": "2019-10-01",
+      "title": {
+        "zh": "Mediheal 粉丝签名会"
+      },
+      "sources": [
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=HMSIbkh0t9U",
+          "tags": [
+            "mediheal",
+            "makeheal",
+            "fan-signing"
+          ],
+          "description": {
+            "zh": "与[演员金智媛]一起进行治愈系粉丝签名会"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=HMSIbkh0t9U",
+              "embed": "https://www.youtube.com/embed/HMSIbkh0t9U?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/HMSIbkh0t9U/sddefault.jpg",
+              "duration": "00:03:33"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

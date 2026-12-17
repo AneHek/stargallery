@@ -60,6 +60,114 @@
           ]
         }
       ]
+    },
+    {
+      "date": "2020",
+      "title": {
+        "zh": "钟根堂广告拍摄"
+      },
+      "sources": [
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=m7pCLSTd-L8",
+          "description": {
+            "zh": "金智媛-2020年钟根堂Everybiome Relax益生菌-广告拍摄花絮篇\n2020｜钟根堂Everybiome Relax益生菌-广告拍摄花絮篇"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=m7pCLSTd-L8",
+              "poster": "https://img.youtube.com/vi/m7pCLSTd-L8/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/m7pCLSTd-L8?cc_load_policy=1",
+              "duration": "00:01:45"
+            }
+          ]
+        },
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=LNJQaJVdAQ8",
+          "description": {
+            "zh": "金智媛-2020年钟根堂Everybiome Relax益生菌-广告拍摄花絮篇\n2020｜钟根堂Everybiome Relax益生菌－健康日常广告篇"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=LNJQaJVdAQ8",
+              "poster": "https://img.youtube.com/vi/LNJQaJVdAQ8/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/LNJQaJVdAQ8?cc_load_policy=1",
+              "duration": "00:00:31"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2020",
+      "title": {
+        "zh": "农心非油炸辛拉面广告拍摄"
+      },
+      "sources": [
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=zOByGSbwrsM",
+          "description": {
+            "zh": "金智媛-2020年农心非油炸辛拉面-好吃又清爽篇篇\n2020｜农心非油炸辛拉面-好吃又清爽篇篇"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=zOByGSbwrsM",
+              "poster": "https://img.youtube.com/vi/zOByGSbwrsM/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/zOByGSbwrsM?cc_load_policy=1",
+              "duration": "00:00:16"
+            }
+          ]
+        },
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=xVsFounW6oU",
+          "description": {
+            "zh": "金智媛-2020年农心非油炸辛拉面-轻盈方便篇\n2020｜农心非油炸辛拉面-轻盈方便篇"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=xVsFounW6oU",
+              "poster": "https://img.youtube.com/vi/xVsFounW6oU/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/xVsFounW6oU?cc_load_policy=1",
+              "duration": "00:00:16"
+            }
+          ]
+        },
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=Ie0qiGFvRjo",
+          "description": {
+            "zh": "金智媛-2020年农心非油炸辛拉面-广告拍摄花絮\n2020｜农心非油炸辛拉面广告拍摄花絮"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=Ie0qiGFvRjo",
+              "poster": "https://img.youtube.com/vi/Ie0qiGFvRjo/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/Ie0qiGFvRjo?cc_load_policy=1",
+              "duration": "00:01:18"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2020",
+      "title": {
+        "zh": "Mediheal广告拍摄"
+      },
+      "sources": [
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=_ESYDh43R18",
+          "description": {
+            "zh": "金智媛-2020年MEDIHEAL-干燥敏感肌保湿推荐篇\n2020｜ MEDIHEAL 干燥敏感肌保湿推荐篇"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=_ESYDh43R18",
+              "poster": "https://img.youtube.com/vi/_ESYDh43R18/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/_ESYDh43R18?cc_load_policy=1",
+              "duration": "00:00:31"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

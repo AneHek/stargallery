@@ -9,9 +9,9 @@
  * 高度由 public/scripts/embed-min.js 通过 postMessage 自动回填（该脚本在 Modal.astro 中加载）。
  */
 
-/** 帖子链接：https://www.instagram.com/p/DgnLHaSE3IB/（兼容 reel/tv 与查询串、结尾斜杠） */
-const POST_PATTERN =
-  /^https?:\/\/(?:www\.)?instagram\.com\/(p|reel|reels|tv)\/([A-Za-z0-9_-]+)/i;
+import { INSTAGRAM_POST_PATTERN, isInstagramPost } from '../lib/instagram';
+
+export { isInstagramPost };
 
 /** 左右切换按钮占位：两个 44px 按钮 + 左右各 12px 内距 = 112px（与 global.css 保持一致） */
 const CONTROL_GUTTER = 112;
@@ -37,17 +37,12 @@ export interface InstagramEmbedOptions {
   viewSourceLabel?: string;
 }
 
-/** 判断链接是否为 IG 帖子 */
-export function isInstagramPost(url: string): boolean {
-  return POST_PATTERN.test(url);
-}
-
 /**
  * 帖子链接 → 嵌入地址（帖子路径后追加 embed/）。
  * @returns 非 IG 帖子链接时返回 null
  */
 export function toInstagramEmbed(url: string): string | null {
-  const match = url.match(POST_PATTERN);
+  const match = url.match(INSTAGRAM_POST_PATTERN);
   if (!match) return null;
   const kind = match[1].toLowerCase() === 'reels' ? 'reel' : match[1].toLowerCase();
   const code = match[2];

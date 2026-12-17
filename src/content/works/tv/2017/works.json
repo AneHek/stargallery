@@ -55,6 +55,119 @@
       "spineImage": "/images/works/06.png",
       "behindSources": [
         {
+          "date": "2025-04-02",
+          "title": {
+            "zh": "三流之路爱罗经典台词"
+          },
+          "sourceUrl": "https://www.youtube.com/watch?v=bB_z1-g-NuY",
+          "description": {
+            "zh": "谁能抗拒智媛的撒娇💖"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=bB_z1-g-NuY",
+              "embed": "https://www.youtube.com/embed/bB_z1-g-NuY?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/bB_z1-g-NuY/sddefault.jpg",
+              "duration": "00:00:31"
+            }
+          ]
+        },
+        {
+          "date": "2017-07-16",
+          "title": {
+            "zh": "《三流之路》最后的制作花絮！！爱罗，再见～"
+          },
+          "sourceUrl": "https://www.youtube.com/watch?v=VzqollLA30g",
+          "description": {
+            "zh": "《三流之路》最后的幕后花絮，崔爱罗（金智媛）与剧组道别。",
+            "ko": "#김지원 #KimJiWon #쌈마이웨이"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=VzqollLA30g",
+              "embed": "https://www.youtube.com/embed/VzqollLA30g?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/VzqollLA30g/sddefault.jpg",
+              "duration": "00:03:10"
+            }
+          ]
+        },
+        {
+          "date": "2017-07-11",
+          "title": {
+            "zh": "电视剧《三流之路》收官感言"
+          },
+          "sourceUrl": "https://www.youtube.com/watch?v=znKo_-sdKRY",
+          "description": {
+            "zh": "金智媛《三流之路》收官感言。",
+            "ko": "#김지원 #KimJiWon #쌈마이웨이"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=znKo_-sdKRY",
+              "embed": "https://www.youtube.com/embed/znKo_-sdKRY?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/znKo_-sdKRY/sddefault.jpg",
+              "duration": "00:00:24"
+            }
+          ]
+        },
+        {
+          "date": "2017-06-25",
+          "title": {
+            "zh": "和崔爱罗一起的蛤蜊庆典 第二弹"
+          },
+          "sourceUrl": "https://www.youtube.com/watch?v=R1zQtNnI8aA",
+          "description": {
+            "zh": "《三流之路》崔爱罗与剧组一起的蛤蜊庆典花絮。",
+            "ko": "#김지원 #KimJiWon #쌈마이웨이"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=R1zQtNnI8aA",
+              "embed": "https://www.youtube.com/embed/R1zQtNnI8aA?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/R1zQtNnI8aA/sddefault.jpg",
+              "duration": "00:01:50"
+            }
+          ]
+        },
+        {
+          "date": "2017-06-23",
+          "title": {
+            "zh": "又又和崔爱罗一起的蛤蜊庆典！"
+          },
+          "sourceUrl": "https://www.youtube.com/watch?v=Sw1uCrqpwug",
+          "description": {
+            "zh": "《三流之路》崔爱罗的蛤蜊庆典花絮。",
+            "ko": "#김지원 #KimJiWon #쌈마이웨이"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=Sw1uCrqpwug",
+              "embed": "https://www.youtube.com/embed/Sw1uCrqpwug?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/Sw1uCrqpwug/sddefault.jpg",
+              "duration": "00:02:09"
+            }
+          ]
+        },
+        {
+          "date": "2017-06-20",
+          "title": {
+            "zh": "默契从赛场开始"
+          },
+          "sourceUrl": "https://www.youtube.com/watch?v=atLUsvGRYzw",
+          "description": {
+            "zh": "《三流之路》赛场拍摄花絮。",
+            "ko": "#김지원 #KimJiWon #쌈마이웨이"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=atLUsvGRYzw",
+              "embed": "https://www.youtube.com/embed/atLUsvGRYzw?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/atLUsvGRYzw/sddefault.jpg",
+              "duration": "00:01:02"
+            }
+          ]
+        },
+        {
           "date": "2017-06-19",
           "title": {
             "zh": "拿着没送出的鸡蛋粥·片场认证照",
@@ -68,6 +181,100 @@
           },
           "media": [
             "/images/weibo/2017-06/20170619_133636_4120346402170626_1.jpg"
+          ]
+        },
+        {
+          "date": "2017-06-19",
+          "title": {
+            "zh": "爱罗漫长的一天"
+          },
+          "sourceUrl": "https://www.youtube.com/watch?v=IypVBl9qVY4",
+          "description": {
+            "zh": "《三流之路》崔爱罗的一天拍摄花絮。",
+            "ko": "#김지원 #KimJiWon #쌈마이웨이"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=IypVBl9qVY4",
+              "embed": "https://www.youtube.com/embed/IypVBl9qVY4?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/IypVBl9qVY4/sddefault.jpg",
+              "duration": "00:02:52"
+            }
+          ]
+        },
+        {
+          "date": "2017-06-17",
+          "title": {
+            "zh": "终于揭晓“黄金脚”T恤的秘密！！当当！！"
+          },
+          "sourceUrl": "https://www.youtube.com/watch?v=hMi_WBA3nus",
+          "description": {
+            "zh": "《三流之路》拍摄花絮。",
+            "ko": "#김지원 #KimJiWon #쌈마이웨이"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=hMi_WBA3nus",
+              "embed": "https://www.youtube.com/embed/hMi_WBA3nus?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/hMi_WBA3nus/sddefault.jpg",
+              "duration": "00:02:31"
+            }
+          ]
+        },
+        {
+          "date": "2017-06-14",
+          "title": {
+            "zh": "默契爆棚的爱罗＋东万＋武彬 拍摄现场！"
+          },
+          "sourceUrl": "https://www.youtube.com/watch?v=sZHIkm955Eg",
+          "description": {
+            "zh": "《三流之路》拍摄现场花絮。",
+            "ko": "#김지원 #KimJiWon #쌈마이웨이"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=sZHIkm955Eg",
+              "embed": "https://www.youtube.com/embed/sZHIkm955Eg?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/sZHIkm955Eg/sddefault.jpg",
+              "duration": "00:02:00"
+            }
+          ]
+        },
+        {
+          "date": "2017-06-11",
+          "title": {
+            "zh": "《三流之路》幕后花絮（金智媛 × 崔宇植）"
+          },
+          "sourceUrl": "https://www.youtube.com/watch?v=uCnEm3xJToQ",
+          "description": {
+            "zh": "金智媛与崔宇植的《三流之路》幕后花絮片段。"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=uCnEm3xJToQ",
+              "embed": "https://www.youtube.com/embed/uCnEm3xJToQ?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/uCnEm3xJToQ/sddefault.jpg",
+              "duration": "00:02:11"
+            }
+          ]
+        },
+        {
+          "date": "2017-06-09",
+          "title": {
+            "zh": "医……医院里……爱罗呀？！爱罗呀！！！！！"
+          },
+          "sourceUrl": "https://www.youtube.com/watch?v=j8XT4c52ofE",
+          "description": {
+            "zh": "《三流之路》医院场景拍摄花絮。",
+            "ko": "#김지원 #KimJiWon #쌈마이웨이"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=j8XT4c52ofE",
+              "embed": "https://www.youtube.com/embed/j8XT4c52ofE?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/j8XT4c52ofE/sddefault.jpg",
+              "duration": "00:02:10"
+            }
           ]
         },
         {
@@ -87,6 +294,132 @@
           ]
         },
         {
+          "date": "2017-06-01",
+          "title": {
+            "zh": "爱罗的仲夏夜之梦ㅠㅠ 公司广播出道＋被剪掉的日子"
+          },
+          "sourceUrl": "https://www.youtube.com/watch?v=FUMr7s9mf1c",
+          "description": {
+            "zh": "《三流之路》拍摄花絮。",
+            "ko": "#김지원 #KimJiWon #쌈마이웨이"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=FUMr7s9mf1c",
+              "embed": "https://www.youtube.com/embed/FUMr7s9mf1c?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/FUMr7s9mf1c/sddefault.jpg",
+              "duration": "00:01:52"
+            }
+          ]
+        },
+        {
+          "date": "2017-05-31",
+          "title": {
+            "zh": "可爱到犯规的麦克风测试～ 喂！喂！"
+          },
+          "sourceUrl": "https://www.youtube.com/watch?v=BgItfPKiYho",
+          "description": {
+            "zh": "《三流之路》麦克风测试花絮。",
+            "ko": "#김지원 #KimJiWon #쌈마이웨이"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=BgItfPKiYho",
+              "embed": "https://www.youtube.com/embed/BgItfPKiYho?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/BgItfPKiYho/sddefault.jpg",
+              "duration": "00:01:30"
+            }
+          ]
+        },
+        {
+          "date": "2017-05-31",
+          "title": {
+            "zh": "金智媛《三流之路》幕后花絮"
+          },
+          "sourceUrl": "https://www.youtube.com/watch?v=D9d6DacURZI",
+          "description": {
+            "zh": "金智媛主演的《三流之路》幕后花絮。"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=D9d6DacURZI",
+              "embed": "https://www.youtube.com/embed/D9d6DacURZI?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/D9d6DacURZI/sddefault.jpg",
+              "duration": "00:01:30"
+            }
+          ]
+        },
+        {
+          "date": "2017-05-29",
+          "title": {
+            "zh": "[배우 김지원] 친구 결혼식 간 애라의 대美친 활약!"
+          },
+          "sourceUrl": "https://www.youtube.com/watch?v=AOL296Yq6mE",
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=AOL296Yq6mE",
+              "embed": "https://www.youtube.com/embed/AOL296Yq6mE?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/AOL296Yq6mE/sddefault.jpg",
+              "duration": "00:03:31"
+            }
+          ]
+        },
+        {
+          "date": "2017-05-28",
+          "title": {
+            "zh": "《三流之路》幕后花絮 Clip 1"
+          },
+          "sourceUrl": "https://www.youtube.com/watch?v=y7P3DKoGCxk",
+          "description": {
+            "zh": "金智媛主演的《三流之路》首支幕后花絮。"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=y7P3DKoGCxk",
+              "embed": "https://www.youtube.com/embed/y7P3DKoGCxk?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/y7P3DKoGCxk/sddefault.jpg",
+              "duration": "00:01:06"
+            }
+          ]
+        },
+        {
+          "date": "2017-05-28",
+          "title": {
+            "zh": "《三流之路》幕后花絮（金智媛 × 朴叙俊）"
+          },
+          "sourceUrl": "https://www.youtube.com/watch?v=DoGO-MGyw60",
+          "description": {
+            "zh": "金智媛与朴叙俊的《三流之路》幕后花絮片段。"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=DoGO-MGyw60",
+              "embed": "https://www.youtube.com/embed/DoGO-MGyw60?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/DoGO-MGyw60/sddefault.jpg",
+              "duration": "00:03:31"
+            }
+          ]
+        },
+        {
+          "date": "2017-05-25",
+          "title": {
+            "zh": "爱罗的首次拍摄现场大突袭！"
+          },
+          "sourceUrl": "https://www.youtube.com/watch?v=HCU2GwikWFQ",
+          "description": {
+            "zh": "《三流之路》首次拍摄现场花絮。",
+            "ko": "#김지원 #KimJiWon #쌈마이웨이"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=HCU2GwikWFQ",
+              "embed": "https://www.youtube.com/embed/HCU2GwikWFQ?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/HCU2GwikWFQ/sddefault.jpg",
+              "duration": "00:01:06"
+            }
+          ]
+        },
+        {
           "date": "2017-05-22",
           "title": {
             "zh": "《三流之路》",
@@ -99,6 +432,101 @@
           },
           "media": [
             "/images/weibo/2017-05/20170522_195430_4110294638934166_1.jpg"
+          ]
+        },
+        {
+          "date": "2017-05-21",
+          "title": {
+            "zh": "电视剧《三流之路》预告拍摄现场"
+          },
+          "sourceUrl": "https://www.youtube.com/watch?v=dLTw2swuvUM",
+          "description": {
+            "zh": "《三流之路》预告片拍摄现场。",
+            "ko": "#김지원 #KimJiWon #쌈마이웨이"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=dLTw2swuvUM",
+              "embed": "https://www.youtube.com/embed/dLTw2swuvUM?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/dLTw2swuvUM/sddefault.jpg",
+              "duration": "00:02:41"
+            }
+          ]
+        },
+        {
+          "date": "2017-05-21",
+          "title": {
+            "zh": "电视剧《三流之路》海报拍摄现场"
+          },
+          "sourceUrl": "https://www.youtube.com/watch?v=dKdnI8ibIWw",
+          "description": {
+            "zh": "《三流之路》海报拍摄现场。",
+            "ko": "#김지원 #KimJiWon #쌈마이웨이"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=dKdnI8ibIWw",
+              "embed": "https://www.youtube.com/embed/dKdnI8ibIWw?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/dKdnI8ibIWw/sddefault.jpg",
+              "duration": "00:01:33"
+            }
+          ]
+        },
+        {
+          "date": "2017-05-20",
+          "title": {
+            "zh": "电视剧《三流之路》制作发布会现场"
+          },
+          "sourceUrl": "https://www.youtube.com/watch?v=5mpdRf90CGA",
+          "description": {
+            "zh": "《三流之路》制作发布会现场。",
+            "ko": "#김지원 #KimJiWon #쌈마이웨이"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=5mpdRf90CGA",
+              "embed": "https://www.youtube.com/embed/5mpdRf90CGA?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/5mpdRf90CGA/sddefault.jpg",
+              "duration": "00:01:46"
+            }
+          ]
+        },
+        {
+          "date": "2017-05-19",
+          "title": {
+            "zh": "电视剧《三流之路》短片 第一弹"
+          },
+          "sourceUrl": "https://www.youtube.com/watch?v=A4u54yPdmQU",
+          "description": {
+            "zh": "《三流之路》剧集短片（一）。",
+            "ko": "#김지원 #KimJiWon #쌈마이웨이"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=A4u54yPdmQU",
+              "embed": "https://www.youtube.com/embed/A4u54yPdmQU?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/A4u54yPdmQU/sddefault.jpg",
+              "duration": "00:00:18"
+            }
+          ]
+        },
+        {
+          "date": "2017-05-19",
+          "title": {
+            "zh": "电视剧《三流之路》短片 第二弹"
+          },
+          "sourceUrl": "https://www.youtube.com/watch?v=BkmxXpMqfAU",
+          "description": {
+            "zh": "《三流之路》剧集短片（二）。",
+            "ko": "#김지원 #KimJiWon #쌈마이웨이"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=BkmxXpMqfAU",
+              "embed": "https://www.youtube.com/embed/BkmxXpMqfAU?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/BkmxXpMqfAU/sddefault.jpg",
+              "duration": "00:00:12"
+            }
           ]
         }
       ]

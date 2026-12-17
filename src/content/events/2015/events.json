@@ -1,0 +1,48 @@
+{
+  "items": [
+    {
+      "date": "2015-09",
+      "title": {
+        "zh": "Dr.G广告拍摄"
+      },
+      "sources": [
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=JeJGIQ4rO_g",
+          "description": {
+            "zh": "[博士。G"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=JeJGIQ4rO_g",
+              "poster": "https://img.youtube.com/vi/JeJGIQ4rO_g/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/JeJGIQ4rO_g?cc_load_policy=1",
+              "duration": "00:01:16"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2015",
+      "title": {
+        "zh": "Lonsdale广告拍摄"
+      },
+      "sources": [
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=GB2-cvXTFLE",
+          "description": {
+            "zh": "金智媛-2015 Lonsdale 品牌服装广告拍摄花絮\n2015｜Lonsdale 品牌服装广告拍摄花絮 金智媛 × 池昌旭 合体代言 [大家好~我是金智媛]讲中文太可爱了♥️"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=GB2-cvXTFLE",
+              "poster": "https://img.youtube.com/vi/GB2-cvXTFLE/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/GB2-cvXTFLE?cc_load_policy=1",
+              "duration": "00:03:19"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -55,9 +55,56 @@ export function isImageSource(value, { localOnly = false } = {}) {
   return value.startsWith('/');
 }
 
-/** 判断媒体项是否为视频对象 */
+/** 判断媒体项是否为视频或 IG 帖子对象（对象而非字符串） */
 export function isVideo(value) {
   return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
+}
+
+/** 与 src/lib/instagram.ts 一致：IG 帖子链接（/p/、/reel/、/reels/、/tv/） */
+const INSTAGRAM_POST_PATTERN =
+  /^https?:\/\/(?:www\.)?instagram\.com\/(p|reel|reels|tv)\/[A-Za-z0-9_-]+/i;
+
+/** 判断是否为 Instagram 帖子链接 */
+export function isInstagramPostUrl(value) {
+  return typeof value === 'string' && INSTAGRAM_POST_PATTERN.test(value);
+}
+
+/**
+ * 校验单个媒体项（图片字符串 / IG 帖子对象 / 视频对象）。
+ * v4.24：IG 对象只允许 url + 可选 poster，不接受 embed / duration。
+ */
+export function validateMediaEntry(entry, label) {
+  const errors = [];
+  if (typeof entry === 'string') {
+    if (!isImageSource(entry)) errors.push(`${label}：图片需为 / 本地路径或 https 外链`);
+    return errors;
+  }
+  if (!isVideo(entry)) {
+    errors.push(`${label}：必须是图片字符串、IG 帖子对象或视频对象`);
+    return errors;
+  }
+  if (isInstagramPostUrl(entry.url)) {
+    if (entry.poster !== undefined && !isImageSource(entry.poster)) {
+      errors.push(`${label}：poster 需为 / 本地路径或 https 外链`);
+    }
+    if (entry.embed !== undefined) {
+      errors.push(`${label}：IG 帖子项不接受 embed`);
+    }
+    if (entry.duration !== undefined) {
+      errors.push(`${label}：IG 帖子项不接受 duration`);
+    }
+    return errors;
+  }
+  if (!isValidVideoUrl(entry.url)) {
+    errors.push(`${label}：视频 url 需为合法 http(s) 来源页或 /videos/ 本地路径`);
+  }
+  if (entry.embed !== undefined && !isValidUrl(entry.embed)) {
+    errors.push(`${label}：embed 不是合法 http(s) URL`);
+  }
+  if (entry.poster !== undefined && !isImageSource(entry.poster)) {
+    errors.push(`${label}：poster 需为 / 本地路径或 https 外链`);
+  }
+  return errors;
 }
 
 /**
@@ -90,20 +137,7 @@ export function validateTimelineItem(item, label, tagRegistry) {
     errors.push(`${label}：media 至少需 1 项`);
   } else {
     item.media.forEach((entry, i) => {
-      const mLabel = `${label} media[${i}]`;
-      if (typeof entry === 'string') {
-        if (!isImageSource(entry)) errors.push(`${mLabel}：图片需为 / 本地路径或 https 外链`);
-      } else if (isVideo(entry)) {
-        if (!isValidVideoUrl(entry.url)) errors.push(`${mLabel}：视频 url 需为合法 http(s) 来源页或 /videos/ 本地路径`);
-        if (entry.embed !== undefined && !isValidUrl(entry.embed)) {
-          errors.push(`${mLabel}：embed 不是合法 http(s) URL`);
-        }
-        if (entry.poster !== undefined && !isImageSource(entry.poster)) {
-          errors.push(`${mLabel}：poster 需为 / 本地路径或 https 外链`);
-        }
-      } else {
-        errors.push(`${mLabel}：必须是图片字符串或视频对象`);
-      }
+      errors.push(...validateMediaEntry(entry, `${label} media[${i}]`));
     });
   }
   return errors;
@@ -192,17 +226,7 @@ export function validateWorksItem(item, label, tagRegistry, type = 'tv') {
           errors.push(`${sLabel}：media 至少需 1 项`);
         } else {
           source.media.forEach((entry, j) => {
-            const mLabel = `${sLabel} media[${j}]`;
-            if (typeof entry === 'string') {
-              if (!isImageSource(entry)) errors.push(`${mLabel}：图片需为 / 本地路径或 https 外链`);
-            } else if (isVideo(entry)) {
-              if (!isValidVideoUrl(entry.url)) errors.push(`${mLabel}：视频 url 需为合法 http(s) 来源页或 /videos/ 本地路径`);
-              if (entry.poster !== undefined && !isImageSource(entry.poster)) {
-                errors.push(`${mLabel}：poster 需为 / 本地路径或 https 外链`);
-              }
-            } else {
-              errors.push(`${mLabel}：必须是图片字符串或视频对象`);
-            }
+            errors.push(...validateMediaEntry(entry, `${sLabel} media[${j}]`));
           });
         }
       });
@@ -281,16 +305,7 @@ export function validateBlockItem(block, label, tagRegistry) {
       errors.push(`${sLabel}：media 至少需 1 项`);
     } else {
       source.media.forEach((entry, j) => {
-        if (typeof entry === 'string') {
-          if (!isImageSource(entry)) errors.push(`${sLabel} media[${j}]：图片路径非法`);
-        } else if (isVideo(entry)) {
-          if (!isValidVideoUrl(entry.url)) errors.push(`${sLabel} media[${j}]：视频 url 需为合法 http(s) 来源页或 /videos/ 本地路径`);
-          if (entry.poster !== undefined && !isImageSource(entry.poster)) {
-            errors.push(`${sLabel} media[${j}]：poster 路径非法`);
-          }
-        } else {
-          errors.push(`${sLabel} media[${j}]：必须是图片字符串或视频对象`);
-        }
+        errors.push(...validateMediaEntry(entry, `${sLabel} media[${j}]`));
       });
     }
   });

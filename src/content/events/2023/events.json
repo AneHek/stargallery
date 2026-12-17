@@ -69,6 +69,42 @@
           ]
         }
       ]
+    },
+    {
+      "date": "2023",
+      "title": {
+        "zh": "POST广告拍摄"
+      },
+      "sources": [
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=8uAO5YmA9L4",
+          "description": {
+            "zh": "金智媛 - 2023年Post能量棒-营养活力篇\n2023｜ Post能量棒－营养活力篇"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=8uAO5YmA9L4",
+              "poster": "https://img.youtube.com/vi/8uAO5YmA9L4/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/8uAO5YmA9L4?cc_load_policy=1",
+              "duration": "00:00:31"
+            }
+          ]
+        },
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=hdeE5nRnsnM",
+          "description": {
+            "zh": "金智媛 - 2023年谷乐乐麦片-第一名的你篇\n2023｜Post谷乐乐麦片－第一名的你篇"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=hdeE5nRnsnM",
+              "poster": "https://img.youtube.com/vi/hdeE5nRnsnM/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/hdeE5nRnsnM?cc_load_policy=1",
+              "duration": "00:00:31"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

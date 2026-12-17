@@ -253,6 +253,31 @@
       ]
     },
     {
+      "date": "2024-03-09",
+      "title": {
+        "zh": "Marie Claire 2024年3月号 人生角色访谈"
+      },
+      "sources": [
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=wIKM29-J3RI",
+          "tags": [
+            "marie-claire"
+          ],
+          "description": {
+            "zh": "金智媛对自己人生性格的思考🧐💙\n演员金智媛在《嘉人》中透露了她的生活性格！从最像他的角色到想到“青春”时脑海中浮现的角色，你都可以在Marie Claire的YouTube频道上看到他对自己角色的热爱。🖤"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=wIKM29-J3RI",
+              "embed": "https://www.youtube.com/embed/wIKM29-J3RI?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/wIKM29-J3RI/sddefault.jpg",
+              "duration": "00:00:17"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2024-03",
       "title": {
         "zh": "<Marie Claire> 3月刊画报"
@@ -304,6 +329,29 @@
             "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원-1-2048x1358.jpg",
             "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원-4-2048x1358.jpg",
             "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원-3.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2024-02-21",
+      "title": {
+        "zh": "Marie Claire 2024年 31周年祝贺视频"
+      },
+      "sources": [
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=fWyWB47Re3g",
+          "tags": [],
+          "description": {
+            "zh": "🎉 庆祝金智媛 31 岁生日的视频来了 🎉\n庆祝🎉 31岁生日的视频来了🎉 现在就来看看演员金智媛发来的贺信吧！💌 Marie Claire 韩国 31 周年"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=fWyWB47Re3g",
+              "embed": "https://www.youtube.com/embed/fWyWB47Re3g?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/fWyWB47Re3g/sddefault.jpg",
+              "duration": "00:00:25"
+            }
           ]
         }
       ]

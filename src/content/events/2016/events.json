@@ -1,6 +1,444 @@
 {
   "items": [
     {
+      "date": "2016-11",
+      "title": {
+        "zh": "UNICEF广告拍摄"
+      },
+      "sources": [
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=ZKHKqt8kpIk",
+          "tags": [
+            "unicef"
+          ],
+          "description": {
+            "zh": "金智媛和李光洙代表联合国儿童基金会韩国分部\n女演员金智媛和演员李光洙参与联合国儿童基金会韩国的 [ 活动。2016 年 11 月"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=ZKHKqt8kpIk",
+              "poster": "https://img.youtube.com/vi/ZKHKqt8kpIk/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/ZKHKqt8kpIk?cc_load_policy=1",
+              "duration": "00:01:21"
+            }
+          ]
+        },
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=qH6vO7cP1TE",
+          "description": {
+            "zh": "金智媛-2016年 韩国联合国儿童基金会(UNICEF KOREA)儿童赞助计划\n2016｜UNICEF KOREA儿童赞助计划-守护儿童演员金智媛篇"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=qH6vO7cP1TE",
+              "poster": "https://img.youtube.com/vi/qH6vO7cP1TE/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/qH6vO7cP1TE?cc_load_policy=1",
+              "duration": "00:00:53"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2016-10",
+      "title": {
+        "zh": "Olleh广告拍摄"
+      },
+      "sources": [
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=9p-8E2lc-SU",
+          "description": {
+            "zh": "宋仲基 & 金智媛 - Olleh CF（预告片）\n演员宋仲基和演员金智媛主演《Olleh》，《十月》"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=9p-8E2lc-SU",
+              "poster": "https://img.youtube.com/vi/9p-8E2lc-SU/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/9p-8E2lc-SU?cc_load_policy=1",
+              "duration": "00:00:16"
+            }
+          ]
+        },
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=KNWTYrYToXg",
+          "tags": [
+            "olleh",
+            "ad"
+          ],
+          "description": {
+            "zh": "金智媛为《Olleh GiGAtopia》\n女演员金智媛出演《Olleh Gigatopia》，2016 年 10 月"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=KNWTYrYToXg",
+              "poster": "https://img.youtube.com/vi/KNWTYrYToXg/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/KNWTYrYToXg?cc_load_policy=1",
+              "duration": "00:01:01"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2016-10",
+      "title": {
+        "zh": "新韩卡广告拍摄"
+      },
+      "sources": [
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=oIDrJqG8pb0",
+          "tags": [
+            "shinhan-card",
+            "ad"
+          ],
+          "description": {
+            "zh": "金智媛为新韩卡代言\n女演员金智媛为新韩信用卡拍摄广告活动。2016 年 10 月"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=oIDrJqG8pb0",
+              "poster": "https://img.youtube.com/vi/oIDrJqG8pb0/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/oIDrJqG8pb0?cc_load_policy=1",
+              "duration": "00:00:31"
+            }
+          ]
+        },
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=et05XRrSBNo",
+          "tags": [
+            "ad",
+            "making",
+            "behind-scenes",
+            "shinhan-card"
+          ],
+          "description": {
+            "zh": "[演员金智媛] 视觉效果极佳的“新韩卡”广告幕后视频"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=et05XRrSBNo",
+              "poster": "https://img.youtube.com/vi/et05XRrSBNo/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/et05XRrSBNo?cc_load_policy=1",
+              "duration": "00:01:16"
+            }
+          ]
+        },
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=e5EUsxfe-FY",
+          "tags": [
+            "shinhan-card",
+            "ad",
+            "fantastic-world"
+          ],
+          "description": {
+            "zh": "金智媛为新韩卡片制作电影\n女演员金智媛为新韩信用卡拍摄广告的幕后花絮。2016 年 10 月"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=e5EUsxfe-FY",
+              "poster": "https://img.youtube.com/vi/e5EUsxfe-FY/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/e5EUsxfe-FY?cc_load_policy=1",
+              "duration": "00:02:23"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2016-09",
+      "title": {
+        "zh": "Starfield广告拍摄"
+      },
+      "sources": [
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=_5g_-83z8nA",
+          "tags": [
+            "starfield",
+            "ad",
+            "behind-scenes",
+            "making"
+          ],
+          "description": {
+            "zh": "[演员金智媛] Starfield广告拍摄现场，这只是预览\n演员金智媛拍摄新世界Starfield广告！这只是预览，但我建议先观看...呵呵"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=_5g_-83z8nA",
+              "poster": "https://img.youtube.com/vi/_5g_-83z8nA/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/_5g_-83z8nA?cc_load_policy=1",
+              "duration": "00:00:44"
+            }
+          ]
+        },
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=8BJEi6L5KSI",
+          "tags": [
+            "starfield",
+            "ad",
+            "making",
+            "behind-scenes"
+          ],
+          "description": {
+            "zh": "[演员金智媛] 金智媛？并不真地！我不喜欢它...★\n万众期待的Starfield广告花絮！！"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=8BJEi6L5KSI",
+              "poster": "https://img.youtube.com/vi/8BJEi6L5KSI/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/8BJEi6L5KSI?cc_load_policy=1",
+              "duration": "00:01:20"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2016-08",
+      "title": {
+        "zh": "Good Feel广告拍摄"
+      },
+      "sources": [
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=aYt1warpHXQ",
+          "description": {
+            "zh": "金智媛《Good Feel 15s cf》\n女演员金智媛为女性产品品牌 Good Feel 代言"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=aYt1warpHXQ",
+              "poster": "https://img.youtube.com/vi/aYt1warpHXQ/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/aYt1warpHXQ?cc_load_policy=1",
+              "duration": "00:00:16"
+            }
+          ]
+        },
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=uIYBu4pUHsU",
+          "tags": [
+            "good-feel",
+            "ad"
+          ],
+          "description": {
+            "zh": "金智媛《Good Feel 30s cf》\n女演员金智媛为女性产品品牌 Good Feel 代言"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=uIYBu4pUHsU",
+              "poster": "https://img.youtube.com/vi/uIYBu4pUHsU/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/uIYBu4pUHsU?cc_load_policy=1",
+              "duration": "00:00:31"
+            }
+          ]
+        },
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=LSxKuc70uiY",
+          "tags": [
+            "good-feel"
+          ],
+          "description": {
+            "zh": "金智媛《Good Feel 60s cf》\n女演员金智媛为女性产品品牌 Good Feel 代言"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=LSxKuc70uiY",
+              "poster": "https://img.youtube.com/vi/LSxKuc70uiY/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/LSxKuc70uiY?cc_load_policy=1",
+              "duration": "00:01:00"
+            }
+          ]
+        },
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=-k9ZIyGCTgo",
+          "tags": [
+            "good-feel"
+          ],
+          "description": {
+            "zh": "金智媛《Good Feel 15s cf》\n女演员金智媛为女性用品品牌 Good Feel 代言"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=-k9ZIyGCTgo",
+              "poster": "https://img.youtube.com/vi/-k9ZIyGCTgo/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/-k9ZIyGCTgo?cc_load_policy=1",
+              "duration": "00:00:16"
+            }
+          ]
+        },
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=KVsTBGCQaj4",
+          "description": {
+            "zh": "金智媛-2016年GOOD FEEL广告《电影派对篇》\n🎬2016｜GOOD FEEL广告－电影派对篇 好想跟智媛一起办电影派对🎞️ 也想要有像她这么贴心又可爱的朋友🧡 这支广告你们看过了吗？一起来回味一下"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=KVsTBGCQaj4",
+              "poster": "https://img.youtube.com/vi/KVsTBGCQaj4/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/KVsTBGCQaj4?cc_load_policy=1",
+              "duration": "00:01:00"
+            }
+          ]
+        },
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=bxmS6CJOsh4",
+          "description": {
+            "zh": "金智媛-2016年GOOD FEEL广告《跳蚤市场篇》\n🧡2016｜GOOD FEEL广告－跳蚤市场篇 智媛：“娃娃很可爱！” “不，智媛你才是真的可爱啊！”😆 这支广告看过了吗？"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=bxmS6CJOsh4",
+              "poster": "https://img.youtube.com/vi/bxmS6CJOsh4/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/bxmS6CJOsh4?cc_load_policy=1",
+              "duration": "00:01:00"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2016-08",
+      "title": {
+        "zh": "Starfield广告拍摄"
+      },
+      "sources": [
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=LDGDmRUbAYw",
+          "tags": [
+            "starfield"
+          ],
+          "description": {
+            "zh": "金智媛出席 The SF 新闻发布会\n女演员金智媛和郑雨盛出席 SF 新闻发布会，2016 年 7 月"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=LDGDmRUbAYw",
+              "poster": "https://img.youtube.com/vi/LDGDmRUbAYw/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/LDGDmRUbAYw?cc_load_policy=1",
+              "duration": "00:00:16"
+            }
+          ]
+        },
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=MMqtuvyq0xo",
+          "description": {
+            "zh": "Kim Ji Won - The SF 预告片 1\nSF 中的女演员金智媛和郑雨盛。将于 2016 年 9 月 9 日发布"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=MMqtuvyq0xo",
+              "poster": "https://img.youtube.com/vi/MMqtuvyq0xo/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/MMqtuvyq0xo?cc_load_policy=1",
+              "duration": "00:00:31"
+            }
+          ]
+        },
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=86KGIwt697o",
+          "tags": [
+            "starfield"
+          ],
+          "description": {
+            "zh": "金智媛 - The SF 预告片 2\nSF 中的女演员金智媛和郑雨盛。将于 2016 年 9 月 9 日发布"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=86KGIwt697o",
+              "poster": "https://img.youtube.com/vi/86KGIwt697o/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/86KGIwt697o?cc_load_policy=1",
+              "duration": "00:00:31"
+            }
+          ]
+        },
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=-nSFd8Aafvc",
+          "description": {
+            "zh": "金智媛-2016 《The SF》角色公开-Starfield河南购物中心广告\n2016｜Starfield Hanam《The SF》角色公开 以为智媛拍了科幻电影👩🚀，结果只是广告😅 整个气场完全不输真正的电影预告片"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=-nSFd8Aafvc",
+              "poster": "https://img.youtube.com/vi/-nSFd8Aafvc/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/-nSFd8Aafvc?cc_load_policy=1",
+              "duration": "00:00:31"
+            }
+          ]
+        },
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=WQfRUIPBNSk",
+          "description": {
+            "zh": "金智媛-2016 《The SF》预告-Starfield河南购物中心广告\n2016｜Starfield Hanam《The SF》角色公开 👩🚀👩🚀"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=WQfRUIPBNSk",
+              "poster": "https://img.youtube.com/vi/WQfRUIPBNSk/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/WQfRUIPBNSk?cc_load_policy=1",
+              "duration": "00:00:31"
+            }
+          ]
+        },
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=QKoZNl4XNUk",
+          "description": {
+            "zh": "金智媛-2016 约会有点NG?走吧,去 Starfield 河南转换心情!-Starfield河南购物中心广告\n2016｜Starfield河南购物中心广告 智媛小小闹脾气也太可爱了吧！ 最后一句“완전 별로라고” 明明是说这约会太糟糕了，但感觉像是撒娇 谁能真的生气啦？😂"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=QKoZNl4XNUk",
+              "poster": "https://img.youtube.com/vi/QKoZNl4XNUk/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/QKoZNl4XNUk?cc_load_policy=1",
+              "duration": "00:00:31"
+            }
+          ]
+        },
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=LswBmaZbdbg",
+          "description": {
+            "zh": "金智媛-2016 Starfield河南购物中心广告 《The SF》拍摄花絮\n2016｜Starfield河南购物中心广告 《The SF》拍摄花絮 花絮里的智媛 认真闹脾气的样子真的可爱到不行😆"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=LswBmaZbdbg",
+              "poster": "https://img.youtube.com/vi/LswBmaZbdbg/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/LswBmaZbdbg?cc_load_policy=1",
+              "duration": "00:04:36"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2016-08",
+      "title": {
+        "zh": "KT广告拍摄"
+      },
+      "sources": [
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=ldcaf6k8U5s",
+          "tags": [
+            "on-site",
+            "making",
+            "behind-scenes",
+            "filming",
+            "ad",
+            "girl-crush",
+            "olleh",
+            "kt"
+          ],
+          "description": {
+            "zh": "[演员金智媛] Bbangya Bbangya！爱的子弹射出的视频已发布"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=ldcaf6k8U5s",
+              "poster": "https://img.youtube.com/vi/ldcaf6k8U5s/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/ldcaf6k8U5s?cc_load_policy=1",
+              "duration": "00:01:42"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2016-07-06",
       "title": {
         "zh": "HERA 气垫广告",
@@ -16,6 +454,179 @@
           },
           "media": [
             "/images/weibo/2016-07/20160706_184610_3994313324810336_1.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2016-07",
+      "title": {
+        "zh": "Good Feel广告拍摄"
+      },
+      "sources": [
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=HdAdhmh_xR4",
+          "description": {
+            "zh": "金智媛《Good Feel》\n女演员金智媛使用 YK Good Feel 女性产品"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=HdAdhmh_xR4",
+              "poster": "https://img.youtube.com/vi/HdAdhmh_xR4/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/HdAdhmh_xR4?cc_load_policy=1",
+              "duration": "00:00:09"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2016-07",
+      "title": {
+        "zh": "新韩卡广告拍摄"
+      },
+      "sources": [
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=KTOXMJdVUms",
+          "tags": [
+            "shinhan-card",
+            "ad",
+            "behind-scenes",
+            "making"
+          ],
+          "description": {
+            "zh": "[演员金智媛] 魅力女人金智媛的“新韩卡”广告制作"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=KTOXMJdVUms",
+              "poster": "https://img.youtube.com/vi/KTOXMJdVUms/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/KTOXMJdVUms?cc_load_policy=1",
+              "duration": "00:01:27"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2016-07",
+      "title": {
+        "zh": "K'hawah Coffee广告拍摄"
+      },
+      "sources": [
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=8xoFvnVVx9c",
+          "description": {
+            "zh": "Kim Ji Won 为 K'hawah 咖啡 CF 制作\n演员金智媛为 K'hawah 咖啡拍摄的 CF 视频"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=8xoFvnVVx9c",
+              "poster": "https://img.youtube.com/vi/8xoFvnVVx9c/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/8xoFvnVVx9c?cc_load_policy=1",
+              "duration": "00:01:02"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2016-07",
+      "title": {
+        "zh": "Ravenova广告拍摄"
+      },
+      "sources": [
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=NEsG_otJ5s8",
+          "tags": [
+            "ravenova"
+          ],
+          "description": {
+            "zh": "金智媛为《Ravenova》拍摄照片（拍摄）\n演员金智媛为 Ravenova 拍摄的写真。2016年7月"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=NEsG_otJ5s8",
+              "poster": "https://img.youtube.com/vi/NEsG_otJ5s8/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/NEsG_otJ5s8?cc_load_policy=1",
+              "duration": "00:00:56"
+            }
+          ]
+        },
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=6er4d0rL4Zs",
+          "tags": [
+            "ravenova",
+            "ad",
+            "bag"
+          ],
+          "description": {
+            "zh": "金智媛为《Ravenova》\n女演员 Kim Ji Won 为配饰品牌 Ravenova 代言 (2016)"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=6er4d0rL4Zs",
+              "poster": "https://img.youtube.com/vi/6er4d0rL4Zs/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/6er4d0rL4Zs?cc_load_policy=1",
+              "duration": "00:00:48"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2016-07",
+      "title": {
+        "zh": "Olleh广告拍摄"
+      },
+      "sources": [
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=CNO6WnwIE_c",
+          "tags": [
+            "olleh",
+            "kt",
+            "ad"
+          ],
+          "description": {
+            "zh": "Kim Ji Won 为 Olleh GiGA IoT Health 服务\n女演员 Kim Ji Won Kim Ji Won Olleh GiGA IoT Home Cam CF，2016 年 7 月"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=CNO6WnwIE_c",
+              "poster": "https://img.youtube.com/vi/CNO6WnwIE_c/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/CNO6WnwIE_c?cc_load_policy=1",
+              "duration": "00:00:31"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2016-07",
+      "title": {
+        "zh": "Dr.G广告拍摄"
+      },
+      "sources": [
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=s9ahqg26l5I",
+          "tags": [
+            "dr-g",
+            "brightening-up-cushion",
+            "sunscreen",
+            "summer-cosmetics",
+            "skincare",
+            "cosmetics"
+          ],
+          "description": {
+            "zh": "[博士。G\nDr.G Brightening Up Cushion 让您的肤色更加充满活力！保持你的隐藏语气健康！贴合肌肤的 3-UP 坐垫"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=s9ahqg26l5I",
+              "poster": "https://img.youtube.com/vi/s9ahqg26l5I/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/s9ahqg26l5I?cc_load_policy=1",
+              "duration": "00:00:31"
+            }
           ]
         }
       ]
@@ -101,6 +712,132 @@
       ]
     },
     {
+      "date": "2016-06",
+      "title": {
+        "zh": "Aro Gold D广告拍摄"
+      },
+      "sources": [
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=2sHshwxOWx8",
+          "tags": [
+            "ad"
+          ],
+          "description": {
+            "zh": "金智媛为Aro Gold D维生素饮料CF\n女演员 Kim Ji Won 拍摄 Aro D 维生素饮料广告活动 Kim Ji Won，15 秒版本"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=2sHshwxOWx8",
+              "poster": "https://img.youtube.com/vi/2sHshwxOWx8/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/2sHshwxOWx8?cc_load_policy=1",
+              "duration": "00:00:16"
+            }
+          ]
+        },
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=FafY5VaaxL8",
+          "tags": [
+            "ad",
+            "girl-crush",
+            "on-site",
+            "making",
+            "behind-scenes",
+            "filming",
+            "magazine-shoot",
+            "aro-gold-d"
+          ],
+          "description": {
+            "zh": "[演员金智媛]你是我的阳光~Arogold广告制作视频"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=FafY5VaaxL8",
+              "poster": "https://img.youtube.com/vi/FafY5VaaxL8/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/FafY5VaaxL8?cc_load_policy=1",
+              "duration": "00:01:46"
+            }
+          ]
+        },
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=BYec1S0bKwk",
+          "description": {
+            "zh": "金智媛-2016 日东制药 Aro Gold D 阳光维生素篇 广告\n2016｜日东制药 Aro Gold D 阳光维生素篇 广告"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=BYec1S0bKwk",
+              "poster": "https://img.youtube.com/vi/BYec1S0bKwk/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/BYec1S0bKwk?cc_load_policy=1",
+              "duration": "00:00:21"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2016-06",
+      "title": {
+        "zh": "Dr.G广告拍摄"
+      },
+      "sources": [
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=u0k-PSROWoY",
+          "tags": [
+            "dr-g",
+            "get-it-beauty",
+            "talking-mirror",
+            "uv-protection",
+            "sunscreen",
+            "brightening-up-sun",
+            "red-blemish-ampoule",
+            "skin",
+            "cosmetics"
+          ],
+          "description": {
+            "zh": "[博士。G\n“抗紫外线屏障女人”金智媛公开了抵御紫外线的美容产品！美容单品 1. Dr.G 亮白 Upsun 美容单品 2. 红斑舒缓安瓶 远离紫外线，消除肌肤烦恼！与Dr. G一起拥有健康肌肤！"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=u0k-PSROWoY",
+              "poster": "https://img.youtube.com/vi/u0k-PSROWoY/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/u0k-PSROWoY?cc_load_policy=1",
+              "duration": "00:00:31"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2016-06",
+      "title": {
+        "zh": "K'hawah Coffee广告拍摄"
+      },
+      "sources": [
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=hl2ps6hj_IM",
+          "tags": [
+            "k-hawah",
+            "ad",
+            "on-site",
+            "making",
+            "behind-scenes",
+            "filming"
+          ],
+          "description": {
+            "zh": "[演员金智媛] 金智媛向向智媛制作《Kawah》广告"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=hl2ps6hj_IM",
+              "poster": "https://img.youtube.com/vi/hl2ps6hj_IM/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/hl2ps6hj_IM?cc_load_policy=1",
+              "duration": "00:01:16"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2016-06-01",
       "title": {
         "zh": "拍摄现场手舞足蹈",
@@ -155,6 +892,160 @@
       ]
     },
     {
+      "date": "2016-05",
+      "title": {
+        "zh": "K'hawah Coffee广告拍摄"
+      },
+      "sources": [
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=PTct96fQaGk",
+          "tags": [
+            "k-hawah",
+            "coffee",
+            "ad"
+          ],
+          "description": {
+            "zh": "金智媛为 K'hawah Coffee CF 代言\n演员金智媛为 K'hawah 咖啡拍摄的对比照。2016 年 5 月"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=PTct96fQaGk",
+              "poster": "https://img.youtube.com/vi/PTct96fQaGk/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/PTct96fQaGk?cc_load_policy=1",
+              "duration": "00:00:21"
+            }
+          ]
+        },
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=R-KXk_45OuI",
+          "tags": [
+            "k-hawah",
+            "coffee",
+            "ad",
+            "namyang"
+          ],
+          "description": {
+            "zh": "金智媛为K'hawah Coffee CF Full Ver.\n演员金智媛为 K'hawah 咖啡拍摄的对比照。2016 年 5 月"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=R-KXk_45OuI",
+              "poster": "https://img.youtube.com/vi/R-KXk_45OuI/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/R-KXk_45OuI?cc_load_policy=1",
+              "duration": "00:00:37"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2016-05",
+      "title": {
+        "zh": "CJ ONE广告拍摄"
+      },
+      "sources": [
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=z8Lilt4gnxg",
+          "tags": [
+            "behind-scenes",
+            "making",
+            "cj-one"
+          ],
+          "description": {
+            "zh": "[演员金智媛] 古元夫妇在广告拍摄现场重聚\n在CJ Wonderful广告拍摄地认识的九元（陈九-智媛）夫妇真是太美妙了~"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=z8Lilt4gnxg",
+              "poster": "https://img.youtube.com/vi/z8Lilt4gnxg/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/z8Lilt4gnxg?cc_load_policy=1",
+              "duration": "00:01:13"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2016-05",
+      "title": {
+        "zh": "Dr.G广告拍摄"
+      },
+      "sources": [
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=zlJC0aXcxbU",
+          "tags": [
+            "dr-g"
+          ],
+          "description": {
+            "zh": "[博士。G"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=zlJC0aXcxbU",
+              "poster": "https://img.youtube.com/vi/zlJC0aXcxbU/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/zlJC0aXcxbU?cc_load_policy=1",
+              "duration": "00:00:20"
+            }
+          ]
+        },
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=DhqcGYyfwPY",
+          "tags": [
+            "dr-g"
+          ],
+          "description": {
+            "zh": "[博士。G"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=DhqcGYyfwPY",
+              "poster": "https://img.youtube.com/vi/DhqcGYyfwPY/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/DhqcGYyfwPY?cc_load_policy=1",
+              "duration": "00:00:33"
+            }
+          ]
+        },
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=MioVMw_DqGA",
+          "tags": [
+            "dr-g"
+          ],
+          "description": {
+            "zh": "[博士。G"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=MioVMw_DqGA",
+              "poster": "https://img.youtube.com/vi/MioVMw_DqGA/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/MioVMw_DqGA?cc_load_policy=1",
+              "duration": "00:01:11"
+            }
+          ]
+        },
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=2S4terFWZj4",
+          "tags": [
+            "dr-g",
+            "get-it-beauty",
+            "talking-mirror",
+            "cosmetics",
+            "sunscreen"
+          ],
+          "description": {
+            "zh": "[博士。G"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=2S4terFWZj4",
+              "poster": "https://img.youtube.com/vi/2S4terFWZj4/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/2S4terFWZj4?cc_load_policy=1",
+              "duration": "00:00:20"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2016-04-13",
       "title": {
         "zh": "拍广告时穿的婚纱",
@@ -175,6 +1066,326 @@
             "/images/weibo/2016-04/20160413_114444_3963766687460551_1.jpg",
             "/images/weibo/2016-04/20160413_114444_3963766687460551_2.jpg",
             "/images/weibo/2016-04/20160413_114444_3963766687460551_3.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2016-04",
+      "title": {
+        "zh": "KT广告拍摄"
+      },
+      "sources": [
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=tX5jB733nd0",
+          "tags": [
+            "kt",
+            "ad",
+            "behind-scenes",
+            "making"
+          ],
+          "description": {
+            "zh": "[演员金智媛] 小狗\n《金智媛的KT》演员金智媛的“KT Giga IoT Home Cam”广告制作网站公开^^"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=tX5jB733nd0",
+              "poster": "https://img.youtube.com/vi/tX5jB733nd0/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/tX5jB733nd0?cc_load_policy=1",
+              "duration": "00:01:38"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2016-04",
+      "title": {
+        "zh": "Wonder Tactics广告拍摄"
+      },
+      "sources": [
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=or-icgrzT7o",
+          "tags": [
+            "wonder-tactics",
+            "rpg",
+            "gaming",
+            "ad"
+          ],
+          "description": {
+            "zh": "金智媛《奇迹战术 RPG 1》\n演员金智媛为手机游戏《Wonder Tactics》拍摄的CF。2016 年 4 月"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=or-icgrzT7o",
+              "poster": "https://img.youtube.com/vi/or-icgrzT7o/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/or-icgrzT7o?cc_load_policy=1",
+              "duration": "00:00:15"
+            }
+          ]
+        },
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=F3MQnOzobNA",
+          "description": {
+            "zh": "金智媛出演《Wonder Tactics RPG 2》\n演员金智媛为手机游戏《Wonder Tactics》拍摄的CF。2016 年 4 月"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=F3MQnOzobNA",
+              "poster": "https://img.youtube.com/vi/F3MQnOzobNA/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/F3MQnOzobNA?cc_load_policy=1",
+              "duration": "00:00:16"
+            }
+          ]
+        },
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=AwPBy-QiaaE",
+          "tags": [
+            "wonder-tactics",
+            "rpg",
+            "gaming",
+            "ad"
+          ],
+          "description": {
+            "zh": "金智媛出演《Wonder Tactics RPG 3》\n演员金智媛为手机游戏《Wonder Tactics》拍摄的CF。2016 年 4 月"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=AwPBy-QiaaE",
+              "poster": "https://img.youtube.com/vi/AwPBy-QiaaE/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/AwPBy-QiaaE?cc_load_policy=1",
+              "duration": "00:00:16"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2016-04",
+      "title": {
+        "zh": "CJ ONE广告拍摄"
+      },
+      "sources": [
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=SdAcjGBGpSg",
+          "tags": [
+            "cj-one",
+            "ad"
+          ],
+          "description": {
+            "zh": "Kim Ji Won & Jin Goo for CJ One & Goowon CF 1\nCJ One 的演员金智媛和演员金九（韩剧《太阳的后裔》中的“Goowon”情侣）。2016 年 4 月"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=SdAcjGBGpSg",
+              "poster": "https://img.youtube.com/vi/SdAcjGBGpSg/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/SdAcjGBGpSg?cc_load_policy=1",
+              "duration": "00:00:23"
+            }
+          ]
+        },
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=9IvTDwXF7dc",
+          "tags": [
+            "cj-one"
+          ],
+          "description": {
+            "zh": "Kim Ji Won & Jin Goo for CJ One & Goowon CF 2\nCJ One 的演员金智媛和演员金九（韩剧《太阳的后裔》中的“Goowon”情侣）。2016 年 4 月"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=9IvTDwXF7dc",
+              "poster": "https://img.youtube.com/vi/9IvTDwXF7dc/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/9IvTDwXF7dc?cc_load_policy=1",
+              "duration": "00:00:26"
+            }
+          ]
+        },
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=cbuiz1gaT5s",
+          "description": {
+            "zh": "Kim Ji Won & Jin Goo for CJ One & Goowon CF 3\nCJ One 的演员金智媛和演员金九（韩剧《太阳的后裔》中的“Goowon”情侣）。2016 年 4 月"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=cbuiz1gaT5s",
+              "poster": "https://img.youtube.com/vi/cbuiz1gaT5s/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/cbuiz1gaT5s?cc_load_policy=1",
+              "duration": "00:00:22"
+            }
+          ]
+        },
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=zQBPMXdLJxE",
+          "tags": [
+            "ad",
+            "cj-one"
+          ],
+          "description": {
+            "zh": "Kim Ji Won & Jin Goo for CJ One & Goowon CF 4\nCJ One 的演员金智媛和演员金九（韩剧《太阳的后裔》中的“Goowon”情侣）。2016 年 4 月"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=zQBPMXdLJxE",
+              "poster": "https://img.youtube.com/vi/zQBPMXdLJxE/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/zQBPMXdLJxE?cc_load_policy=1",
+              "duration": "00:00:16"
+            }
+          ]
+        },
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=UwKLArDGoq8",
+          "description": {
+            "zh": "Kim Ji Won & Jin Goo for CJ One & Goowon CF 5\nCJ One 的演员金智媛和演员金九（韩剧《太阳的后裔》中的“Goowon”情侣）。2016 年 4 月"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=UwKLArDGoq8",
+              "poster": "https://img.youtube.com/vi/UwKLArDGoq8/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/UwKLArDGoq8?cc_load_policy=1",
+              "duration": "00:01:07"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2016-04",
+      "title": {
+        "zh": "Dr.G广告拍摄"
+      },
+      "sources": [
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=A6NwFnV2hfo",
+          "tags": [
+            "sunscreen",
+            "cosmetics"
+          ],
+          "description": {
+            "zh": "[博士。G\nGO GO 太阳的后裔拍摄地希腊！带着Jiwon Kim的防晒霜去希腊吧！当您在Dr.G购物中心购买美白产品时，您将通过绘画获得一次希腊之旅。如果您现在访问Dr.G购物中心，将会有丰富多彩的活动和奖品！请查看下面的链接了解更多详情！▶▶▶"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=A6NwFnV2hfo",
+              "poster": "https://img.youtube.com/vi/A6NwFnV2hfo/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/A6NwFnV2hfo?cc_load_policy=1",
+              "duration": "00:00:20"
+            }
+          ]
+        },
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=GEdnQoSdO_s",
+          "tags": [
+            "dr-g",
+            "sunscreen"
+          ],
+          "description": {
+            "zh": "[博士。G金智媛的防晒\n即使在阳光下也要骄傲！金智媛的防晒霜 Dr. G Brightening Up Sun"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=GEdnQoSdO_s",
+              "poster": "https://img.youtube.com/vi/GEdnQoSdO_s/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/GEdnQoSdO_s?cc_load_policy=1",
+              "duration": "00:00:16"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2016-04",
+      "title": {
+        "zh": "Olleh广告拍摄"
+      },
+      "sources": [
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=n_j2IBMrz8M",
+          "tags": [
+            "olleh",
+            "ad"
+          ],
+          "description": {
+            "zh": "Kim Ji Won 为 Olleh GiGA IoT 家庭摄像头拍摄\n女演员 Kim Ji Won Kim Ji Won Olleh GiGA IoT Home Cam CF，2016 年 4 月"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=n_j2IBMrz8M",
+              "poster": "https://img.youtube.com/vi/n_j2IBMrz8M/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/n_j2IBMrz8M?cc_load_policy=1",
+              "duration": "00:00:31"
+            }
+          ]
+        },
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=-tNbn7Xixs0",
+          "tags": [
+            "olleh"
+          ],
+          "description": {
+            "zh": "金智媛饰演Olleh\n演员 Kim Ji Won 为 Olleh Giga IoT CF 创作故事"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=-tNbn7Xixs0",
+              "poster": "https://img.youtube.com/vi/-tNbn7Xixs0/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/-tNbn7Xixs0?cc_load_policy=1",
+              "duration": "00:01:38"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2016-04",
+      "title": {
+        "zh": "Lonsdale广告拍摄"
+      },
+      "sources": [
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=_1IuFa0if8g",
+          "tags": [
+            "lonsdale",
+            "ad"
+          ],
+          "description": {
+            "zh": "金智媛 (Kim Ji Won) 与池昌旭 (Ji Chang Wook) 演绎Lonsdale 2016春夏广告大片\n女演员金智媛和演员池昌旭 - Lonsdale 服装品牌制作故事 2016 年春夏"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=_1IuFa0if8g",
+              "poster": "https://img.youtube.com/vi/_1IuFa0if8g/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/_1IuFa0if8g?cc_load_policy=1",
+              "duration": "00:03:30"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2016-04",
+      "title": {
+        "zh": "Mollis广告拍摄"
+      },
+      "sources": [
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=3qTkryZ6COs",
+          "tags": [
+            "mollis",
+            "behind-scenes",
+            "ad",
+            "making"
+          ],
+          "description": {
+            "zh": "[演员金智媛] 尹中尉穿婚纱了？！\n女演员金智媛为珠宝品牌“Molly's”拍摄的广告拍摄真的很漂亮！！"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=3qTkryZ6COs",
+              "poster": "https://img.youtube.com/vi/3qTkryZ6COs/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/3qTkryZ6COs?cc_load_policy=1",
+              "duration": "00:01:52"
+            }
           ]
         }
       ]
@@ -257,6 +1468,68 @@
             "/images/weibo/2016-03/20160317_163257_3954054746755515_2.jpg",
             "/images/weibo/2016-03/20160317_163257_3954054746755515_3.jpg",
             "/images/weibo/2016-03/20160317_163257_3954054746755515_4.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2016-03",
+      "title": {
+        "zh": "Dr.G广告拍摄"
+      },
+      "sources": [
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=fQUQCZeda6Y",
+          "tags": [
+            "dr-g",
+            "ad"
+          ],
+          "description": {
+            "zh": "[演员金智媛] Se.Jel.Yes，纯真女神，Dr.G广告网站"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=fQUQCZeda6Y",
+              "poster": "https://img.youtube.com/vi/fQUQCZeda6Y/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/fQUQCZeda6Y?cc_load_policy=1",
+              "duration": "00:00:29"
+            }
+          ]
+        },
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=OJEx27mGdcc",
+          "tags": [
+            "uv-protection",
+            "bare-face-makeup"
+          ],
+          "description": {
+            "zh": "[博士。G\nDr.G模特兼演员金智媛的KBS2电视剧《太阳的后裔》明天首播！一想到时隔这么久还能在电视上见到金智媛，我就开始兴奋起来。我们先来看看因皮肤白皙而备受瞩目的演员金智媛介绍的Dr.G美容课程吧？我们将向您介绍保护自己免受紫外线伤害的秘诀（这一点全年都很重要），以及让您的脸看起来完美无瑕。Kim Ji-won介绍Dr. G Brightening Upsun和Brightening Balm的使用技巧"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=OJEx27mGdcc",
+              "poster": "https://img.youtube.com/vi/OJEx27mGdcc/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/OJEx27mGdcc?cc_load_policy=1",
+              "duration": "00:01:43"
+            }
+          ]
+        },
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=emp_qBTfNMk",
+          "tags": [
+            "sunscreen",
+            "dr-g"
+          ],
+          "description": {
+            "zh": "[博士。G\nGO GO 太阳的后裔拍摄地希腊！带着Jiwon Kim的防晒霜去希腊吧！当您在Dr.G购物中心购买美白产品时，您将通过绘画获得一次希腊之旅。如果您现在访问Dr.G购物中心，将会有丰富多彩的活动和奖品！请查看下面的链接了解更多详情！▶▶▶"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=emp_qBTfNMk",
+              "poster": "https://img.youtube.com/vi/emp_qBTfNMk/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/emp_qBTfNMk?cc_load_policy=1",
+              "duration": "00:00:31"
+            }
           ]
         }
       ]

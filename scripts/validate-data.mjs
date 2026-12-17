@@ -53,6 +53,10 @@ const socialIconPaths = {
   x: '/images/icons/x.svg',
   tiktok: '/images/icons/tiktok.svg',
 };
+// 与 src/lib/instagram.ts 保持一致：IG 帖子链接（/p/、/reel/、/reels/、/tv/）
+const instagramPostPattern =
+  /^https?:\/\/(?:www\.)?instagram\.com\/(p|reel|reels|tv)\/[A-Za-z0-9_-]+/i;
+const isInstagramPostUrl = (url) => typeof url === 'string' && instagramPostPattern.test(url);
 const tags = JSON.parse(readFileSync(join(root, 'src/data/tags.json'), 'utf8'));
 
 const errors = [];
@@ -212,10 +216,10 @@ function checkSourceUrl(value, label, field = 'sourceUrl') {
   }
 }
 
-/** 真实日历校验：格式 YYYY-MM-DD / YYYY-MM，且日期真实存在（拦截 02-31） */
+/** 真实日历校验：格式 YYYY-MM-DD / YYYY-MM / YYYY，且日期真实存在（拦截 02-31） */
 function checkDate(value, label) {
-  if (typeof value !== 'string' || !/^\d{4}-\d{2}(?:-\d{2})?$/.test(value)) {
-    errors.push(`${label} 的 date 需为 YYYY-MM-DD 或 YYYY-MM：${value}`);
+  if (typeof value !== 'string' || !/^\d{4}(?:-\d{2}(?:-\d{2})?)?$/.test(value)) {
+    errors.push(`${label} 的 date 需为 YYYY-MM-DD、YYYY-MM 或 YYYY：${value}`);
     return;
   }
   const [year, month, day] = value.split('-').map(Number);
@@ -223,7 +227,7 @@ function checkDate(value, label) {
     errors.push(`${label} 的 date 年份异常：${value}`);
     return;
   }
-  if (month < 1 || month > 12) {
+  if (month !== undefined && (month < 1 || month > 12)) {
     errors.push(`${label} 的 date 月份非法：${value}`);
     return;
   }
@@ -248,7 +252,21 @@ function checkMedia(media, label, field = 'media') {
       return;
     }
     if (!entry || typeof entry !== 'object' || Array.isArray(entry)) {
-      errors.push(`${itemLabel} 必须是图片字符串或视频对象`);
+      errors.push(`${itemLabel} 必须是图片字符串、IG 帖子对象或视频对象`);
+      return;
+    }
+    // v4.24：IG 帖子对象 { url, poster? }，只允许 url + 可选 poster（无 embed / duration）
+    if (isInstagramPostUrl(entry.url)) {
+      checkSourceUrl(entry.url, itemLabel, 'url');
+      if (entry.poster !== undefined) {
+        checkImage(entry.poster, itemLabel, 'poster', { allowRemote: true });
+      }
+      if (entry.embed !== undefined) {
+        errors.push(`${itemLabel} 为 IG 帖子项，不接受 embed（应使用 { url, poster }）`);
+      }
+      if (entry.duration !== undefined) {
+        errors.push(`${itemLabel} 为 IG 帖子项，不接受 duration`);
+      }
       return;
     }
     if (!entry.url) errors.push(`${itemLabel} 视频缺少 url（本地视频路径或来源页）`);

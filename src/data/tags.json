@@ -3,22 +3,649 @@
     "标签注册表：key 为稳定 slug（内容 JSON 的 tags[] 引用它），value 为 {zh,en,ko} 三语显示名。",
     "本文件无图片字段，不涉及外链。slug 发布后不要随意修改，否则已有内容与 URL hash 筛选会失效。"
   ],
-  "private-outfit": { "zh": "私服", "en": "Casual", "ko": "사복" },
-  "sunglasses": { "zh": "墨镜", "en": "Sunglasses", "ko": "선글라스" },
-  "uniform": { "zh": "校服", "en": "Uniform", "ko": "교복" },
-  "red-carpet": { "zh": "红毯", "en": "Red Carpet", "ko": "레드카펫" },
-  "gown": { "zh": "礼服", "en": "Gown", "ko": "드레스" },
-  "suit": { "zh": "西装", "en": "Suit", "ko": "수트" },
-  "cover": { "zh": "封面", "en": "Cover", "ko": "표지" },
-  "period-drama": { "zh": "古装", "en": "Period Drama", "ko": "사극" },
-  "variety": { "zh": "综艺", "en": "Variety Show", "ko": "예능" },
-  "ponytail": { "zh": "马尾", "en": "Ponytail", "ko": "포니테일" },
-  "stage": { "zh": "舞台", "en": "Stage", "ko": "무대" },
-  "interview": { "zh": "采访", "en": "Interview", "ko": "인터뷰" },
-  "airport-look": { "zh": "机场造型", "en": "Airport Look", "ko": "공항 패션" },
-  "fan-interaction": { "zh": "粉丝互动", "en": "Fan Interaction", "ko": "팬 소통" },
-  "magazine-shoot": { "zh": "杂志拍摄", "en": "Magazine Shoot", "ko": "화보 촬영" },
-  "behind-scenes": { "zh": "幕后", "en": "Behind the Scenes", "ko": "비하인드" },
-  "street": { "zh": "街头", "en": "Street", "ko": "거리" },
-  "studio": { "zh": "工作室", "en": "Studio", "ko": "작업실" }
+  "private-outfit": {
+    "zh": "私服",
+    "en": "Casual",
+    "ko": "사복"
+  },
+  "sunglasses": {
+    "zh": "墨镜",
+    "en": "Sunglasses",
+    "ko": "선글라스"
+  },
+  "uniform": {
+    "zh": "校服",
+    "en": "Uniform",
+    "ko": "교복"
+  },
+  "red-carpet": {
+    "zh": "红毯",
+    "en": "Red Carpet",
+    "ko": "레드카펫"
+  },
+  "gown": {
+    "zh": "礼服",
+    "en": "Gown",
+    "ko": "드레스"
+  },
+  "suit": {
+    "zh": "西装",
+    "en": "Suit",
+    "ko": "수트"
+  },
+  "cover": {
+    "zh": "封面",
+    "en": "Cover",
+    "ko": "표지"
+  },
+  "period-drama": {
+    "zh": "古装",
+    "en": "Period Drama",
+    "ko": "사극"
+  },
+  "variety": {
+    "zh": "综艺",
+    "en": "Variety Show",
+    "ko": "예능"
+  },
+  "ponytail": {
+    "zh": "马尾",
+    "en": "Ponytail",
+    "ko": "포니테일"
+  },
+  "stage": {
+    "zh": "舞台",
+    "en": "Stage",
+    "ko": "무대"
+  },
+  "interview": {
+    "zh": "采访",
+    "en": "Interview",
+    "ko": "인터뷰"
+  },
+  "airport-look": {
+    "zh": "机场造型",
+    "en": "Airport Look",
+    "ko": "공항 패션"
+  },
+  "fan-interaction": {
+    "zh": "粉丝互动",
+    "en": "Fan Interaction",
+    "ko": "팬 소통"
+  },
+  "magazine-shoot": {
+    "zh": "杂志拍摄",
+    "en": "Magazine Shoot",
+    "ko": "화보 촬영"
+  },
+  "behind-scenes": {
+    "zh": "幕后",
+    "en": "Behind the Scenes",
+    "ko": "비하인드"
+  },
+  "street": {
+    "zh": "街头",
+    "en": "Street",
+    "ko": "거리"
+  },
+  "studio": {
+    "zh": "工作室",
+    "en": "Studio",
+    "ko": "작업실"
+  },
+  "ad": {
+    "zh": "广告",
+    "en": "Advertisement",
+    "ko": "광고"
+  },
+  "adoring-couple": {
+    "zh": "崇拜CP",
+    "en": "Adoring Couple",
+    "ko": "추앙커플"
+  },
+  "aegyo": {
+    "zh": "撒娇",
+    "en": "Aegyo",
+    "ko": "애교"
+  },
+  "airport": {
+    "zh": "机场",
+    "en": "Airport",
+    "ko": "공항"
+  },
+  "aro-gold-d": {
+    "zh": "日东制药 Aro Gold D",
+    "en": "Aro Gold D",
+    "ko": "아로골드D"
+  },
+  "arrival": {
+    "zh": "入境",
+    "en": "Arrival",
+    "ko": "입국"
+  },
+  "bag": {
+    "zh": "手袋",
+    "en": "Handbag",
+    "ko": "가방"
+  },
+  "bare-face-makeup": {
+    "zh": "素颜妆",
+    "en": "Bare-face Makeup",
+    "ko": "쌩얼 메이크업"
+  },
+  "barrier-activator-cream": {
+    "zh": "屏障修护面霜",
+    "en": "Barrier Activator Cream",
+    "ko": "배리어 액티베이터 크림"
+  },
+  "beanpole": {
+    "zh": "Beanpole 联名",
+    "en": "Beanpole Collaboration",
+    "ko": "빈폴 협업"
+  },
+  "binggrae": {
+    "zh": "Binggrae",
+    "en": "Binggrae",
+    "ko": "빙그레"
+  },
+  "bnt-international": {
+    "zh": "BNT International",
+    "en": "BNT International",
+    "ko": "BNT 인터내셔널"
+  },
+  "brightening-up-cushion": {
+    "zh": "Dr.G 提亮气垫",
+    "en": "Brightening Up Cushion",
+    "ko": "브라이트닝 업 쿠션"
+  },
+  "brightening-up-sun": {
+    "zh": "Dr.G 提亮防晒霜",
+    "en": "Brightening Up Sun",
+    "ko": "브라이트닝 업 선"
+  },
+  "bvlgari": {
+    "zh": "BVLGARI 宝格丽",
+    "en": "BVLGARI",
+    "ko": "불가리"
+  },
+  "cat": {
+    "zh": "猫咪",
+    "en": "Cat",
+    "ko": "고양이"
+  },
+  "character-view": {
+    "zh": "角色访谈",
+    "en": "Character View",
+    "ko": "캐릭터뷰"
+  },
+  "chemistry": {
+    "zh": "化学反应",
+    "en": "Chemistry",
+    "ko": "케미"
+  },
+  "cj-one": {
+    "zh": "CJ ONE 广告",
+    "en": "CJ ONE",
+    "ko": "CJ ONE"
+  },
+  "coffee": {
+    "zh": "咖啡",
+    "en": "Coffee",
+    "ko": "커피"
+  },
+  "comment": {
+    "zh": "台词/感想",
+    "en": "Comment",
+    "ko": "멘트"
+  },
+  "cosmetics": {
+    "zh": "化妆品",
+    "en": "Cosmetics",
+    "ko": "화장품"
+  },
+  "departure": {
+    "zh": "出境",
+    "en": "Departure",
+    "ko": "출국"
+  },
+  "dr-g": {
+    "zh": "Dr.G",
+    "en": "Dr.G",
+    "ko": "Dr.G"
+  },
+  "dr-g-cream": {
+    "zh": "Dr.G 面霜",
+    "en": "Dr.G Cream",
+    "ko": "닥터지 크림"
+  },
+  "dr-g-moisture-cream": {
+    "zh": "Dr.G 水润面霜",
+    "en": "Dr.G Moisture Cream",
+    "ko": "닥터지 수분크림"
+  },
+  "dr-g-nutrition-cream": {
+    "zh": "Dr.G 营养面霜",
+    "en": "Dr.G Nutrition Cream",
+    "ko": "닥터지 영양크림"
+  },
+  "dr-g-up-cushion": {
+    "zh": "Dr.G Up Cushion",
+    "en": "Dr.G Up Cushion",
+    "ko": "닥터지 업쿠션"
+  },
+  "duvetica": {
+    "zh": "Duvetica",
+    "en": "Duvetica",
+    "ko": "듀베티카"
+  },
+  "exfoliation": {
+    "zh": "去角质",
+    "en": "Exfoliation",
+    "ko": "각질 제거"
+  },
+  "fan-signing": {
+    "zh": "粉丝签名会",
+    "en": "Fan Signing",
+    "ko": "팬사인회"
+  },
+  "fancam": {
+    "zh": "直拍",
+    "en": "Fancam",
+    "ko": "직캠"
+  },
+  "fantastic-world": {
+    "zh": "Fantastic World",
+    "en": "Fantastic World",
+    "ko": "판타스틱 월드"
+  },
+  "fashion": {
+    "zh": "时尚",
+    "en": "Fashion",
+    "ko": "패션"
+  },
+  "filming": {
+    "zh": "拍摄",
+    "en": "Filming",
+    "ko": "촬영"
+  },
+  "gak-bo-ja": {
+    "zh": "Dr.G「각보자」企划",
+    "en": "Gakboja (Dr.G slogan)",
+    "ko": "각보자"
+  },
+  "gaming": {
+    "zh": "手游",
+    "en": "Mobile Game",
+    "ko": "게임"
+  },
+  "gangnam-ad": {
+    "zh": "江南站广告",
+    "en": "Gangnam Station Ad",
+    "ko": "강남역 광고"
+  },
+  "gangnam-billboard": {
+    "zh": "江南站大屏",
+    "en": "Gangnam Station Billboard",
+    "ko": "강남역 전광판"
+  },
+  "get-it-beauty": {
+    "zh": "get-it-beauty",
+    "en": "get-it-beauty",
+    "ko": "get-it-beauty"
+  },
+  "get-it-beauty-self": {
+    "zh": "自助美妆《Get it beauty SELF》",
+    "en": "Get It Beauty: SELF",
+    "ko": "겟잇뷰티 셀프"
+  },
+  "girl-crush": {
+    "zh": "Girl Crush",
+    "en": "Girl Crush",
+    "ko": "걸크러쉬"
+  },
+  "good-base": {
+    "zh": "正官庄 Good Base",
+    "en": "Good Base",
+    "ko": "굿베이스"
+  },
+  "good-feel": {
+    "zh": "Good Feel",
+    "en": "Good Feel",
+    "ko": "굿필"
+  },
+  "grazia": {
+    "zh": "Grazia",
+    "en": "Grazia",
+    "ko": "그라치아"
+  },
+  "hira": {
+    "zh": "韩国健康保险审查评价院",
+    "en": "HIRA",
+    "ko": "건강보험심사평가원"
+  },
+  "incheon-airport": {
+    "zh": "仁川国际机场",
+    "en": "Incheon International Airport",
+    "ko": "인천국제공항"
+  },
+  "initial": {
+    "zh": "首字母标记",
+    "en": "Initial",
+    "ko": "이니셜"
+  },
+  "instyle": {
+    "zh": "InStyle",
+    "en": "InStyle",
+    "ko": "인스타일"
+  },
+  "j-estina": {
+    "zh": "J.ESTINA",
+    "en": "J.ESTINA",
+    "ko": "제이에스티나"
+  },
+  "k-hawah": {
+    "zh": "K'hawah Coffee",
+    "en": "K'hawah Coffee",
+    "ko": "카와"
+  },
+  "kia": {
+    "zh": "起亚汽车",
+    "en": "Kia",
+    "ko": "기아자동차"
+  },
+  "korean-red-ginseng": {
+    "zh": "正官庄",
+    "en": "KGC Cheong Kwan Jang",
+    "ko": "정관장"
+  },
+  "kt": {
+    "zh": "KT",
+    "en": "KT",
+    "ko": "KT"
+  },
+  "leaving-on-time": {
+    "zh": "准点下班",
+    "en": "Leaving on Time",
+    "ko": "칼퇴"
+  },
+  "lonsdale": {
+    "zh": "Lonsdale",
+    "en": "Lonsdale",
+    "ko": "론스데일"
+  },
+  "makeheal": {
+    "zh": "Makeheal",
+    "en": "Makeheal",
+    "ko": "메이크힐"
+  },
+  "makeup-glow": {
+    "zh": "妆效",
+    "en": "Makeup Effect",
+    "ko": "화장발"
+  },
+  "making": {
+    "zh": "制作花絮",
+    "en": "Making Film",
+    "ko": "메이킹"
+  },
+  "marie-claire": {
+    "zh": "Marie Claire",
+    "en": "Marie Claire",
+    "ko": "마리끌레르"
+  },
+  "mediheal": {
+    "zh": "Mediheal",
+    "en": "Mediheal",
+    "ko": "메디힐"
+  },
+  "moisture-cream": {
+    "zh": "补水霜",
+    "en": "Hydrating Cream",
+    "ko": "수분크림"
+  },
+  "moisturizing": {
+    "zh": "保湿",
+    "en": "Moisturizing",
+    "ko": "보습"
+  },
+  "moisturizing-cream": {
+    "zh": "保湿面霜",
+    "en": "Moisturizing Cream",
+    "ko": "보습크림"
+  },
+  "mollis": {
+    "zh": "Mollis 珠宝",
+    "en": "Mollis Jewelry",
+    "ko": "몰리즈"
+  },
+  "mukbang": {
+    "zh": "吃播",
+    "en": "Mukbang",
+    "ko": "먹방"
+  },
+  "namyang": {
+    "zh": "南阳乳业",
+    "en": "Namyang",
+    "ko": "남양유업"
+  },
+  "ng": {
+    "zh": "NG 花絮",
+    "en": "NG Bloopers",
+    "ko": "NG"
+  },
+  "olleh": {
+    "zh": "Olleh KT",
+    "en": "Olleh",
+    "ko": "올레"
+  },
+  "on-site": {
+    "zh": "现场",
+    "en": "On-site",
+    "ko": "현장"
+  },
+  "oran-c": {
+    "zh": "ORAN-C 橙汁",
+    "en": "ORAN-C",
+    "ko": "오란씨"
+  },
+  "ost": {
+    "zh": "OST 原声带",
+    "en": "OST",
+    "ko": "OST"
+  },
+  "party": {
+    "zh": "派对",
+    "en": "Party",
+    "ko": "파티"
+  },
+  "paul-hueman": {
+    "zh": "PAUL HUEMAN 眼镜",
+    "en": "PAUL HUEMAN",
+    "ko": "폴휴먼"
+  },
+  "photo-time": {
+    "zh": "合影环节",
+    "en": "Photo Time",
+    "ko": "포토타임"
+  },
+  "photocall": {
+    "zh": "拍照环节",
+    "en": "Photocall",
+    "ko": "포토콜"
+  },
+  "phyllagreen": {
+    "zh": "Dr.G 鱼腥草系列",
+    "en": "Phyllagreen",
+    "ko": "필라그린"
+  },
+  "press-conference": {
+    "zh": "记者座谈会",
+    "en": "Press Conference",
+    "ko": "기자간담회"
+  },
+  "production-presentation": {
+    "zh": "制作发布会",
+    "en": "Production Presentation",
+    "ko": "제작발표회"
+  },
+  "ramen": {
+    "zh": "拉面",
+    "en": "Ramen",
+    "ko": "라면"
+  },
+  "ravenova": {
+    "zh": "Ravenova 饰品",
+    "en": "Ravenova",
+    "ko": "라베노바"
+  },
+  "red-blemish-ampoule": {
+    "zh": "红绷带修护安瓶",
+    "en": "Red Blemish Ampoule",
+    "ko": "레드블레미쉬 앰플"
+  },
+  "rehearsal": {
+    "zh": "彩排",
+    "en": "Rehearsal",
+    "ko": "리허설"
+  },
+  "rpg": {
+    "zh": "角色扮演游戏",
+    "en": "RPG",
+    "ko": "RPG"
+  },
+  "sbs-drama-awards": {
+    "zh": "SBS 演技大赏",
+    "en": "SBS Drama Awards",
+    "ko": "SBS 연기대상"
+  },
+  "shin-ramyun-non-fried": {
+    "zh": "农心非油炸辛拉面",
+    "en": "Shin Ramyun Non-Fried",
+    "ko": "신라면 건면"
+  },
+  "shinhan-card": {
+    "zh": "新韩卡",
+    "en": "Shinhan Card",
+    "ko": "신한카드"
+  },
+  "singles": {
+    "zh": "Singles 杂志",
+    "en": "Singles",
+    "ko": "싱글즈"
+  },
+  "sketch": {
+    "zh": "拍摄花絮",
+    "en": "Sketch",
+    "ko": "스케치"
+  },
+  "skin": {
+    "zh": "肌肤",
+    "en": "Skin",
+    "ko": "피부"
+  },
+  "skin-barrier": {
+    "zh": "肌肤屏障",
+    "en": "Skin Barrier",
+    "ko": "피부장벽"
+  },
+  "skincare": {
+    "zh": "基础护肤",
+    "en": "Skincare",
+    "ko": "기초화장품"
+  },
+  "starfield": {
+    "zh": "Starfield",
+    "en": "Starfield",
+    "ko": "스타필드"
+  },
+  "stay-awake": {
+    "zh": "《Stay Awake》（Doctor X OST）",
+    "en": "Stay Awake (Doctor X OST)",
+    "ko": "Stay Awake"
+  },
+  "summer-cosmetics": {
+    "zh": "夏季美妆",
+    "en": "Summer Cosmetics",
+    "ko": "여름 화장품"
+  },
+  "sunscreen": {
+    "zh": "防晒霜",
+    "en": "Sunscreen",
+    "ko": "선크림"
+  },
+  "surgery": {
+    "zh": "手术",
+    "en": "Surgery",
+    "ko": "수술"
+  },
+  "talking-mirror": {
+    "zh": "《Get it beauty》Talking Mirror 环节",
+    "en": "Talking Mirror",
+    "ko": "토킹미러"
+  },
+  "taom": {
+    "zh": "Binggrae T'aom 果汁",
+    "en": "T'aom Juice",
+    "ko": "따옴"
+  },
+  "teaching-a-lesson": {
+    "zh": "教科书式教训",
+    "en": "Teaching a Lesson",
+    "ko": "참교육"
+  },
+  "teaser": {
+    "zh": "预告",
+    "en": "Teaser",
+    "ko": "티저"
+  },
+  "the-star": {
+    "zh": "the Star 杂志",
+    "en": "the Star",
+    "ko": "더스타"
+  },
+  "the-whoo": {
+    "zh": "后（The Whoo）",
+    "en": "The Whoo",
+    "ko": "더후"
+  },
+  "thoughts": {
+    "zh": "感言",
+    "en": "Closing Thoughts",
+    "ko": "소감"
+  },
+  "tiki-taka": {
+    "zh": "默契配合",
+    "en": "Tiki-Taka",
+    "ko": "티키타카"
+  },
+  "unicef": {
+    "zh": "联合国儿童基金会",
+    "en": "UNICEF",
+    "ko": "유니세프"
+  },
+  "uv-protection": {
+    "zh": "防晒隔离",
+    "en": "UV Protection",
+    "ko": "자외선 차단"
+  },
+  "valentino": {
+    "zh": "Valentino",
+    "en": "Valentino",
+    "ko": "발렌티노"
+  },
+  "waiting-room": {
+    "zh": "待机室",
+    "en": "Waiting Room",
+    "ko": "대기실"
+  },
+  "wonder-tactics": {
+    "zh": "Wonder Tactics 手游",
+    "en": "Wonder Tactics",
+    "ko": "원더택틱스"
+  },
+  "wrap-party": {
+    "zh": "收官宴",
+    "en": "Wrap Party",
+    "ko": "종방연"
+  }
 }

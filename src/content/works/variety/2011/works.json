@@ -54,7 +54,27 @@
         "en": "MBC variety show, aired on September 5, 2011.",
         "ko": "MBC 예능 프로그램, 방송일: 2011-09-05."
       },
-      "cover": "/images/works/공감토크쇼놀러와.webp"
+      "cover": "/images/works/공감토크쇼놀러와.webp",
+      "behindSources": [
+        {
+          "date": "2011",
+          "title": {
+            "zh": "2011年韩综来玩吧片段"
+          },
+          "sourceUrl": "https://www.youtube.com/watch?v=VOC0zCww_dQ",
+          "description": {
+            "zh": "精致媛新人时期立体的五官就精致到被认为是外国人 魅力无限无法掩盖😍 看着恳切解释的心可以感觉到智媛的可爱那面 相信这独特的光芒永远都会闪耀着✨"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=VOC0zCww_dQ",
+              "embed": "https://www.youtube.com/embed/VOC0zCww_dQ?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/VOC0zCww_dQ/sddefault.jpg",
+              "duration": "00:00:42"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

@@ -80,6 +80,190 @@
       "spineImage": "/images/works/02.png",
       "behindSources": [
         {
+          "date": "2025-08-30",
+          "title": {
+            "zh": "洪海仁生气的话会"
+          },
+          "sourceUrl": "https://www.youtube.com/watch?v=1xrgjuKsukc",
+          "description": {
+            "zh": "谢谢智媛，总是替角色加上这些让人记住的小细节❤️ 台湾见面会的画面依旧在心里，二巡我们等你！💫"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=1xrgjuKsukc",
+              "embed": "https://www.youtube.com/embed/1xrgjuKsukc?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/1xrgjuKsukc/sddefault.jpg",
+              "duration": "00:00:17"
+            }
+          ]
+        },
+        {
+          "date": "2025-08-13",
+          "title": {
+            "zh": "金智媛的人生代表作"
+          },
+          "sourceUrl": "https://www.youtube.com/watch?v=hs2jaAzf2C8",
+          "description": {
+            "zh": "Rachel、明珠、爱罗、潭雅、恩梧、美贞、海仁✨ 每一个角色都成就了金智媛，也让我们爱她更深。 不是因为漂亮才记得她，而是因为她每次都演得太好🖤"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=hs2jaAzf2C8",
+              "embed": "https://www.youtube.com/embed/hs2jaAzf2C8?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/hs2jaAzf2C8/sddefault.jpg",
+              "duration": "00:00:38"
+            }
+          ]
+        },
+        {
+          "date": "2025-07-07",
+          "title": {
+            "zh": "金智媛my house留言搜集"
+          },
+          "sourceUrl": "https://www.youtube.com/watch?v=NSJTCPoFYxU",
+          "description": {
+            "zh": "脸蛋直接C位❣️ 气场帅到女粉也沦陷🤩 唱跳演技全能 这就是我们的“精致女王”✨"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=NSJTCPoFYxU",
+              "embed": "https://www.youtube.com/embed/NSJTCPoFYxU?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/NSJTCPoFYxU/sddefault.jpg",
+              "duration": "00:00:28"
+            }
+          ]
+        },
+        {
+          "date": "2025-06-30",
+          "title": {
+            "zh": "侧拍时本来还在开玩笑，一正式拍摄瞬间变脸"
+          },
+          "sourceUrl": "https://www.youtube.com/watch?v=9XHqCTPydkc",
+          "description": {
+            "zh": "本来还在玩闹，结果一开拍立刻变海仁😳 可爱撒娇秒切换成帅气模式，真的又萌又厉害👍 智媛你到底怎么可以这么完美啦😭💘"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=9XHqCTPydkc",
+              "embed": "https://www.youtube.com/embed/9XHqCTPydkc?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/9XHqCTPydkc/sddefault.jpg",
+              "duration": "00:00:18"
+            }
+          ]
+        },
+        {
+          "date": "2025-06-20",
+          "title": {
+            "zh": "金智媛跟洪海仁吵架会赢吗?"
+          },
+          "sourceUrl": "https://www.youtube.com/watch?v=VYpQrsS3Yq4",
+          "description": {
+            "zh": "跟洪海仁吵架？精致媛自己都投降🤣 海仁气场太闪，直接完胜✨"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=VYpQrsS3Yq4",
+              "embed": "https://www.youtube.com/embed/VYpQrsS3Yq4?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/VYpQrsS3Yq4/sddefault.jpg",
+              "duration": "00:00:29"
+            }
+          ]
+        },
+        {
+          "date": "2025-06-15",
+          "title": {
+            "zh": "从Rachel到长大的洪海仁"
+          },
+          "sourceUrl": "https://www.youtube.com/watch?v=ph-kdfAZ4jE",
+          "description": {
+            "zh": "从Rachel到海仁社长 金智媛演技天花板✨ 眼神杀、挑眉杀、微笑杀🔥 霸气1019%"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=ph-kdfAZ4jE",
+              "embed": "https://www.youtube.com/embed/ph-kdfAZ4jE?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/ph-kdfAZ4jE/sddefault.jpg",
+              "duration": "00:00:58"
+            }
+          ]
+        },
+        {
+          "date": "2024-05-03",
+          "title": {
+            "zh": "客人您点的霸气到货了"
+          },
+          "sourceUrl": "https://www.youtube.com/watch?v=DN2ay3NBhEo",
+          "description": {
+            "zh": "HighZium《眼泪女王》角色合集 Shorts。",
+            "ko": "#Shorts\n#KIMJIWON\n#부캐대전 #AlternativeCharactersWar\n#눈물의여왕 #QueenofTears\n#하이지음스튜디오 #HighZiumstudio"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=DN2ay3NBhEo",
+              "embed": "https://www.youtube.com/embed/DN2ay3NBhEo?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/DN2ay3NBhEo/sddefault.jpg",
+              "duration": "00:00:18"
+            }
+          ]
+        },
+        {
+          "date": "2024-05-03",
+          "title": {
+            "zh": "令人发笑的金智媛 joke💜"
+          },
+          "sourceUrl": "https://www.youtube.com/watch?v=94fS7F2cu1w",
+          "description": {
+            "zh": "HighZium《眼泪女王》角色合集 Shorts。",
+            "ko": "#Shorts\n#KIMJIWON\n#부캐대전 #AlternativeCharactersWar\n#눈물의여왕 #QueenofTears\n#하이지음스튜디오 #HighZiumstudio"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=94fS7F2cu1w",
+              "embed": "https://www.youtube.com/embed/94fS7F2cu1w?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/94fS7F2cu1w/sddefault.jpg",
+              "duration": "00:00:24"
+            }
+          ]
+        },
+        {
+          "date": "2024-05-03",
+          "title": {
+            "zh": "天生的偶像"
+          },
+          "sourceUrl": "https://www.youtube.com/watch?v=Lp8_7XxLYlw",
+          "description": {
+            "zh": "HighZium《眼泪女王》角色合集 Shorts。",
+            "ko": "#Shorts\n#KIMJIWON\n#부캐대전 #AlternativeCharactersWar\n#눈물의여왕 #QueenofTears\n#하이지음스튜디오 #HighZiumstudio"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=Lp8_7XxLYlw",
+              "embed": "https://www.youtube.com/embed/Lp8_7XxLYlw?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/Lp8_7XxLYlw/sddefault.jpg",
+              "duration": "00:00:22"
+            }
+          ]
+        },
+        {
+          "date": "2024-05-03",
+          "title": {
+            "zh": "反正我是大人了"
+          },
+          "sourceUrl": "https://www.youtube.com/watch?v=kc8r1z4bml8",
+          "description": {
+            "zh": "HighZium《眼泪女王》角色合集 Shorts。",
+            "ko": "#Shorts\n#KIMJIWON\n#부캐대전 #AlternativeCharactersWar\n#눈물의여왕 #QueenofTears\n#하이지음스튜디오 #HighZiumstudio"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=kc8r1z4bml8",
+              "embed": "https://www.youtube.com/embed/kc8r1z4bml8?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/kc8r1z4bml8/sddefault.jpg",
+              "duration": "00:00:21"
+            }
+          ]
+        },
+        {
           "date": "2024-04-29",
           "title": {
             "zh": "[POST] 浪漫喜剧女王 金智媛",
