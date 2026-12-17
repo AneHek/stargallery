@@ -10,9 +10,11 @@ import LangSwitcher from './LangSwitcher.astro';
 
 interface Props {
   lang: Locale;
+  /** 404 等不存在的路由：语言切换回各语言首页，不生成无效的 /xx/404/ 链接 */
+  noindex?: boolean;
 }
 
-const { lang } = Astro.props;
+const { lang, noindex = false } = Astro.props;
 const t = createT(lang);
 const barePath = pathWithoutLang(Astro.url.pathname);
 // 明星名字统一从 profile.json 读取（i18n 字典不再维护 celebrityName）
@@ -63,7 +65,7 @@ const avatars = profile.avatars.map(assetPath);
   </a>
 
   <div class="header-lang">
-    <LangSwitcher {lang} {barePath} />
+    <LangSwitcher {lang} {barePath} {noindex} />
   </div>
 </header>
 

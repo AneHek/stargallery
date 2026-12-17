@@ -7,20 +7,24 @@ import { localizedPath } from '../lib/paths';
 interface Props {
   lang: Locale;
   barePath: string;
+  /** 404 等不存在的路由：切换语言改为跳转到对应语言首页，避免指向不存在的 /xx/404/ */
+  noindex?: boolean;
 }
 
-const { lang, barePath } = Astro.props;
+const { lang, barePath, noindex = false } = Astro.props;
+/** 404 页本身三语并列，语言切换统一回目标语言首页 */
+const targetBare = noindex ? '/' : barePath;
 const dict = getDict(lang);
 ---
 
 <nav class="lang-switcher">
   {LOCALES.map((loc) => (
     <a
-      href={localizedPath(loc, barePath)}
+      href={localizedPath(loc, targetBare)}
       hreflang={loc}
       class:list={['lang-switcher__item', { 'is-active': loc === lang }]}
       data-lang-switch={loc}
-      data-bare-path={barePath}
+      data-bare-path={targetBare}
     >
       {dict.lang[loc]}
     </a>

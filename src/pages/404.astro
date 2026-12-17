@@ -11,7 +11,8 @@ const t = createT(lang);
 const LANG_TAG: Record<Locale, string> = { zh: 'zh-CN', en: 'en', ko: 'ko' };
 ---
 
-<Base {lang} title={t('error.notFound')}>
+<!-- 404 不参与索引：不生成 canonical / hreflang（避免指向不存在的 /404/ 路由），改输出 noindex -->
+<Base {lang} title={t('error.notFound')} noindex>
   <div class="not-found shell">
     <div class="not-found__grid">
       {LOCALES.map((loc, index) => (

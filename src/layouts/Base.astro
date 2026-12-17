@@ -18,9 +18,11 @@ interface Props {
   preloadImage?: string;
   /** 除首图外还需要预加载的图片（如轮播第二张） */
   preloadImages?: string[];
+  /** 404 等不参与索引的页面：不生成 canonical / hreflang，改输出 noindex */
+  noindex?: boolean;
 }
 
-const { lang, isHome = false, title, description, preloadImage, preloadImages = [] } = Astro.props;
+const { lang, isHome = false, title, description, preloadImage, preloadImages = [], noindex = false } = Astro.props;
 const dict = getDict(lang);
 const pathname = Astro.url.pathname;
 const alternates = getAlternateLinks(pathname);
@@ -41,8 +43,9 @@ const alternateUrls = Object.fromEntries(
       {lang}
       title={title ? `${title} · ${dict.site.title}` : dict.site.title}
       description={description ?? dict.site.tagline}
-      canonical={toAbsolute(pathname)}
-      alternates={alternateUrls}
+      canonical={noindex ? undefined : toAbsolute(pathname)}
+      alternates={noindex ? undefined : alternateUrls}
+      {noindex}
       image={preloadImage}
       icon={favicon}
       {preloadImages}
@@ -61,7 +64,7 @@ const alternateUrls = Object.fromEntries(
   <body class:list={[lang, isHome ? 'page-home' : 'page-inner']}>
     {/* 顶部滚动进度线：长页才显示，自身脚本完成初始化（含防重复绑定） */}
     <ScrollProgress />
-    <Header {lang} />
+    <Header {lang} {noindex} />
     <main><slot /></main>
     {/* 返回顶部：全站挂载，滚动超过 0.8 屏才出现 */}
     <BackToTop {lang} />
