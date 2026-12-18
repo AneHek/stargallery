@@ -168,20 +168,10 @@
     "en": "CJ ONE",
     "ko": "CJ ONE"
   },
-  "coffee": {
-    "zh": "咖啡",
-    "en": "Coffee",
-    "ko": "커피"
-  },
   "comment": {
     "zh": "台词/感想",
     "en": "Comment",
     "ko": "멘트"
-  },
-  "cosmetics": {
-    "zh": "化妆品",
-    "en": "Cosmetics",
-    "ko": "화장품"
   },
   "departure": {
     "zh": "出境",
@@ -197,11 +187,6 @@
     "zh": "Duvetica",
     "en": "Duvetica",
     "ko": "듀베티카"
-  },
-  "exfoliation": {
-    "zh": "去角质",
-    "en": "Exfoliation",
-    "ko": "각질 제거"
   },
   "fan-signing": {
     "zh": "粉丝签名会",
@@ -228,11 +213,6 @@
     "en": "Filming",
     "ko": "촬영"
   },
-  "gaming": {
-    "zh": "手游",
-    "en": "Mobile Game",
-    "ko": "게임"
-  },
   "gangnam-ad": {
     "zh": "江南站广告",
     "en": "Gangnam Station Ad",
@@ -249,7 +229,7 @@
     "ko": "get-it-beauty"
   },
   "get-it-beauty-self": {
-    "zh": "自助美妆《Get it beauty SELF》",
+    "zh": "《Get It Beauty SELF》",
     "en": "Get It Beauty: SELF",
     "ko": "겟잇뷰티 셀프"
   },
@@ -328,11 +308,6 @@
     "en": "Makeheal",
     "ko": "메이크힐"
   },
-  "makeup-glow": {
-    "zh": "妆效",
-    "en": "Makeup Effect",
-    "ko": "화장발"
-  },
   "making": {
     "zh": "制作花絮",
     "en": "Making Film",
@@ -347,21 +322,6 @@
     "zh": "Mediheal",
     "en": "Mediheal",
     "ko": "메디힐"
-  },
-  "moisture-cream": {
-    "zh": "补水霜",
-    "en": "Hydrating Cream",
-    "ko": "수분크림"
-  },
-  "moisturizing": {
-    "zh": "保湿",
-    "en": "Moisturizing",
-    "ko": "보습"
-  },
-  "moisturizing-cream": {
-    "zh": "保湿面霜",
-    "en": "Moisturizing Cream",
-    "ko": "보습크림"
   },
   "mollis": {
     "zh": "Mollis",
@@ -433,11 +393,6 @@
     "en": "Production Presentation",
     "ko": "제작발표회"
   },
-  "ramen": {
-    "zh": "拉面",
-    "en": "Ramen",
-    "ko": "라면"
-  },
   "ravenova": {
     "zh": "Ravenova",
     "en": "Ravenova",
@@ -447,11 +402,6 @@
     "zh": "彩排",
     "en": "Rehearsal",
     "ko": "리허설"
-  },
-  "rpg": {
-    "zh": "角色扮演游戏",
-    "en": "RPG",
-    "ko": "RPG"
   },
   "sbs-drama-awards": {
     "zh": "SBS 演技大赏",
@@ -473,21 +423,6 @@
     "en": "Sketch",
     "ko": "스케치"
   },
-  "skin": {
-    "zh": "肌肤",
-    "en": "Skin",
-    "ko": "피부"
-  },
-  "skin-barrier": {
-    "zh": "肌肤屏障",
-    "en": "Skin Barrier",
-    "ko": "피부장벽"
-  },
-  "skincare": {
-    "zh": "基础护肤",
-    "en": "Skincare",
-    "ko": "기초화장품"
-  },
   "starfield": {
     "zh": "Starfield",
     "en": "Starfield",
@@ -498,23 +433,13 @@
     "en": "Stay Awake (Doctor X OST)",
     "ko": "Stay Awake"
   },
-  "summer-cosmetics": {
-    "zh": "夏季美妆",
-    "en": "Summer Cosmetics",
-    "ko": "여름 화장품"
-  },
-  "sunscreen": {
-    "zh": "防晒霜",
-    "en": "Sunscreen",
-    "ko": "선크림"
-  },
   "surgery": {
     "zh": "手术",
     "en": "Surgery",
     "ko": "수술"
   },
   "talking-mirror": {
-    "zh": "《Get it beauty》Talking Mirror 环节",
+    "zh": "《Get It Beauty》Talking Mirror",
     "en": "Talking Mirror",
     "ko": "토킹미러"
   },
@@ -553,11 +478,6 @@
     "en": "UNICEF",
     "ko": "유니세프"
   },
-  "uv-protection": {
-    "zh": "防晒隔离",
-    "en": "UV Protection",
-    "ko": "자외선 차단"
-  },
   "valentino": {
     "zh": "Valentino",
     "en": "Valentino",
@@ -569,7 +489,7 @@
     "ko": "대기실"
   },
   "wonder-tactics": {
-    "zh": "Wonder Tactics 手游",
+    "zh": "Wonder Tactics",
     "en": "Wonder Tactics",
     "ko": "원더택틱스"
   },

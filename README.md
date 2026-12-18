@@ -54,7 +54,7 @@ npm run preview   # 预览 dist/ 产物（http://localhost:4321/Wiki/stargallery
 - 字段按目标结构映射：区域来源缺少的 `date` / `title` 取原区块；移入已有区域时丢弃原标题/日期（扁平条目原标题并入描述首行）；作品花絮不存 `tags`；删除仅移除 JSON 引用、不删媒体文件，区域来源删空后区块一并移除。
 - 区域修改保存时若与同分类其他区域「同名同时间」（`date` 相等且 zh/en/ko 回退标题文本一致），弹窗先提示「是否合并」：确认后把当前区域来源按顺序追加到已有区域并移除当前区域（已有区域标题与日期保持不变），取消则不写入。
 - 写入经由 `tools/editor-server.mjs` 新增的 `/api/edit/*` 接口（仅监听 `127.0.0.1:4329`，Origin 仅允许本机来源；JSON 响应 `Cache-Control: no-store`；写前 `.bak`、原子写回、按年/类型目录全量重写并清理空目录）。弹窗每次实时拉取区域 / 作品列表，修改区域后「修改分类」显示最新标题与日期。`dev` 保存后页面自动刷新；`preview` 为静态产物，保存后会提示重新 `npm run build`。
-- 区域卡片定位字段：`BlockData` 新增 `entryId` / `blockIndex`，`DateGroup.astro` 输出 `data-entry-id` / `data-block-index`；脚本与全部接口契约见 `docs/技术选型方案文档-v4.27.md` §5.9。
+- 区域卡片定位字段：`BlockData` 新增 `entryId` / `blockIndex`，`DateGroup.astro` 输出 `data-entry-id` / `data-block-index`；脚本与全部接口契约见 `docs/技术选型方案文档-v4.28.md` §5.9。
 
 ### 1.5 部署前检查
 
@@ -103,7 +103,7 @@ astro.config.mjs                site / base / i18n 配置
 - **目录结构（v4.20）**：数据文件落在 `src/content/<分类>/<YYYY>/<分类>.json`；作品为 `src/content/works/<film|tv|variety>/<YYYY>/works.json`。文件夹名是年份（条目 `date` 前 4 位），作品额外有一层类型目录；空年份 / 空类型不建目录，也不放 `.gitkeep`。
 - **集合加载（Content Layer）**：`src/content.config.ts` 为每个分类声明 `glob` loader，扫描 `src/content/<分类>/**/*.json`；每个 JSON 分片是一个 entry（id 为相对集合目录的路径，如 `tv/2026/works`），新增年份 / 类型目录无需改配置。
 - **空集合警告**：某分类目录没有任何 JSON（当前 `candid` 无数据）时，`check` / `build` / `dev` 会打印 `[glob-loader] No files found...` 与 `The collection "candid" does not exist or is empty` 警告；这是 Content Layer 对空集合的提示，不影响退出码与页面生成，放入数据后自动消失。
-- **每个 JSON 顶层只有 `{ "items": [...] }`**，不再写 `_comment`；字段含义见 `docs/技术选型方案文档-v4.27.md`（§5.2 schema、§5.8 目录与文件规范）。
+- **每个 JSON 顶层只有 `{ "items": [...] }`**，不再写 `_comment`；字段含义见 `docs/技术选型方案文档-v4.28.md`（§5.2 schema、§5.8 目录与文件规范）。
 - 备份与迁移产物统一用 `.bak` 后缀（已 gitignore），不会被当作数据文件扫描。
 - 多语字段（`title` / `description` / `roleName` / `behindSources[].title` 等）：可写中文字符串，或 `{ "zh": "...", "en": "...", "ko": "..." }`；缺失语言按「当前语言 → 中文 → 首个非空值」回退。描述里的 `\n` 渲染为换行。
 - `date` 支持 `YYYY-MM-DD`、`YYYY-MM` 与 `YYYY`（仅知年份）；排序时 `YYYY-MM` 归一为当月 1 日、`YYYY` 归一为当年 1 月 1 日，展示对应年月 / 年份精度。
@@ -276,7 +276,7 @@ astro.config.mjs                site / base / i18n 配置
 
 ### 4.5 分类页（六个时间线分类）
 
-- **筛选栏**：通栏 sticky（贴导航下方，glass + 模糊），**默认收起**（任何宽度都不自动展开）；收起态＝搜索 + 排序 + 「筛选 (n)」+ 计数，展开后是标签云；`Esc` 收起。
+- **筛选栏**：通栏 sticky（贴导航下方，glass + 模糊），**默认收起**（任何宽度都不自动展开）；收起态＝年份筛选 + 搜索 + 排序 + 「筛选 (n)」+ 计数，展开后是标签云；`Esc` 收起。年份筛选按钮位于搜索框左侧（年份下拉：全部年份 + 当前分类实际年份倒序，选中后写入 `#year=YYYY` 并与标签 / 搜索 AND 过滤；「清除筛选」同时清除年份）。年份筛选只收敛范围，不触发全量展开：仍按前 2 个匹配分组 + 组内「加载更多」+ 滚动解锁懒加载；标签 / 搜索筛选才进入全量匹配展示。
 - **计数文案**：未筛选只显示「共 N 条」；有筛选才显示「共 N 条 · 筛选后 M 条」。
 - **排序**：默认最新在前，切换后重排分组卡片/扁平卡片本身并重算分组状态（首行＝排序后的前 N 张），仅用户点击排序时回到页面顶部；状态写入 URL hash，深链打开不强制滚顶。
 - **四类分组**：组内「加载更多」按屏批量补足（`max(列数×2, ceil(视口高/卡高)×列数)`，上限 36），按钮显示剩余量，点后焦点留在按钮；组内不注册滚动监听。
@@ -350,7 +350,7 @@ astro.config.mjs                site / base / i18n 配置
 - **分类 slug 与作品 `slug` 确定后不要更改**（后者等于换 URL）。
 - **路径约定**：`public/` 资源渲染时必须经 `assetPath()` 加 `base`；数据文件里仍写 `/` 开头。
 - **性能预算**：单页 HTML ≤80KB、内嵌 JSON ≤40KB、首屏 JS ≤18KB（gzip）；正文零 Web Font，仅书名使用 1 个自托管子集字体。
-- **本地编辑模式只在本机生效**：`dev` / `preview` 通过 `localhost` / `127.0.0.1` 访问时分类页才注入编辑按钮并写入 `src/content`；线上域名不加载编辑脚本。接口与字段映射见 `docs/技术选型方案文档-v4.27.md` §5.9。
+- **本地编辑模式只在本机生效**：`dev` / `preview` 通过 `localhost` / `127.0.0.1` 访问时分类页才注入编辑按钮并写入 `src/content`；线上域名不加载编辑脚本。接口与字段映射见 `docs/技术选型方案文档-v4.28.md` §5.9。
 - **验收命令**：内容改动后至少跑 `npm run check`、`npm run validate`、`npm run build`，全绿再部署。
 - **改架构先改文档**：涉及 schema、路由或加载策略的调整，先更新技术说明再改代码，并在提交信息里写清影响面。
 

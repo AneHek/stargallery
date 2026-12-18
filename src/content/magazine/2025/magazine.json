@@ -47,12 +47,26 @@
       ]
     },
     {
-      "date": "2025-07-18",
+      "date": "2025-07",
       "title": {
-        "zh": "[BLOG] 金智媛 Bless you!",
-        "ko": "[BLOG] 김지원 Bless you!"
+        "zh": "Noblesse 2025年7月号 画报"
       },
       "sources": [
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=-jH5y6HGxG0",
+          "tags": [],
+          "description": {
+            "zh": "Nobless杂志2025七月号\n盛世美颜金智媛大使降临意大利西西里岛😎 走路自带BGM，气场100分😍"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=-jH5y6HGxG0",
+              "embed": "https://www.youtube.com/embed/-jH5y6HGxG0?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/-jH5y6HGxG0/sddefault.jpg",
+              "duration": "00:01:54"
+            }
+          ]
+        },
         {
           "sourceUrl": "https://www.highziumstudio.com/아카이브/blog-김지원-bless-you/",
           "tags": [
@@ -96,29 +110,6 @@
             "https://www.highziumstudio.com/wp-content/uploads/2025/07/김지원_노블레스-7-scaled.jpg",
             "https://www.highziumstudio.com/wp-content/uploads/2025/07/김지원_노블레스-8-scaled.jpg",
             "https://www.highziumstudio.com/wp-content/uploads/2025/07/김지원_노블레스-9-scaled.jpg"
-          ]
-        }
-      ]
-    },
-    {
-      "date": "2025-07",
-      "title": {
-        "zh": "Noblesse 2025年7月号 画报"
-      },
-      "sources": [
-        {
-          "sourceUrl": "https://www.youtube.com/watch?v=-jH5y6HGxG0",
-          "tags": [],
-          "description": {
-            "zh": "Nobless杂志2025七月号\n盛世美颜金智媛大使降临意大利西西里岛😎 走路自带BGM，气场100分😍"
-          },
-          "media": [
-            {
-              "url": "https://www.youtube.com/watch?v=-jH5y6HGxG0",
-              "embed": "https://www.youtube.com/embed/-jH5y6HGxG0?cc_load_policy=1",
-              "poster": "https://img.youtube.com/vi/-jH5y6HGxG0/sddefault.jpg",
-              "duration": "00:01:54"
-            }
           ]
         }
       ]

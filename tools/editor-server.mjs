@@ -509,7 +509,7 @@ function handleEditDelete(body) {
 
 /**
  * 修改分类：从原位置移除并按目标结构写入目标分类 / 区块 / 作品。
- * 规则（v4.27）：见 docs/技术选型方案文档-v4.27.md §5.9。
+ * 规则（v4.27）：见 docs/技术选型方案文档-v4.28.md §5.9。
  */
 function handleEditMove(body) {
   const { category, sourceId, targetCategory } = body ?? {};

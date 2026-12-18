@@ -5,10 +5,12 @@ import Stats from './Stats.astro';
 interface Props {
   t: (path: string, vars?: Record<string, string | number>) => string;
   tags: TagInfo[];
+  /** 当前分类出现过的年份（倒序，用于年份筛选按钮） */
+  years: number[];
   total: number;
 }
 
-const { t, tags, total } = Astro.props;
+const { t, tags, years, total } = Astro.props;
 // 「筛选 (n)」的括号与 n 由脚本在选中变化时拼装，这里只给两个语言的静态文案。
 
 /**
@@ -27,8 +29,46 @@ const statsT: Props['t'] = (path, vars) =>
   data-expanded="false"
 >
   <div class="filter-bar__inner shell">
-    {/* 收起态单行：搜索（flex:1）+ 排序 pill + 筛选按钮 + 结果计数 */}
+    {/* 收起态单行：年份筛选 + 搜索（flex:1，随两侧按钮增减自动移位并缩短）+ 排序 pill + 筛选按钮 + 结果计数 */}
     <div class="filter-bar__row">
+      <div class="filter-bar__year" data-year-filter-root data-open="false">
+        <button
+          class="filter-bar__year-toggle"
+          type="button"
+          data-year-toggle
+          data-year-label={t('filter.year')}
+          data-year-template={t('filter.yearSelected')}
+        >
+          <span data-year-toggle-label>{t('filter.year')}</span>
+          <svg class="filter-bar__year-caret" width="10" height="6" viewBox="0 0 10 6" aria-hidden="true">
+            <path
+              d="M1 1l4 4 4-4"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
+        <div class="filter-bar__year-panel" data-year-panel hidden>
+          <button
+            class="filter-bar__year-option filter-bar__year-option--all is-active"
+            type="button"
+            data-year-option=""
+          >{t('filter.allYears')}</button>
+          <div class="filter-bar__year-grid">
+            {years.map((year) => (
+              <button
+                class="filter-bar__year-option"
+                type="button"
+                data-year-option={String(year)}
+              >{t('filter.yearSelected', { year })}</button>
+            ))}
+          </div>
+        </div>
+      </div>
+
       <label class="filter-bar__search">
         
         <input
@@ -118,6 +158,114 @@ const statsT: Props['t'] = (path, vars) =>
     gap: 10px;
   }
 
+  .filter-bar__year {
+    position: relative;
+    flex: none;
+  }
+
+  .filter-bar__year-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    padding-inline: 16px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--color-accent);
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .filter-bar__year-toggle:hover {
+      border-color: var(--color-accent);
+      background: var(--color-accent-soft);
+    }
+  }
+
+  .filter-bar__year-toggle.is-active,
+  .filter-bar__year[data-open='true'] .filter-bar__year-toggle {
+    border-color: var(--color-accent);
+    background: var(--color-accent-soft);
+    font-weight: 600;
+  }
+
+  .filter-bar__year-caret {
+    flex: none;
+    width: 10px;
+    height: 6px;
+    transition: transform 180ms ease;
+  }
+
+  .filter-bar__year[data-open='true'] .filter-bar__year-caret {
+    transform: rotate(180deg);
+  }
+
+  .filter-bar__year-panel {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    z-index: 5;
+    display: grid;
+    gap: 8px;
+    width: min(236px, calc(100vw - 32px));
+    padding: 12px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-overlay);
+  }
+
+  .filter-bar__year-panel[hidden] {
+    display: none;
+  }
+
+  .filter-bar__year-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .filter-bar__year-option {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 32px;
+    padding-inline: 0;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    color: var(--color-text-muted);
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    transition: color 180ms ease, border-color 180ms ease, background-color 180ms ease;
+  }
+
+  /* 「全部年份」独占一行，年份网格固定三列（整行 64×3 + 8×2），避免末行右侧留大片空白 */
+  .filter-bar__year-option--all {
+    width: 100%;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .filter-bar__year-option:hover {
+      border-color: var(--color-accent);
+      color: var(--color-accent);
+    }
+  }
+
+  .filter-bar__year-option.is-active {
+    border-color: var(--color-accent);
+    background: var(--color-accent-soft);
+    color: var(--color-accent);
+    font-weight: 600;
+  }
+
   .filter-bar__search {
     flex: 1 1 180px;
     min-width: 0;
@@ -125,12 +273,14 @@ const statsT: Props['t'] = (path, vars) =>
 
   .filter-bar__search input {
     width: 100%;
-    /* 输入框可点面积按 44 高给足 */
+    /* 与排序 / 年份 / 筛选按钮统一 44px 高，避免同行控件高低不齐 */
+    height: 44px;
     min-height: 44px;
-    padding: 10px 14px;
+    padding: 0 14px;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-pill);
     background: var(--color-surface);
+    line-height: normal;
     transition: border-color 180ms ease;
   }
 

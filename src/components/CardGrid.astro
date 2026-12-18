@@ -42,6 +42,7 @@ const visibleLimit = layout === 'detail' ? initialCount : Number.POSITIVE_INFINI
       data-group-cell
       data-source-id={item.sourceId}
       data-sort-key={item.sortKey}
+      data-year={item.year}
     >
       <Card {item} {tagLabels} {lang} {layout} />
     </div>

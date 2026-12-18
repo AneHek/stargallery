@@ -24,10 +24,19 @@ export function initFilter(payload: GalleryPayload): void {
   const clearButton = bar.querySelector<HTMLButtonElement>('[data-filter-clear]');
   const toggleButton = bar.querySelector<HTMLButtonElement>('[data-filter-toggle]');
   const status = bar.querySelector<HTMLElement>('[data-filter-status]');
+  const yearRoot = bar.querySelector<HTMLElement>('[data-year-filter-root]');
+  const yearToggle = bar.querySelector<HTMLButtonElement>('[data-year-toggle]');
+  const yearToggleLabel = bar.querySelector<HTMLElement>('[data-year-toggle-label]');
+  const yearPanel = bar.querySelector<HTMLElement>('[data-year-panel]');
+  const yearOptionButtons = Array.from(
+    bar.querySelectorAll<HTMLButtonElement>('[data-year-option]'),
+  );
   // 空态文案放在 sticky 栏之外：塞进栏内会让吸附条高度随结果跳变
   const empty = document.querySelector<HTMLElement>('[data-filter-empty]');
 
   const selected = new Set<string>();
+  /** 年份筛选：空字符串表示全部年份 */
+  let year = '';
   let query = '';
   let sort: 'asc' | 'desc' = 'desc';
   let debounceTimer: number | undefined;
@@ -72,6 +81,27 @@ export function initFilter(payload: GalleryPayload): void {
     });
     // 选中数量变化要即时反映到「筛选 (n)」
     syncToggleLabel();
+  };
+
+  /** 展开 / 收起年份下拉面板 */
+  const setYearPanelOpen = (open: boolean): void => {
+    if (!yearRoot || !yearPanel) return;
+    yearPanel.hidden = !open;
+    yearRoot.dataset.open = String(open);
+  };
+
+  /** 同步年份按钮文案（未选显示「年份」，已选显示「YYYY年」）与选项激活态 */
+  const syncYear = (): void => {
+    yearOptionButtons.forEach((button) => {
+      button.classList.toggle('is-active', (button.dataset.yearOption ?? '') === year);
+    });
+    if (yearToggleLabel && yearToggle) {
+      const template = yearToggle.dataset.yearTemplate ?? '{year}';
+      yearToggleLabel.textContent = year
+        ? template.replace('{year}', year)
+        : (yearToggle.dataset.yearLabel ?? '');
+    }
+    yearToggle?.classList.toggle('is-active', Boolean(year));
   };
 
   /**
@@ -120,19 +150,24 @@ export function initFilter(payload: GalleryPayload): void {
     let shown = 0;
     const normalizedQuery = query.trim().toLocaleLowerCase();
 
-    // 筛选生效时取消「单行」限制，并一次性展示全部匹配项（跳过分片）
+    /**
+     * 标签 / 搜索属于「硬筛选」：沿用旧行为，切换 body.is-filtering 一次展示全部匹配项。
+     * 年份筛选只收敛范围，不自动展开分组与卡片分页（仍按懒加载节奏展示）。
+     */
     const filtering = selected.size > 0 || normalizedQuery.length > 0;
+    const active = filtering || Boolean(year);
     document.body.classList.toggle('is-filtering', filtering);
 
     cards.forEach((cell) => {
-      // 标签 / 搜索文本挂在内层卡片按钮上
+      // 标签 / 搜索文本挂在内层卡片按钮上；年份直接取卡片外层 data-year
       const source = cell.querySelector<HTMLElement>('[data-tags]') ?? cell;
       const itemTags = (source.dataset.tags ?? '').split(',').filter(Boolean);
       const tagMatched = Array.from(selected).every((slug) => itemTags.includes(slug));
       const searchMatched =
         !normalizedQuery ||
         (source.dataset.search ?? '').toLocaleLowerCase().includes(normalizedQuery);
-      const visible = tagMatched && searchMatched;
+      const yearMatched = !year || cell.dataset.year === year;
+      const visible = tagMatched && searchMatched && yearMatched;
       cell.hidden = !visible;
       if (visible) shown += 1;
     });
@@ -148,7 +183,7 @@ export function initFilter(payload: GalleryPayload): void {
       // 未筛选只报总量（共 N 条）；筛选后才报「共 N 条 · 筛选后 M 条」。
       // 旧 payload 没带 total 时回退到 resultCount，保证不出现空文案。
       const totalTemplate = payload.i18n.total ?? payload.i18n.resultCount;
-      status.textContent = filtering
+      status.textContent = active
         ? format(payload.i18n.resultCount, {
             total: String(cards.length),
             shown: String(shown),
@@ -156,8 +191,10 @@ export function initFilter(payload: GalleryPayload): void {
         : format(totalTemplate, { total: String(cards.length), shown: String(cards.length) });
     }
     // 空态提示只服务于「筛选后 0 条」；分类本身为空由页面级空态承担
-    if (empty) empty.hidden = !(filtering && shown === 0);
-    if (clearButton) clearButton.disabled = selected.size === 0 && !query;
+    if (empty) empty.hidden = !(active && shown === 0);
+    if (clearButton) clearButton.disabled = selected.size === 0 && !query && !year;
+    // 通知分组 / 卡片分页按新的可见集合重算（年份筛选后保持折叠首屏，不自动展开全部）
+    document.dispatchEvent(new CustomEvent('gallery:filter-changed'));
   };
 
   const writeHash = (): void => {
@@ -166,6 +203,7 @@ export function initFilter(payload: GalleryPayload): void {
       parts.push(`tags=${Array.from(selected).map(encodeURIComponent).join(',')}`);
     }
     if (query) parts.push(`q=${encodeURIComponent(query)}`);
+    if (year) parts.push(`year=${encodeURIComponent(year)}`);
     if (sort !== 'desc') parts.push('sort=asc');
     const hash = parts.length ? `#${parts.join('&')}` : '';
     history.replaceState(null, '', `${location.pathname}${location.search}${hash}`);
@@ -181,9 +219,15 @@ export function initFilter(payload: GalleryPayload): void {
       .filter(Boolean)
       .forEach((slug) => selected.add(slug));
     query = params.get('q') ?? '';
+    const rawYear = params.get('year') ?? '';
+    // 深链年份必须在当前分类可选年份内，否则忽略（不产生必然为 0 条的筛选）
+    year = yearOptionButtons.some((button) => (button.dataset.yearOption ?? '') === rawYear && rawYear)
+      ? rawYear
+      : '';
     sort = params.get('sort') === 'asc' ? 'asc' : 'desc';
     if (searchInput) searchInput.value = query;
     syncButtons();
+    syncYear();
     syncSortButtons();
     applySort();
     apply();
@@ -224,26 +268,57 @@ export function initFilter(payload: GalleryPayload): void {
 
   clearButton?.addEventListener('click', () => {
     selected.clear();
+    year = '';
     query = '';
     if (searchInput) searchInput.value = '';
     syncButtons();
+    syncYear();
     writeHash();
     apply();
   });
 
-  toggleButton?.addEventListener('click', () => setExpanded(!isExpanded()));
+  toggleButton?.addEventListener('click', () => {
+    setYearPanelOpen(false);
+    setExpanded(!isExpanded());
+  });
+
+  yearToggle?.addEventListener('click', () => {
+    setYearPanelOpen(Boolean(yearPanel?.hidden));
+  });
+
+  yearOptionButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      year = button.dataset.yearOption ?? '';
+      syncYear();
+      setYearPanelOpen(false);
+      writeHash();
+      apply();
+    });
+  });
+
+  // 点击年份下拉之外的区域收起面板
+  document.addEventListener('click', (event) => {
+    if (!yearRoot || !yearPanel || yearPanel.hidden) return;
+    const target = event.target as Node | null;
+    if (target && !yearRoot.contains(target)) setYearPanelOpen(false);
+  });
 
   // 展开态按 Esc 收起（键盘地图 §9.1：Esc 只关当前最上层，弹窗 / 抽屉打开时让位给它们）
   document.addEventListener('keydown', (event) => {
-    if (event.key !== 'Escape' || !isExpanded()) return;
+    if (event.key !== 'Escape') return;
     if (document.body.classList.contains('modal-open')) return;
     if (document.body.classList.contains('drawer-open')) return;
-    setExpanded(false, true);
+    if (yearPanel && !yearPanel.hidden) {
+      setYearPanelOpen(false);
+      return;
+    }
+    if (isExpanded()) setExpanded(false, true);
   });
 
   // 筛选栏默认一律收起（含 ≥1200 宽屏）：只有用户点「筛选」才展开，Esc 收起；
   // 不记忆展开态（刷新回到收起）。首屏不主动聚焦任何按钮，焦点仍停在文档起点。
   setExpanded(false);
+  setYearPanelOpen(false);
 
   window.addEventListener('hashchange', readHash);
   readHash();

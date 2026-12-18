@@ -28,6 +28,8 @@ const items = await getCategoryItems(category, lang);
 const blocks: BlockData[] = await getCategoryBlocks(category, lang);
 const tags = extractTags(items, lang);
 const tagLabels = Object.fromEntries(tags.map((tag) => [tag.slug, tag.label]));
+/** 年份筛选项：当前分类内实际出现过的年份，倒序去重 */
+const years = [...new Set(items.map((item) => item.year))].sort((a, b) => b - a);
 const platformLabels = Object.fromEntries(
   Object.entries(PLATFORM_LABEL).map(([slug, labels]) => [slug, labels[lang]]),
 );
@@ -84,7 +86,7 @@ const initialCards = 12;
     </div>
 
     {/* 筛选栏：通栏 sticky 折叠条，自带 .shell 内宽 */}
-    <FilterBar {t} {tags} total={items.length} />
+    <FilterBar {t} {tags} {years} total={items.length} />
 
     <div class="category-view__body shell">
       {items.length === 0 ? (

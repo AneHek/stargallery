@@ -50,9 +50,9 @@ function initGrouped(sentinel: HTMLElement | null, end: HTMLElement | null): voi
   let observer: IntersectionObserver | undefined;
   let rafId = 0;
   let loops = 0;
-  /** 待解锁分组：每次按当前 DOM 顺序读取，排序切换后仍正确 */
+  /** 待解锁分组：仅统计未被筛选隐藏（group.hidden）的分组，每次按当前 DOM 顺序读取 */
   const pending = (): HTMLElement[] =>
-    allGroups().filter((group) => group.classList.contains('is-lazy'));
+    allGroups().filter((group) => !group.hidden && group.classList.contains('is-lazy'));
 
   const finish = (): void => {
     observer?.disconnect();
@@ -79,7 +79,9 @@ function initGrouped(sentinel: HTMLElement | null, end: HTMLElement | null): voi
   };
 
   const unlockAll = (): void => {
-    allGroups().forEach((group) => group.classList.remove('is-lazy'));
+    allGroups()
+      .filter((group) => !group.hidden)
+      .forEach((group) => group.classList.remove('is-lazy'));
     finish();
   };
 
@@ -126,7 +128,15 @@ function initGrouped(sentinel: HTMLElement | null, end: HTMLElement | null): voi
    * 排序切换后旧日期可能排到前面，必须重新决定哪些分组处于懒加载状态。
    */
   const resetToFirstBatch = (): void => {
-    allGroups().forEach((group, index) => group.classList.toggle('is-lazy', index >= GROUP_BATCH));
+    const groups = allGroups();
+    const candidates = groups.filter((group) => !group.hidden);
+    // 被筛选隐藏的分组不保留 is-lazy；候选分组中只有前 2 组先展示，其余滚动解锁
+    groups.forEach((group) => {
+      if (group.hidden) group.classList.remove('is-lazy');
+    });
+    candidates.forEach((group, index) =>
+      group.classList.toggle('is-lazy', index >= GROUP_BATCH),
+    );
     observer?.disconnect();
     observer = undefined;
     if (rafId) {
@@ -146,6 +156,8 @@ function initGrouped(sentinel: HTMLElement | null, end: HTMLElement | null): voi
 
   resetToFirstBatch();
   document.addEventListener('gallery:groups-resorted', resetToFirstBatch);
+  // 年份筛选变化后重新按候选分组分配「前 2 组 + 滚动解锁」
+  document.addEventListener('gallery:filter-changed', resetToFirstBatch);
 }
 
 /**
@@ -168,9 +180,16 @@ function initFlat(sentinel: HTMLElement | null, end: HTMLElement | null): void {
     return Number.isFinite(value) && value > 0 ? value : 2;
   };
 
-  /** 尚未解锁的卡片：按当前 DOM 顺序读取，排序切换后自动跟随新顺序 */
+  /** 全部卡片 */
+  const allCells = (): HTMLElement[] =>
+    Array.from(container.querySelectorAll<HTMLElement>('[data-group-cell]'));
+
+  /** 当前未被年份等筛选隐藏的卡片 */
+  const activeCells = (): HTMLElement[] => allCells().filter((cell) => !cell.hidden);
+
+  /** 尚未解锁的可见卡片：按当前 DOM 顺序读取，排序 / 筛选切换后自动跟随新集合 */
   const pendingCells = (): HTMLElement[] =>
-    Array.from(container.querySelectorAll<HTMLElement>('[data-group-cell].is-pending'));
+    activeCells().filter((cell) => cell.classList.contains('is-pending'));
 
   /** 解锁一行（按当前列数） */
   const revealRow = (): boolean => {
@@ -204,7 +223,11 @@ function initFlat(sentinel: HTMLElement | null, end: HTMLElement | null): void {
    * 避免小窗口一次铺出远超一屏的内容。
    */
   const trimInitial = (): void => {
-    const cells = Array.from(container.querySelectorAll<HTMLElement>('[data-group-cell]'));
+    const all = allCells();
+    if (!all.length) return;
+    // 先清空 pending，按当前筛选后的可见卡片重新量首屏（隐藏卡片不占行）
+    all.forEach((cell) => cell.classList.remove('is-pending'));
+    const cells = activeCells();
     if (!cells.length) return;
     const cols = currentCols();
     const viewportBottom = window.innerHeight;
@@ -226,9 +249,21 @@ function initFlat(sentinel: HTMLElement | null, end: HTMLElement | null): void {
     return sentinel.getBoundingClientRect().top <= window.innerHeight + PREFETCH;
   };
 
-  trimInitial();
-  if (sentinel) sentinel.hidden = false;
-  if (end) end.hidden = true;
+  /** 按当前可见卡片重置首屏裁剪与哨兵（初始化 / 年份筛选变化时调用） */
+  const resetLayout = (): void => {
+    trimInitial();
+    if (!activeCells().length) {
+      if (sentinel) sentinel.hidden = true;
+      if (end) end.hidden = true;
+      return;
+    }
+    if (sentinel) sentinel.hidden = false;
+    if (end) end.hidden = true;
+    fillTo(window.innerHeight);
+    settle();
+  };
+
+  resetLayout();
 
   /**
    * 滚动事件 + rAF 节流驱动（不用 IntersectionObserver）：
@@ -250,9 +285,8 @@ function initFlat(sentinel: HTMLElement | null, end: HTMLElement | null): void {
 
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll, { passive: true });
-  // 首屏补齐：条目少或断点列数大时，首批可能不足一屏（严格不超过 100vh）
-  fillTo(window.innerHeight);
-  settle();
+  // 年份筛选变化后按新的可见卡片集合重新裁剪首屏，保持逐行懒加载而非全部展开
+  document.addEventListener('gallery:filter-changed', resetLayout);
 }
 
 export function initLazyGroups(): void {
