@@ -1,16 +1,27 @@
 /**
- * 本地填写服务（仅 Node 内置模块，v4.20）：
+ * 本地填写服务（仅 Node 内置模块，v4.27）：
  *   npm run editor → 浏览器打开 http://127.0.0.1:4329
+ *   npm run dev / npm run preview → 由 scripts/with-editor.mjs 自动拉起本服务
  *
  * 路由：
- *   GET  /                 编辑器页面
- *   GET  /editor-core.js   共用校验模块
- *   GET  /api/tags         标签表 + 分类清单 + 作品类型
- *   GET  /api/meta         各分类已有年份 / 作品类型（供下拉）
- *   GET  /api/data/<cat>   递归读该分类全部年份目录并合并；works 需 ?type=
- *   POST /api/save         按「类型 + 年份」重写目录（写前 .bak，写完清理空目录）
+ *   GET  /                     编辑器页面
+ *   GET  /editor-core.js       共用校验模块
+ *   GET  /api/tags             标签表 + 分类清单 + 作品类型
+ *   GET  /api/meta             各分类已有年份 / 作品类型（供下拉）
+ *   GET  /api/data/<cat>       递归读该分类全部年份目录并合并；works 需 ?type=
+ *   POST /api/save             按「类型 + 年份」重写目录（写前 .bak，写完清理空目录）
  *
- * 安全（v4.20）：只监听 127.0.0.1；校验 Origin；请求体上限 5MB。
+ * 本地开发/预览编辑接口（v4.26，仅分类页 localhost 按钮调用）：
+ *   GET  /api/edit/health
+ *   GET  /api/edit/works?lang=                    作品列表（改分类到作品用）
+ *   GET  /api/edit/blocks?category=               区域型分类已有区块
+ *   GET  /api/edit/source?category=&sourceId=     卡片原始信息
+ *   GET  /api/edit/region?category=&entryId=&blockIndex=
+ *   POST /api/edit/delete     仅移除 JSON 引用，空区块一并移除
+ *   POST /api/edit/move       跨分类 / 跨区块迁移并按目标结构映射字段
+ *   POST /api/edit/region     修改区块三语标题与日期；同名同时间先返回 409，merge:true 合并
+ *
+ * 安全：只监听 127.0.0.1；POST 校验 Origin 仅允许本机来源（任意端口）；请求体上限 5MB。
  */
 import { createServer } from 'node:http';
 import {
@@ -24,17 +35,73 @@ import {
 } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import * as editorCore from './editor-core.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const contentDir = join(root, 'src/content');
 const PORT = Number(process.env.EDITOR_PORT ?? 4329);
 const CATEGORIES = ['works', 'events', 'magazine', 'fanmeeting', 'airport', 'candid', 'daily'];
 const WORK_TYPES = ['film', 'tv', 'variety'];
+/** 区域型分类：条目为「区块（date + title + sources[]）」，页面上显示区域卡片 */
+const BLOCK_CATEGORIES = ['events', 'magazine', 'fanmeeting', 'airport'];
+/** 扁平分类：条目直接是卡片，无区域卡片 */
+const FLAT_CATEGORIES = ['candid', 'daily'];
+const TIMELINE_CATEGORIES = [...BLOCK_CATEGORIES, ...FLAT_CATEGORIES];
+const LANGUAGES = ['zh', 'en', 'ko'];
 const MAX_BODY = 5 * 1024 * 1024;
-const ALLOWED_HOSTS = new Set([`127.0.0.1:${PORT}`, `localhost:${PORT}`]);
 
 const tags = JSON.parse(readFileSync(join(root, 'src/data/tags.json'), 'utf8'));
 const tagRegistry = new Set(Object.keys(tags).filter((k) => !k.startsWith('_')));
+
+/** 可预期的请求错误（带 HTTP 状态码、可选字段错误列表与附加字段如合并冲突信息） */
+class HttpError extends Error {
+  constructor(status, message, errors, extra) {
+    super(message);
+    this.status = status;
+    this.errors = errors;
+    this.extra = extra;
+  }
+}
+
+/** 是否为本机来源（localhost / 127.0.0.1 任意端口） */
+function isLocalOrigin(origin) {
+  return typeof origin === 'string' && /^https?:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?$/i.test(origin);
+}
+
+/** 给响应附加本机 CORS 头（仅当 Origin 合法） */
+function applyCors(req, res) {
+  const origin = req.headers.origin;
+  if (isLocalOrigin(origin)) {
+    res.setHeader('Access-Control-Allow-Origin', origin);
+    res.setHeader('Vary', 'Origin');
+    res.setHeader('Access-Control-Allow-Methods', 'GET,POST,OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+    res.setHeader('Access-Control-Max-Age', '600');
+  }
+}
+
+/** 输出 JSON 响应（禁止缓存：编辑后再次打开弹窗必须读到最新数据） */
+function sendJson(res, status, payload) {
+  res.writeHead(status, {
+    'Content-Type': 'application/json; charset=utf-8',
+    'Cache-Control': 'no-store',
+  });
+  res.end(JSON.stringify(payload));
+}
+
+/** 统一错误响应体（附加合并冲突等扩展字段） */
+function errorBody(error) {
+  const status = error instanceof HttpError ? error.status : 500;
+  return {
+    status,
+    body: {
+      ok: false,
+      error: error.message,
+      ...(error.errors ? { errors: error.errors } : {}),
+      ...(error.extra ?? {}),
+    },
+  };
+}
 
 /** 读取静态文件 */
 function serveFile(res, path, contentType) {
@@ -82,11 +149,30 @@ function entryIdOf(collection, file) {
   return relative(join(contentDir, collection), file).replaceAll('\\', '/').replace(/\.json$/, '');
 }
 
+/** entryKey：与 src/lib/data.ts 一致（斜杠换连字符） */
+function entryKeyOf(id) {
+  return id.replaceAll('/', '-');
+}
+
+/** 读取集合全部 entry（保留 id / key / 文件路径与 items 引用，供编辑接口原地修改） */
+function loadEntries(collection) {
+  return listFiles(collection).map((file) => {
+    const id = entryIdOf(collection, file);
+    const payload = JSON.parse(readFileSync(file, 'utf8'));
+    return {
+      id,
+      key: entryKeyOf(id),
+      file,
+      items: Array.isArray(payload?.items) ? payload.items : [],
+    };
+  });
+}
+
 /** 读取整集合：entries 保留 id，items 为合并后的条目（works 可按 type 过滤） */
 function loadCollection(collection, { type } = {}) {
-  const entries = listFiles(collection).map((file) => ({
-    id: entryIdOf(collection, file),
-    items: JSON.parse(readFileSync(file, 'utf8'))?.items ?? [],
+  const entries = loadEntries(collection).map((entry) => ({
+    id: entry.id,
+    items: entry.items,
   }));
   const selected = type ? entries.filter((entry) => entry.id.startsWith(`${type}/`)) : entries;
   return { entries, items: selected.flatMap((entry) => entry.items) };
@@ -114,9 +200,12 @@ function meta() {
   return out;
 }
 
-/** 条目日期决定年份目录；非法日期直接抛出，避免写进错误目录 */
+/**
+ * 条目日期决定年份目录（支持 YYYY / YYYY-MM / YYYY-MM-DD，与 schema 一致）；
+ * 非法日期直接抛出，避免写进错误目录。
+ */
 function yearOf(date) {
-  if (typeof date !== 'string' || !/^\d{4}-\d{2}/.test(date)) {
+  if (typeof date !== 'string' || !/^\d{4}(?:-\d{2}(?:-\d{2})?)?$/.test(date)) {
     throw new Error(`条目 date 非法，无法决定年份目录：${JSON.stringify(date)}`);
   }
   return date.slice(0, 4);
@@ -133,13 +222,55 @@ function groupBy(items, keyFn) {
   return map;
 }
 
+/** 深拷贝 JSON 数据（编辑迁移时隔离原对象引用） */
+function clone(value) {
+  return value === undefined ? undefined : JSON.parse(JSON.stringify(value));
+}
+
+/** 多语字段按「当前语言 → zh → 首个非空语言」取文本（与 pickText 对齐） */
+function textOf(value, lang = 'zh') {
+  if (typeof value === 'string') return value;
+  if (!value || typeof value !== 'object') return '';
+  const order = [lang, 'zh', ...LANGUAGES, 'en', 'ko'];
+  for (const key of order) {
+    if (typeof value[key] === 'string' && value[key].trim()) return value[key];
+  }
+  return '';
+}
+
 /**
- * 重写分组对应的数据文件，并清理该分类下的空目录。
+ * 多语标题的「同名」签名：按 zh / en / ko 各自的回退结果拼接。
+ * 例如 { zh: 'X' } 与 { zh: 'X', en: 'X', ko: 'X' } 视为同名，而 en/ko 译文不同的标题不视为同名。
+ */
+function titleSignature(value) {
+  return LANGUAGES.map((lang) => textOf(value, lang)).join('\u0000');
+}
+
+/** 清理所有年份子目录中没有数据文件的空目录（只剩 .bak / .tmp 也视为空目录） */
+function pruneEmptyDirs(base) {
+  if (!existsSync(base)) return;
+  const prune = (dir) => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      if (!entry.isDirectory()) continue;
+      const full = join(dir, entry.name);
+      prune(full);
+      const remaining = readdirSync(full).filter(
+        (name) => !name.endsWith('.bak') && !name.endsWith('.tmp'),
+      );
+      if (remaining.length === 0) rmSync(full, { recursive: true, force: true });
+    }
+  };
+  prune(base);
+}
+
+/**
+ * 重写整个集合的数据文件（按 key 分目录），并清理作用域内不再有数据的旧文件与空目录。
  * @param {string} collection 分类
  * @param {Map<string, any[]>} buckets key = `${year}` 或 `${type}/${year}`
+ * @param {{ scopePrefix?: string }} options scopePrefix 限定清理范围（旧保存接口按作品类型时使用）
  * @returns {Set<string>} 实际写出的文件路径
  */
-function rewrite(collection, buckets) {
+function writeCollection(collection, buckets, { scopePrefix = '' } = {}) {
   const written = new Set();
   for (const [key, items] of buckets) {
     if (!items.length) continue;
@@ -150,23 +281,537 @@ function rewrite(collection, buckets) {
     atomicWrite(file, `${JSON.stringify({ items }, null, 2)}\n`);
     written.add(file);
   }
-  // 清理空目录：删掉条目被移走的年份 / 类型目录
   const base = join(contentDir, collection);
   if (!existsSync(base)) return written;
-  const prune = (dir) => {
-    for (const entry of readdirSync(dir, { withFileTypes: true })) {
-      if (!entry.isDirectory()) continue;
-      const full = join(dir, entry.name);
-      prune(full);
-      if (readdirSync(full).length === 0) rmSync(full, { recursive: true, force: true });
-    }
-  };
-  prune(base);
+  // 删除本次重写后不应再存在的旧文件（例如跨年迁移后清空的原年份文件）
+  for (const file of listFiles(collection)) {
+    const id = entryIdOf(collection, file);
+    if (scopePrefix && !id.startsWith(scopePrefix)) continue;
+    if (!written.has(file)) rmSync(file, { force: true });
+  }
+  pruneEmptyDirs(base);
   return written;
 }
 
+/** 时间线分类条目按年份分桶并落盘 */
+function persistTimeline(category, entries) {
+  const items = entries.flatMap((entry) => entry.items);
+  return writeCollection(category, groupBy(items, (item) => yearOf(item.date)));
+}
+
+/** 作品条目按「类型目录 + 年份」分桶并落盘（类型取 entry id 首段，不写回条目） */
+function persistWorks(entries) {
+  const buckets = new Map();
+  for (const entry of entries) {
+    const type = entry.id.split('/')[0];
+    if (!WORK_TYPES.includes(type)) throw new Error(`作品 entry 类型目录非法：${entry.id}`);
+    for (const item of entry.items) {
+      const key = `${type}/${yearOf(item.date)}`;
+      if (!buckets.has(key)) buckets.set(key, []);
+      buckets.get(key).push(item);
+    }
+  }
+  return writeCollection('works', buckets);
+}
+
+/** 定位卡片（sourceId 与 src/lib/data.ts 生成规则一致：区域 `${key}:${b}-${s}`，扁平 `${key}:f-${i}`） */
+function locateSource(category, sourceId) {
+  if (!TIMELINE_CATEGORIES.includes(category)) {
+    throw new HttpError(400, '仅六个时间线分类的卡片支持编辑');
+  }
+  if (typeof sourceId !== 'string' || !sourceId) throw new HttpError(400, '缺少 sourceId');
+  const entries = loadEntries(category);
+  if (BLOCK_CATEGORIES.includes(category)) {
+    for (const entry of entries) {
+      for (let blockIndex = 0; blockIndex < entry.items.length; blockIndex += 1) {
+        const block = entry.items[blockIndex];
+        if (!block || !Array.isArray(block.sources)) continue;
+        for (let sourceIndex = 0; sourceIndex < block.sources.length; sourceIndex += 1) {
+          if (`${entry.key}:${blockIndex}-${sourceIndex}` === sourceId) {
+            return {
+              entries,
+              entry,
+              block,
+              blockIndex,
+              blockKey: `${entry.key}:${blockIndex}`,
+              source: block.sources[sourceIndex],
+              sourceIndex,
+              kind: 'source',
+              date: block.date,
+              title: block.title,
+            };
+          }
+        }
+      }
+    }
+  } else {
+    for (const entry of entries) {
+      for (let index = 0; index < entry.items.length; index += 1) {
+        if (`${entry.key}:f-${index}` === sourceId) {
+          const item = entry.items[index];
+          return {
+            entries,
+            entry,
+            item,
+            index,
+            kind: 'flat',
+            source: item,
+            date: item.date,
+            title: item.title,
+          };
+        }
+      }
+    }
+  }
+  throw new HttpError(404, '未找到目标卡片（数据可能已更新，请刷新页面后重试）');
+}
+
+/** 定位区域型分类的区块（entryId + 文件内区块下标） */
+function locateBlock(category, entryId, blockIndex) {
+  if (!BLOCK_CATEGORIES.includes(category)) {
+    throw new HttpError(400, '仅活动 / 杂志 / 粉丝见面会 / 机场照支持区域编辑');
+  }
+  if (typeof entryId !== 'string' || !entryId) throw new HttpError(400, '缺少 entryId');
+  const index = Number(blockIndex);
+  if (!Number.isInteger(index) || index < 0) throw new HttpError(400, 'blockIndex 非法');
+  const entries = loadEntries(category);
+  const entry = entries.find((candidate) => candidate.id === entryId);
+  const block = entry?.items[index];
+  if (!entry || !block) throw new HttpError(404, '未找到目标区域（数据可能已更新，请刷新页面后重试）');
+  return { entries, entry, block, blockIndex: index };
+}
+
+/** 校验目标编辑结果，失败抛 400（磁盘尚未改动） */
+function validateTimeline(category, entries) {
+  const items = entries.flatMap((entry) => entry.items);
+  const result = editorCore.validatePayload({ items }, category, tagRegistry);
+  if (!result.valid) throw new HttpError(400, '写入校验失败', result.errors);
+}
+
+/** 校验作品全部 entry（按类型目录分别校验 + 跨类型目录 slug 唯一） */
+function validateWorks(entries) {
+  const errors = [];
+  const slugOwner = new Map();
+  for (const entry of entries) {
+    const type = entry.id.split('/')[0];
+    const result = editorCore.validatePayload(
+      { items: entry.items },
+      'works',
+      tagRegistry,
+      WORK_TYPES.includes(type) ? type : 'tv',
+    );
+    if (!result.valid) errors.push(...result.errors);
+    for (const item of entry.items) {
+      if (!item || typeof item.slug !== 'string') continue;
+      if (slugOwner.has(item.slug) && slugOwner.get(item.slug) !== entry.id) {
+        errors.push(`作品 slug 跨目录重复：${item.slug}`);
+      }
+      slugOwner.set(item.slug, entry.id);
+    }
+  }
+  if (errors.length) throw new HttpError(400, '写入校验失败', errors);
+}
+
+/** 规范化三语标题输入：仅保留非空语言；至少需一种语言非空 */
+function normalizeTitle(input) {
+  if (typeof input === 'string') {
+    const zh = input.trim();
+    if (!zh) throw new HttpError(400, '标题不能为空');
+    return { zh };
+  }
+  if (!input || typeof input !== 'object' || Array.isArray(input)) {
+    throw new HttpError(400, '标题格式非法');
+  }
+  const out = {};
+  for (const lang of LANGUAGES) {
+    if (typeof input[lang] === 'string' && input[lang].trim()) out[lang] = input[lang].trim();
+  }
+  if (!Object.keys(out).length) throw new HttpError(400, '标题至少需填写一种语言');
+  return out;
+}
+
+/**
+ * 将原标题并入描述首行（仅用于扁平条目移入已有区域时保留标题信息）。
+ * 按语言逐项合并：目标描述无该语言则以标题作为该语言描述；已有且未包含标题则前置标题 + 换行。
+ */
+function mergeTitleIntoDescription(description, title) {
+  const desc =
+    typeof description === 'string'
+      ? { zh: description }
+      : description && typeof description === 'object'
+        ? { ...description }
+        : {};
+  const titleObj =
+    typeof title === 'string' ? { zh: title } : title && typeof title === 'object' ? title : {};
+  for (const lang of LANGUAGES) {
+    const titleText = typeof titleObj[lang] === 'string' ? titleObj[lang].trim() : '';
+    if (!titleText) continue;
+    const descText = typeof desc[lang] === 'string' ? desc[lang].trim() : '';
+    if (!descText) desc[lang] = titleText;
+    else if (!descText.includes(titleText)) desc[lang] = `${titleText}\n${desc[lang]}`;
+  }
+  const filled = Object.keys(desc).filter((key) => typeof desc[key] === 'string' && desc[key].trim());
+  if (!filled.length) return description;
+  return desc;
+}
+
+/** 统计卡片媒体中可作为作品海报的图片字符串数量（视频 / IG 对象不计） */
+function countPosterImages(media) {
+  return Array.isArray(media)
+    ? media.filter((entry) => typeof entry === 'string' && entry.trim()).length
+    : 0;
+}
+
+/** 读取并解析 JSON 请求体（带 5MB 上限） */
+function readJsonBody(req) {
+  return new Promise((resolve, reject) => {
+    let body = '';
+    let tooLarge = false;
+    req.on('data', (chunk) => {
+      if (tooLarge) return;
+      body += chunk;
+      if (body.length > MAX_BODY) {
+        tooLarge = true;
+        reject(new HttpError(413, '请求体超过 5MB'));
+        req.destroy();
+      }
+    });
+    req.on('end', () => {
+      if (tooLarge) return;
+      if (!body.trim()) return resolve({});
+      try {
+        resolve(JSON.parse(body));
+      } catch {
+        reject(new HttpError(400, '请求体不是合法 JSON'));
+      }
+    });
+    req.on('error', (error) => reject(error));
+  });
+}
+
+/** 删除卡片：仅移除 JSON 引用，来源删空后一并移除区块，不删媒体文件 */
+function handleEditDelete(body) {
+  const { category, sourceId } = body ?? {};
+  const loc = locateSource(category, sourceId);
+  if (loc.kind === 'source') {
+    loc.block.sources.splice(loc.sourceIndex, 1);
+    if (!loc.block.sources.length) {
+      const blockAt = loc.entry.items.indexOf(loc.block);
+      if (blockAt >= 0) loc.entry.items.splice(blockAt, 1);
+    }
+  } else {
+    loc.entry.items.splice(loc.index, 1);
+  }
+  validateTimeline(category, loc.entries);
+  persistTimeline(category, loc.entries);
+  return { ok: true, removed: true };
+}
+
+/**
+ * 修改分类：从原位置移除并按目标结构写入目标分类 / 区块 / 作品。
+ * 规则（v4.27）：见 docs/技术选型方案文档-v4.27.md §5.9。
+ */
+function handleEditMove(body) {
+  const { category, sourceId, targetCategory } = body ?? {};
+  const target = body?.target && typeof body.target === 'object' ? body.target : {};
+  if (!TIMELINE_CATEGORIES.includes(category)) {
+    throw new HttpError(400, '仅六个时间线分类的卡片支持修改分类');
+  }
+  if (!CATEGORIES.includes(targetCategory)) throw new HttpError(400, '未知目标分类');
+  if (targetCategory === category && FLAT_CATEGORIES.includes(category)) {
+    throw new HttpError(400, '目标分类与当前分类相同');
+  }
+
+  const loc = locateSource(category, sourceId);
+  const src = loc.source;
+  const originDate = loc.date;
+  const originTitle = loc.title;
+  const media = clone(Array.isArray(src.media) ? src.media : []);
+
+  let targetEntries = null;
+  let worksEntries = null;
+  let targetBlockRef = null;
+  let newRegion = null;
+  let flatItem = null;
+  let movedSource = null;
+
+  // 1) 先定位目标并构建迁移后的数据（失败时不改动原位置）
+  if (targetCategory === 'works') {
+    worksEntries = loadEntries('works');
+    const slug = typeof target.slug === 'string' ? target.slug : '';
+    let targetWork = null;
+    for (const entry of worksEntries) {
+      targetWork = entry.items.find((item) => item && item.slug === slug);
+      if (targetWork) break;
+    }
+    if (!targetWork) throw new HttpError(400, `未找到作品：${slug || '(空)'}`);
+
+    if (target.purpose === 'poster') {
+      const posters = media.filter((item) => typeof item === 'string' && item.trim());
+      if (!posters.length) {
+        throw new HttpError(
+          400,
+          '该卡片媒体中没有可作为海报的图片 URL（视频 / IG 帖子对象不支持作为海报）',
+        );
+      }
+      if (!Array.isArray(targetWork.poster)) targetWork.poster = [];
+      targetWork.poster.push(...posters.map((item) => item.trim()));
+    } else if (target.purpose === 'behind') {
+      const moved = {};
+      if (originDate !== undefined) moved.date = clone(originDate);
+      if (originTitle !== undefined) moved.title = clone(originTitle);
+      if (src.sourceUrl !== undefined) moved.sourceUrl = clone(src.sourceUrl);
+      if (src.description !== undefined) moved.description = clone(src.description);
+      moved.media = media;
+      if (!Array.isArray(targetWork.behindSources)) targetWork.behindSources = [];
+      targetWork.behindSources.push(moved);
+    } else {
+      throw new HttpError(400, '作品用途需为 behind（花絮）或 poster（海报）');
+    }
+  } else if (BLOCK_CATEGORIES.includes(targetCategory)) {
+    targetEntries = targetCategory === category ? loc.entries : loadEntries(targetCategory);
+    if (target.mode === 'existing') {
+      const entry = targetEntries.find((candidate) => candidate.id === target.entryId);
+      const blockIndex = Number(target.blockIndex);
+      const block =
+        entry && Number.isInteger(blockIndex) && blockIndex >= 0
+          ? entry.items[blockIndex]
+          : undefined;
+      if (!block) throw new HttpError(400, '未找到目标区域，请刷新后重试');
+      if (targetCategory === category && loc.kind === 'source' && block === loc.block) {
+        throw new HttpError(400, '目标区域与当前区域相同');
+      }
+      targetBlockRef = block;
+    } else if (target.mode === 'new') {
+      const date = typeof target.date === 'string' ? target.date.trim() : '';
+      if (!editorCore.isValidDate(date)) {
+        throw new HttpError(400, '新建区域的日期需为 YYYY-MM-DD、YYYY-MM 或 YYYY 且真实存在');
+      }
+      newRegion = { date, title: normalizeTitle(target.title), sources: [] };
+    } else {
+      throw new HttpError(400, '区域目标模式需为 existing 或 new');
+    }
+  } else {
+    targetEntries = loadEntries(targetCategory);
+  }
+
+  // 2) 组装来源对象（用于目标为区域卡片）
+  if (BLOCK_CATEGORIES.includes(targetCategory)) {
+    movedSource = {};
+    if (src.sourceUrl !== undefined) movedSource.sourceUrl = clone(src.sourceUrl);
+    if (Array.isArray(src.tags)) movedSource.tags = clone(src.tags);
+    let description = src.description;
+    // 扁平条目移入已有区域时，原标题并入描述首行，避免标题静默丢失
+    if (target.mode === 'existing' && loc.kind === 'flat' && originTitle !== undefined) {
+      description = mergeTitleIntoDescription(description, originTitle);
+    }
+    if (description !== undefined) movedSource.description = clone(description);
+    movedSource.media = media;
+  }
+
+  // 3) 组装扁平条目对象（用于目标为路人 / 日常）
+  if (FLAT_CATEGORIES.includes(targetCategory)) {
+    flatItem = { date: clone(originDate), title: clone(originTitle) };
+    if (Array.isArray(src.tags)) flatItem.tags = clone(src.tags);
+    if (src.description !== undefined) flatItem.description = clone(src.description);
+    if (src.sourceUrl !== undefined) flatItem.sourceUrl = clone(src.sourceUrl);
+    flatItem.media = media;
+  }
+
+  // 4) 移除原位置
+  if (loc.kind === 'source') {
+    loc.block.sources.splice(loc.sourceIndex, 1);
+    if (!loc.block.sources.length) {
+      const blockAt = loc.entry.items.indexOf(loc.block);
+      if (blockAt >= 0) loc.entry.items.splice(blockAt, 1);
+    }
+  } else {
+    loc.entry.items.splice(loc.index, 1);
+  }
+
+  // 5) 追加到目标（同分类时 targetEntries 就是 loc.entries，引用保持一致）
+  if (targetCategory === 'works') {
+    // 作品目标已在上方直接修改 worksEntries
+  } else if (BLOCK_CATEGORIES.includes(targetCategory)) {
+    if (targetBlockRef) {
+      if (!Array.isArray(targetBlockRef.sources)) targetBlockRef.sources = [];
+      targetBlockRef.sources.push(movedSource);
+    } else {
+      newRegion.sources.push(movedSource);
+      if (!targetEntries.length) targetEntries.push({ id: '', key: '', file: '', items: [] });
+      // 追加到最后一个 entry 的 items：落盘按年份重新分桶后位于同年份数据末尾
+      targetEntries[targetEntries.length - 1].items.push(newRegion);
+    }
+  } else {
+    if (!targetEntries.length) targetEntries.push({ id: '', key: '', file: '', items: [] });
+    targetEntries[targetEntries.length - 1].items.push(flatItem);
+  }
+
+  // 6) 全部校验通过后再落盘（校验失败抛错，磁盘保持原样）
+  if (targetCategory === 'works') {
+    validateWorks(worksEntries);
+    validateTimeline(category, loc.entries);
+    persistTimeline(category, loc.entries);
+    persistWorks(worksEntries);
+  } else if (targetCategory === category) {
+    validateTimeline(category, loc.entries);
+    persistTimeline(category, loc.entries);
+  } else {
+    validateTimeline(targetCategory, targetEntries);
+    validateTimeline(category, loc.entries);
+    persistTimeline(category, loc.entries);
+    persistTimeline(targetCategory, targetEntries);
+  }
+  return { ok: true, from: category, to: targetCategory };
+}
+
+/** 修改区域标题与日期（三语标题 + 单日期；日期跨年时自动迁移年份目录）；同名同时间冲突时可确认合并 */
+function handleEditRegion(body) {
+  const { category, entryId, blockIndex, date } = body ?? {};
+  const loc = locateBlock(category, entryId, blockIndex);
+  const nextDate = typeof date === 'string' ? date.trim() : '';
+  if (!editorCore.isValidDate(nextDate)) {
+    throw new HttpError(400, '日期需为 YYYY-MM-DD、YYYY-MM 或 YYYY 且真实存在');
+  }
+  const title = normalizeTitle(body?.title);
+  const target = findRegionConflict(loc, nextDate, title);
+
+  // 同名 + 同日期：未确认合并时先返回 409，由客户端提示「是否合并」；确认后在本次请求内完成合并
+  if (target && body?.merge !== true) {
+    throw new HttpError(409, '已存在同名同时间的区域，是否合并？', undefined, {
+      conflict: true,
+      target: {
+        entryId: target.entry.id,
+        date: target.block.date,
+        title: target.block.title,
+      },
+      sourceCount: loc.block.sources.length,
+    });
+  }
+  if (target) {
+    if (!Array.isArray(target.block.sources)) target.block.sources = [];
+    target.block.sources.push(...loc.block.sources);
+    const blockAt = loc.entry.items.indexOf(loc.block);
+    if (blockAt >= 0) loc.entry.items.splice(blockAt, 1);
+    validateTimeline(category, loc.entries);
+    persistTimeline(category, loc.entries);
+    return { ok: true, merged: true, sourceCount: target.block.sources.length };
+  }
+
+  loc.block.date = nextDate;
+  loc.block.title = title;
+  validateTimeline(category, loc.entries);
+  persistTimeline(category, loc.entries);
+  return { ok: true };
+}
+
+/**
+ * 查找同分类内与当前编辑区块「同名（多语回退文本一致）且同日期」的其他区块。
+ * 排除正在编辑的区块自身；返回首个匹配（按 entry 路径与文件内顺序）。
+ */
+function findRegionConflict(loc, date, title) {
+  const signature = titleSignature(title);
+  for (const entry of loc.entries) {
+    for (let index = 0; index < entry.items.length; index += 1) {
+      const block = entry.items[index];
+      if (!block || (entry === loc.entry && index === loc.blockIndex)) continue;
+      if (block.date === date && titleSignature(block.title) === signature) {
+        return { entry, block, blockIndex: index };
+      }
+    }
+  }
+  return null;
+}
+
+/** 处理 /api/edit/* GET 查询 */
+function handleEditGet(url) {
+  const path = url.pathname;
+  if (path === '/api/edit/health') return { ok: true, service: 'stargallery-editor', version: '4.27' };
+  if (path === '/api/edit/works') {
+    const rawLang = url.searchParams.get('lang') ?? 'zh';
+    const lang = LANGUAGES.includes(rawLang) ? rawLang : 'zh';
+    const works = loadEntries('works').flatMap((entry) => {
+      const type = entry.id.split('/')[0];
+      const kind = type === 'variety' ? 'variety' : 'film-tv';
+      return entry.items.map((item) => ({
+        slug: item.slug,
+        title: textOf(item.title, lang),
+        kind,
+        date: item.date,
+      }));
+    });
+    works.sort(
+      (a, b) =>
+        String(b.date).localeCompare(String(a.date)) || String(a.title).localeCompare(String(b.title)),
+    );
+    return { ok: true, works };
+  }
+  if (path === '/api/edit/blocks') {
+    const category = url.searchParams.get('category') ?? '';
+    if (!BLOCK_CATEGORIES.includes(category)) {
+      throw new HttpError(400, '仅活动 / 杂志 / 粉丝见面会 / 机场照支持区域列表');
+    }
+    const blocks = loadEntries(category).flatMap((entry) =>
+      entry.items.map((block, blockIndex) => ({
+        entryId: entry.id,
+        blockIndex,
+        date: block.date,
+        title: block.title,
+      })),
+    );
+    return { ok: true, blocks };
+  }
+  if (path === '/api/edit/source') {
+    const category = url.searchParams.get('category') ?? '';
+    const sourceId = url.searchParams.get('sourceId') ?? '';
+    const loc = locateSource(category, sourceId);
+    const media = loc.source.media;
+    return {
+      ok: true,
+      source: {
+        kind: loc.kind,
+        date: loc.date,
+        title: loc.title,
+        mediaCount: Array.isArray(media) ? media.length : 0,
+        imageCount: countPosterImages(media),
+        originBlock:
+          loc.kind === 'source'
+            ? { entryId: loc.entry.id, blockIndex: loc.blockIndex }
+            : null,
+      },
+    };
+  }
+  if (path === '/api/edit/region') {
+    const category = url.searchParams.get('category') ?? '';
+    const entryId = url.searchParams.get('entryId') ?? '';
+    const blockIndex = url.searchParams.get('blockIndex') ?? '';
+    const loc = locateBlock(category, entryId, blockIndex);
+    return { ok: true, region: { date: loc.block.date, title: loc.block.title } };
+  }
+  throw new HttpError(404, '未知接口');
+}
+
 const server = createServer(async (req, res) => {
+  applyCors(req, res);
   const url = new URL(req.url ?? '/', `http://127.0.0.1:${PORT}`);
+
+  // 预检请求：仅本机来源允许
+  if (req.method === 'OPTIONS') {
+    if (!isLocalOrigin(req.headers.origin)) {
+      res.writeHead(403);
+      return res.end();
+    }
+    res.writeHead(204);
+    return res.end();
+  }
+
+  // 无 Origin 的本机工具请求（如 curl）允许；带了 Origin 则必须是本机来源
+  const origin = req.headers.origin;
+  if (origin !== undefined && !isLocalOrigin(origin)) {
+    if (url.pathname.startsWith('/api/')) {
+      return sendJson(res, 403, { ok: false, error: '来源不被允许' });
+    }
+  }
 
   if (req.method === 'GET' && url.pathname === '/') {
     return serveFile(res, join(root, 'tools/editor.html'), 'text/html; charset=utf-8');
@@ -175,106 +820,111 @@ const server = createServer(async (req, res) => {
     return serveFile(res, join(root, 'tools/editor-core.js'), 'text/javascript; charset=utf-8');
   }
   if (req.method === 'GET' && url.pathname === '/api/tags') {
-    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
-    return res.end(JSON.stringify({ tags, categories: CATEGORIES, workTypes: WORK_TYPES }));
+    return sendJson(res, 200, { tags, categories: CATEGORIES, workTypes: WORK_TYPES });
   }
   if (req.method === 'GET' && url.pathname === '/api/meta') {
-    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
-    return res.end(JSON.stringify(meta()));
+    return sendJson(res, 200, meta());
+  }
+  if (req.method === 'GET' && url.pathname.startsWith('/api/edit/')) {
+    try {
+      return sendJson(res, 200, handleEditGet(url));
+    } catch (error) {
+      const { status, body } = errorBody(error);
+      return sendJson(res, status, body);
+    }
   }
   if (req.method === 'GET' && url.pathname.startsWith('/api/data/')) {
     const category = url.pathname.slice('/api/data/'.length);
     if (!CATEGORIES.includes(category)) {
-      res.writeHead(400, { 'Content-Type': 'application/json' });
-      return res.end(JSON.stringify({ ok: false, error: '未知分类' }));
+      return sendJson(res, 400, { ok: false, error: '未知分类' });
     }
     const type = url.searchParams.get('type') ?? 'tv';
     if (category === 'works' && !WORK_TYPES.includes(type)) {
-      res.writeHead(400, { 'Content-Type': 'application/json' });
-      return res.end(JSON.stringify({ ok: false, error: '未知作品类型' }));
+      return sendJson(res, 400, { ok: false, error: '未知作品类型' });
     }
     try {
       const { items } = loadCollection(category, category === 'works' ? { type } : {});
-      res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
-      return res.end(JSON.stringify({ ok: true, payload: { items } }));
+      return sendJson(res, 200, { ok: true, payload: { items } });
     } catch (error) {
-      res.writeHead(500, { 'Content-Type': 'application/json' });
-      return res.end(JSON.stringify({ ok: false, error: error.message }));
+      return sendJson(res, 500, { ok: false, error: error.message });
     }
   }
+
   if (req.method === 'POST' && url.pathname === '/api/save') {
-    // 来源校验：只接受本机编辑器页面发起的请求
-    const origin = req.headers.origin;
-    if (origin && !ALLOWED_HOSTS.has(origin.replace(/^https?:\/\//, ''))) {
-      res.writeHead(403, { 'Content-Type': 'application/json; charset=utf-8' });
-      return res.end(JSON.stringify({ ok: false, error: '来源不被允许' }));
+    try {
+      const { category, payload, type = 'tv' } = await readJsonBody(req);
+      if (!CATEGORIES.includes(category)) throw new HttpError(400, '未知分类');
+      if (category === 'works' && !WORK_TYPES.includes(type)) {
+        throw new HttpError(400, '未知作品类型');
+      }
+      if (!payload) throw new HttpError(400, '缺少 payload');
+
+      const result = editorCore.validatePayload(payload, category, tagRegistry, type);
+      if (!result.valid) {
+        return sendJson(res, 400, { ok: false, errors: result.errors });
+      }
+
+      let written;
+      if (category === 'works') {
+        // 只替换当前类型；其余类型按磁盘现状原样重写，避免误删
+        const existingEntries = loadEntries('works');
+        const otherEntries = existingEntries.filter((entry) => !entry.id.startsWith(`${type}/`));
+        const selectedEntries = payload.items.length
+          ? [{ id: `${type}/0000/works`, key: '', file: '', items: payload.items }]
+          : [];
+        written = persistWorks([...otherEntries, ...selectedEntries]);
+      } else {
+        written = writeCollection(category, groupBy(payload.items, (item) => yearOf(item.date)));
+      }
+      return sendJson(res, 200, {
+        ok: true,
+        saved: payload.items.length,
+        files: written.size,
+      });
+    } catch (error) {
+      const { status, body } = errorBody(error);
+      return sendJson(res, status, body);
     }
-
-    let body = '';
-    let tooLarge = false;
-    req.on('data', (chunk) => {
-      body += chunk;
-      if (body.length > MAX_BODY) {
-        tooLarge = true;
-        req.destroy();
-      }
-    });
-    req.on('end', async () => {
-      if (tooLarge) {
-        res.writeHead(413, { 'Content-Type': 'application/json; charset=utf-8' });
-        return res.end(JSON.stringify({ ok: false, error: '请求体超过 5MB' }));
-      }
-      try {
-        const { category, payload, type = 'tv' } = JSON.parse(body);
-        if (!CATEGORIES.includes(category)) throw new Error('未知分类');
-        if (category === 'works' && !WORK_TYPES.includes(type)) throw new Error('未知作品类型');
-
-        const core = await import('./editor-core.js');
-        const result = core.validatePayload(payload, category, tagRegistry, type);
-        if (!result.valid) {
-          res.writeHead(400, { 'Content-Type': 'application/json; charset=utf-8' });
-          return res.end(JSON.stringify({ ok: false, errors: result.errors }));
-        }
-
-        const written = new Set();
-        if (category === 'works') {
-          // 只替换当前类型；其余类型按磁盘现状原样重写，避免误删
-          const { entries } = loadCollection('works');
-          for (const workType of WORK_TYPES) {
-            const items =
-              workType === type
-                ? payload.items
-                : entries
-                    .filter((entry) => entry.id.startsWith(`${workType}/`))
-                    .flatMap((entry) => entry.items);
-            if (!items.length) continue;
-            const buckets = groupBy(items, (item) => `${workType}/${yearOf(item.date)}`);
-            for (const file of rewrite('works', buckets)) written.add(file);
-          }
-        } else {
-          const buckets = groupBy(payload.items, (item) => yearOf(item.date));
-          for (const file of rewrite(category, buckets)) written.add(file);
-        }
-
-        res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
-        res.end(
-          JSON.stringify({ ok: true, saved: payload.items.length, files: written.size }),
-        );
-      } catch (error) {
-        res.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8' });
-        res.end(JSON.stringify({ ok: false, error: error.message }));
-      }
-    });
-    return;
   }
 
-  res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
-  res.end('Not found');
+  if (req.method === 'POST' && url.pathname === '/api/edit/delete') {
+    try {
+      const body = await readJsonBody(req);
+      return sendJson(res, 200, handleEditDelete(body));
+    } catch (error) {
+      const { status, body } = errorBody(error);
+      return sendJson(res, status, body);
+    }
+  }
+  if (req.method === 'POST' && url.pathname === '/api/edit/move') {
+    try {
+      const body = await readJsonBody(req);
+      return sendJson(res, 200, handleEditMove(body));
+    } catch (error) {
+      const { status, body } = errorBody(error);
+      return sendJson(res, status, body);
+    }
+  }
+  if (req.method === 'POST' && url.pathname === '/api/edit/region') {
+    try {
+      const body = await readJsonBody(req);
+      return sendJson(res, 200, handleEditRegion(body));
+    } catch (error) {
+      const { status, body } = errorBody(error);
+      return sendJson(res, status, body);
+    }
+  }
+
+  if (req.method === 'GET' || req.method === 'HEAD') {
+    res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+    return res.end('Not found');
+  }
+  return sendJson(res, 404, { ok: false, error: '未知接口' });
 });
 
 server.listen(PORT, '127.0.0.1', () => {
-  console.log(`📝 填写工具已启动：http://127.0.0.1:${PORT}（仅本机可访问）`);
+  console.log(`📝 本地编辑服务已启动：http://127.0.0.1:${PORT}（仅本机可访问）`);
   console.log(
-    '   按 Ctrl+C 停止。写入 src/content/<category>/<YYYY>/<category>.json（原子写回 + .bak 备份）。',
+    '   编辑器页面 /api/save 与页面编辑按钮共用本服务；写入 src/content（原子写回 + .bak 备份）。',
   );
 });

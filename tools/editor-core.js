@@ -26,9 +26,27 @@ export function packLocalized(value) {
   return clean;
 }
 
-/** 日期校验：YYYY-MM-DD 或 YYYY-MM */
+/**
+ * 日期校验：YYYY-MM-DD / YYYY-MM / YYYY，并按 UTC 真实日历校验（与 schema / validate-data 对齐，拦截 2026-02-31）。
+ * @param {unknown} value 待校验值
+ * @returns {boolean} 是否为合法内容日期
+ */
 export function isValidDate(value) {
-  return typeof value === 'string' && /^\d{4}-\d{2}(?:-\d{2})?$/.test(value);
+  if (typeof value !== 'string') return false;
+  const match = /^(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?$/.exec(value);
+  if (!match) return false;
+  const year = Number(match[1]);
+  const month = match[2] === undefined ? undefined : Number(match[2]);
+  const day = match[3] === undefined ? undefined : Number(match[3]);
+  if (year < 1900 || year > 2200) return false;
+  if (month !== undefined && (month < 1 || month > 12)) return false;
+  if (day !== undefined) {
+    const d = new Date(Date.UTC(year, month - 1, day));
+    if (d.getUTCFullYear() !== year || d.getUTCMonth() !== month - 1 || d.getUTCDate() !== day) {
+      return false;
+    }
+  }
+  return true;
 }
 
 /** http(s) URL 校验 */

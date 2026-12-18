@@ -4,9 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "npm run build:chunks && astro dev",
+    "dev": "npm run build:chunks && node scripts/with-editor.mjs dev",
     "build": "npm run check && npm run validate && npm run build:chunks && astro build",
-    "preview": "astro preview",
+    "preview": "node scripts/with-editor.mjs preview",
     "validate": "node scripts/validate-data.mjs",
     "build:chunks": "node scripts/build-chunks.mjs",
     "editor": "node tools/editor-server.mjs",

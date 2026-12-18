@@ -153,6 +153,10 @@ export interface ClientItem {
 export interface BlockData {
   key: string;
   index: number;
+  /** 所属数据文件的 entry id（如 `2026/events`），本地编辑接口用于定位区域 */
+  entryId: string;
+  /** 区块在所属 entry `items` 数组中的下标（v4.26 本地编辑用） */
+  blockIndex: number;
   date: string;
   sortKey: string;
   title: string;
@@ -539,6 +543,8 @@ export async function getCategoryBlocks(
       blocks.push({
         key: `${entryKey(id)}:${index}`,
         index: globalIndex,
+        entryId: id,
+        blockIndex: index,
         date: block.date,
         sortKey,
         title,

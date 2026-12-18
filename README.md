@@ -23,25 +23,40 @@
 ```bash
 npm install
 
-npm run dev       # 开发服务器（http://localhost:4321/Wiki/stargallery_geewonii/，路径带 base）
+npm run dev       # 开发服务器（http://localhost:4321/Wiki/stargallery_geewonii/，路径带 base）；自动拉起本地编辑服务
 npm run build     # 类型检查 + 校验数据 + 重建分片 + 输出静态站点到 dist/
-npm run preview   # 预览 dist/ 产物（http://localhost:4321/Wiki/stargallery_geewonii/）
+npm run preview   # 预览 dist/ 产物（http://localhost:4321/Wiki/stargallery_geewonii/）；自动拉起本地编辑服务
 ```
 
 ### 1.3 常用命令
 
 | 命令 | 作用 |
 |---|---|
-| `npm run dev` | 开发服务器；改 JSON / 组件后热更新 |
+| `npm run dev` | 开发服务器；改 JSON / 组件后热更新；自动拉起本地编辑服务（`127.0.0.1:4329`，已在运行则复用） |
+| `npm run preview` | 预览 `dist/` 静态产物；同样自动拉起本地编辑服务（页面编辑保存后需重新 `npm run build` 才会反映到静态预览） |
 | `npm run validate` | 校验目录层级与年份一致性、日期（真实日历）、视频对象、图片存在性、作品必填项（`slug` 跨目录唯一、类型目录与形态匹配、不得含 `kind`）、`watchLinks` 平台枚举、`tags` 三语格式、外链协议等 |
 | `npm run check` | Astro / TypeScript 类型检查 |
 | `npm run i18n:report` | 三语翻译覆盖率与缺失清单（按年份目录展开；缺失按回退链处理，不阻塞构建） |
 | `npm run build:chunks` | 生成静态 JSON 分片到 `public/data/`（页面已不 fetch，`dev` / `build` 自动执行；构建后断言 `sourceId` 同分类唯一） |
 | `npm run build` | `check` + `validate` + `build:chunks` + `astro build` |
-| `npm run editor` | 本地填写服务，浏览器打开 `http://127.0.0.1:4329`（仅本机可访问；按「类型 + 年份」读写目录） |
+| `npm run editor` | 本地填写服务，浏览器打开 `http://127.0.0.1:4329`（仅本机可访问；按「类型 + 年份」读写目录；`dev` / `preview` 会自动启动同一服务，也可单独运行） |
 | `npm run fetch-media` | 递归扫描全部年份目录，外链图片（含作品 `behindSources[].media`）下载为本地 WebP 并改写 JSON（先加 `-- --dry-run` 只看改动） |
 
-### 1.4 部署前检查
+### 1.4 本地编辑模式（dev / preview，v4.27）
+
+仅当页面通过 `localhost` / `127.0.0.1` / `::1` 访问时启用（`astro dev`、`astro preview` 天然满足；部署到线上域名时不加载编辑脚本、不显示按钮）：
+
+- 六个时间线分类页（活动 / 杂志 / 粉丝见面会 / 机场照 / 路人照 / 日常照）的每张卡片右上角出现「删除」「改分类」按钮；活动 / 杂志 / 粉丝见面会 / 机场照的区域卡片标题旁出现「修改」按钮（改三语标题与日期）。作品页与作品详情页不加按钮。
+- 「改分类」弹窗一级列出 7 大分类（作品 / 活动 / 杂志 / 粉丝见面会 / 机场照 / 路人照 / 日常照）：
+  - 目标为活动 / 杂志 / 粉丝见面会 / 机场照：二级选择已有区域，或新建区域（三语标题 + 日期，随卡片原值预填）；
+  - 目标为作品：二级选择具体作品 + 用途——「花絮」追加到该作品 `behindSources[]`；「海报」仅把卡片媒体中的图片字符串 URL 追加到该作品 `poster[]`（视频 / IG 帖子对象不可作为海报，无图片项时禁用）；
+  - 目标为路人照 / 日常照：按扁平条目结构直接写入（来源自身分类不可选）。
+- 字段按目标结构映射：区域来源缺少的 `date` / `title` 取原区块；移入已有区域时丢弃原标题/日期（扁平条目原标题并入描述首行）；作品花絮不存 `tags`；删除仅移除 JSON 引用、不删媒体文件，区域来源删空后区块一并移除。
+- 区域修改保存时若与同分类其他区域「同名同时间」（`date` 相等且 zh/en/ko 回退标题文本一致），弹窗先提示「是否合并」：确认后把当前区域来源按顺序追加到已有区域并移除当前区域（已有区域标题与日期保持不变），取消则不写入。
+- 写入经由 `tools/editor-server.mjs` 新增的 `/api/edit/*` 接口（仅监听 `127.0.0.1:4329`，Origin 仅允许本机来源；JSON 响应 `Cache-Control: no-store`；写前 `.bak`、原子写回、按年/类型目录全量重写并清理空目录）。弹窗每次实时拉取区域 / 作品列表，修改区域后「修改分类」显示最新标题与日期。`dev` 保存后页面自动刷新；`preview` 为静态产物，保存后会提示重新 `npm run build`。
+- 区域卡片定位字段：`BlockData` 新增 `entryId` / `blockIndex`，`DateGroup.astro` 输出 `data-entry-id` / `data-block-index`；脚本与全部接口契约见 `docs/技术选型方案文档-v4.27.md` §5.9。
+
+### 1.5 部署前检查
 
 1. `astro.config.mjs` 的 `site` 为站点域名、`base` 为子路径（当前 `/Wiki/stargallery_geewonii`）；canonical / hreflang / 资源 URL 都依赖它。
 2. 执行 `npm run build`，确认 `dist/` 生成成功（当前 97 个 HTML）。
@@ -72,10 +87,10 @@ src/
   views/                        页面实现（Home / Works / WorkDetail / Category / Tags）
   pages/                        薄路由壳；[lang]/ 只生成 en / ko；works/{slug} 为详情页
   components/                   Header、抽屉、书脊卡、海报轮播、花絮卡、弹窗、返回顶部、进度线…
-  scripts/                      原生 TS 交互（筛选排序、分组加载、弹窗、海报轮播、拖拽、视频、懒加载与图片并发队列、头像随机/轮播）
+  scripts/                      原生 TS 交互（筛选排序、分组加载、弹窗、海报轮播、拖拽、视频、懒加载与图片并发队列、头像随机/轮播、本地编辑 admin-edit）
   styles/global.css             全局样式、断点、层级与色板令牌
-scripts/                        数据校验、分片构建、迁移、外链本地化、花絮来源迁移
-tools/                          本地填写表单与服务
+scripts/                        数据校验、分片构建、迁移、外链本地化、花絮来源迁移、with-editor（dev/preview 自动拉起编辑服务）
+tools/                          本地填写表单与编辑服务（editor-server / editor-core / editor.html）
 astro.config.mjs                site / base / i18n 配置
 ```
 
@@ -88,10 +103,10 @@ astro.config.mjs                site / base / i18n 配置
 - **目录结构（v4.20）**：数据文件落在 `src/content/<分类>/<YYYY>/<分类>.json`；作品为 `src/content/works/<film|tv|variety>/<YYYY>/works.json`。文件夹名是年份（条目 `date` 前 4 位），作品额外有一层类型目录；空年份 / 空类型不建目录，也不放 `.gitkeep`。
 - **集合加载（Content Layer）**：`src/content.config.ts` 为每个分类声明 `glob` loader，扫描 `src/content/<分类>/**/*.json`；每个 JSON 分片是一个 entry（id 为相对集合目录的路径，如 `tv/2026/works`），新增年份 / 类型目录无需改配置。
 - **空集合警告**：某分类目录没有任何 JSON（当前 `candid` 无数据）时，`check` / `build` / `dev` 会打印 `[glob-loader] No files found...` 与 `The collection "candid" does not exist or is empty` 警告；这是 Content Layer 对空集合的提示，不影响退出码与页面生成，放入数据后自动消失。
-- **每个 JSON 顶层只有 `{ "items": [...] }`**，不再写 `_comment`；字段含义见 `docs/技术选型方案文档-v4.25.md`（§5.2 schema、§5.8 目录与文件规范）。
+- **每个 JSON 顶层只有 `{ "items": [...] }`**，不再写 `_comment`；字段含义见 `docs/技术选型方案文档-v4.27.md`（§5.2 schema、§5.8 目录与文件规范）。
 - 备份与迁移产物统一用 `.bak` 后缀（已 gitignore），不会被当作数据文件扫描。
 - 多语字段（`title` / `description` / `roleName` / `behindSources[].title` 等）：可写中文字符串，或 `{ "zh": "...", "en": "...", "ko": "..." }`；缺失语言按「当前语言 → 中文 → 首个非空值」回退。描述里的 `\n` 渲染为换行。
-- `date` 支持 `YYYY-MM-DD` 与 `YYYY-MM`；排序时 `YYYY-MM` 归一为当月 1 日，展示「yyyy 年 m 月」。
+- `date` 支持 `YYYY-MM-DD`、`YYYY-MM` 与 `YYYY`（仅知年份）；排序时 `YYYY-MM` 归一为当月 1 日、`YYYY` 归一为当年 1 月 1 日，展示对应年月 / 年份精度。
 - 媒体统一走 `media` 数组，至少 1 项：
   - 图片：直接写 URL 字符串；本地路径以 `/` 开头且文件存在于 `public/`，或 `https://` 外链。
   - **Instagram 帖子**：图片位置可填 `https://www.instagram.com/p/<短码>/`（兼容 `/reel/`、`/tv/`），或对象 `{ "url": "https://www.instagram.com/p/<短码>/", "poster": "/images/..." }`（`poster` 可本地或 https，**无 `embed` / `duration`**）。弹窗自动换成官方 embed 并裁顶栏、回填高度；卡片首图取 `poster`，首项无 `poster` 时显示三语提示图 `placeholder-ig-post.webp`（点击查看IG帖子详情）；IG 不在数组首项时可省略 `poster` 只填帖子链接。
@@ -335,6 +350,7 @@ astro.config.mjs                site / base / i18n 配置
 - **分类 slug 与作品 `slug` 确定后不要更改**（后者等于换 URL）。
 - **路径约定**：`public/` 资源渲染时必须经 `assetPath()` 加 `base`；数据文件里仍写 `/` 开头。
 - **性能预算**：单页 HTML ≤80KB、内嵌 JSON ≤40KB、首屏 JS ≤18KB（gzip）；正文零 Web Font，仅书名使用 1 个自托管子集字体。
+- **本地编辑模式只在本机生效**：`dev` / `preview` 通过 `localhost` / `127.0.0.1` 访问时分类页才注入编辑按钮并写入 `src/content`；线上域名不加载编辑脚本。接口与字段映射见 `docs/技术选型方案文档-v4.27.md` §5.9。
 - **验收命令**：内容改动后至少跑 `npm run check`、`npm run validate`、`npm run build`，全绿再部署。
 - **改架构先改文档**：涉及 schema、路由或加载策略的调整，先更新技术说明再改代码，并在提交信息里写清影响面。
 

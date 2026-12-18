@@ -67,7 +67,7 @@ const initialCards = 12;
 
 <Base lang={lang} title={title}>
   {/* 根容器不再用 grid：sticky 子项在 grid 行内无法跨行吸附，筛选栏必须是独立区块 */}
-  <div class="category-view" data-layout={layout}>
+  <div class="category-view" data-layout={layout} data-edit-category={category}>
     <div class="category-view__intro shell">
       <header class="category-view__header">
         <h1>
@@ -149,6 +149,11 @@ const initialCards = 12;
     }
     initDateGroups();
     initLazyGroups();
+
+    // v4.26：仅本机 dev/preview 访问分类页时按需加载卡片/区域编辑脚本（线上构建不加载）
+    if (['localhost', '127.0.0.1', '::1', '[::1]'].includes(location.hostname)) {
+      void import('../scripts/admin-edit').then(({ initAdminEdit }) => initAdminEdit());
+    }
   </script>
 </Base>
 
