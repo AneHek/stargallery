@@ -200,32 +200,9 @@
       ]
     },
     {
-      "date": "2024-03-15",
+      "date": "2024-03-14",
       "title": {
         "zh": "BVLGARI Studio B.zero1 品牌宣传"
-      },
-      "sources": [
-        {
-          "sourceUrl": "https://www.instagram.com/p/C4h7HjWy4lB/",
-          "description": {
-            "zh": "宝格丽 宝格丽 宝格丽工作室 B.zero1 ✨"
-          },
-          "media": [
-            {
-              "url": "https://www.instagram.com/p/C4h7HjWy4lB/",
-              "poster": "/images/ig/2024-03/ig_geewonii_2024-03-15_C4h7HjWy4lB_0.jpg"
-            }
-          ],
-          "tags": [
-            "bvlgari"
-          ]
-        }
-      ]
-    },
-    {
-      "date": "2024-03",
-      "title": {
-        "zh": "品牌活动"
       },
       "sources": [
         {
@@ -245,6 +222,21 @@
               "embed": "https://www.youtube.com/embed/qsGHMRkTL10?cc_load_policy=1",
               "duration": "00:02:59"
             }
+          ]
+        },
+        {
+          "sourceUrl": "https://www.instagram.com/p/C4h7HjWy4lB/",
+          "description": {
+            "zh": "宝格丽 宝格丽 宝格丽工作室 B.zero1 ✨"
+          },
+          "media": [
+            {
+              "url": "https://www.instagram.com/p/C4h7HjWy4lB/",
+              "poster": "/images/ig/2024-03/ig_geewonii_2024-03-15_C4h7HjWy4lB_0.jpg"
+            }
+          ],
+          "tags": [
+            "bvlgari"
           ]
         }
       ]

@@ -444,6 +444,20 @@
           "media": [
             "https://www.highziumstudio.com/wp-content/uploads/2024/05/하이지음스튜디오-김지원-데뷔-14년-만에-첫-팬미팅-BE-MY-ONE-개최_240503-scaled.jpg"
           ]
+        },
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=3vp_FjFCcJc",
+          "description": {
+            "zh": "金智媛的脸蛋让人无法闭上眼😳\n发呆时间也能这么可爱吗🥹 智媛说：“一起听雷声、闭上眼睛吧～” 结果全场只有她自己闭眼，还自己笑场😂 这份安静又温暖的时光，谢谢你愿意分享💛"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=3vp_FjFCcJc",
+              "embed": "https://www.youtube.com/embed/3vp_FjFCcJc?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/3vp_FjFCcJc/sddefault.jpg",
+              "duration": "00:02:54"
+            }
+          ]
         }
       ]
     },

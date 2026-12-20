@@ -1,29 +1,6 @@
 {
   "items": [
     {
-      "date": "2020-12-21",
-      "title": {
-        "zh": "棚拍写真"
-      },
-      "sources": [
-        {
-          "sourceUrl": "https://www.instagram.com/p/CJDsYMNhrhW/",
-          "description": {
-            "zh": "🤍"
-          },
-          "media": [
-            {
-              "url": "https://www.instagram.com/p/CJDsYMNhrhW/",
-              "poster": "/images/ig/2020-12/ig_geewonii_2020-12-21_CJDsYMNhrhW_0.jpg"
-            }
-          ],
-          "tags": [
-            "magazine-shoot"
-          ]
-        }
-      ]
-    },
-    {
       "date": "2020-09-21",
       "title": {
         "zh": "Marie Claire 2020年9月号 画报"
@@ -68,6 +45,15 @@
           ],
           "tags": [
             "magazine-shoot"
+          ]
+        },
+        {
+          "sourceUrl": "https://www.instagram.com/p/CA7kETVBg1x/",
+          "media": [
+            {
+              "url": "https://www.instagram.com/p/CA7kETVBg1x/",
+              "poster": "/images/ig/2020-06/ig_geewonii_2020-06-02_CA7kETVBg1x_0.jpg"
+            }
           ]
         }
       ]

@@ -1,6 +1,24 @@
 {
   "items": [
     {
+      "date": "2026-12-19",
+      "title": {
+        "zh": "🖤",
+        "en": "🖤",
+        "ko": "🖤"
+      },
+      "description": {
+        "zh": "🖤"
+      },
+      "sourceUrl": "https://www.instagram.com/p/DhHvefhlGUl/",
+      "media": [
+        {
+          "url": "https://www.instagram.com/p/DhHvefhlGUl/",
+          "poster": "/images/ig/2026-12/ig_gewonii_20261219.jpg"
+        }
+      ]
+    },
+    {
       "date": "2026-10-30",
       "title": {
         "zh": "日常随拍"
@@ -66,6 +84,27 @@
         "https://www.highziumstudio.com/wp-content/uploads/2026/06/김지원_18-scaled.jpg",
         "https://www.highziumstudio.com/wp-content/uploads/2026/06/김지원_19-2048x1365.jpg",
         "https://www.highziumstudio.com/wp-content/uploads/2026/06/김지원_20-2048x1365.jpg"
+      ]
+    },
+    {
+      "date": "2026-12",
+      "title": {
+        "zh": "Marie Claire 2026年12月号（The Whoo 数字封面）"
+      },
+      "tags": [
+        "marie-claire"
+      ],
+      "description": {
+        "zh": "金智媛外出迷彩单品公开..👀\n我们正在发行由金智媛创作的《MY 10 FAVORITES》，他与 The Who 一起装饰了 Marie Claire 的特别数字封面。从您一直在等待补货的最喜欢的巧克力，到您想要炫耀的最喜欢的物品！如果您对金智媛亲自带来的 11（？）件珍贵物品感到好奇，请立即在 Marie Claire 韩国的 YouTube 频道上查看它们。❤️ ▸Web ▸X"
+      },
+      "sourceUrl": "https://www.youtube.com/watch?v=bywamhh_XZ0",
+      "media": [
+        {
+          "url": "https://www.youtube.com/watch?v=bywamhh_XZ0",
+          "embed": "https://www.youtube.com/embed/bywamhh_XZ0?cc_load_policy=1",
+          "poster": "https://img.youtube.com/vi/bywamhh_XZ0/sddefault.jpg",
+          "duration": "00:11:17"
+        }
       ]
     }
   ]

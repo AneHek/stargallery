@@ -295,6 +295,20 @@
               "duration": "00:00:44"
             }
           ]
+        },
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=3IVfLV7JXhg",
+          "description": {
+            "zh": "金智媛真的是有名的INFP宅女公主\n只有宅女媛能把“宅”发挥到一个艺术的境界～ 光听她日常形容真的很疗愈～ 躺着、放空、看天花板不做任何事也好满足～ 能这么自在享受独处时光才是真正的宅女之神～ 这样宅宅的过日子，真的会感到很幸福～"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=3IVfLV7JXhg",
+              "embed": "https://www.youtube.com/embed/3IVfLV7JXhg?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/3IVfLV7JXhg/sddefault.jpg",
+              "duration": "00:00:45"
+            }
+          ]
         }
       ]
     },

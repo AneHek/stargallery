@@ -69,65 +69,6 @@
       ]
     },
     {
-      "date": "2019-07",
-      "title": {
-        "zh": "农心非油炸辛拉面广告拍摄"
-      },
-      "sources": [
-        {
-          "sourceUrl": "https://www.youtube.com/watch?v=Jj2ICD24yeI",
-          "tags": [
-            "nongshim",
-            "ad",
-            "making",
-            "korean-red-ginseng"
-          ],
-          "description": {
-            "zh": "[演员金智媛] 和金智媛一起吃拉面~这就是幸福吗？"
-          },
-          "media": [
-            {
-              "url": "https://www.youtube.com/watch?v=Jj2ICD24yeI",
-              "poster": "https://img.youtube.com/vi/Jj2ICD24yeI/sddefault.jpg",
-              "embed": "https://www.youtube.com/embed/Jj2ICD24yeI?cc_load_policy=1",
-              "duration": "00:01:08"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "date": "2019-06",
-      "title": {
-        "zh": "农心非油炸辛拉面广告拍摄"
-      },
-      "sources": [
-        {
-          "sourceUrl": "https://www.youtube.com/watch?v=eJG_f1lh56U",
-          "tags": [
-            "nongshim",
-            "ng",
-            "filming",
-            "behind-scenes",
-            "making",
-            "rehearsal",
-            "sketch"
-          ],
-          "description": {
-            "zh": "[演员金智媛]今天的广告拍摄现场也充满了可爱。"
-          },
-          "media": [
-            {
-              "url": "https://www.youtube.com/watch?v=eJG_f1lh56U",
-              "poster": "https://img.youtube.com/vi/eJG_f1lh56U/sddefault.jpg",
-              "embed": "https://www.youtube.com/embed/eJG_f1lh56U?cc_load_policy=1",
-              "duration": "00:01:36"
-            }
-          ]
-        }
-      ]
-    },
-    {
       "date": "2019-06",
       "title": {
         "zh": "《阿斯达年代记》收官宴"
@@ -198,15 +139,7 @@
               "duration": "00:01:29"
             }
           ]
-        }
-      ]
-    },
-    {
-      "date": "2019",
-      "title": {
-        "zh": "农心非油炸辛拉面广告拍摄"
-      },
-      "sources": [
+        },
         {
           "sourceUrl": "https://www.youtube.com/watch?v=OapzjwPYA1o",
           "description": {
@@ -274,6 +207,49 @@
               "poster": "https://img.youtube.com/vi/8LDoX5EfGm8/sddefault.jpg",
               "embed": "https://www.youtube.com/embed/8LDoX5EfGm8?cc_load_policy=1",
               "duration": "00:00:16"
+            }
+          ]
+        },
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=eJG_f1lh56U",
+          "tags": [
+            "nongshim",
+            "ng",
+            "filming",
+            "behind-scenes",
+            "making",
+            "rehearsal",
+            "sketch"
+          ],
+          "description": {
+            "zh": "[演员金智媛]今天的广告拍摄现场也充满了可爱。"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=eJG_f1lh56U",
+              "poster": "https://img.youtube.com/vi/eJG_f1lh56U/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/eJG_f1lh56U?cc_load_policy=1",
+              "duration": "00:01:36"
+            }
+          ]
+        },
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=Jj2ICD24yeI",
+          "tags": [
+            "nongshim",
+            "ad",
+            "making",
+            "korean-red-ginseng"
+          ],
+          "description": {
+            "zh": "[演员金智媛] 和金智媛一起吃拉面~这就是幸福吗？"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=Jj2ICD24yeI",
+              "poster": "https://img.youtube.com/vi/Jj2ICD24yeI/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/Jj2ICD24yeI?cc_load_policy=1",
+              "duration": "00:01:08"
             }
           ]
         }

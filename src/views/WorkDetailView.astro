@@ -136,7 +136,7 @@ const serializedPayload = JSON.stringify(clientPayload).replace(/</g, '\\u003c')
   preloadImage={posters[0]?.url}
   preloadImages={posters.slice(1, 3).map((poster) => poster.url)}
 >
-  <div class="work-detail shell">
+  <div class="work-detail shell" data-edit-category="works">
     <nav class="breadcrumb">
       <ol class="breadcrumb__list">
         <li class="breadcrumb__item">
@@ -328,6 +328,11 @@ const serializedPayload = JSON.stringify(clientPayload).replace(/</g, '\\u003c')
         });
       }
       initBehindGrid({ api, items: payload.behind, batch: 24 });
+    }
+
+    // v4.30：仅本机 dev/preview 访问作品详情页时按需加载花絮卡片编辑脚本（线上构建不加载）
+    if (['localhost', '127.0.0.1', '::1', '[::1]'].includes(location.hostname)) {
+      void import('../scripts/admin-edit').then(({ initAdminEdit }) => initAdminEdit());
     }
   </script>
 </Base>

@@ -37,29 +37,6 @@
       ]
     },
     {
-      "date": "2025-11-11",
-      "title": {
-        "zh": "BVLGARI Divas' Dream 品牌宣传"
-      },
-      "sources": [
-        {
-          "sourceUrl": "https://www.instagram.com/p/DQ6foYekteF/",
-          "description": {
-            "zh": "宝格丽 DivasDream Bvlgari 合作伙伴✨🎄🤍"
-          },
-          "media": [
-            {
-              "url": "https://www.instagram.com/p/DQ6foYekteF/",
-              "poster": "/images/ig/2025-11/ig_geewonii_2025-11-11_DQ6foYekteF_0.jpg"
-            }
-          ],
-          "tags": [
-            "bvlgari"
-          ]
-        }
-      ]
-    },
-    {
       "date": "2025-11",
       "title": {
         "zh": "DUVETICA 品牌活动"
@@ -108,15 +85,7 @@
           "tags": [
             "duvetica"
           ]
-        }
-      ]
-    },
-    {
-      "date": "2025-11",
-      "title": {
-        "zh": "品牌活动"
-      },
-      "sources": [
+        },
         {
           "sourceUrl": "https://www.youtube.com/watch?v=YlimnituDa4",
           "description": {
@@ -178,25 +147,11 @@
       ]
     },
     {
-      "date": "2025-11",
+      "date": "2025-11-07",
       "title": {
         "zh": "BVLGARI 品牌活动"
       },
       "sources": [
-        {
-          "sourceUrl": "https://www.youtube.com/watch?v=FsKY4qJ8w1E",
-          "description": {
-            "zh": "令人疯狂的美貌金智媛宝格丽东京活动\n这美貌该发全国警报💥 公主与小可爱同时在线👑🦭 Golden级的存在✨"
-          },
-          "media": [
-            {
-              "url": "https://www.youtube.com/watch?v=FsKY4qJ8w1E",
-              "poster": "https://img.youtube.com/vi/FsKY4qJ8w1E/sddefault.jpg",
-              "embed": "https://www.youtube.com/embed/FsKY4qJ8w1E?cc_load_policy=1",
-              "duration": "00:00:53"
-            }
-          ]
-        },
         {
           "sourceUrl": "https://www.youtube.com/watch?v=oWQVfu4LOV4",
           "tags": [
@@ -211,6 +166,21 @@
               "poster": "https://img.youtube.com/vi/oWQVfu4LOV4/sddefault.jpg",
               "embed": "https://www.youtube.com/embed/oWQVfu4LOV4?cc_load_policy=1",
               "duration": "00:00:33"
+            }
+          ]
+        },
+        {
+          "sourceUrl": "https://www.instagram.com/p/DQ6foYekteF/",
+          "tags": [
+            "bvlgari"
+          ],
+          "description": {
+            "zh": "宝格丽 DivasDream Bvlgari 合作伙伴✨🎄🤍"
+          },
+          "media": [
+            {
+              "url": "https://www.instagram.com/p/DQ6foYekteF/",
+              "poster": "/images/ig/2025-11/ig_geewonii_2025-11-11_DQ6foYekteF_0.jpg"
             }
           ]
         }
@@ -412,34 +382,18 @@
           "tags": [
             "bvlgari"
           ]
-        }
-      ]
-    },
-    {
-      "date": "2025-09",
-      "title": {
-        "zh": "品牌活动/公开活动"
-      },
-      "sources": [
+        },
         {
-          "sourceUrl": "https://www.youtube.com/watch?v=q7OEq6puXGs",
-          "tags": [
-            "airport-look",
-            "airport",
-            "arrival",
-            "departure",
-            "incheon-airport",
-            "fashion"
-          ],
+          "sourceUrl": "https://www.youtube.com/watch?v=FsKY4qJ8w1E",
           "description": {
-            "zh": "金智媛“今天也是，善良的智媛王后担心我的饭菜👑” [机场]\n[Dispatch=记者 Kim Mi-ryu] 演员金智媛于 16 日上午经金浦国际机场飞往日本东京，出席奢华珠宝“Kaleidos：色彩、文化与工艺”展览。这一天，金智媛一早就前往出发大厅，展现出耀眼的美丽。发送"
+            "zh": "令人疯狂的美貌金智媛宝格丽东京活动\n这美貌该发全国警报💥 公主与小可爱同时在线👑🦭 Golden级的存在✨"
           },
           "media": [
             {
-              "url": "https://www.youtube.com/watch?v=q7OEq6puXGs",
-              "poster": "https://img.youtube.com/vi/q7OEq6puXGs/sddefault.jpg",
-              "embed": "https://www.youtube.com/embed/q7OEq6puXGs?cc_load_policy=1",
-              "duration": "00:03:57"
+              "url": "https://www.youtube.com/watch?v=FsKY4qJ8w1E",
+              "poster": "https://img.youtube.com/vi/FsKY4qJ8w1E/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/FsKY4qJ8w1E?cc_load_policy=1",
+              "duration": "00:00:53"
             }
           ]
         }
@@ -499,6 +453,20 @@
               "poster": "https://img.youtube.com/vi/qH2QhlmzKJ0/sddefault.jpg",
               "embed": "https://www.youtube.com/embed/qH2QhlmzKJ0?cc_load_policy=1",
               "duration": "00:00:33"
+            }
+          ]
+        },
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=zHeBnUPnsl4",
+          "description": {
+            "zh": "金智媛的美貌，这是人类吗\n现代百货Pangyo店出没的智媛 这美貌真的人类能拥有吗？！💖 回头一笑，我的心直接报修🫠💘"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=zHeBnUPnsl4",
+              "embed": "https://www.youtube.com/embed/zHeBnUPnsl4?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/zHeBnUPnsl4/sddefault.jpg",
+              "duration": "00:00:11"
             }
           ]
         }
@@ -643,23 +611,6 @@
         "zh": "BVLGARI 品牌活动"
       },
       "sources": [
-        {
-          "sourceUrl": "https://www.youtube.com/watch?v=sYNE0yryRnk",
-          "tags": [
-            "bvlgari"
-          ],
-          "description": {
-            "zh": "金智媛宝格丽大使美度再升级\n精致媛出动～ 宝格丽全球代言人就是你😍 这个wink我们先晕一波👍"
-          },
-          "media": [
-            {
-              "url": "https://www.youtube.com/watch?v=sYNE0yryRnk",
-              "poster": "https://img.youtube.com/vi/sYNE0yryRnk/sddefault.jpg",
-              "embed": "https://www.youtube.com/embed/sYNE0yryRnk?cc_load_policy=1",
-              "duration": "00:00:10"
-            }
-          ]
-        },
         {
           "sourceUrl": "https://www.youtube.com/watch?v=5aull32NdnI",
           "tags": [
@@ -857,59 +808,6 @@
       ]
     },
     {
-      "date": "2025-03-20",
-      "title": {
-        "zh": "BVLGARI Serpenti 2025 品牌活动"
-      },
-      "sources": [
-        {
-          "sourceUrl": "https://www.instagram.com/p/DFVFRqGSAMX/",
-          "description": {
-            "zh": "在蛇年之际，我与宝格丽的 Serpenti 系列携手合作，该系列象征着变化与进化。💎🐍🤍 Bvlgari BvlgariSerpenti 宝格丽Serpenti"
-          },
-          "media": [
-            {
-              "url": "https://www.instagram.com/p/DFVFRqGSAMX/",
-              "poster": "/images/ig/2025-01/ig_geewonii_2025-01-27_DFVFRqGSAMX_0.jpg"
-            }
-          ],
-          "tags": [
-            "bvlgari"
-          ]
-        },
-        {
-          "sourceUrl": "https://www.instagram.com/p/DHaqtyUSLWV/",
-          "description": {
-            "zh": "感谢香港，爱您，Serpenti！与宝格丽Serpenti一起在香港度过的时光太美妙了。🐍💎❣️ bvlgari bvlgari bvlgarihk bvlgarijewellery bvlgariwatches serpenti"
-          },
-          "media": [
-            {
-              "url": "https://www.instagram.com/p/DHaqtyUSLWV/",
-              "poster": "/images/ig/2025-03/ig_geewonii_2025-03-20_DHaqtyUSLWV_0.jpg"
-            }
-          ],
-          "tags": [
-            "bvlgari"
-          ]
-        },
-        {
-          "sourceUrl": "https://www.instagram.com/p/DHvLgJdysMo/",
-          "description": {
-            "zh": "我参观了宝格丽的Serpenti Infinito展览，展厅里到处都是Serpenti🐍💎 宝格丽 bvlgarijewelry serpentiinfinito"
-          },
-          "media": [
-            {
-              "url": "https://www.instagram.com/p/DHvLgJdysMo/",
-              "poster": "/images/ig/2025-03/ig_geewonii_2025-03-28_DHvLgJdysMo_0.jpg"
-            }
-          ],
-          "tags": [
-            "bvlgari"
-          ]
-        }
-      ]
-    },
-    {
       "date": "2025-03",
       "title": {
         "zh": "Orange Run 路跑活动"
@@ -992,15 +890,7 @@
               "duration": "00:00:29"
             }
           ]
-        }
-      ]
-    },
-    {
-      "date": "2025-03",
-      "title": {
-        "zh": "品牌活动"
-      },
-      "sources": [
+        },
         {
           "sourceUrl": "https://www.youtube.com/watch?v=QPcysicFNyo",
           "description": {
@@ -1012,6 +902,68 @@
               "poster": "https://img.youtube.com/vi/QPcysicFNyo/sddefault.jpg",
               "embed": "https://www.youtube.com/embed/QPcysicFNyo?cc_load_policy=1",
               "duration": "00:04:34"
+            }
+          ]
+        },
+        {
+          "sourceUrl": "https://www.instagram.com/p/DFVFRqGSAMX/",
+          "description": {
+            "zh": "在蛇年之际，我与宝格丽的 Serpenti 系列携手合作，该系列象征着变化与进化。💎🐍🤍 Bvlgari BvlgariSerpenti 宝格丽Serpenti"
+          },
+          "media": [
+            {
+              "url": "https://www.instagram.com/p/DFVFRqGSAMX/",
+              "poster": "/images/ig/2025-01/ig_geewonii_2025-01-27_DFVFRqGSAMX_0.jpg"
+            }
+          ],
+          "tags": [
+            "bvlgari"
+          ]
+        },
+        {
+          "sourceUrl": "https://www.instagram.com/p/DHaqtyUSLWV/",
+          "description": {
+            "zh": "感谢香港，爱您，Serpenti！与宝格丽Serpenti一起在香港度过的时光太美妙了。🐍💎❣️ bvlgari bvlgari bvlgarihk bvlgarijewellery bvlgariwatches serpenti"
+          },
+          "media": [
+            {
+              "url": "https://www.instagram.com/p/DHaqtyUSLWV/",
+              "poster": "/images/ig/2025-03/ig_geewonii_2025-03-20_DHaqtyUSLWV_0.jpg"
+            }
+          ],
+          "tags": [
+            "bvlgari"
+          ]
+        },
+        {
+          "sourceUrl": "https://www.instagram.com/p/DHvLgJdysMo/",
+          "description": {
+            "zh": "我参观了宝格丽的Serpenti Infinito展览，展厅里到处都是Serpenti🐍💎 宝格丽 bvlgarijewelry serpentiinfinito"
+          },
+          "media": [
+            {
+              "url": "https://www.instagram.com/p/DHvLgJdysMo/",
+              "poster": "/images/ig/2025-03/ig_geewonii_2025-03-28_DHvLgJdysMo_0.jpg"
+            }
+          ],
+          "tags": [
+            "bvlgari"
+          ]
+        },
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=sYNE0yryRnk",
+          "tags": [
+            "bvlgari"
+          ],
+          "description": {
+            "zh": "金智媛宝格丽大使美度再升级\n精致媛出动～ 宝格丽全球代言人就是你😍 这个wink我们先晕一波👍"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=sYNE0yryRnk",
+              "poster": "https://img.youtube.com/vi/sYNE0yryRnk/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/sYNE0yryRnk?cc_load_policy=1",
+              "duration": "00:00:10"
             }
           ]
         }

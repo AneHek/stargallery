@@ -133,6 +133,24 @@
             "https://imbbsfile.imbc.com/entertain07/highkick3_photo/201203/highkick3_photo120330160548entertain2.jpg",
             "https://imbbsfile.imbc.com/entertain07/highkick3_photo/201203/highkick3_photo120330160557entertain0.jpg"
           ]
+        },
+        {
+          "date": "2025-05-14",
+          "title": {
+            "zh": "我也想要智媛小老师"
+          },
+          "sourceUrl": "https://www.youtube.com/watch?v=aH5LeCO8aWs",
+          "description": {
+            "zh": "📚 智媛小老师上线！连英文单字都能教到笑出来🤣 💤 教到一半还可爱睡着～嗜睡症名场面来了！"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=aH5LeCO8aWs",
+              "embed": "https://www.youtube.com/embed/aH5LeCO8aWs?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/aH5LeCO8aWs/sddefault.jpg",
+              "duration": "00:00:28"
+            }
+          ]
         }
       ],
       "characterPhoto": "/images/works/role.svg",

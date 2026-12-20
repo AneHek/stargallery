@@ -1,5 +1,5 @@
 /**
- * 本地填写服务（仅 Node 内置模块，v4.27）：
+ * 本地填写服务（仅 Node 内置模块，v4.30）：
  *   npm run editor → 浏览器打开 http://127.0.0.1:4329
  *   npm run dev / npm run preview → 由 scripts/with-editor.mjs 自动拉起本服务
  *
@@ -20,6 +20,8 @@
  *   POST /api/edit/delete     仅移除 JSON 引用，空区块一并移除
  *   POST /api/edit/move       跨分类 / 跨区块迁移并按目标结构映射字段
  *   POST /api/edit/region     修改区块三语标题与日期；同名同时间先返回 409，merge:true 合并
+ *   POST /api/edit/item       修改扁平条目（路人照 / 日常照）三语标题与日期（v4.29）
+ *   （v4.30：/api/edit/source|delete|move 同时支持 category=works 的作品花絮来源）
  *
  * 安全：只监听 127.0.0.1；POST 校验 Origin 仅允许本机来源（任意端口）；请求体上限 5MB。
  */
@@ -316,10 +318,34 @@ function persistWorks(entries) {
 
 /** 定位卡片（sourceId 与 src/lib/data.ts 生成规则一致：区域 `${key}:${b}-${s}`，扁平 `${key}:f-${i}`） */
 function locateSource(category, sourceId) {
-  if (!TIMELINE_CATEGORIES.includes(category)) {
-    throw new HttpError(400, '仅六个时间线分类的卡片支持编辑');
+  if (!TIMELINE_CATEGORIES.includes(category) && category !== 'works') {
+    throw new HttpError(400, '仅六个时间线分类与作品花絮卡片支持编辑');
   }
   if (typeof sourceId !== 'string' || !sourceId) throw new HttpError(400, '缺少 sourceId');
+  if (category === 'works') {
+    // 作品花絮 key 与 data.ts 序列化一致：`${slug}-b${原始数组下标}`
+    const entries = loadEntries('works');
+    for (const entry of entries) {
+      for (const work of entry.items) {
+        const sources = Array.isArray(work?.behindSources) ? work.behindSources : [];
+        for (let index = 0; index < sources.length; index += 1) {
+          if (sources[index] && `${work.slug}-b${index}` === sourceId) {
+            return {
+              entries,
+              entry,
+              work,
+              behindIndex: index,
+              kind: 'behind',
+              source: sources[index],
+              date: sources[index].date,
+              title: sources[index].title,
+            };
+          }
+        }
+      }
+    }
+    throw new HttpError(404, '未找到目标花絮卡片（数据可能已更新，请刷新页面后重试）');
+  }
   const entries = loadEntries(category);
   if (BLOCK_CATEGORIES.includes(category)) {
     for (const entry of entries) {
@@ -493,6 +519,13 @@ function readJsonBody(req) {
 function handleEditDelete(body) {
   const { category, sourceId } = body ?? {};
   const loc = locateSource(category, sourceId);
+  if (loc.kind === 'behind') {
+    // 仅移除该花絮来源，删完保留空数组；不删除媒体文件、不触碰作品其他字段
+    loc.work.behindSources.splice(loc.behindIndex, 1);
+    validateWorks(loc.entries);
+    persistWorks(loc.entries);
+    return { ok: true, removed: true };
+  }
   if (loc.kind === 'source') {
     loc.block.sources.splice(loc.sourceIndex, 1);
     if (!loc.block.sources.length) {
@@ -509,13 +542,13 @@ function handleEditDelete(body) {
 
 /**
  * 修改分类：从原位置移除并按目标结构写入目标分类 / 区块 / 作品。
- * 规则（v4.27）：见 docs/技术选型方案文档-v4.28.md §5.9。
+ * 规则（v4.30）：见 docs/技术选型方案文档-v4.30.md §5.9。
  */
 function handleEditMove(body) {
   const { category, sourceId, targetCategory } = body ?? {};
   const target = body?.target && typeof body.target === 'object' ? body.target : {};
-  if (!TIMELINE_CATEGORIES.includes(category)) {
-    throw new HttpError(400, '仅六个时间线分类的卡片支持修改分类');
+  if (!TIMELINE_CATEGORIES.includes(category) && category !== 'works') {
+    throw new HttpError(400, '仅六个时间线分类与作品花絮卡片支持修改分类');
   }
   if (!CATEGORIES.includes(targetCategory)) throw new HttpError(400, '未知目标分类');
   if (targetCategory === category && FLAT_CATEGORIES.includes(category)) {
@@ -537,7 +570,8 @@ function handleEditMove(body) {
 
   // 1) 先定位目标并构建迁移后的数据（失败时不改动原位置）
   if (targetCategory === 'works') {
-    worksEntries = loadEntries('works');
+    // 花絮来源移到作品时复用同一份 works entries（同作品迁移时引用保持一致）
+    worksEntries = category === 'works' ? loc.entries : loadEntries('works');
     const slug = typeof target.slug === 'string' ? target.slug : '';
     let targetWork = null;
     for (const entry of worksEntries) {
@@ -601,8 +635,12 @@ function handleEditMove(body) {
     if (src.sourceUrl !== undefined) movedSource.sourceUrl = clone(src.sourceUrl);
     if (Array.isArray(src.tags)) movedSource.tags = clone(src.tags);
     let description = src.description;
-    // 扁平条目移入已有区域时，原标题并入描述首行，避免标题静默丢失
-    if (target.mode === 'existing' && loc.kind === 'flat' && originTitle !== undefined) {
+    // 扁平条目 / 作品花絮移入已有区域时，原标题并入描述首行，避免标题静默丢失
+    if (
+      target.mode === 'existing' &&
+      (loc.kind === 'flat' || loc.kind === 'behind') &&
+      originTitle !== undefined
+    ) {
       description = mergeTitleIntoDescription(description, originTitle);
     }
     if (description !== undefined) movedSource.description = clone(description);
@@ -611,6 +649,10 @@ function handleEditMove(body) {
 
   // 3) 组装扁平条目对象（用于目标为路人 / 日常）
   if (FLAT_CATEGORIES.includes(targetCategory)) {
+    // 扁平条目 schema 要求 date / title 均存在；作品花絮可能缺少 date，直接拒绝并提示
+    if (originDate === undefined || originDate === null || originDate === '' || originTitle === undefined) {
+      throw new HttpError(400, '花絮缺少日期或标题，无法移入扁平分类');
+    }
     flatItem = { date: clone(originDate), title: clone(originTitle) };
     if (Array.isArray(src.tags)) flatItem.tags = clone(src.tags);
     if (src.description !== undefined) flatItem.description = clone(src.description);
@@ -618,13 +660,15 @@ function handleEditMove(body) {
     flatItem.media = media;
   }
 
-  // 4) 移除原位置
+  // 4) 移除原位置（作品花絮：从 behindSources 删除；同作品追加已在步骤 1 完成，按原下标删除不影响新追加项）
   if (loc.kind === 'source') {
     loc.block.sources.splice(loc.sourceIndex, 1);
     if (!loc.block.sources.length) {
       const blockAt = loc.entry.items.indexOf(loc.block);
       if (blockAt >= 0) loc.entry.items.splice(blockAt, 1);
     }
+  } else if (loc.kind === 'behind') {
+    loc.work.behindSources.splice(loc.behindIndex, 1);
   } else {
     loc.entry.items.splice(loc.index, 1);
   }
@@ -650,9 +694,16 @@ function handleEditMove(body) {
   // 6) 全部校验通过后再落盘（校验失败抛错，磁盘保持原样）
   if (targetCategory === 'works') {
     validateWorks(worksEntries);
-    validateTimeline(category, loc.entries);
-    persistTimeline(category, loc.entries);
+    if (category !== 'works') {
+      validateTimeline(category, loc.entries);
+      persistTimeline(category, loc.entries);
+    }
     persistWorks(worksEntries);
+  } else if (category === 'works') {
+    validateTimeline(targetCategory, targetEntries);
+    validateWorks(loc.entries);
+    persistWorks(loc.entries);
+    persistTimeline(targetCategory, targetEntries);
   } else if (targetCategory === category) {
     validateTimeline(category, loc.entries);
     persistTimeline(category, loc.entries);
@@ -706,6 +757,29 @@ function handleEditRegion(body) {
 }
 
 /**
+ * 修改扁平条目（路人照 / 日常照）标题与日期；其余字段保留。
+ * 日期跨年时由 persistTimeline 按新日期重新分桶并清理空年份文件 / 空目录；
+ * 扁平条目允许同标题同时间并存，不做同名冲突合并。
+ */
+function handleEditItem(body) {
+  const { category, sourceId, date } = body ?? {};
+  if (!FLAT_CATEGORIES.includes(category)) {
+    throw new HttpError(400, '仅路人照 / 日常照的卡片支持修改标题与时间');
+  }
+  const loc = locateSource(category, sourceId);
+  const nextDate = typeof date === 'string' ? date.trim() : '';
+  if (!editorCore.isValidDate(nextDate)) {
+    throw new HttpError(400, '日期需为 YYYY-MM-DD、YYYY-MM 或 YYYY 且真实存在');
+  }
+  const title = normalizeTitle(body?.title);
+  loc.item.date = nextDate;
+  loc.item.title = title;
+  validateTimeline(category, loc.entries);
+  persistTimeline(category, loc.entries);
+  return { ok: true };
+}
+
+/**
  * 查找同分类内与当前编辑区块「同名（多语回退文本一致）且同日期」的其他区块。
  * 排除正在编辑的区块自身；返回首个匹配（按 entry 路径与文件内顺序）。
  */
@@ -726,7 +800,7 @@ function findRegionConflict(loc, date, title) {
 /** 处理 /api/edit/* GET 查询 */
 function handleEditGet(url) {
   const path = url.pathname;
-  if (path === '/api/edit/health') return { ok: true, service: 'stargallery-editor', version: '4.27' };
+  if (path === '/api/edit/health') return { ok: true, service: 'stargallery-editor', version: '4.30' };
   if (path === '/api/edit/works') {
     const rawLang = url.searchParams.get('lang') ?? 'zh';
     const lang = LANGUAGES.includes(rawLang) ? rawLang : 'zh';
@@ -909,6 +983,15 @@ const server = createServer(async (req, res) => {
     try {
       const body = await readJsonBody(req);
       return sendJson(res, 200, handleEditRegion(body));
+    } catch (error) {
+      const { status, body } = errorBody(error);
+      return sendJson(res, status, body);
+    }
+  }
+  if (req.method === 'POST' && url.pathname === '/api/edit/item') {
+    try {
+      const body = await readJsonBody(req);
+      return sendJson(res, 200, handleEditItem(body));
     } catch (error) {
       const { status, body } = errorBody(error);
       return sendJson(res, status, body);

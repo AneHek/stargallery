@@ -75,11 +75,12 @@ function cardLabel(source: BehindSourceItem): string {
       const pending = index >= INITIAL_VISIBLE;
       const cover = source.thumbnail || failedPlaceholder;
       return (
-        <button
-          class:list={['behind-card', pending && 'is-pending']}
-          type="button"
-          data-behind-id={source.key}
-        >
+        <div class="behind-cell" data-behind-cell={source.key}>
+          <button
+            class:list={['behind-card', pending && 'is-pending']}
+            type="button"
+            data-behind-id={source.key}
+          >
           <span class="behind-card__cover">
             {/* 整卡已具名，封面图 alt 置空并标 aria-hidden，避免读屏重复播报 */}
             {pending ? (
@@ -113,9 +114,10 @@ function cardLabel(source: BehindSourceItem): string {
               </span>
             ) : null}
           </span>
-          {source.date && <span class="behind-card__date">{cardDate(source)}</span>}
-          <span class="behind-card__title line-clamp-2">{source.title || workTitle}</span>
-        </button>
+            {source.date && <span class="behind-card__date">{cardDate(source)}</span>}
+            <span class="behind-card__title line-clamp-2">{source.title || workTitle}</span>
+          </button>
+        </div>
       );
     })}
   </div>
@@ -190,6 +192,24 @@ function cardLabel(source: BehindSourceItem): string {
     .behind-grid {
       --cols: 4;
     }
+  }
+
+  /* 花絮卡片外层定位容器：承载本机编辑按钮（v4.30），并让卡片撑满网格列 */
+  .behind-cell {
+    position: relative;
+    display: flex;
+    min-width: 0;
+  }
+
+  .behind-cell > .behind-card {
+    flex: 1;
+    min-width: 0;
+  }
+
+  /* 待解锁卡片隐藏时外层容器同步退出布局（:has 对首屏无 JS 同样生效） */
+  .behind-cell:has(> .behind-card.is-pending),
+  .behind-cell:has(> .behind-card[hidden]) {
+    display: none;
   }
 
   .behind-card {

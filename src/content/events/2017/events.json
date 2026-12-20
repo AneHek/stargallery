@@ -17,7 +17,7 @@
           "media": [
             {
               "url": "https://www.youtube.com/watch?v=ZIy-ALVRH9w",
-              "poster": "https://img.youtube.com/vi/ZIy-ALVRH9w/sddefault.jpg",
+              "poster": "https://img.youtube.com/vi/ZIy-ALVRH9w/hqdefault.jpg",
               "embed": "https://www.youtube.com/embed/ZIy-ALVRH9w?cc_load_policy=1",
               "duration": "00:01:30"
             }
@@ -31,7 +31,7 @@
           "media": [
             {
               "url": "https://www.youtube.com/watch?v=qOt-TYqEPo0",
-              "poster": "https://img.youtube.com/vi/qOt-TYqEPo0/sddefault.jpg",
+              "poster": "https://img.youtube.com/vi/qOt-TYqEPo0/hqdefault.jpg",
               "embed": "https://www.youtube.com/embed/qOt-TYqEPo0?cc_load_policy=1",
               "duration": "00:00:31"
             }
@@ -48,32 +48,6 @@
               "poster": "https://img.youtube.com/vi/jtZhJeQ0Rxo/sddefault.jpg",
               "embed": "https://www.youtube.com/embed/jtZhJeQ0Rxo?cc_load_policy=1",
               "duration": "00:00:36"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "date": "2017-10",
-      "title": {
-        "zh": "J.Estina广告拍摄"
-      },
-      "sources": [
-        {
-          "sourceUrl": "https://www.youtube.com/watch?v=Cn1YAsLI2yo",
-          "tags": [
-            "j-estina",
-            "making"
-          ],
-          "description": {
-            "zh": "金智媛 (Kim Ji Won) 演绎 J.Estina 手袋 2017 秋冬系列\n为 J.Estina 手袋 2017 秋冬系列拍摄女演员 Kim Ji Won 的电影"
-          },
-          "media": [
-            {
-              "url": "https://www.youtube.com/watch?v=Cn1YAsLI2yo",
-              "poster": "https://img.youtube.com/vi/Cn1YAsLI2yo/sddefault.jpg",
-              "embed": "https://www.youtube.com/embed/Cn1YAsLI2yo?cc_load_policy=1",
-              "duration": "00:00:32"
             }
           ]
         }
@@ -100,6 +74,24 @@
               "poster": "https://img.youtube.com/vi/wL16VVwVjcQ/sddefault.jpg",
               "embed": "https://www.youtube.com/embed/wL16VVwVjcQ?cc_load_policy=1",
               "duration": "00:00:37"
+            }
+          ]
+        },
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=Cn1YAsLI2yo",
+          "tags": [
+            "j-estina",
+            "making"
+          ],
+          "description": {
+            "zh": "金智媛 (Kim Ji Won) 演绎 J.Estina 手袋 2017 秋冬系列\n为 J.Estina 手袋 2017 秋冬系列拍摄女演员 Kim Ji Won 的电影"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=Cn1YAsLI2yo",
+              "poster": "https://img.youtube.com/vi/Cn1YAsLI2yo/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/Cn1YAsLI2yo?cc_load_policy=1",
+              "duration": "00:00:32"
             }
           ]
         }
@@ -218,7 +210,7 @@
           "media": [
             {
               "url": "https://www.youtube.com/watch?v=eXl5Prw5DzA",
-              "poster": "https://img.youtube.com/vi/eXl5Prw5DzA/sddefault.jpg",
+              "poster": "https://img.youtube.com/vi/eXl5Prw5DzA/hqdefault.jpg",
               "embed": "https://www.youtube.com/embed/eXl5Prw5DzA?cc_load_policy=1",
               "duration": "00:00:36"
             }

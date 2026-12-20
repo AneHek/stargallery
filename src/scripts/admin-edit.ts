@@ -1,9 +1,11 @@
 /**
- * 本地 dev/preview 卡片与区域编辑（v4.26）。
+ * 本地 dev/preview 卡片与区域编辑（v4.26，v4.29 扁平卡片追加「改其他」，v4.30 作品花絮卡片）。
  *
- * 仅在 6 个时间线分类页、且通过 localhost / 127.0.0.1 访问时由 CategoryView 按需加载：
- *  - 卡片（.media-grid__cell[data-source-id]）右上角注入「删除」「改分类」按钮；
+ * 仅在 6 个时间线分类页与作品详情页、且通过 localhost / 127.0.0.1 访问时按需加载：
+ *  - 分类页卡片（.media-grid__cell[data-source-id]）右上角注入「删除」「改分类」按钮；
+ *    路人照 / 日常照的扁平卡片额外注入「改其他」按钮（修改标题与日期，v4.29）；
  *  - 区域卡片（.date-group[data-entry-id]，仅活动/杂志/粉丝见面会/机场照）标题旁注入「修改」按钮；
+ *  - 作品详情页花絮卡片（.behind-cell[data-behind-cell]）右上角注入「删除」「改分类」按钮（v4.30）；
  *  - 弹窗通过 tools/editor-server.mjs（127.0.0.1:4329）读写 src/content JSON。
  * 生产部署（非本机域名）不会加载本模块。
  */
@@ -45,7 +47,7 @@ interface WorkOption {
 }
 
 interface SourceInfo {
-  kind: 'source' | 'flat';
+  kind: 'source' | 'flat' | 'behind';
   date?: string;
   title?: RawTitle;
   mediaCount: number;
@@ -58,13 +60,17 @@ interface RegionInfo {
   title?: RawTitle;
 }
 
+/** 三语标题 + 单一日期（区域与扁平条目编辑共用表单） */
+interface TitleDatePayload {
+  title: { zh: string; en: string; ko: string };
+  date: string;
+}
+
 /** 提交修改区域时的请求体 */
-interface RegionPayload {
+interface RegionPayload extends TitleDatePayload {
   category: EditCategory;
   entryId: string;
   blockIndex: number;
-  title: { zh: string; en: string; ko: string };
-  date: string;
 }
 
 /** 409 冲突响应体 */
@@ -115,11 +121,14 @@ const UI_TEXT: Record<Lang, Record<string, string>> = {
     deleteTitle: '删除卡片',
     deleteConfirm:
       '确认删除该卡片？仅从数据文件中移除该引用，不删除图片 / 视频文件；若所属区域删除后为空将一并移除。',
+    behindDeleteConfirm:
+      '确认删除该花絮卡片？仅从所属作品的 behindSources 中移除该条，不删除图片 / 视频文件。',
     deleteButton: '确认删除',
     moveTitle: '修改分类',
     chooseCategory: '目标分类',
     targetRegion: '目标区域',
     targetRegionPlaceholder: '请选择目标区域',
+    yearRangeHint: '当前页面年份筛选：{year} 年，仅显示 {from}–{to} 年的区域。',
     newRegionOption: '新建区域…',
     newRegionTitle: '新建区域标题（至少填写一种语言）',
     existingRegionHint:
@@ -139,8 +148,13 @@ const UI_TEXT: Record<Lang, Record<string, string>> = {
     posterHint: '海报：仅提取卡片媒体中的图片 URL 追加到作品 poster[]，标题 / 日期 / 描述 / 标签不写入。',
     posterDisabled: '（该卡片媒体中没有图片字符串，视频 / IG 帖子对象不支持作为海报）',
     flatHint: '目标为扁平分类（无区域卡片）：按扁平条目结构直接写入，日期与标题沿用卡片原值。',
+    flatMissingMeta:
+      '该卡片缺少日期或标题（作品花絮可能无日期），无法直接移入扁平分类；请先移入区域型分类并补填日期。',
     regionTitle: '修改区域',
     regionHint: '标题至少填写一种语言；日期支持 YYYY-MM-DD / YYYY-MM / YYYY 且真实存在。',
+    editItem: '改其他',
+    itemTitle: '修改标题与时间',
+    itemHint: '标题至少填写一种语言；日期支持 YYYY-MM-DD / YYYY-MM / YYYY 且真实存在。',
     mergeTitle: '合并区域？',
     mergePrompt: '已存在同名同时间的区域，是否合并？',
     mergeHint: '确认后当前区域的 {n} 个来源将追加到已有区域，当前区域卡片会被移除；已有区域的标题与日期保持不变。',
@@ -161,11 +175,14 @@ const UI_TEXT: Record<Lang, Record<string, string>> = {
     deleteTitle: 'Delete card',
     deleteConfirm:
       'Delete this card? Only the JSON reference is removed; image / video files are kept. An empty region is removed together with the card.',
+    behindDeleteConfirm:
+      'Delete this behind-the-scenes card? It is only removed from the work behindSources; image / video files are kept.',
     deleteButton: 'Delete',
     moveTitle: 'Change category',
     chooseCategory: 'Target category',
     targetRegion: 'Target region',
     targetRegionPlaceholder: 'Select a target region',
+    yearRangeHint: 'Page year filter active: {year}, showing regions from {from} to {to} only.',
     newRegionOption: 'New region…',
     newRegionTitle: 'New region title (at least one language)',
     existingRegionHint:
@@ -185,8 +202,13 @@ const UI_TEXT: Record<Lang, Record<string, string>> = {
     posterHint: 'Poster: only image URLs from card media are appended to the work poster[]; title / date / description / tags are not written.',
     posterDisabled: ' (this card has no image string media; video / IG objects cannot be posters)',
     flatHint: 'Flat category target: written as a flat item directly, keeping the card date and title.',
+    flatMissingMeta:
+      'This card lacks a date or title (some work behind-the-scenes items have no date), so it cannot move directly into a flat category. Move it to a region category and fill in the date first.',
     regionTitle: 'Edit region',
     regionHint: 'At least one language is required; date supports YYYY-MM-DD / YYYY-MM / YYYY and must exist.',
+    editItem: 'Edit info',
+    itemTitle: 'Edit title & date',
+    itemHint: 'At least one language is required; date supports YYYY-MM-DD / YYYY-MM / YYYY and must exist.',
     mergeTitle: 'Merge region?',
     mergePrompt: 'A region with the same title and date already exists. Merge into it?',
     mergeHint: 'After confirming, the {n} sources of the current region will be appended to the existing region and the current region card will be removed; the existing title and date stay unchanged.',
@@ -207,11 +229,14 @@ const UI_TEXT: Record<Lang, Record<string, string>> = {
     deleteTitle: '카드 삭제',
     deleteConfirm:
       '이 카드를 삭제할까요? JSON 참조만 제거하며 이미지 / 동영상 파일은 삭제하지 않습니다. 비게 된 영역도 함께 제거됩니다.',
+    behindDeleteConfirm:
+      '이 비하인드 카드를 삭제할까요? 소속 작품의 behindSources에서 항목만 제거하며 이미지 / 동영상 파일은 삭제하지 않습니다.',
     deleteButton: '삭제',
     moveTitle: '분류 변경',
     chooseCategory: '대상 분류',
     targetRegion: '대상 영역',
     targetRegionPlaceholder: '대상 영역 선택',
+    yearRangeHint: '현재 페이지 연도 필터: {year}년, {from}–{to}년 영역만 표시합니다.',
     newRegionOption: '새 영역…',
     newRegionTitle: '새 영역 제목 (한 가지 언어 이상)',
     existingRegionHint:
@@ -231,8 +256,13 @@ const UI_TEXT: Record<Lang, Record<string, string>> = {
     posterHint: '포스터: 카드 미디어의 이미지 URL만 작품 poster[]에 추가하며 제목 / 날짜 / 설명 / 태그는 기록하지 않습니다.',
     posterDisabled: ' (이 카드에는 이미지 문자열이 없어 포스터로 쓸 수 없습니다)',
     flatHint: '플랫 분류 대상: 영역 카드 없이 플랫 항목 구조로 바로 기록되며 날짜와 제목은 카드 값을 유지합니다.',
+    flatMissingMeta:
+      '이 카드에는 날짜 또는 제목이 없어(작품 비하인드 중 날짜가 없는 경우) 플랫 분류로 바로 이동할 수 없습니다. 영역형 분류로 이동해 날짜를 먼저 입력하세요.',
     regionTitle: '영역 수정',
     regionHint: '제목은 한 가지 언어 이상 필요하며, 날짜는 YYYY-MM-DD / YYYY-MM / YYYY 형식의 실제 날짜여야 합니다.',
+    editItem: '기타 수정',
+    itemTitle: '제목 및 날짜 수정',
+    itemHint: '제목은 한 가지 언어 이상 필요하며, 날짜는 YYYY-MM-DD / YYYY-MM / YYYY 형식의 실제 날짜여야 합니다.',
     mergeTitle: '영역 병합?',
     mergePrompt: '제목과 날짜가 같은 영역이 이미 있습니다. 병합할까요?',
     mergeHint: '확인하면 현재 영역의 출처 {n}개가 기존 영역에 추가되고 현재 영역 카드는 제거됩니다. 기존 영역의 제목과 날짜는 유지됩니다.',
@@ -536,12 +566,31 @@ export function initAdminEdit(): void {
     }
   };
 
+  /**
+   * 当前页面生效的年份筛选（仅六类时间线筛选栏页面）。
+   * 与 filter.ts 对齐：仅当 hash 中 year=YYYY 且该年份属于页面年份选项时生效；否则返回 null。
+   */
+  const getActiveYearFilter = (): number | null => {
+    // 作品详情页没有筛选栏，不应用年份筛选
+    if (category === 'works') return null;
+    if (!document.querySelector('[data-year-filter-root]')) return null;
+    const raw = new URLSearchParams(location.hash.replace(/^#/, '')).get('year') ?? '';
+    if (!/^\d{4}$/.test(raw)) return null;
+    const available = Array.from(
+      document.querySelectorAll<HTMLButtonElement>('[data-year-option]'),
+    ).some((button) => button.dataset.yearOption === raw);
+    return available ? Number(raw) : null;
+  };
+
   /** 提交删除 */
   const openDelete = (sourceId: string): void => {
     modalToken += 1;
     modal.open(L.deleteTitle);
     modal.setConfirmLabel(L.deleteButton, true);
-    modal.setBody(el('p', 'admin-edit-hint', L.deleteConfirm));
+    // 作品花絮删除只移除 behindSources 项，使用对应说明文案
+    modal.setBody(
+      el('p', 'admin-edit-hint', category === 'works' ? L.behindDeleteConfirm : L.deleteConfirm),
+    );
     modal.setConfirm(async () => {
       await apiPost('/api/edit/delete', { category, sourceId });
       afterSaved();
@@ -595,14 +644,25 @@ export function initAdminEdit(): void {
       const blocks = result.blocks;
       if (token !== secondaryToken || currentToken !== modalToken) return;
 
+      // 页面带生效年份筛选时：已有区域仅保留筛选年份 ±1 年内的区块（新建区域不受限）
+      const filterYear = getActiveYearFilter();
+      const yearRange =
+        filterYear === null ? null : { year: filterYear, from: filterYear - 1, to: filterYear + 1 };
       const filtered = blocks
         .filter((block) => {
-          if (targetCategory !== category || !source.originBlock) return true;
           // 同分类迁移时排除原区块（移回原处无意义）
-          return !(
+          if (
+            targetCategory === category &&
+            source.originBlock &&
             source.originBlock.entryId === block.entryId &&
             source.originBlock.blockIndex === block.blockIndex
-          );
+          ) {
+            return false;
+          }
+          if (!yearRange) return true;
+          const match = /^(\d{4})/.exec(String(block.date ?? '').trim());
+          const blockYear = match ? Number(match[1]) : null;
+          return blockYear !== null && blockYear >= yearRange.from && blockYear <= yearRange.to;
         })
         .sort((a, b) => String(b.date).localeCompare(String(a.date)));
 
@@ -680,7 +740,23 @@ export function initAdminEdit(): void {
         input.addEventListener('input', refresh);
       });
 
-      secondary.replaceChildren(field(L.targetRegion, select), newFields, hintNode);
+      // 年份筛选生效时在下拉上方说明范围，避免误以为区域缺失
+      const yearNote = yearRange
+        ? el(
+            'p',
+            'admin-edit-hint admin-edit-year-filter-hint',
+            L.yearRangeHint
+              .replace('{year}', String(yearRange.year))
+              .replace('{from}', String(yearRange.from))
+              .replace('{to}', String(yearRange.to)),
+          )
+        : null;
+      secondary.replaceChildren(
+        ...(yearNote ? [yearNote] : []),
+        field(L.targetRegion, select),
+        newFields,
+        hintNode,
+      );
       refresh();
     };
 
@@ -765,9 +841,17 @@ export function initAdminEdit(): void {
       refresh();
     };
 
-    /** 构建扁平目标：无二级选择，直接确认 */
+    /** 构建扁平目标：无二级选择，直接确认；来源缺日期 / 标题（如部分作品花絮）时禁用并提示 */
     const buildFlatTarget = (token: number): void => {
       if (token !== secondaryToken || currentToken !== modalToken) return;
+      const titleInputs = toTitleInputs(source.title);
+      const hasMeta =
+        Boolean(source.date) && Boolean(titleInputs.zh || titleInputs.en || titleInputs.ko);
+      if (!hasMeta) {
+        secondary.replaceChildren(el('p', 'admin-edit-hint', L.flatMissingMeta));
+        modal.setConfirm(null, false);
+        return;
+      }
       secondary.replaceChildren(el('p', 'admin-edit-hint', L.flatHint));
       modal.setConfirm(async () => submitMove(selected as EditCategory, {}), true);
     };
@@ -813,6 +897,49 @@ export function initAdminEdit(): void {
     modal.setConfirm(null, false);
   };
 
+  /**
+   * 三语标题 + 单日期表单（区域与扁平条目共用）：
+   * 预填原值，标题至少一种语言非空且日期非空才允许确认，提交回调由调用方提供。
+   */
+  const mountTitleDateForm = (
+    value: { title?: RawTitle; date?: string },
+    hintText: string,
+    onSubmit: (payload: TitleDatePayload) => Promise<void>,
+  ): void => {
+    const defaults = toTitleInputs(value.title);
+    const zhInput = textInput(defaults.zh, L.zhTitle);
+    const enInput = textInput(defaults.en, L.enTitle);
+    const koInput = textInput(defaults.ko, L.koTitle);
+    const dateInput = textInput(value.date ?? '', L.datePlaceholder);
+
+    /** 校验表单并刷新确认按钮 */
+    const refresh = (): void => {
+      const title = {
+        zh: zhInput.value.trim(),
+        en: enInput.value.trim(),
+        ko: koInput.value.trim(),
+      };
+      const date = dateInput.value.trim();
+      if (!date || !(title.zh || title.en || title.ko)) {
+        modal.setConfirm(null, false);
+        return;
+      }
+      modal.setConfirm(() => onSubmit({ title, date }), true);
+    };
+
+    modal.setBody(
+      el('p', 'admin-edit-hint', hintText),
+      field(L.zhTitle, zhInput),
+      field(L.enTitle, enInput),
+      field(L.koTitle, koInput),
+      field(L.date, dateInput),
+    );
+    [zhInput, enInput, koInput, dateInput].forEach((input) => {
+      input.addEventListener('input', refresh);
+    });
+    refresh();
+  };
+
   /** 修改区域：三语标题 + 单日期 */
   const openRegion = async (entryId: string, blockIndex: number): Promise<void> => {
     const currentToken = ++modalToken;
@@ -829,29 +956,6 @@ export function initAdminEdit(): void {
       return;
     }
     if (currentToken !== modalToken) return;
-
-    const defaults = toTitleInputs(region.title);
-    const zhInput = textInput(defaults.zh, L.zhTitle);
-    const enInput = textInput(defaults.en, L.enTitle);
-    const koInput = textInput(defaults.ko, L.koTitle);
-    const dateInput = textInput(region.date, L.datePlaceholder);
-    dateInput.placeholder = L.datePlaceholder;
-
-    /** 校验表单并刷新确认按钮 */
-    const refresh = (): void => {
-      const title = {
-        zh: zhInput.value.trim(),
-        en: enInput.value.trim(),
-        ko: koInput.value.trim(),
-      };
-      const date = dateInput.value.trim();
-      const valid = Boolean(date) && Boolean(title.zh || title.en || title.ko);
-      if (!valid) {
-        modal.setConfirm(null, false);
-        return;
-      }
-      modal.setConfirm(() => submitRegion({ category, entryId, blockIndex, title, date }, false), true);
-    };
 
     /** 提交区域修改；409 同名同时间冲突时切换为「是否合并」确认视图 */
     const submitRegion = async (
@@ -887,30 +991,41 @@ export function initAdminEdit(): void {
       modal.setConfirm(() => submitRegion(payload, true), true);
     };
 
-    modal.setBody(
-      el('p', 'admin-edit-hint', L.regionHint),
-      field(L.zhTitle, zhInput),
-      field(L.enTitle, enInput),
-      field(L.koTitle, koInput),
-      field(L.date, dateInput),
+    mountTitleDateForm(region, L.regionHint, (payload) =>
+      submitRegion({ category, entryId, blockIndex, ...payload }, false),
     );
-    [zhInput, enInput, koInput, dateInput].forEach((input) => {
-      input.addEventListener('input', refresh);
-    });
-    refresh();
   };
 
-  // 卡片右上角操作按钮（卡片外层单元格已带 data-source-id）
-  const cells = root.querySelectorAll<HTMLElement>('.media-grid__cell[data-source-id]');
-  cells.forEach((cell) => {
-    const sourceId = cell.dataset.sourceId;
-    if (!sourceId || cell.querySelector(':scope > .admin-edit__actions')) return;
+  /** 修改扁平条目（路人照 / 日常照）标题与日期 */
+  const openItemEdit = async (sourceId: string): Promise<void> => {
+    const currentToken = ++modalToken;
+    modal.open(L.itemTitle);
+    modal.setBody(el('p', 'admin-edit-loading', L.loading));
+    let source: SourceInfo;
+    try {
+      const result = await apiGet<{ source: SourceInfo }>(
+        `/api/edit/source?category=${encodeURIComponent(category)}&sourceId=${encodeURIComponent(sourceId)}`,
+      );
+      source = result.source;
+    } catch (error) {
+      if (currentToken === modalToken) modal.showError(errorMessage(error));
+      return;
+    }
+    if (currentToken !== modalToken) return;
+    mountTitleDateForm(source, L.itemHint, async ({ title, date }) => {
+      await apiPost('/api/edit/item', { category, sourceId, title, date });
+      afterSaved();
+    });
+  };
+
+  /** 构造卡片右上角操作按钮：删除 + 改分类；扁平分类追加「改其他」（v4.29） */
+  const createCardActions = (sourceId: string): HTMLElement => {
     const actions = el('div', 'admin-edit__actions');
     const deleteBtn = el('button', 'admin-edit__btn', L.delete);
     deleteBtn.type = 'button';
     deleteBtn.title = L.delete;
     deleteBtn.addEventListener('click', (event) => {
-      // 阻止冒泡到媒体弹窗的 [data-source-id] 点击委托
+      // 阻止冒泡到媒体弹窗的点击委托
       event.preventDefault();
       event.stopPropagation();
       openDelete(sourceId);
@@ -924,8 +1039,36 @@ export function initAdminEdit(): void {
       void openMove(sourceId);
     });
     actions.append(deleteBtn, moveBtn);
-    cell.append(actions);
+    // 仅扁平分类（路人照 / 日常照）追加「改其他」：修改该卡片自身的标题与时间
+    if (FLAT_CATEGORIES.has(category)) {
+      const itemBtn = el('button', 'admin-edit__btn', L.editItem);
+      itemBtn.type = 'button';
+      itemBtn.title = L.editItem;
+      itemBtn.addEventListener('click', (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        void openItemEdit(sourceId);
+      });
+      actions.append(itemBtn);
+    }
+    return actions;
+  };
+
+  // 分类页卡片（卡片外层单元格已带 data-source-id）
+  root.querySelectorAll<HTMLElement>('.media-grid__cell[data-source-id]').forEach((cell) => {
+    const sourceId = cell.dataset.sourceId;
+    if (!sourceId || cell.querySelector(':scope > .admin-edit__actions')) return;
+    cell.append(createCardActions(sourceId));
   });
+
+  // 作品详情页花絮卡片（v4.30：包装单元格带 data-behind-cell，值为 `${slug}-b${index}`）
+  if (category === 'works') {
+    root.querySelectorAll<HTMLElement>('.behind-cell[data-behind-cell]').forEach((cell) => {
+      const sourceId = cell.dataset.behindCell;
+      if (!sourceId || cell.querySelector(':scope > .admin-edit__actions')) return;
+      cell.append(createCardActions(sourceId));
+    });
+  }
 
   // 区域卡片标题旁「修改」按钮
   root.querySelectorAll<HTMLElement>('.date-group[data-entry-id]').forEach((group) => {

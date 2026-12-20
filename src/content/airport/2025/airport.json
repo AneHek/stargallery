@@ -487,6 +487,36 @@
           ]
         }
       ]
+    },
+    {
+      "date": "2025-09-16",
+      "title": {
+        "zh": "金浦国际机场出境"
+      },
+      "sources": [
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=q7OEq6puXGs",
+          "tags": [
+            "airport-look",
+            "airport",
+            "arrival",
+            "departure",
+            "incheon-airport",
+            "fashion"
+          ],
+          "description": {
+            "zh": "金智媛“今天也是，善良的智媛王后担心我的饭菜👑” [机场]\n[Dispatch=记者 Kim Mi-ryu] 演员金智媛于 16 日上午经金浦国际机场飞往日本东京，出席奢华珠宝“Kaleidos：色彩、文化与工艺”展览。这一天，金智媛一早就前往出发大厅，展现出耀眼的美丽。发送"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=q7OEq6puXGs",
+              "poster": "https://img.youtube.com/vi/q7OEq6puXGs/sddefault.jpg",
+              "embed": "https://www.youtube.com/embed/q7OEq6puXGs?cc_load_policy=1",
+              "duration": "00:03:57"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

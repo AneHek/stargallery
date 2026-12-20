@@ -602,6 +602,60 @@
             "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_14-scaled.jpg",
             "https://www.highziumstudio.com/wp-content/uploads/2024/03/김지원_15.jpg"
           ]
+        },
+        {
+          "date": "2025-06-16",
+          "title": {
+            "zh": "搭飞机时海豹媛都做什么呢"
+          },
+          "sourceUrl": "https://www.youtube.com/watch?v=U7ali7zhvqI",
+          "description": {
+            "zh": "海豹媛搭飞机前的准备，讲话靠这么近我的心脏怎么办啦💓"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=U7ali7zhvqI",
+              "embed": "https://www.youtube.com/embed/U7ali7zhvqI?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/U7ali7zhvqI/sddefault.jpg",
+              "duration": "00:00:30"
+            }
+          ]
+        },
+        {
+          "date": "2025-06-17",
+          "title": {
+            "zh": "对于彩虹屁不知所措的海豹媛"
+          },
+          "sourceUrl": "https://www.youtube.com/watch?v=lUdgps-jnQs",
+          "description": {
+            "zh": "【对彩虹屁超弱的海豹媛🌈】 天气预报很准，对彩虹屁却马上逃跑～太可爱啦💨💗"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=lUdgps-jnQs",
+              "embed": "https://www.youtube.com/embed/lUdgps-jnQs?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/lUdgps-jnQs/sddefault.jpg",
+              "duration": "00:00:18"
+            }
+          ]
+        },
+        {
+          "date": "2025-04-20",
+          "title": {
+            "zh": "金智媛精致的脸蛋精致到让人着迷"
+          },
+          "sourceUrl": "https://www.youtube.com/watch?v=7-ADJqD92kA",
+          "description": {
+            "zh": "精致的脸蛋精致到让人着迷⚡️🫠 现场发巧克力给工作人员，连临演都有份😍 摄影师都陷入的盛世美颜～ 人美心善的海豹媛，根本天使下凡😇"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=7-ADJqD92kA",
+              "embed": "https://www.youtube.com/embed/7-ADJqD92kA?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/7-ADJqD92kA/sddefault.jpg",
+              "duration": "00:00:14"
+            }
+          ]
         }
       ]
     }
