@@ -3,14 +3,18 @@
     {
       "date": "2016-08",
       "title": {
-        "zh": "SURE 2016年8月号 封面"
+        "zh": "SURE 2016年8月号 封面",
+        "en": "SURE August 2016 Cover",
+        "ko": "SURE 2016년 8월호 커버"
       },
       "sources": [
         {
           "sourceUrl": "https://www.youtube.com/watch?v=Begyna0sEpQ",
           "tags": [],
           "description": {
-            "zh": "SURE 杂志 - 八月封面女郎 - 女演员金智媛写真拍摄"
+            "zh": "SURE 杂志 - 八月封面女郎 - 女演员金智媛写真拍摄",
+            "en": "SURE Magazine — August cover girl — actress Kim Ji-won photo shoot",
+            "ko": "SURE 잡지 - 8월 커버걸 - 배우 김지원 화보 촬영"
           },
           "media": [
             {
@@ -39,7 +43,8 @@
           ],
           "description": {
             "zh": "穿着婚纱拍的画报 哈哈",
-            "ko": "웨딩 드레스 입고 했던 화보 촬영ㅎㅎ"
+            "ko": "웨딩 드레스 입고 했던 화보 촬영ㅎㅎ",
+            "en": "A pictorial shot in a wedding dress haha"
           },
           "media": [
             "/images/weibo/2016-05/20160520_083537_3977127446059493_1.jpg",
@@ -65,7 +70,9 @@
             "studio"
           ],
           "description": {
-            "en": "Pink Pink🎀"
+            "en": "Pink Pink🎀",
+            "zh": "Pink Pink🎀",
+            "ko": "핑크 핑크🎀"
           },
           "media": [
             "/images/weibo/2016-05/20160510_133713_3973579467512261_1.jpg",
@@ -80,7 +87,9 @@
     {
       "date": "2016-05-09",
       "title": {
-        "zh": "Singles 2016年5月号 画报"
+        "zh": "Singles 2016年5月号 画报",
+        "en": "Singles May 2016 Pictorial",
+        "ko": "Singles 2016년 5월호 화보"
       },
       "sources": [
         {
@@ -92,7 +101,9 @@
             "making"
           ],
           "description": {
-            "zh": "[演员金智媛]女神粉红画报的幕后花絮\n《Singles》五月号的幕后花絮"
+            "zh": "[演员金智媛]女神粉红画报的幕后花絮\n《Singles》五月号的幕后花絮",
+            "en": "[Actress Kim Ji-won] Behind the scenes of the goddess pink pictorial\nBehind the scenes of Singles' May issue",
+            "ko": "[배우 김지원] 여신 핑크 화보의 비하인드\n《Singles》 5월호 비하인드"
           },
           "media": [
             {
@@ -108,7 +119,9 @@
     {
       "date": "2016-05",
       "title": {
-        "zh": "InStyle 2016年5月号（× Beanpole）"
+        "zh": "InStyle 2016年5月号（× Beanpole）",
+        "en": "InStyle May 2016 (× Beanpole)",
+        "ko": "InStyle 2016년 5월호 (× Beanpole)"
       },
       "sources": [
         {
@@ -119,7 +132,9 @@
             "fashion"
           ],
           "description": {
-            "zh": "金智媛为 InStyle 韩国拍摄\n女演员金智媛 (Kim Ji Won) 登上 Beanpole + Instyle 韩国杂志 2016 年 5 月号广告"
+            "zh": "金智媛为 InStyle 韩国拍摄\n女演员金智媛 (Kim Ji Won) 登上 Beanpole + Instyle 韩国杂志 2016 年 5 月号广告",
+            "en": "Kim Ji-won shoots for InStyle Korea\nActress Kim Ji-won (Kim Ji Won) appears in a Beanpole + InStyle Korea May 2016 magazine ad",
+            "ko": "김지원, InStyle 코리아 촬영\n배우 김지원 (Kim Ji Won), Beanpole + InStyle 코리아 2016년 5월호 광고에 등장"
           },
           "media": [
             {
@@ -139,7 +154,9 @@
             "making"
           ],
           "description": {
-            "zh": "[演员金智媛] 美丽绽放的春天女神登场！\n与 INSTYLE、Beanpole Ladies 合作"
+            "zh": "[演员金智媛] 美丽绽放的春天女神登场！\n与 INSTYLE、Beanpole Ladies 合作",
+            "en": "[Actress Kim Ji-won] The spring goddess blooms beautifully!\nIn collaboration with InStyle and Beanpole Ladies",
+            "ko": "[배우 김지원] 아름답게 피어난 봄 여신 등장!\nINSTYLE, Beanpole Ladies와 협업"
           },
           "media": [
             {
@@ -157,7 +174,8 @@
           ],
           "description": {
             "zh": "愉快的室外画报拍摄^^",
-            "ko": "야외에서 이루어진 즐거웠던 화보 촬영^^"
+            "ko": "야외에서 이루어진 즐거웠던 화보 촬영^^",
+            "en": "A fun outdoor pictorial shoot^^"
           },
           "media": [
             "/images/weibo/2016-04/20160428_094639_3969172788773985_1.jpg",
@@ -173,7 +191,9 @@
     {
       "date": "2016-05-04",
       "title": {
-        "zh": "BNT International 2016年5月号 画报"
+        "zh": "BNT International 2016年5月号 画报",
+        "en": "BNT International May 2016 Pictorial",
+        "ko": "BNT International 2016년 5월호 화보"
       },
       "sources": [
         {
@@ -183,7 +203,9 @@
             "magazine-shoot"
           ],
           "description": {
-            "zh": "BNT International 的 Kim Ji Won\nBNT International 的女演员金智媛（2016 年 5 月）"
+            "zh": "BNT International 的 Kim Ji Won\nBNT International 的女演员金智媛（2016 年 5 月）",
+            "en": "Kim Ji Won for BNT International\nActress Kim Ji-won in BNT International (May 2016)",
+            "ko": "BNT International의 Kim Ji Won\nBNT International의 배우 김지원 (2016년 5월)"
           },
           "media": [
             {
@@ -198,7 +220,9 @@
           "sourceUrl": "https://www.youtube.com/watch?v=Bc52u41Qt3E",
           "tags": [],
           "description": {
-            "zh": "BNT International 的 Kim Ji Won\n女演员金智媛为 BNT 国际金智媛制作故事（2016 年 5 月）"
+            "zh": "BNT International 的 Kim Ji Won\n女演员金智媛为 BNT 国际金智媛制作故事（2016 年 5 月）",
+            "en": "Kim Ji Won for BNT International\nActress Kim Ji-won's making story for BNT International (May 2016)",
+            "ko": "BNT International의 Kim Ji Won\n배우 김지원의 BNT International 메이킹 스토리 (2016년 5월)"
           },
           "media": [
             {
@@ -214,7 +238,9 @@
     {
       "date": "2016-04-12",
       "title": {
-        "zh": "the Star 2016年4月号 画报"
+        "zh": "the Star 2016年4月号 画报",
+        "en": "the Star April 2016 Pictorial",
+        "ko": "the Star 2016년 4월호 화보"
       },
       "sources": [
         {
@@ -223,7 +249,9 @@
             "the-star"
           ],
           "description": {
-            "zh": "Kim Ji Won 为《Star》杂志制作故事\n女演员金智媛 (Kim Ji Won) 为《明星》杂志创作故事 2016 年 4 月"
+            "zh": "Kim Ji Won 为《Star》杂志制作故事\n女演员金智媛 (Kim Ji Won) 为《明星》杂志创作故事 2016 年 4 月",
+            "en": "Kim Ji Won's making story for The Star magazine\nActress Kim Ji-won (Kim Ji Won) making story for The Star, April 2016",
+            "ko": "Kim Ji Won, 《Star》 잡지 메이킹 스토리\n배우 김지원 (Kim Ji Won), 《스타》 잡지 메이킹 스토리 2016년 4월"
           },
           "media": [
             {
@@ -238,7 +266,9 @@
           "sourceUrl": "https://www.youtube.com/watch?v=g2yy-8VIxqI",
           "tags": [],
           "description": {
-            "zh": "金智媛接受《韩国明星》采访\n演员金智媛2016年4月接受韩国明星采访"
+            "zh": "金智媛接受《韩国明星》采访\n演员金智媛2016年4月接受韩国明星采访",
+            "en": "Kim Ji-won interviews with The Star Korea\nActress Kim Ji-won's April 2016 interview with The Star Korea",
+            "ko": "김지원, 《한국 스타》 인터뷰\n배우 김지원의 2016년 4월 한국 스타 인터뷰"
           },
           "media": [
             {
@@ -259,7 +289,9 @@
             "making"
           ],
           "description": {
-            "zh": "[演员金智媛]即使在黑暗中也能发光的荧光美人\n演员金智媛为《The Star》4月号拍摄写真《啊！真是眼花缭乱啊！！"
+            "zh": "[演员金智媛]即使在黑暗中也能发光的荧光美人\n演员金智媛为《The Star》4月号拍摄写真《啊！真是眼花缭乱啊！！",
+            "en": "[Actress Kim Ji-won] A fluorescent beauty who glows even in the dark\nActress Kim Ji-won's pictorial for The Star April issue: Ah! So dazzling!!",
+            "ko": "[배우 김지원] 어둠 속에서도 빛나는 형광 미인\n배우 김지원, 《The Star》 4월호 화보 '아! 정말 눈부셔!!'"
           },
           "media": [
             {
@@ -275,7 +307,9 @@
     {
       "date": "2016-04-03",
       "title": {
-        "zh": "Grazia 2016年4月号 画报"
+        "zh": "Grazia 2016年4月号 画报",
+        "en": "Grazia April 2016 Pictorial",
+        "ko": "Grazia 2016년 4월호 화보"
       },
       "sources": [
         {
@@ -284,7 +318,9 @@
             "grazia"
           ],
           "description": {
-            "zh": "金智媛和珍九出演《Grazia Making Story 2》\n女演员金智媛和演员金九为《Grazia》杂志制作故事《太阳的后裔》2016 年 4 月拍摄的 Goowon 情侣"
+            "zh": "金智媛和珍九出演《Grazia Making Story 2》\n女演员金智媛和演员金九为《Grazia》杂志制作故事《太阳的后裔》2016 年 4 月拍摄的 Goowon 情侣",
+            "en": "Kim Ji-won and Jin Goo in Grazia Making Story 2\nActress Kim Ji-won and actor Jin Goo's making story for Grazia — the Goowon couple from Descendants of the Sun, shot April 2016",
+            "ko": "김지원과 진구, 《Grazia Making Story 2》\n배우 김지원과 배우 진구의 《Grazia》 메이킹 스토리 《태양의 후예》 2016년 4월 촬영 구원 커플"
           },
           "media": [
             {
@@ -301,7 +337,9 @@
             "grazia"
           ],
           "description": {
-            "zh": "金智媛和珍久为 Grazia 制作故事 1\n女演员金智媛和演员金九为《Grazia》杂志制作故事《太阳的后裔》2016 年 4 月拍摄的 Goowon 情侣"
+            "zh": "金智媛和珍久为 Grazia 制作故事 1\n女演员金智媛和演员金九为《Grazia》杂志制作故事《太阳的后裔》2016 年 4 月拍摄的 Goowon 情侣",
+            "en": "Kim Ji-won and Jin Goo — Grazia Making Story 1\nActress Kim Ji-won and actor Jin Goo's making story for Grazia — the Goowon couple from Descendants of the Sun, shot April 2016",
+            "ko": "김지원과 진구, 《Grazia》 메이킹 스토리 1\n배우 김지원과 배우 진구의 《Grazia》 메이킹 스토리 《태양의 후예》 2016년 4월 촬영 구원 커플"
           },
           "media": [
             {

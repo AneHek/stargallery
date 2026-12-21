@@ -3,13 +3,17 @@
     {
       "date": "2021-11-14",
       "title": {
-        "zh": "Arena 2021年11月号 画报"
+        "zh": "Arena 2021年11月号 画报",
+        "en": "Arena November 2021 Pictorial",
+        "ko": "Arena 2021년 11월호 화보"
       },
       "sources": [
         {
           "sourceUrl": "https://www.instagram.com/p/CWPzdiWhM64/",
           "description": {
-            "zh": "韩国 🤍🖤"
+            "zh": "韩国 🤍🖤",
+            "en": "Korea 🤍🖤",
+            "ko": "한국 🤍🖤"
           },
           "media": [
             {
@@ -26,14 +30,18 @@
     {
       "date": "2021",
       "title": {
-        "zh": "杂志访谈 2021年（50问50答）"
+        "zh": "杂志访谈 2021年（50问50答）",
+        "en": "Magazine Interview 2021 (50 Questions 50 Answers)",
+        "ko": "잡지 인터뷰 2021년 (50문 50답)"
       },
       "sources": [
         {
           "sourceUrl": "https://www.youtube.com/watch?v=yzJ1ilLum20",
           "tags": [],
           "description": {
-            "zh": "金智媛50问50答\n回顾2021年智媛的50问50答影片~ 果然是充满智慧又越来越美的智媛❤️ 每个回答反应又真实又可爱，看着看着嘴角会不自觉上扬😊 周末就需要用美好的画面好好放松一下吧😊"
+            "zh": "金智媛50问50答\n回顾2021年智媛的50问50答影片~ 果然是充满智慧又越来越美的智媛❤️ 每个回答反应又真实又可爱，看着看着嘴角会不自觉上扬😊 周末就需要用美好的画面好好放松一下吧😊",
+            "en": "Kim Ji-won's 50 Questions 50 Answers\nLooking back at Ji-won's 2021 50 Questions 50 Answers video~ Truly wise and ever more beautiful Ji-won❤️ Her reactions to every answer are so real and cute, you can't help smiling while watching😊 On the weekend, you need beautiful scenes to relax properly😊",
+            "ko": "김지원 50문 50답\n2021년 지원이의 50문 50답 영상 돌아보기~ 역시 지혜롭고 점점 더 예뻐지는 지원이❤️ 모든 대답과 반응이 진솔하고 귀여워서 보다 보면 입가가 절로 올라가😊 주말엔 좋은 화면으로 제대로 쉬어야죠😊"
           },
           "media": [
             {

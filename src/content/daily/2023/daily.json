@@ -4,11 +4,13 @@
       "date": "2023-12-21",
       "title": {
         "zh": "[YOUTUBE] 金智媛的HighFive",
-        "ko": "[YOUTUBE] 김지원의 하이파이뷰"
+        "ko": "[YOUTUBE] 김지원의 하이파이뷰",
+        "en": "[YOUTUBE] Kim Ji-won's HighFive"
       },
       "description": {
         "zh": "HighZium Studio官方YouTube视频：金智媛的HighFive",
-        "ko": "하이지음스튜디오 공식 유튜브 영상: 김지원의 하이파이뷰"
+        "ko": "하이지음스튜디오 공식 유튜브 영상: 김지원의 하이파이뷰",
+        "en": "HighZium Studio official YouTube video: Kim Ji-won's HighFive"
       },
       "sourceUrl": "https://www.highziumstudio.com/아카이브/youtube-김지원의-하이파이뷰/",
       "media": [
@@ -22,10 +24,14 @@
     {
       "date": "2023-10-21",
       "title": {
-        "zh": "今年也是！"
+        "zh": "今年也是！",
+        "en": "This year too!",
+        "ko": "올해도!"
       },
       "description": {
-        "zh": "今年也是！谢谢！！我度过了一个愉快的生日♥︎♥︎♥︎谢谢♥︎♥︎♥︎"
+        "zh": "今年也是！谢谢！！我度过了一个愉快的生日♥︎♥︎♥︎谢谢♥︎♥︎♥︎",
+        "en": "This year too! Thank you!! I had a happy birthday♥︎♥︎♥︎ Thank you♥︎♥︎♥︎",
+        "ko": "올해도! 감사합니다!! 행복한 생일을 보냈어요♥︎♥︎♥︎ 감사합니다♥︎♥︎♥︎"
       },
       "sourceUrl": "https://www.instagram.com/p/Cyp81xPS33R/",
       "media": [

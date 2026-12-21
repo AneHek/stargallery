@@ -3,7 +3,9 @@
     {
       "date": "2019-10-01",
       "title": {
-        "zh": "Mediheal 粉丝签名会"
+        "zh": "Mediheal 粉丝签名会",
+        "en": "Mediheal Fan Signing Event",
+        "ko": "메디힐 팬 사인회"
       },
       "sources": [
         {
@@ -14,7 +16,9 @@
             "fan-signing"
           ],
           "description": {
-            "zh": "与[演员金智媛]一起进行治愈系粉丝签名会"
+            "zh": "与[演员金智媛]一起进行治愈系粉丝签名会",
+            "en": "A healing fan signing event with [actress Kim Ji-won]",
+            "ko": "[배우 김지원]과 함께하는 힐링 팬 사인회"
           },
           "media": [
             {

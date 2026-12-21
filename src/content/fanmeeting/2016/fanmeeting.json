@@ -3,7 +3,9 @@
     {
       "date": "2016-07-09",
       "title": {
-        "zh": "Dr.G 粉丝签名会"
+        "zh": "Dr.G 粉丝签名会",
+        "en": "Dr.G Fan Signing Event",
+        "ko": "Dr.G 팬 사인회"
       },
       "sources": [
         {
@@ -13,7 +15,9 @@
             "fan-signing"
           ],
           "description": {
-            "zh": "金智媛 - Dr.G 弘大屈臣氏签名会 20160709 - 今日亚洲"
+            "zh": "金智媛 - Dr.G 弘大屈臣氏签名会 20160709 - 今日亚洲",
+            "en": "Kim Ji-won — Dr.G Hongdae Watsons Fan Signing 20160709 — Today Asia",
+            "ko": "김지원 - Dr.G 홍대 왓슨스 사인회 20160709 - 오늘의 아시아"
           },
           "media": [
             {
@@ -30,7 +34,9 @@
             "dr-g"
           ],
           "description": {
-            "zh": "[Dr.G X 金智媛] 金智媛粉丝签名会制作花絮\n公开金智媛粉丝签名会现场"
+            "zh": "[Dr.G X 金智媛] 金智媛粉丝签名会制作花絮\n公开金智媛粉丝签名会现场",
+            "en": "[Dr.G X Kim Ji-won] Kim Ji-won fan signing behind-the-scenes\nRevealing the Kim Ji-won fan signing site",
+            "ko": "[Dr.G X 김지원] 김지원 팬 사인회 제작 비하인드\n김지원 팬 사인회 현장 공개"
           },
           "media": [
             {
@@ -46,13 +52,17 @@
     {
       "date": "2016-04-30",
       "title": {
-        "zh": "粉丝签名会"
+        "zh": "粉丝签名会",
+        "en": "Fan Signing Event",
+        "ko": "팬 사인회"
       },
       "sources": [
         {
           "sourceUrl": "https://www.instagram.com/p/BE0VltLvQMZ/",
           "description": {
-            "zh": "感谢您今天的光临！下次再见❤️ 希望能有签售会ㅠㅠ 我会上传一张正常的照片。"
+            "zh": "感谢您今天的光临！下次再见❤️ 希望能有签售会ㅠㅠ 我会上传一张正常的照片。",
+            "en": "Thank you for coming today! See you next time❤️ I hope we can have a signing eventㅠㅠ I'll upload a normal photo.",
+            "ko": "오늘 와주셔서 감사합니다! 다음에 또 만나요❤️ 사인회 할 수 있으면 좋겠어요ㅠㅠ 정상적인 사진 올릴게요."
           },
           "media": [
             {

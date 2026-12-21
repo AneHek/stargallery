@@ -3,10 +3,14 @@
     {
       "date": "2019-11-08",
       "title": {
-        "zh": "抱歉，生日认证照来晚了😢 谢谢❤️"
+        "zh": "抱歉，生日认证照来晚了😢 谢谢❤️",
+        "en": "Sorry, my birthday proof photo is late😢 Thank you❤️",
+        "ko": "죄송해요, 생일 인증샷이 늦었어요😢 감사합니다❤️"
       },
       "description": {
-        "zh": "抱歉，生日认证照来晚了😢 谢谢❤️"
+        "zh": "抱歉，生日认证照来晚了😢 谢谢❤️",
+        "en": "Sorry, my birthday proof photo is late😢 Thank you❤️",
+        "ko": "죄송해요, 생일 인증샷이 늦었어요😢 감사합니다❤️"
       },
       "sourceUrl": "https://www.instagram.com/p/B4mL42cBiHG/",
       "media": [
@@ -19,10 +23,14 @@
     {
       "date": "2019-01-26",
       "title": {
-        "zh": "日常随拍"
+        "zh": "日常随拍",
+        "en": "Daily snapshots",
+        "ko": "일상 스냅"
       },
       "description": {
-        "zh": "🌙"
+        "zh": "🌙",
+        "en": "🌙",
+        "ko": "🌙"
       },
       "sourceUrl": "https://www.instagram.com/p/BtEKQ2pFZDn/",
       "media": [

@@ -44,12 +44,15 @@
         {
           "date": "2012-08-28",
           "title": {
-            "zh": "SBS《致美丽的你》记者座谈会"
+            "zh": "SBS《致美丽的你》记者座谈会",
+            "en": "SBS 'To the Beautiful You' press conference",
+            "ko": "SBS 《아름다운 그대에게》 기자 간담회"
           },
           "sourceUrl": "https://www.youtube.com/watch?v=OiQDETZNsBE",
           "description": {
             "zh": "SBS《致美丽的你》记者座谈会现场。",
-            "ko": "SBS 아름다운그대에게 _ 기자간담회"
+            "ko": "SBS 아름다운그대에게 _ 기자간담회",
+            "en": "On-site at the SBS 'To the Beautiful You' press conference."
           },
           "media": [
             {

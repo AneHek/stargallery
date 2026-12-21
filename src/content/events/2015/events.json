@@ -3,13 +3,17 @@
     {
       "date": "2015-09",
       "title": {
-        "zh": "Dr.G广告拍摄"
+        "zh": "Dr.G广告拍摄",
+        "en": "Dr.G commercial shoot",
+        "ko": "Dr.G 광고 촬영"
       },
       "sources": [
         {
           "sourceUrl": "https://www.youtube.com/watch?v=JeJGIQ4rO_g",
           "description": {
-            "zh": "[Dr.G X 金智媛] 2015 年 Dr.G 模特金智媛广告拍摄现场（完整版）"
+            "zh": "[Dr.G X 金智媛] 2015 年 Dr.G 模特金智媛广告拍摄现场（完整版）",
+            "en": "[Dr.G X Kim Ji-won] 2015 Dr.G model Kim Ji-won commercial shoot site (full version)",
+            "ko": "[Dr.G X 김지원] 2015년 Dr.G 모델 김지원 광고 촬영 현장 (풀버전)"
           },
           "media": [
             {
@@ -28,13 +32,17 @@
     {
       "date": "2015",
       "title": {
-        "zh": "Lonsdale广告拍摄"
+        "zh": "Lonsdale广告拍摄",
+        "en": "Lonsdale commercial shoot",
+        "ko": "론스데일 광고 촬영"
       },
       "sources": [
         {
           "sourceUrl": "https://www.youtube.com/watch?v=GB2-cvXTFLE",
           "description": {
-            "zh": "金智媛-2015 Lonsdale 品牌服装广告拍摄花絮\n2015｜Lonsdale 品牌服装广告拍摄花絮 金智媛 × 池昌旭 合体代言 [大家好~我是金智媛]讲中文太可爱了♥️"
+            "zh": "金智媛-2015 Lonsdale 品牌服装广告拍摄花絮\n2015｜Lonsdale 品牌服装广告拍摄花絮 金智媛 × 池昌旭 合体代言 [大家好~我是金智媛]讲中文太可爱了♥️",
+            "en": "Kim Ji-won - 2015 Lonsdale clothing brand commercial shoot behind the scenes\n2015 | Lonsdale clothing brand shoot behind the scenes. Kim Ji-won × Ji Chang-wook together as endorsers. \"Hello everyone~ I'm Kim Ji-won\"—so cute speaking Chinese♥️",
+            "ko": "김지원 - 2015년 론스데일 의류 브랜드 광고 촬영 비하인드\n2015 | 론스데일 의류 브랜드 촬영 비하인드. 김지원 × 지창욱 공동 모델. \"여러분 안녕하세요~ 김지원입니다\" 중국어로 말하는 모습이 너무 귀여워요♥️"
           },
           "media": [
             {

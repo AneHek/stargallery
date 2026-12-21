@@ -3,14 +3,18 @@
     {
       "date": "2017-09-10",
       "title": {
-        "zh": "粉丝签名会"
+        "zh": "粉丝签名会",
+        "en": "Fan Signing Event",
+        "ko": "팬 사인회"
       },
       "sources": [
         {
           "sourceUrl": "https://www.youtube.com/watch?v=w1BVyvf9Hck",
           "tags": [],
           "description": {
-            "zh": "[失望写真]金智媛，“水汪汪的美”，充满成熟感的秋天女人\n【签名会】多样魅力越来越美的她~"
+            "zh": "[失望写真]金智媛，“水汪汪的美”，充满成熟感的秋天女人\n【签名会】多样魅力越来越美的她~",
+            "en": "[Disappointed Photos] Kim Ji-won, 'watery beauty', an autumn woman full of maturity\n[Fan Signing] Her diverse charms grow ever more beautiful~",
+            "ko": "[실망 화보] 김지원, '촉촉한 미모', 성숙미 가득한 가을 여인\n[사인회] 다양한 매력으로 점점 더 예뻐지는 그녀~"
           },
           "media": [
             {

@@ -3,13 +3,17 @@
     {
       "date": "2020-09-21",
       "title": {
-        "zh": "Marie Claire 2020年9月号 画报"
+        "zh": "Marie Claire 2020年9月号 画报",
+        "en": "Marie Claire September 2020 Pictorial",
+        "ko": "Marie Claire 2020년 9월호 화보"
       },
       "sources": [
         {
           "sourceUrl": "https://www.instagram.com/p/CFY6eMIBLgT/",
           "description": {
-            "zh": "marieclairekorea 🌾"
+            "zh": "marieclairekorea 🌾",
+            "en": "marieclairekorea 🌾",
+            "ko": "marieclairekorea 🌾"
           },
           "media": [
             {
@@ -35,7 +39,9 @@
         {
           "sourceUrl": "https://www.instagram.com/p/CAe1zJkpqln/",
           "description": {
-            "zh": "harpersbazaarkorea 💙"
+            "zh": "harpersbazaarkorea 💙",
+            "en": "harpersbazaarkorea 💙",
+            "ko": "harpersbazaarkorea 💙"
           },
           "media": [
             {

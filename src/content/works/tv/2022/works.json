@@ -57,10 +57,14 @@
         {
           "date": "2022-05-30",
           "title": {
-            "zh": "这是一段心灵得到滋养的时光。"
+            "zh": "这是一段心灵得到滋养的时光。",
+            "en": "This was a time that nourished the soul.",
+            "ko": "마음이 영글어 가는 시간이었습니다."
           },
           "description": {
-            "zh": "这是一段心灵得到滋养的时光。感谢您这段时间以来对《我的解放日志》的支持。🐥❤️"
+            "zh": "这是一段心灵得到滋养的时光。感谢您这段时间以来对《我的解放日志》的支持。🐥❤️",
+            "en": "This was a time that nourished the soul. Thank you for supporting My Liberation Notes all this time.🐥❤️",
+            "ko": "마음이 영글어 가는 시간이었습니다. 《나의 해방일지》를 응원해 주셔서 감사합니다.🐥❤️"
           },
           "sourceUrl": "https://www.instagram.com/p/CeJeON8P2Kj/",
           "media": [
@@ -73,10 +77,14 @@
         {
           "date": "2022-04-16",
           "title": {
-            "zh": "今天是解放日🥚 敬请关注"
+            "zh": "今天是解放日🥚 敬请关注",
+            "en": "Today is Liberation Day🥚 Please stay tuned",
+            "ko": "오늘은 해방의 날🥚 본방 사수해 주세요"
           },
           "description": {
-            "zh": "今天是解放日🥚 敬请关注，非常感谢🍀"
+            "zh": "今天是解放日🥚 敬请关注，非常感谢🍀",
+            "en": "Today is Liberation Day🥚 Please stay tuned, thank you so much🍀",
+            "ko": "오늘은 해방의 날🥚 본방 사수해 주세요, 정말 감사합니다🍀"
           },
           "sourceUrl": "https://www.instagram.com/p/CcaTn5MvU8V/",
           "media": [
@@ -89,10 +97,14 @@
         {
           "date": "2022-04-09",
           "title": {
-            "zh": "JTBC《我的解放日記》今晚 10:30 首播🥚💕"
+            "zh": "JTBC《我的解放日記》今晚 10:30 首播🥚💕",
+            "en": "JTBC 'My Liberation Diary' premieres tonight at 10:30🥚💕",
+            "ko": "JTBC 《나의 해방일지》 오늘 밤 10시 30분 첫 방송🥚💕"
           },
           "description": {
-            "zh": "JTBC《我的解放日記》今晚 10:30 首播🥚💕"
+            "zh": "JTBC《我的解放日記》今晚 10:30 首播🥚💕",
+            "en": "JTBC 'My Liberation Diary' premieres tonight at 10:30🥚💕",
+            "ko": "JTBC 《나의 해방일지》 오늘 밤 10시 30분 첫 방송🥚💕"
           },
           "sourceUrl": "https://www.instagram.com/p/CcHhzL4PqfG/",
           "media": [
@@ -105,11 +117,15 @@
         {
           "date": "2022-05-15",
           "title": {
-            "zh": "日常随拍"
+            "zh": "日常随拍",
+            "en": "Daily snapshots",
+            "ko": "일상 스냅"
           },
           "sourceUrl": "https://www.instagram.com/p/CdlA43dL66U/",
           "description": {
-            "zh": "✨"
+            "zh": "✨",
+            "en": "✨",
+            "ko": "✨"
           },
           "media": [
             {

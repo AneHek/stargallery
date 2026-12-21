@@ -29,7 +29,9 @@
         {
           "date": "2016-05-01",
           "title": {
-            "zh": "Running Man 录制现场"
+            "zh": "Running Man 录制现场",
+            "en": "Running Man filming set",
+            "ko": "Running Man 녹화 현장"
           },
           "sourceUrl": "https://www.instagram.com/p/BE2c0SaPQAU/",
           "media": [
@@ -42,10 +44,14 @@
         {
           "date": "2016-05-01",
           "title": {
-            "zh": "Running Man 🏃🏃🏃🏃🏃"
+            "zh": "Running Man 🏃🏃🏃🏃🏃",
+            "en": "Running Man 🏃🏃🏃🏃🏃",
+            "ko": "Running Man 🏃🏃🏃🏃🏃"
           },
           "description": {
-            "zh": "Running Man 🏃🏃🏃🏃🏃"
+            "zh": "Running Man 🏃🏃🏃🏃🏃",
+            "en": "Running Man 🏃🏃🏃🏃🏃",
+            "ko": "Running Man 🏃🏃🏃🏃🏃"
           },
           "sourceUrl": "https://www.instagram.com/p/BE2csfuPQAI/",
           "media": [

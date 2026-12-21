@@ -4,14 +4,16 @@
       "date": "2022-09-29",
       "title": {
         "zh": "演员金智媛，与HighZium Studio签订经纪合约",
-        "ko": "배우 김지원, 하이지음스튜디오와 매니지먼트 계약 체결"
+        "ko": "배우 김지원, 하이지음스튜디오와 매니지먼트 계약 체결",
+        "en": "Actress Kim Ji-won signs an agency contract with HighZium Studio"
       },
       "sources": [
         {
           "sourceUrl": "https://www.highziumstudio.com/어노운스/배우-김지원-하이지음스튜디오와-매니지먼트-계약/",
           "description": {
             "zh": "HighZium Studio：“很高兴能与演员金智媛发挥良好协同效应，将坚实同行以展现好面貌” 演员金智媛与HighZium Studio签订经纪合约。29日HighZium Studio表示：“很高兴能与受到大众信赖与喜爱的演员金智媛发挥良好协同效应。作为通过多样作品证明深厚演技和多彩魅力的演员，今后也将展现好面貌……”",
-            "ko": "하이지음스튜디오 “배우 김지원과 좋은 시너지를 발휘할 수 있게 되어 기뻐, 좋은 모습 보여드릴 수 있도록 든든하게 함께할 것” 배우 김지원이 하이지음스튜디오와 매니지먼트 계약을 체결했다. 29일 하이지음스튜디오는 “대중의 신뢰와 사랑을 받고 있는 배우 김지원과 함께 좋은 시너지를 발휘할 수 있게 되어 기쁘다. 다양한 작품을 통해 깊이 있는 연기력과 다채로운 매력을 입증한 배우인 만큼, 앞으로도 좋은 모습을 […]"
+            "ko": "하이지음스튜디오 “배우 김지원과 좋은 시너지를 발휘할 수 있게 되어 기뻐, 좋은 모습 보여드릴 수 있도록 든든하게 함께할 것” 배우 김지원이 하이지음스튜디오와 매니지먼트 계약을 체결했다. 29일 하이지음스튜디오는 “대중의 신뢰와 사랑을 받고 있는 배우 김지원과 함께 좋은 시너지를 발휘할 수 있게 되어 기쁘다. 다양한 작품을 통해 깊이 있는 연기력과 다채로운 매력을 입증한 배우인 만큼, 앞으로도 좋은 모습을 […]",
+            "en": "HighZium Studio: \"We are delighted to create good synergy with actress Kim Ji-won and will stand firmly by her side so she can show her best.\" Actress Kim Ji-won signs with HighZium Studio. On the 29th, HighZium Studio said: \"We are pleased to create good synergy with actress Kim Ji-won, who is trusted and loved by the public. As an actress who has proven deep acting and colorful charm through diverse works, she will continue to show good sides...\""
           },
           "media": [
             "https://www.highziumstudio.com/wp-content/uploads/2022/09/02_0842_bw-copy-scaled.jpg"
@@ -22,13 +24,17 @@
     {
       "date": "2022-07-06",
       "title": {
-        "zh": "Burberry 广告宣传"
+        "zh": "Burberry 广告宣传",
+        "en": "Burberry brand campaign",
+        "ko": "버버리 광고 캠페인"
       },
       "sources": [
         {
           "sourceUrl": "https://www.instagram.com/p/CfqZ8tMPJcv/",
           "description": {
-            "zh": "博柏利博柏利 TB Monogram 广告"
+            "zh": "博柏利博柏利 TB Monogram 广告",
+            "en": "Burberry TB Monogram ad",
+            "ko": "버버리 TB 모노그램 광고"
           },
           "media": [
             {
@@ -40,7 +46,9 @@
         {
           "sourceUrl": "https://www.instagram.com/p/Cfvo4qxv4hT/",
           "description": {
-            "zh": "博柏利博柏利 TB Monogram 广告"
+            "zh": "博柏利博柏利 TB Monogram 广告",
+            "en": "Burberry TB Monogram ad",
+            "ko": "버버리 TB 모노그램 광고"
           },
           "media": [
             {
@@ -54,13 +62,17 @@
     {
       "date": "2022-06-09",
       "title": {
-        "zh": "Gucci x Adidas 广告宣传"
+        "zh": "Gucci x Adidas 广告宣传",
+        "en": "Gucci x Adidas brand campaign",
+        "ko": "구찌 x 아디다스 광고 캠페인"
       },
       "sources": [
         {
           "sourceUrl": "https://www.instagram.com/p/CelStb_vSni/",
           "description": {
-            "zh": "Gucci adidasxGucci 古驰 阿迪达斯x古驰 Gucci ad"
+            "zh": "Gucci adidasxGucci 古驰 阿迪达斯x古驰 Gucci ad",
+            "en": "Gucci adidasxGucci Gucci ad",
+            "ko": "구찌 아디다스x구찌 구찌 광고"
           },
           "media": [
             {
@@ -74,13 +86,17 @@
     {
       "date": "2022-01-19",
       "title": {
-        "zh": "正官庄 2022 应援活动"
+        "zh": "正官庄 2022 应援活动",
+        "en": "CheongKwanJang 2022 cheering campaign",
+        "ko": "정관장 2022년 응원 캠페인"
       },
       "sources": [
         {
           "sourceUrl": "https://www.instagram.com/p/CY6UAbUv9h5/",
           "description": {
-            "zh": "为正官庄加油2022 ❤️"
+            "zh": "为正官庄加油2022 ❤️",
+            "en": "Cheer for CheongKwanJang 2022 ❤️",
+            "ko": "정관장 2022년 응원해 ❤️"
           },
           "media": [
             {
@@ -95,7 +111,9 @@
         {
           "sourceUrl": "https://www.youtube.com/watch?v=F5s9SY-METE",
           "description": {
-            "zh": "金智媛-2022年正官庄 Good Base-新年应援篇\n2022｜正官庄 Good Base－新年应援篇"
+            "zh": "金智媛-2022年正官庄 Good Base-新年应援篇\n2022｜正官庄 Good Base－新年应援篇",
+            "en": "Kim Ji-won - 2022 CheongKwanJang Good Base - New Year cheering edition\n2022 | CheongKwanJang Good Base - New Year cheering edition",
+            "ko": "김지원 - 2022년 정관장 굿베이스 - 신년 응원 편\n2022 | 정관장 굿베이스 - 신년 응원 편"
           },
           "media": [
             {
@@ -111,13 +129,17 @@
     {
       "date": "2022",
       "title": {
-        "zh": "POST广告拍摄"
+        "zh": "POST广告拍摄",
+        "en": "POST commercial shoot",
+        "ko": "포스트 광고 촬영"
       },
       "sources": [
         {
           "sourceUrl": "https://www.youtube.com/watch?v=lgTaDW63b28",
           "description": {
-            "zh": "金智媛-2022年 POST 谷物麦片-美味升级篇\n2022｜ POST 谷物麦片-美味升级篇"
+            "zh": "金智媛-2022年 POST 谷物麦片-美味升级篇\n2022｜ POST 谷物麦片-美味升级篇",
+            "en": "Kim Ji-won - 2022 POST cereal - Upgraded taste edition\n2022 | POST cereal - Upgraded taste edition",
+            "ko": "김지원 - 2022년 포스트 시리얼 - 맛 업그레이드 편\n2022 | 포스트 시리얼 - 맛 업그레이드 편"
           },
           "media": [
             {
@@ -131,7 +153,9 @@
         {
           "sourceUrl": "https://www.youtube.com/watch?v=3QfS3AO8Rjs",
           "description": {
-            "zh": "金智媛-2022年 POST 谷物麦片-大麦营养篇\n2022｜ POST 谷物麦片-大麦营养篇"
+            "zh": "金智媛-2022年 POST 谷物麦片-大麦营养篇\n2022｜ POST 谷物麦片-大麦营养篇",
+            "en": "Kim Ji-won - 2022 POST cereal - Barley nutrition edition\n2022 | POST cereal - Barley nutrition edition",
+            "ko": "김지원 - 2022년 포스트 시리얼 - 보리 영양 편\n2022 | 포스트 시리얼 - 보리 영양 편"
           },
           "media": [
             {
