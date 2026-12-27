@@ -23,6 +23,45 @@ interface ProviderRule {
 /** YouTube 默认封面规格：sddefault（640×480）体积明显小于 maxresdefault，可降低外链加载耗时 */
 export const YOUTUBE_POSTER_VARIANT = 'sddefault';
 
+/** 各封面规格的正常像素尺寸（用于识别缺规格时返回的占位图） */
+const YOUTUBE_POSTER_SIZES: Record<string, readonly [number, number]> = {
+  maxresdefault: [1280, 720],
+  sddefault: [640, 480],
+  hqdefault: [480, 360],
+  mqdefault: [320, 180],
+  default: [120, 90],
+};
+
+/** YouTube 封面地址：/vi/<id>/<variant>.jpg（兼容 img.youtube.com 与 i.ytimg.com） */
+const YOUTUBE_POSTER_PATTERN =
+  /^https?:\/\/(?:img\.youtube\.com|i\.ytimg\.com)\/vi\/([^/?#]+)\/([a-z0-9]+)\.jpg/i;
+
+/**
+ * 依据实际加载出的像素尺寸识别「缺规格封面」并给出兜底地址。
+ * 部分视频没有 sddefault，但 img.youtube.com 不返回 404，而是返回一张 120×90 的
+ * 默认占位图（HTTP 200，`error` 事件不触发），只能通过 naturalWidth / naturalHeight 判断；
+ * 尺寸与当前规格不符时降级为 hqdefault（480×360，YouTube 必有规格）。
+ * @param url 当前图片地址
+ * @param width 实际加载宽度（naturalWidth）
+ * @param height 实际加载高度（naturalHeight）
+ * @returns 兜底地址；规格正常、非 YouTube 封面或已是 hqdefault 时返回 null
+ */
+export function youtubePosterFallback(
+  url: string,
+  width: number,
+  height: number,
+): string | null {
+  if (!url || width <= 0 || height <= 0) return null;
+  const match = url.match(YOUTUBE_POSTER_PATTERN);
+  if (!match) return null;
+  const [, id, variant] = match;
+  const expected = YOUTUBE_POSTER_SIZES[variant.toLowerCase()];
+  // hqdefault 已是兜底规格，避免反复替换
+  if (!expected || variant.toLowerCase() === 'hqdefault') return null;
+  if (width === expected[0] && height === expected[1]) return null;
+  return `https://img.youtube.com/vi/${encodeURIComponent(id)}/hqdefault.jpg`;
+}
+
 /**
  * 从 YouTube 来源页 url 提取视频 ID。
  * 支持 youtu.be/<id>、youtube.com/watch?v=<id>、/embed/<id>、/shorts/<id>、/v/<id>；

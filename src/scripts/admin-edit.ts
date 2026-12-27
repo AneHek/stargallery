@@ -6,6 +6,7 @@
  *    路人照 / 日常照的扁平卡片额外注入「改其他」按钮（修改标题与日期，v4.29）；
  *  - 区域卡片（.date-group[data-entry-id]，仅活动/杂志/粉丝见面会/机场照）标题旁注入「修改」按钮；
  *  - 作品详情页花絮卡片（.behind-cell[data-behind-cell]）右上角注入「删除」「改分类」按钮（v4.30）；
+ *  - 分类页标题右侧 / 作品花絮区工具区注入「批量操作」切换：进入后卡片可勾选并批量删除 / 改分类（v4.32）；
  *  - 弹窗通过 tools/editor-server.mjs（127.0.0.1:4329）读写 src/content JSON。
  * 生产部署（非本机域名）不会加载本模块。
  */
@@ -150,6 +151,26 @@ const UI_TEXT: Record<Lang, Record<string, string>> = {
     flatHint: '目标为扁平分类（无区域卡片）：按扁平条目结构直接写入，日期与标题沿用卡片原值。',
     flatMissingMeta:
       '该卡片缺少日期或标题（作品花絮可能无日期），无法直接移入扁平分类；请先移入区域型分类并补填日期。',
+    batchEnter: '批量操作',
+    batchExit: '退出批量',
+    batchSelect: '选择该卡片',
+    batchSelected: '已选 {n} 张',
+    batchDelete: '批量删除',
+    batchMove: '批量改分类',
+    batchDeleteTitle: '批量删除卡片',
+    batchDeleteConfirm:
+      '确认删除已选的 {n} 张卡片？仅从数据文件移除引用，不删除图片 / 视频文件；删空的区域会一并移除。',
+    behindBatchDeleteConfirm:
+      '确认删除已选的 {n} 张花絮卡片？仅从所属作品的 behindSources 移除，不删除图片 / 视频文件。',
+    batchMoveTitle: '批量修改分类',
+    batchMoveSummary: '已选 {n} 张卡片',
+    batchExistingRegionHint:
+      '移入已有区域：所选卡片的来源字段并入该区域；扁平条目 / 花絮原标题会并入各自描述首行；区域标题与日期保持不变。',
+    batchNewRegionHint: '新建区域：所选 {n} 张卡片全部移入同一个新建区域，区域标题与日期由下方填写。',
+    batchFlatHint: '目标为扁平分类：所选 {n} 张卡片按扁平条目逐条写入，各自沿用原日期与标题。',
+    batchFlatMissingMeta:
+      '所选卡片中有缺少日期或标题的项（作品花絮可能无日期），无法移入扁平分类；请改选区域型分类并补填日期。',
+    posterDisabledBatch: '（所选卡片中有不含图片字符串的媒体，视频 / IG 帖子对象不支持作为海报）',
     regionTitle: '修改区域',
     regionHint: '标题至少填写一种语言；日期支持 YYYY-MM-DD / YYYY-MM / YYYY 且真实存在。',
     editItem: '改其他',
@@ -204,6 +225,27 @@ const UI_TEXT: Record<Lang, Record<string, string>> = {
     flatHint: 'Flat category target: written as a flat item directly, keeping the card date and title.',
     flatMissingMeta:
       'This card lacks a date or title (some work behind-the-scenes items have no date), so it cannot move directly into a flat category. Move it to a region category and fill in the date first.',
+    batchEnter: 'Batch',
+    batchExit: 'Exit batch',
+    batchSelect: 'Select this card',
+    batchSelected: '{n} selected',
+    batchDelete: 'Delete selected',
+    batchMove: 'Move selected',
+    batchDeleteTitle: 'Delete selected cards',
+    batchDeleteConfirm:
+      'Delete the {n} selected cards? Only the JSON references are removed; image / video files are kept. Emptied regions are removed together with the cards.',
+    behindBatchDeleteConfirm:
+      'Delete the {n} selected behind-the-scenes cards? They are only removed from their works behindSources; image / video files are kept.',
+    batchMoveTitle: 'Change categories (batch)',
+    batchMoveSummary: '{n} cards selected',
+    batchExistingRegionHint:
+      'Moving into an existing region: source fields of the selected cards are added to that region; flat / behind titles are merged into the first line of each description; the region title and date stay unchanged.',
+    batchNewRegionHint: 'New region: all {n} selected cards move into one new region; fill in the region title and date below.',
+    batchFlatHint: 'Flat category target: the {n} selected cards are written as flat items one by one, each keeping its own date and title.',
+    batchFlatMissingMeta:
+      'Some selected cards lack a date or title (work behind-the-scenes items may have no date), so they cannot move into a flat category. Pick a region category and fill in the date instead.',
+    posterDisabledBatch:
+      ' (some selected cards have no image string in their media; video / IG post objects cannot be posters)',
     regionTitle: 'Edit region',
     regionHint: 'At least one language is required; date supports YYYY-MM-DD / YYYY-MM / YYYY and must exist.',
     editItem: 'Edit info',
@@ -258,6 +300,27 @@ const UI_TEXT: Record<Lang, Record<string, string>> = {
     flatHint: '플랫 분류 대상: 영역 카드 없이 플랫 항목 구조로 바로 기록되며 날짜와 제목은 카드 값을 유지합니다.',
     flatMissingMeta:
       '이 카드에는 날짜 또는 제목이 없어(작품 비하인드 중 날짜가 없는 경우) 플랫 분류로 바로 이동할 수 없습니다. 영역형 분류로 이동해 날짜를 먼저 입력하세요.',
+    batchEnter: '일괄 작업',
+    batchExit: '일괄 종료',
+    batchSelect: '이 카드 선택',
+    batchSelected: '{n}장 선택됨',
+    batchDelete: '일괄 삭제',
+    batchMove: '일괄 분류 변경',
+    batchDeleteTitle: '선택 카드 삭제',
+    batchDeleteConfirm:
+      '선택한 {n}장의 카드를 삭제할까요? JSON 참조만 제거하며 이미지 / 동영상 파일은 삭제하지 않습니다. 비게 된 영역도 함께 제거됩니다.',
+    behindBatchDeleteConfirm:
+      '선택한 {n}장의 비하인드 카드를 삭제할까요? 소속 작품의 behindSources에서만 제거하며 이미지 / 동영상 파일은 삭제하지 않습니다.',
+    batchMoveTitle: '분류 일괄 변경',
+    batchMoveSummary: '{n}장 카드 선택됨',
+    batchExistingRegionHint:
+      '기존 영역으로 이동: 선택 카드의 출처 필드는 해당 영역에 합쳐지며, 플랫 항목 / 비하인드 제목은 각 설명 첫 줄에 합쳐집니다. 영역 제목과 날짜는 유지됩니다.',
+    batchNewRegionHint: '새 영역: 선택한 {n}장 카드를 하나의 새 영역으로 모두 이동하며, 영역 제목과 날짜는 아래에서 입력합니다.',
+    batchFlatHint: '플랫 분류 대상: 선택한 {n}장 카드를 플랫 항목으로 하나씩 기록하며 각자의 날짜와 제목을 유지합니다.',
+    batchFlatMissingMeta:
+      '선택 카드 중 날짜 또는 제목이 없는 항목이 있어(작품 비하인드 중 날짜가 없는 경우) 플랫 분류로 이동할 수 없습니다. 영역형 분류를 선택해 날짜를 입력하세요.',
+    posterDisabledBatch:
+      ' (선택 카드 중 이미지 문자열이 없는 미디어가 있습니다. 동영상 / IG 게시물 개체는 포스터로 쓸 수 없습니다)',
     regionTitle: '영역 수정',
     regionHint: '제목은 한 가지 언어 이상 필요하며, 날짜는 YYYY-MM-DD / YYYY-MM / YYYY 형식의 실제 날짜여야 합니다.',
     editItem: '기타 수정',
@@ -1018,6 +1081,424 @@ export function initAdminEdit(): void {
     });
   };
 
+  /** 批量模式状态与控件 / 勾选框引用（v4.32） */
+  let batchOpen = false;
+  const batchSelected = new Set<string>();
+  const batchInputs = new Map<string, HTMLInputElement>();
+  let batchToggleBtn: HTMLButtonElement | null = null;
+  let batchBarNode: HTMLDivElement | null = null;
+  let batchCountNode: HTMLSpanElement | null = null;
+  let batchDeleteBtn: HTMLButtonElement | null = null;
+  let batchMoveBtn: HTMLButtonElement | null = null;
+
+  const batchCellSelector =
+    category === 'works' ? '.behind-cell[data-behind-cell]' : '.media-grid__cell[data-source-id]';
+
+  /** 取卡片对应的 sourceId（作品花絮 / 时间线卡片） */
+  const cellSourceId = (cell: HTMLElement): string =>
+    category === 'works' ? (cell.dataset.behindCell ?? '') : (cell.dataset.sourceId ?? '');
+
+  /** 同步批量栏选择数与按钮禁用态 */
+  const syncBatchBar = (): void => {
+    const count = batchSelected.size;
+    if (batchCountNode) batchCountNode.textContent = L.batchSelected.replace('{n}', String(count));
+    if (batchDeleteBtn) batchDeleteBtn.disabled = count === 0;
+    if (batchMoveBtn) batchMoveBtn.disabled = count === 0;
+  };
+
+  /** 同步单卡勾选状态、集合与橙色描边 */
+  const setBatchChecked = (sourceId: string, checked: boolean): void => {
+    if (checked) batchSelected.add(sourceId);
+    else batchSelected.delete(sourceId);
+    const input = batchInputs.get(sourceId);
+    if (input) {
+      input.checked = checked;
+      input
+        .closest<HTMLElement>(batchCellSelector)
+        ?.classList.toggle('is-batch-selected', checked);
+    }
+    syncBatchBar();
+  };
+
+  /** 按 DOM 顺序收集当前已勾选的 sourceId（含被筛选隐藏但已勾选的卡片） */
+  const getSelectedBatchIds = (): string[] => {
+    const ids: string[] = [];
+    root.querySelectorAll<HTMLInputElement>('.admin-batch__checkbox:checked').forEach((input) => {
+      const id = input.dataset.batchCheck;
+      if (id) ids.push(id);
+    });
+    return ids;
+  };
+
+  /** 构造单卡勾选框（批量模式显示；点击不冒泡到媒体弹窗委托） */
+  const createBatchCheck = (sourceId: string): HTMLLabelElement => {
+    const label = el('label', 'admin-batch-check');
+    label.title = L.batchSelect;
+    const input = el('input', 'admin-batch__checkbox');
+    input.type = 'checkbox';
+    input.dataset.batchCheck = sourceId;
+    input.setAttribute('aria-label', L.batchSelect);
+    input.addEventListener('change', () => setBatchChecked(sourceId, input.checked));
+    label.addEventListener('click', (event) => event.stopPropagation());
+    label.append(input);
+    batchInputs.set(sourceId, input);
+    return label;
+  };
+
+  /** 进入 / 退出批量操作模式；退出时清空选择并恢复单卡按钮 */
+  const setBatchMode = (open: boolean): void => {
+    batchOpen = open;
+    document.body.classList.toggle('admin-batch-open', open);
+    if (batchToggleBtn) {
+      const label = open ? L.batchExit : L.batchEnter;
+      batchToggleBtn.textContent = label;
+      batchToggleBtn.title = label;
+      batchToggleBtn.classList.toggle('is-active', open);
+      batchToggleBtn.setAttribute('aria-pressed', String(open));
+    }
+    if (batchBarNode) batchBarNode.hidden = !open;
+    if (!open) {
+      batchSelected.clear();
+      batchInputs.forEach((input) => {
+        input.checked = false;
+        input.closest<HTMLElement>(batchCellSelector)?.classList.remove('is-batch-selected');
+      });
+    }
+    syncBatchBar();
+  };
+
+  /** 批量删除：确认弹窗后一次提交全部所选 sourceIds */
+  const openBatchDelete = (): void => {
+    const ids = getSelectedBatchIds();
+    if (!ids.length) return;
+    modalToken += 1;
+    modal.open(L.batchDeleteTitle);
+    modal.setConfirmLabel(L.deleteButton, true);
+    const template = category === 'works' ? L.behindBatchDeleteConfirm : L.batchDeleteConfirm;
+    modal.setBody(el('p', 'admin-edit-hint', template.replace('{n}', String(ids.length))));
+    modal.setConfirm(async () => {
+      await apiPost('/api/edit/batch-delete', { category, sourceIds: ids });
+      // preview 不刷新时也要退出批量，避免继续操作旧 DOM
+      setBatchMode(false);
+      afterSaved();
+    }, true);
+  };
+
+  /**
+   * 批量改分类：并发读取所选卡片元数据，7 分类与二级目标规则与单卡一致，
+   * 并按整批约束（区域年份 ±1、同源区域排除、海报全含图、扁平全有日期标题）。
+   */
+  const openBatchMove = async (): Promise<void> => {
+    const ids = getSelectedBatchIds();
+    if (!ids.length) return;
+    const currentToken = ++modalToken;
+    modal.open(L.batchMoveTitle);
+    modal.setBody(el('p', 'admin-edit-loading', L.loading));
+    let sources: SourceInfo[];
+    try {
+      sources = await Promise.all(
+        ids.map(async (id) => {
+          const result = await apiGet<{ source: SourceInfo }>(
+            `/api/edit/source?category=${encodeURIComponent(category)}&sourceId=${encodeURIComponent(id)}`,
+          );
+          return result.source;
+        }),
+      );
+    } catch (error) {
+      if (currentToken === modalToken) modal.showError(errorMessage(error));
+      return;
+    }
+    if (currentToken !== modalToken) return;
+
+    let selected: EditCategory | null = null;
+    let secondaryToken = 0;
+    const summary = el(
+      'p',
+      'admin-edit-summary',
+      L.batchMoveSummary.replace('{n}', String(ids.length)),
+    );
+    const categoryHint = el('p', 'admin-edit-hint', L.chooseCategory);
+    const categoryGrid = el('div', 'admin-edit-cats');
+    const secondary = el('div', 'admin-edit-secondary');
+    const categoryButtons = new Map<EditCategory, HTMLButtonElement>();
+
+    /** 提交批量迁移并收尾 */
+    const submitBatchMove = async (
+      targetCategory: EditCategory,
+      target: unknown,
+    ): Promise<void> => {
+      await apiPost('/api/edit/batch-move', { category, sourceIds: ids, targetCategory, target });
+      setBatchMode(false);
+      afterSaved();
+    };
+
+    /** 区域型目标：已有区域（年份 ±1 + 整批同源排除）+ 新建区域（空白必填表单） */
+    const buildBlockTarget = async (
+      targetCategory: EditCategory,
+      token: number,
+    ): Promise<void> => {
+      const result = await apiGet<{ blocks: BlockOption[] }>(
+        `/api/edit/blocks?category=${encodeURIComponent(targetCategory)}`,
+      );
+      const blocks = result.blocks;
+      if (token !== secondaryToken || currentToken !== modalToken) return;
+
+      const filterYear = getActiveYearFilter();
+      const yearRange =
+        filterYear === null ? null : { year: filterYear, from: filterYear - 1, to: filterYear + 1 };
+      /** 同分类且整批卡片全部来自同一原区块时才排除该区块 */
+      const isSameBatchOrigin = (block: BlockOption): boolean =>
+        targetCategory === category &&
+        sources.length > 0 &&
+        sources.every(
+          (item) =>
+            item.originBlock !== null &&
+            item.originBlock.entryId === block.entryId &&
+            item.originBlock.blockIndex === block.blockIndex,
+        );
+      const filtered = blocks
+        .filter((block) => {
+          if (isSameBatchOrigin(block)) return false;
+          if (!yearRange) return true;
+          const match = /^(\d{4})/.exec(String(block.date ?? '').trim());
+          const blockYear = match ? Number(match[1]) : null;
+          return blockYear !== null && blockYear >= yearRange.from && blockYear <= yearRange.to;
+        })
+        .sort((a, b) => String(b.date).localeCompare(String(a.date)));
+
+      const select = el('select', 'admin-edit-select');
+      const placeholder = el('option', undefined, L.targetRegionPlaceholder);
+      placeholder.value = '';
+      placeholder.disabled = true;
+      placeholder.selected = true;
+      select.append(placeholder);
+      for (const block of filtered) {
+        const option = el('option');
+        option.value = `${block.entryId}|${block.blockIndex}`;
+        option.textContent = `${block.date} · ${pickRawTitle(block.title, lang)}`;
+        select.append(option);
+      }
+      const newOption = el('option', undefined, L.newRegionOption);
+      newOption.value = '__new__';
+      select.append(newOption);
+
+      // 批量新建区域：多张卡片无共同标题 / 日期，表单留空必填
+      const zhInput = textInput('', L.zhTitle);
+      const enInput = textInput('', L.enTitle);
+      const koInput = textInput('', L.koTitle);
+      const dateInput = textInput('', L.datePlaceholder);
+      const hintNode = el('p', 'admin-edit-hint', L.batchExistingRegionHint);
+
+      const newFields = el('div', 'admin-edit-newregion');
+      newFields.append(
+        el('p', 'admin-edit-label', L.newRegionTitle),
+        field(L.zhTitle, zhInput),
+        field(L.enTitle, enInput),
+        field(L.koTitle, koInput),
+        field(L.date, dateInput),
+      );
+
+      /** 组装当前区域目标（不完整返回 null） */
+      const buildTarget = (): Record<string, unknown> | null => {
+        const value = select.value;
+        if (!value) return null;
+        if (value === '__new__') {
+          const title = {
+            zh: zhInput.value.trim(),
+            en: enInput.value.trim(),
+            ko: koInput.value.trim(),
+          };
+          const date = dateInput.value.trim();
+          if (!title.zh && !title.en && !title.ko) return null;
+          if (!date) return null;
+          return { mode: 'new', title, date };
+        }
+        const separator = value.indexOf('|');
+        if (separator < 0) return null;
+        const entryId = value.slice(0, separator);
+        const blockIndex = Number(value.slice(separator + 1));
+        if (!entryId || !Number.isInteger(blockIndex)) return null;
+        return { mode: 'existing', entryId, blockIndex };
+      };
+
+      /** 根据区域选择刷新新建表单显隐、提示与确认按钮 */
+      const refresh = (): void => {
+        const isNew = select.value === '__new__';
+        newFields.hidden = !isNew;
+        hintNode.textContent = isNew
+          ? L.batchNewRegionHint.replace('{n}', String(ids.length))
+          : L.batchExistingRegionHint;
+        const target = buildTarget();
+        modal.setConfirm(
+          target ? async () => submitBatchMove(targetCategory, target) : null,
+          Boolean(target),
+        );
+      };
+
+      select.addEventListener('change', refresh);
+      [zhInput, enInput, koInput, dateInput].forEach((input) => {
+        input.addEventListener('input', refresh);
+      });
+
+      const yearNote = yearRange
+        ? el(
+            'p',
+            'admin-edit-hint admin-edit-year-filter-hint',
+            L.yearRangeHint
+              .replace('{year}', String(yearRange.year))
+              .replace('{from}', String(yearRange.from))
+              .replace('{to}', String(yearRange.to)),
+          )
+        : null;
+      secondary.replaceChildren(
+        ...(yearNote ? [yearNote] : []),
+        field(L.targetRegion, select),
+        newFields,
+        hintNode,
+      );
+      refresh();
+    };
+
+    /** 作品目标：作品下拉 + 花絮 / 海报用途（海报要求每张所选卡片都有图片字符串） */
+    const buildWorksTarget = async (token: number): Promise<void> => {
+      const result = await apiGet<{ works: WorkOption[] }>(
+        `/api/edit/works?lang=${encodeURIComponent(lang)}`,
+      );
+      const works = result.works;
+      if (token !== secondaryToken || currentToken !== modalToken) return;
+      if (!works.length) {
+        secondary.replaceChildren(el('p', 'admin-edit-hint', L.noWorks));
+        modal.setConfirm(null, false);
+        return;
+      }
+
+      const workSelect = el('select', 'admin-edit-select');
+      const placeholder = el('option', undefined, L.selectWork);
+      placeholder.value = '';
+      placeholder.disabled = true;
+      placeholder.selected = true;
+      workSelect.append(placeholder);
+      works.forEach((work) => {
+        const option = el('option');
+        option.value = work.slug;
+        option.textContent = `${work.title} · ${work.date}`;
+        workSelect.append(option);
+      });
+
+      purposeUid += 1;
+      const radioName = `admin-edit-purpose-${purposeUid}`;
+      const purposeWrap = el('div', 'admin-edit-purpose');
+      const behindLabel = el('label', 'admin-edit-radio');
+      const behindRadio = el('input');
+      behindRadio.type = 'radio';
+      behindRadio.name = radioName;
+      behindRadio.value = 'behind';
+      behindRadio.checked = true;
+      behindLabel.append(behindRadio, document.createTextNode(L.purposeBehind));
+      const posterLabel = el('label', 'admin-edit-radio');
+      const posterRadio = el('input');
+      posterRadio.type = 'radio';
+      posterRadio.name = radioName;
+      posterRadio.value = 'poster';
+      const posterAllowed = sources.every((item) => item.imageCount > 0);
+      posterRadio.disabled = !posterAllowed;
+      posterLabel.append(posterRadio, document.createTextNode(L.purposePoster));
+      purposeWrap.append(behindLabel, posterLabel);
+
+      const hint = el('p', 'admin-edit-hint', L.behindHint);
+
+      /** 根据作品与用途刷新提示与确认按钮 */
+      const refresh = (): void => {
+        const purpose = posterRadio.checked ? 'poster' : 'behind';
+        hint.textContent =
+          purpose === 'poster'
+            ? `${L.posterHint}${posterAllowed ? '' : L.posterDisabledBatch}`
+            : L.behindHint;
+        if (!workSelect.value) {
+          modal.setConfirm(null, false);
+          return;
+        }
+        if (purpose === 'poster' && !posterAllowed) {
+          modal.setConfirm(null, false);
+          return;
+        }
+        modal.setConfirm(
+          async () => submitBatchMove('works', { slug: workSelect.value, purpose }),
+          true,
+        );
+      };
+
+      workSelect.addEventListener('change', refresh);
+      behindRadio.addEventListener('change', refresh);
+      posterRadio.addEventListener('change', refresh);
+      secondary.replaceChildren(
+        field(L.targetWork, workSelect),
+        el('p', 'admin-edit-label', L.purpose),
+        purposeWrap,
+        hint,
+      );
+      refresh();
+    };
+
+    /** 扁平目标：要求所选每张卡片都有 date 与 title，否则禁用并提示 */
+    const buildFlatTarget = (token: number): void => {
+      if (token !== secondaryToken || currentToken !== modalToken) return;
+      const allHaveMeta = sources.every((item) => {
+        const titleInputs = toTitleInputs(item.title);
+        return Boolean(item.date) && Boolean(titleInputs.zh || titleInputs.en || titleInputs.ko);
+      });
+      if (!allHaveMeta) {
+        secondary.replaceChildren(el('p', 'admin-edit-hint', L.batchFlatMissingMeta));
+        modal.setConfirm(null, false);
+        return;
+      }
+      secondary.replaceChildren(
+        el('p', 'admin-edit-hint', L.batchFlatHint.replace('{n}', String(ids.length))),
+      );
+      modal.setConfirm(async () => submitBatchMove(selected as EditCategory, {}), true);
+    };
+
+    /** 选择一级分类后加载对应二级区域 */
+    const selectCategory = (next: EditCategory): void => {
+      selected = next;
+      secondaryToken += 1;
+      const token = secondaryToken;
+      categoryButtons.forEach((button, key) => {
+        button.classList.toggle('is-active', key === next);
+      });
+      modal.showError('');
+      modal.setConfirm(null, false);
+      secondary.replaceChildren(el('p', 'admin-edit-loading', L.loading));
+      void (async () => {
+        try {
+          if (BLOCK_CATEGORIES.has(next)) await buildBlockTarget(next, token);
+          else if (next === 'works') await buildWorksTarget(token);
+          else buildFlatTarget(token);
+        } catch (error) {
+          if (token === secondaryToken && currentToken === modalToken) {
+            modal.showError(errorMessage(error));
+          }
+        }
+      })();
+    };
+
+    EDIT_CATEGORIES.forEach((item) => {
+      const button = el('button', 'admin-edit-cat', labels[item]);
+      button.type = 'button';
+      if (item === category) {
+        button.append(el('span', 'admin-edit-cat__current', ` · ${L.current}`));
+        // 扁平分类不可作为自身目标；区域型与作品源允许同分类选其他目标
+        if (FLAT_CATEGORIES.has(category)) button.disabled = true;
+      }
+      button.addEventListener('click', () => selectCategory(item));
+      categoryButtons.set(item, button);
+      categoryGrid.append(button);
+    });
+
+    modal.setBody(summary, categoryHint, categoryGrid, secondary);
+    modal.setConfirm(null, false);
+  };
+
   /** 构造卡片右上角操作按钮：删除 + 改分类；扁平分类追加「改其他」（v4.29） */
   const createCardActions = (sourceId: string): HTMLElement => {
     const actions = el('div', 'admin-edit__actions');
@@ -1054,19 +1535,26 @@ export function initAdminEdit(): void {
     return actions;
   };
 
-  // 分类页卡片（卡片外层单元格已带 data-source-id）
+  /** 给卡片补注入批量勾选框（若尚未注入） */
+  const ensureBatchCheck = (cell: HTMLElement, sourceId: string): void => {
+    if (!cell.querySelector(':scope > .admin-batch-check')) cell.append(createBatchCheck(sourceId));
+  };
+
+  // 分类页卡片（卡片外层单元格已带 data-source-id；单卡操作与批量勾选框一并注入）
   root.querySelectorAll<HTMLElement>('.media-grid__cell[data-source-id]').forEach((cell) => {
     const sourceId = cell.dataset.sourceId;
-    if (!sourceId || cell.querySelector(':scope > .admin-edit__actions')) return;
-    cell.append(createCardActions(sourceId));
+    if (!sourceId) return;
+    if (!cell.querySelector(':scope > .admin-edit__actions')) cell.append(createCardActions(sourceId));
+    ensureBatchCheck(cell, sourceId);
   });
 
   // 作品详情页花絮卡片（v4.30：包装单元格带 data-behind-cell，值为 `${slug}-b${index}`）
   if (category === 'works') {
     root.querySelectorAll<HTMLElement>('.behind-cell[data-behind-cell]').forEach((cell) => {
       const sourceId = cell.dataset.behindCell;
-      if (!sourceId || cell.querySelector(':scope > .admin-edit__actions')) return;
-      cell.append(createCardActions(sourceId));
+      if (!sourceId) return;
+      if (!cell.querySelector(':scope > .admin-edit__actions')) cell.append(createCardActions(sourceId));
+      ensureBatchCheck(cell, sourceId);
     });
   }
 
@@ -1087,4 +1575,58 @@ export function initAdminEdit(): void {
     });
     titleNode.append(editBtn);
   });
+
+  // 批量操作入口与底部操作栏（v4.32：仅当页面存在可编辑卡片时注入）
+  if (root.querySelector(batchCellSelector)) {
+    batchToggleBtn = el('button', 'admin-batch-toggle', L.batchEnter);
+    batchToggleBtn.type = 'button';
+    batchToggleBtn.title = L.batchEnter;
+    batchToggleBtn.setAttribute('aria-pressed', 'false');
+    batchToggleBtn.addEventListener('click', (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      setBatchMode(!batchOpen);
+    });
+    const host =
+      category === 'works'
+        ? root.querySelector<HTMLElement>('.behind__tools') ??
+          root.querySelector<HTMLElement>('.behind__head')
+        : root.querySelector<HTMLElement>('.category-view__header');
+    host?.append(batchToggleBtn);
+
+    batchBarNode = el('div', 'admin-batch-bar');
+    batchBarNode.hidden = true;
+    batchCountNode = el('span', 'admin-batch-bar__count');
+    batchDeleteBtn = el('button', 'admin-edit-btn admin-batch-btn', L.batchDelete);
+    batchDeleteBtn.type = 'button';
+    batchDeleteBtn.addEventListener('click', () => openBatchDelete());
+    batchMoveBtn = el('button', 'admin-edit-btn admin-batch-btn admin-edit-btn--primary', L.batchMove);
+    batchMoveBtn.type = 'button';
+    batchMoveBtn.addEventListener('click', () => void openBatchMove());
+    const exitBtn = el('button', 'admin-edit-btn admin-batch-btn', L.batchExit);
+    exitBtn.type = 'button';
+    exitBtn.addEventListener('click', () => setBatchMode(false));
+    batchBarNode.append(batchCountNode, batchDeleteBtn, batchMoveBtn, exitBtn);
+    document.body.append(batchBarNode);
+    syncBatchBar();
+  }
+
+  // 批量模式下点击卡片切换勾选并拦截媒体弹窗（捕获阶段先于卡片 / 文档点击委托）
+  root.addEventListener(
+    'click',
+    (event) => {
+      if (!batchOpen) return;
+      const target = event.target as HTMLElement | null;
+      if (!target || target.closest('.admin-batch-check')) return;
+      const cell = target.closest<HTMLElement>(batchCellSelector);
+      if (!cell) return;
+      event.preventDefault();
+      event.stopPropagation();
+      const sourceId = cellSourceId(cell);
+      const input = sourceId ? batchInputs.get(sourceId) : undefined;
+      if (!input) return;
+      setBatchChecked(sourceId, !input.checked);
+    },
+    true,
+  );
 }

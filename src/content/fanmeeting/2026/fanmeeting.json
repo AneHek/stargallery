@@ -1,60 +1,6 @@
 {
   "items": [
     {
-      "date": "2026-12-10",
-      "title": {
-        "zh": "粉丝见面会舞台饭拍",
-        "en": "Fan meeting stage fan-cam",
-        "ko": "팬미팅 무대 직캠"
-      },
-      "sources": [
-        {
-          "sourceUrl": "https://www.instagram.com/reel/DgwL9GetbxI/",
-          "description": {
-            "zh": "- 2026.11.08 使用 VIVO X500 Pro 拍摄 金智媛 kimjiwon",
-            "en": "- Filmed on 2026.11.08 with VIVO X500 Pro. Kim Ji-won kimjiwon",
-            "ko": "- 2026.11.08 VIVO X500 Pro로 촬영. 김지원 kimjiwon"
-          },
-          "media": [
-            {
-              "url": "https://www.instagram.com/reel/DgwL9GetbxI/",
-              "poster": "/images/ig/2026-12/ig_s25ultra_jyp_atm_2026-12-10_DgwL9GetbxI_0.jpg"
-            }
-          ],
-          "tags": [
-            "fan-interaction"
-          ]
-        }
-      ]
-    },
-    {
-      "date": "2026-12-05",
-      "title": {
-        "zh": "成信女子大学粉丝见面会",
-        "en": "Sungshin Women's University Fan Meeting",
-        "ko": "성신여자대학교 팬미팅"
-      },
-      "sources": [
-        {
-          "sourceUrl": "https://www.instagram.com/reel/Dgiwe_czV1v/",
-          "description": {
-            "zh": "在我亲眼见过的人当中，智媛是最漂亮的。金智媛一日粉丝见面会 KIMJIWON 诚信女子大学运正绿色校园大礼堂 geewonii",
-            "en": "Of everyone I've seen with my own eyes, Ji-won is the prettiest. Kim Ji-won one-day fan meeting KIMJIWON Sungshin Women's University Unjeong Green Campus Auditorium geewonii",
-            "ko": "직접 본 사람들 중 지원이가 제일 예뻐요. 김지원 원데이 팬미팅 KIMJIWON 성신여자대학교 운정그린캠퍼스 대강당 geewonii"
-          },
-          "media": [
-            {
-              "url": "https://www.instagram.com/reel/Dgiwe_czV1v/",
-              "poster": "/images/ig/2026-12/ig_an_picstory_2026-12-05_Dgiwe_czV1v_0.jpg"
-            }
-          ],
-          "tags": [
-            "fan-interaction"
-          ]
-        }
-      ]
-    },
-    {
       "date": "2026-12-01",
       "title": {
         "zh": "演员金智媛，2026亚洲粉丝见面会巡演'WONEDERLAND'圆满收官……为如礼物般的旅程画上句号",
@@ -370,6 +316,74 @@
           "tags": [
             "fan-interaction"
           ]
+        },
+        {
+          "sourceUrl": "https://www.instagram.com/reel/DgwL9GetbxI/",
+          "tags": [
+            "fan-interaction"
+          ],
+          "description": {
+            "zh": "- 2026.11.08 使用 VIVO X500 Pro 拍摄 金智媛 kimjiwon",
+            "en": "- Filmed on 2026.11.08 with VIVO X500 Pro. Kim Ji-won kimjiwon",
+            "ko": "- 2026.11.08 VIVO X500 Pro로 촬영. 김지원 kimjiwon"
+          },
+          "media": [
+            {
+              "url": "https://www.instagram.com/reel/DgwL9GetbxI/",
+              "poster": "/images/ig/2026-12/ig_s25ultra_jyp_atm_2026-12-10_DgwL9GetbxI_0.jpg"
+            }
+          ]
+        },
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=YdAlf2hy5Nk",
+          "tags": [],
+          "description": {
+            "zh": "2026 KIM JI WON FANMEETING in TAIPEI 应援合唱曲-月亮代表我的心\n在本次的应援规划中，我们特别准备了现场大合唱环节！ 去年在智媛的官方生日咖啡厅活动中，智媛歌单中有《月亮代表我的心》。因此，我们希望在见面会当天，集合全场 Woneday 的声音与力量，一起把这份温柔又坚定的爱亲口唱给智媛听！",
+            "en": "2026 KIM JI WON FANMEETING in TAIPEI support sing-along song — The Moon Represents My Heart\nFor this support project, we prepared a special live sing-along! Last year at Ji-won's official birthday cafe event, 'The Moon Represents My Heart' was on Ji-won's playlist. So on the day of the fan meeting, we hope to gather the voices and strength of every WONEDAY in the hall and sing this gentle yet steadfast love out loud to Ji-won!",
+            "ko": "2026 KIM JI WON FANMEETING in TAIPEI 응원 합창곡 - 달빛이 나의 마음을 대신해\n이번 응원 기획에서 특별히 현장 대합창 코너를 준비했어요! 작년 지원이의 공식 생일 카페 행사에서 지원이의 플레이리스트에 《달빛이 나의 마음을 대신해》가 있었어요. 그래서 팬미팅 당일, 홀 안 모든 WONEDAY의 목소리와 힘을 모아 이 다정하고 단단한 사랑을 지원이에게 직접 노래로 들려드리고 싶어요!"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=YdAlf2hy5Nk",
+              "embed": "https://www.youtube.com/embed/YdAlf2hy5Nk?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/YdAlf2hy5Nk/sddefault.jpg",
+              "duration": "00:00:59"
+            }
+          ]
+        },
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=Rr-U5jraIyU",
+          "tags": [],
+          "description": {
+            "zh": "金智媛📢 WONEDAY们记得准时下班!\n智媛说下班就是要回家好好休息 WONEDAY们要记得像水晶医生一样 时间一到~准时下班!!😄",
+            "en": "Kim Ji-won📢 WONEDAY, remember to clock out on time!\nJi-won says after work you should go home and rest well. WONEDAY, remember to be like Dr. Su-jeong — when the time comes~ clock out on time!!😄",
+            "ko": "김지원📢 WONEDAY들 칼퇴 기억하기!\n지원이가 퇴근하면 집에서 푹 쉬라는데 WONEDAY들도 수정 닥터처럼 시간 되면~ 칼퇴하기!!😄"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=Rr-U5jraIyU",
+              "embed": "https://www.youtube.com/embed/Rr-U5jraIyU?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/Rr-U5jraIyU/sddefault.jpg",
+              "duration": "00:00:21"
+            }
+          ]
+        },
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=HrWvEUJUA8Y",
+          "tags": [],
+          "description": {
+            "zh": "金智媛❤️You’re Under Arrest Dance Challenge可爱到犯规\n我要逮捕你挑战~太可爱了 不用智媛逮捕~我们可以自己投降❤️",
+            "en": "Kim Ji-won❤️ 'You're Under Arrest' Dance Challenge is criminally cute\n'You're Under Arrest' challenge~ so cute. No need for Ji-won to arrest us~ we'll surrender ourselves❤️",
+            "ko": "김지원❤️ You're Under Arrest 댄스 챌린지 반칙급 귀여움\n체포하겠어 챌린지~ 너무 귀여워. 지원이가 체포할 필요 없어~ 우리가 자수할게❤️"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=HrWvEUJUA8Y",
+              "embed": "https://www.youtube.com/embed/HrWvEUJUA8Y?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/HrWvEUJUA8Y/sddefault.jpg",
+              "duration": "00:00:43"
+            }
+          ]
         }
       ]
     },
@@ -526,6 +540,23 @@
               "duration": "00:00:32"
             }
           ]
+        },
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=DVWM-VIx5DM",
+          "tags": [],
+          "description": {
+            "zh": "日本FM~来自智媛的Special Video Message\n日本FM~来自智媛的Special Video Message✉️",
+            "en": "Japan FM~ Special Video Message from Ji-won\nJapan FM~ Special Video Message from Ji-won✉️",
+            "ko": "일본 FM~ 지원이의 Special Video Message\n일본 FM~ 지원이의 Special Video Message✉️"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=DVWM-VIx5DM",
+              "embed": "https://www.youtube.com/embed/DVWM-VIx5DM?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/DVWM-VIx5DM/sddefault.jpg",
+              "duration": "00:00:18"
+            }
+          ]
         }
       ]
     },
@@ -599,84 +630,6 @@
             {
               "url": "https://www.instagram.com/p/DfrVl5lFCnM/",
               "poster": "/images/ig/2026-11/ig_kimjiwon_update_2026-11-13_DfrVl5lFCnM_0.webp"
-            }
-          ],
-          "tags": [
-            "fan-interaction"
-          ]
-        }
-      ]
-    },
-    {
-      "date": "2026-11-13",
-      "title": {
-        "zh": "WONEDERLAND 粉丝见面会 · 日本",
-        "en": "WONEDERLAND Fan Meeting · Japan",
-        "ko": "WONEDERLAND 팬미팅 · 일본"
-      },
-      "sources": [
-        {
-          "sourceUrl": "https://www.youtube.com/watch?v=DVWM-VIx5DM",
-          "tags": [],
-          "description": {
-            "zh": "日本FM~来自智媛的Special Video Message\n日本FM~来自智媛的Special Video Message✉️",
-            "en": "Japan FM~ Special Video Message from Ji-won\nJapan FM~ Special Video Message from Ji-won✉️",
-            "ko": "일본 FM~ 지원이의 Special Video Message\n일본 FM~ 지원이의 Special Video Message✉️"
-          },
-          "media": [
-            {
-              "url": "https://www.youtube.com/watch?v=DVWM-VIx5DM",
-              "embed": "https://www.youtube.com/embed/DVWM-VIx5DM?cc_load_policy=1",
-              "poster": "https://img.youtube.com/vi/DVWM-VIx5DM/sddefault.jpg",
-              "duration": "00:00:18"
-            }
-          ]
-        },
-        {
-          "sourceUrl": "https://www.instagram.com/reel/DdscXUWB67-/",
-          "description": {
-            "zh": "【2026 KIM JI WON FANMEETING <WONEDERLAND> in JAPAN🛁❤️】 11月举办时隔约两年的来日粉丝见面会 🎤✨ 11/4追加：门票一般发售自11/7（周六）10:00起先到先得。购票方式：①点击主页精选【公演信息】②点击“详情”③从文章内特设网站申请。KOARI 先行（抽选）申请期间：2026年9月25日（周五）17:00～10月7日（周三）23:59，每场限4张，需注册并登录 KOARI 会员。横滨场：2026年11月13日（周五）17:00入场/18:00开演，Pacifico横滨国立大厅；大阪场：2026年11月15日（周日）16:00入场/17:00开演，ORIX剧场；票价：全席指定13,500日元（含税）。详情见主页精选【票务信息】✅ @geewonii @highziumstudio @frau__international #キムジウォン #KIMJIWON #김지원 #WONEDERLAND_JAPAN",
-            "en": "[2026 KIM JI WON FANMEETING <WONEDERLAND> in JAPAN🛁❤️] The first Japan fan meeting in about two years this November🎤✨ Added 11/4: General ticket sales start Saturday 11/7 at 10:00, first come first served. How to buy: ① Tap 【Performance Info】 in the profile highlights ② Tap 'Details' ③ Apply via the special site linked in the post. KOARI advance (lottery) application: September 25, 2026 (Fri) 17:00 – October 7 (Wed) 23:59, up to 4 tickets per show, KOARI membership registration/login required. Yokohama: November 13, 2026 (Fri) 17:00 doors / 18:00 show, Pacifico Yokohama National Convention Hall; Osaka: November 15, 2026 (Sun) 16:00 doors / 17:00 show, Orix Theater; Tickets: all reserved seats 13,500 yen (tax included). Details in profile highlights 【Ticket Info】✅ @geewonii @highziumstudio @frau__international #キムジウォン #KIMJIWON #김지원 #WONEDERLAND_JAPAN",
-            "ko": "[2026 KIM JI WON FANMEETING <WONEDERLAND> in JAPAN🛁❤️] 11월, 약 2년 만에 일본 팬미팅 개최🎤✨ 11/4 추가: 일반 티켓 판매는 11/7(토) 10:00부터 선착순. 구매 방법: ① 프로필 하이라이트 【공연 정보】 클릭 ② '자세히' 클릭 ③ 게시물 내 특설 사이트에서 신청. KOARI 선행(추첨) 신청 기간: 2026년 9월 25일(금) 17:00 ~ 10월 7일(수) 23:59, 공연당 4매까지, KOARI 회원 가입 및 로그인 필요. 요코하마: 2026년 11월 13일(금) 17:00 입장 / 18:00 공연, 퍼시피코 요코하마 국립대홀; 오사카: 2026년 11월 15일(일) 16:00 입장 / 17:00 공연, 오릭스 극장; 티켓: 전석 지정 13,500엔(세금 포함). 자세한 내용은 프로필 하이라이트 【티켓 정보】✅ @geewonii @highziumstudio @frau__international #キムジウォン #KIMJIWON #김지원 #WONEDERLAND_JAPAN"
-          },
-          "media": [
-            {
-              "url": "https://www.instagram.com/reel/DdscXUWB67-/",
-              "poster": "/images/ig/2026-09/ig_koari_korea_2026-09-25_DdscXUWB67-_0.jpg"
-            }
-          ],
-          "tags": [
-            "fan-interaction"
-          ]
-        },
-        {
-          "sourceUrl": "https://www.instagram.com/reel/Dfrps9mgCMf/",
-          "description": {
-            "zh": "2026.11.13 - 东京 下班路❤️❤️ 金智媛 김지원 KimJiWon キムジウォン WONEDERLAND",
-            "en": "2026.11.13 — Tokyo, leaving work❤️❤️ Kim Ji-won 김지원 KimJiWon キムジウォン WONEDERLAND",
-            "ko": "2026.11.13 - 도쿄 퇴근길❤️❤️ 김지원 김지원 KimJiWon キムジウォン WONEDERLAND"
-          },
-          "media": [
-            {
-              "url": "https://www.instagram.com/reel/Dfrps9mgCMf/",
-              "poster": "/images/ig/2026-11/ig_kjwtaiwanelevator_2026-11-13_Dfrps9mgCMf_0.jpg"
-            }
-          ],
-          "tags": [
-            "fan-interaction"
-          ]
-        },
-        {
-          "sourceUrl": "https://www.instagram.com/reel/Df9SAfGPXOL/",
-          "description": {
-            "zh": "来自金智媛的特别视频寄语🛁❤ 11月13日在横滨、11月15日在大阪举办的《2026 KIM JI WON FANMEETING <WONEDERLAND> in JAPAN》！演出结束后，智媛向粉丝们送来了视频寄语✨ @geewonii @highziumstudio キムジウォン KIMJIWON #김지원 #WONEDERLAND #WONEDERLAND_JAPAN",
-            "en": "A special video message from Kim Ji-won🛁❤ For '2026 KIM JI WON FANMEETING <WONEDERLAND> in JAPAN', held in Yokohama on November 13 and Osaka on November 15! After the show, Ji-won sent fans a video message✨ @geewonii @highziumstudio キムジウォン KIMJIWON #김지원 #WONEDERLAND #WONEDERLAND_JAPAN",
-            "ko": "김지원의 특별 영상 메시지🛁❤ 11월 13일 요코하마, 11월 15일 오사카에서 열린 《2026 KIM JI WON FANMEETING <WONEDERLAND> in JAPAN》! 공연이 끝난 뒤 지원이가 팬들에게 영상 메시지를 보냈어요✨ @geewonii @highziumstudio キムジウォン KIMJIWON #김지원 #WONEDERLAND #WONEDERLAND_JAPAN"
-          },
-          "media": [
-            {
-              "url": "https://www.instagram.com/reel/Df9SAfGPXOL/",
-              "poster": "/images/ig/2026-11/ig_frau_international_2026-11-20_Df9SAfGPXOL_0.jpg"
             }
           ],
           "tags": [
@@ -934,114 +887,39 @@
           "tags": [
             "fan-interaction"
           ]
-        }
-      ]
-    },
-    {
-      "date": "2026-10-17",
-      "title": {
-        "zh": "粉丝见面会相关片段",
-        "en": "Fan meeting related clips",
-        "ko": "팬미팅 관련 영상"
-      },
-      "sources": [
-        {
-          "sourceUrl": "https://www.youtube.com/watch?v=Lwj7vPIHPgQ",
-          "tags": [],
-          "description": {
-            "zh": "粉丝见面会剧透？我就停在这里🤫",
-            "en": "Fan meeting spoiler? I'm stopping right here🤫",
-            "ko": "팬미팅 스포일러? 여기서 멈출게🤫"
-          },
-          "media": [
-            {
-              "url": "https://www.youtube.com/watch?v=Lwj7vPIHPgQ",
-              "embed": "https://www.youtube.com/embed/Lwj7vPIHPgQ?cc_load_policy=1",
-              "poster": "https://img.youtube.com/vi/Lwj7vPIHPgQ/sddefault.jpg",
-              "duration": "00:00:29"
-            }
-          ]
         },
         {
-          "sourceUrl": "https://www.youtube.com/watch?v=YdAlf2hy5Nk",
-          "tags": [],
-          "description": {
-            "zh": "2026 KIM JI WON FANMEETING in TAIPEI 应援合唱曲-月亮代表我的心\n在本次的应援规划中，我们特别准备了现场大合唱环节！ 去年在智媛的官方生日咖啡厅活动中，智媛歌单中有《月亮代表我的心》。因此，我们希望在见面会当天，集合全场 Woneday 的声音与力量，一起把这份温柔又坚定的爱亲口唱给智媛听！",
-            "en": "2026 KIM JI WON FANMEETING in TAIPEI support sing-along song — The Moon Represents My Heart\nFor this support project, we prepared a special live sing-along! Last year at Ji-won's official birthday cafe event, 'The Moon Represents My Heart' was on Ji-won's playlist. So on the day of the fan meeting, we hope to gather the voices and strength of every WONEDAY in the hall and sing this gentle yet steadfast love out loud to Ji-won!",
-            "ko": "2026 KIM JI WON FANMEETING in TAIPEI 응원 합창곡 - 달빛이 나의 마음을 대신해\n이번 응원 기획에서 특별히 현장 대합창 코너를 준비했어요! 작년 지원이의 공식 생일 카페 행사에서 지원이의 플레이리스트에 《달빛이 나의 마음을 대신해》가 있었어요. 그래서 팬미팅 당일, 홀 안 모든 WONEDAY의 목소리와 힘을 모아 이 다정하고 단단한 사랑을 지원이에게 직접 노래로 들려드리고 싶어요!"
-          },
-          "media": [
-            {
-              "url": "https://www.youtube.com/watch?v=YdAlf2hy5Nk",
-              "embed": "https://www.youtube.com/embed/YdAlf2hy5Nk?cc_load_policy=1",
-              "poster": "https://img.youtube.com/vi/YdAlf2hy5Nk/sddefault.jpg",
-              "duration": "00:00:59"
-            }
-          ]
-        },
-        {
-          "sourceUrl": "https://www.youtube.com/watch?v=sL0UyC2NwoE",
-          "tags": [],
-          "description": {
-            "zh": "每次粉丝见面会上都引人注目的舞蹈瞬间金智媛💃\n🎁获取免费的韩国流行音乐明信片💌",
-            "en": "Kim Ji-won's dance moments that steal attention at every fan meeting💃\n🎁Get your free K-pop postcard💌",
-            "ko": "매 팬미팅마다 시선을 끄는 댄스 순간 김지원💃\n🎁무료 K-POP 엽서 받아가세요💌"
-          },
-          "media": [
-            {
-              "url": "https://www.youtube.com/watch?v=sL0UyC2NwoE",
-              "embed": "https://www.youtube.com/embed/sL0UyC2NwoE?cc_load_policy=1",
-              "poster": "https://img.youtube.com/vi/sL0UyC2NwoE/sddefault.jpg",
-              "duration": "00:00:37"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "date": "2026-09-07",
-      "title": {
-        "zh": "金智媛，2026粉丝见面会'WONEDERLAND'亚洲巡演出击7个城市..填满下半年！",
-        "ko": "김지원, 2026 팬미팅 ‘WONEDERLAND’ 아시아 투어로 7개 도시 출격.. 하반기 꽉 채운다!",
-        "en": "Kim Ji-won's 2026 fan meeting 'WONEDERLAND' Asia tour hits 7 cities.. filling the second half of the year!"
-      },
-      "sources": [
-        {
-          "sourceUrl": "https://www.highziumstudio.com/어노운스/김지원-2026-팬미팅-wonederland-아시아-투어로-7개-도시-출격-하/",
+          "sourceUrl": "https://www.instagram.com/reel/Dgiwe_czV1v/",
           "tags": [
             "fan-interaction"
           ],
           "description": {
-            "zh": "演员金智媛再次与全球粉丝见面。所属公司HighZium Studio今天（7日）通过官方SNS频道公开2026金智媛粉丝见面会'WONEDERLAND'的'SWEET'版本海报，并宣布亚洲巡演举办消息。公开海报中金智媛营造可爱又神秘氛围，吸引视线。时隔约两年传来的粉丝见面会举办消息，以及同时公布的亚洲巡演消息，进一步提升了对见面会的期待……",
-            "ko": "배우 김지원이 다시 한번 글로벌 팬들과 만난다. 소속사 하이지음스튜디오는 오늘(7일) 공식 SNS 채널을 통해 2026 김지원 팬미팅 ‘WONEDERLAND(원더랜드)’의 ‘SWEET(스위트)’ 버전 포스터와 함께 아시아 투어 개최 소식을 전했다. 공개된 포스터 속 김지원은 러블리하면서도 비밀스러운 무드를 자아내며 시선을 사로잡는다. 약 2년 만에 전해진 팬미팅 개최 소식과 함께 발표된 이번 아시아 투어 소식은 팬미팅에 대한 기대를 한층 더 […]",
-            "en": "Actress Kim Ji-won meets global fans once again. Her agency HighZium Studio today (7th) unveiled the 'SWEET' version poster for the 2026 Kim Ji-won Fan Meeting 'WONEDERLAND' through official SNS channels and announced the Asia tour. In the released poster, Kim Ji-won creates a cute yet mysterious atmosphere, drawing attention. News of the fan meeting after about two years, together with the Asia tour announcement, further raised anticipation for the meeting..."
+            "zh": "在我亲眼见过的人当中，智媛是最漂亮的。金智媛一日粉丝见面会 KIMJIWON 诚信女子大学运正绿色校园大礼堂 geewonii",
+            "en": "Of everyone I've seen with my own eyes, Ji-won is the prettiest. Kim Ji-won one-day fan meeting KIMJIWON Sungshin Women's University Unjeong Green Campus Auditorium geewonii",
+            "ko": "직접 본 사람들 중 지원이가 제일 예뻐요. 김지원 원데이 팬미팅 KIMJIWON 성신여자대학교 운정그린캠퍼스 대강당 geewonii"
           },
           "media": [
-            "https://www.highziumstudio.com/wp-content/uploads/2026/09/하이지음스튜디오-김지원-2026-팬미팅-WONEDERLAND-아시아-투어로-7개-도시-출격..-하반기-꽉-채운다_260907-scaled.jpg"
+            {
+              "url": "https://www.instagram.com/reel/Dgiwe_czV1v/",
+              "poster": "/images/ig/2026-12/ig_an_picstory_2026-12-05_Dgiwe_czV1v_0.jpg"
+            }
           ]
-        }
-      ]
-    },
-    {
-      "date": "2026-09-01",
-      "title": {
-        "zh": "演员金智媛，时隔两年举办单独粉丝见面会'WONEDERLAND'……预告更加深厚的粉丝爱",
-        "ko": "배우 김지원, 2년 만에 단독 팬미팅 ‘WONEDERLAND’ 개최… 한층 더 깊어진 팬 사랑 예고",
-        "en": "Actress Kim Ji-won to hold solo fan meeting 'WONEDERLAND' after two years... promising even deeper fan love"
-      },
-      "sources": [
+        },
         {
-          "sourceUrl": "https://www.highziumstudio.com/어노운스/배우-김지원-2년-만에-단독-팬미팅-wonederland-개최-한층-더/",
-          "tags": [
-            "fan-interaction"
-          ],
+          "sourceUrl": "https://www.youtube.com/watch?v=BIRC8lkqjHg",
+          "tags": [],
           "description": {
-            "zh": "演员金智媛时隔两年举办单独粉丝见面会。金智媛将于10月24日、25日在诚信女大云亭绿色校区大讲堂，以第二次单独粉丝见面会'WONEDERLAND'与粉丝见面。此次粉丝见面会标题'WONEDERLAND'意为'由构成金智媛的大大小小幸福填满的空间'。尤其是最大幸福'WONEDAY（金智媛演员粉丝名）'也融入标题，增添特别意义。与粉丝见面会举办消息同时惊喜公开的HOME海报和预告……",
-            "ko": "배우 김지원이 2년 만에 단독 팬미팅을 개최한다. 김지원은 오는 10월 24일과 25일 성신여대 운정그린캠퍼스 대강당에서 두 번째 단독 팬미팅 ‘WONEDERLAND(원더랜드)’로 팬들을 만난다. 이번 팬미팅 타이틀 ‘WONEDERLAND’는 ‘김지원을 구성하고 있는 크고 작은 행복으로 채워진 공간’을 의미한다. 무엇보다 큰 행복인 ‘WONEDAY(원데이/김지원 배우 팬덤명)’가 타이틀에 함께 녹아져 특별함을 더한다. 팬미팅 개최 소식과 함께 깜짝 공개된 HOME(홈) 포스터와 티저 […]",
-            "en": "Actress Kim Ji-won will hold her first solo fan meeting in two years. Kim Ji-won will meet fans at her second solo fan meeting 'WONEDERLAND' on October 24 and 25 at the Unjeong Green Campus Auditorium of Sungshin Women's University. The title 'WONEDERLAND' means 'a space filled with all the big and small happiness that makes up Kim Ji-won'. In particular, her greatest happiness, 'WONEDAY (the name of actress Kim Ji-won's fandom)', is also incorporated into the title, adding special meaning. The HOME poster and teaser, surprise-released alongside the fan meeting announcement..."
+            "zh": "🥐WONEDAYNGI 是可颂还是盐可颂?还是???\nWONEDAYNGI是可颂🥐吗？ 其实尖尖的是智媛的……？ 赶快来看看智媛介绍吧💛",
+            "en": "🥐 Is WONEDAYNGI a croissant or a salted croissant? Or???\nIs WONEDAYNGI a croissant🥐? Actually the pointy one is Ji-won's...? Come check out Ji-won's introduction💛",
+            "ko": "🥐 WONEDAYNGI는 크루아상일까 소금빵일까? 아니면???\nWONEDAYNGI는 크루아상🥐일까요? 사실 뾰족한 건 지원이의…? 어서 지원이의 소개를 보세요💛"
           },
           "media": [
-            "https://www.highziumstudio.com/wp-content/uploads/2026/08/poster2-scaled.jpg"
+            {
+              "url": "https://www.youtube.com/watch?v=BIRC8lkqjHg",
+              "embed": "https://www.youtube.com/embed/BIRC8lkqjHg?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/BIRC8lkqjHg/sddefault.jpg",
+              "duration": "00:01:45"
+            }
           ]
         }
       ]
@@ -1072,88 +950,31 @@
           ]
         },
         {
-          "sourceUrl": "https://www.youtube.com/watch?v=Rr-U5jraIyU",
-          "tags": [],
+          "sourceUrl": "https://www.highziumstudio.com/어노운스/배우-김지원-2년-만에-단독-팬미팅-wonederland-개최-한층-더/",
+          "tags": [
+            "fan-interaction"
+          ],
           "description": {
-            "zh": "金智媛📢 WONEDAY们记得准时下班!\n智媛说下班就是要回家好好休息 WONEDAY们要记得像水晶医生一样 时间一到~准时下班!!😄",
-            "en": "Kim Ji-won📢 WONEDAY, remember to clock out on time!\nJi-won says after work you should go home and rest well. WONEDAY, remember to be like Dr. Su-jeong — when the time comes~ clock out on time!!😄",
-            "ko": "김지원📢 WONEDAY들 칼퇴 기억하기!\n지원이가 퇴근하면 집에서 푹 쉬라는데 WONEDAY들도 수정 닥터처럼 시간 되면~ 칼퇴하기!!😄"
+            "zh": "演员金智媛时隔两年举办单独粉丝见面会。金智媛将于10月24日、25日在诚信女大云亭绿色校区大讲堂，以第二次单独粉丝见面会'WONEDERLAND'与粉丝见面。此次粉丝见面会标题'WONEDERLAND'意为'由构成金智媛的大大小小幸福填满的空间'。尤其是最大幸福'WONEDAY（金智媛演员粉丝名）'也融入标题，增添特别意义。与粉丝见面会举办消息同时惊喜公开的HOME海报和预告……",
+            "ko": "배우 김지원이 2년 만에 단독 팬미팅을 개최한다. 김지원은 오는 10월 24일과 25일 성신여대 운정그린캠퍼스 대강당에서 두 번째 단독 팬미팅 ‘WONEDERLAND(원더랜드)’로 팬들을 만난다. 이번 팬미팅 타이틀 ‘WONEDERLAND’는 ‘김지원을 구성하고 있는 크고 작은 행복으로 채워진 공간’을 의미한다. 무엇보다 큰 행복인 ‘WONEDAY(원데이/김지원 배우 팬덤명)’가 타이틀에 함께 녹아져 특별함을 더한다. 팬미팅 개최 소식과 함께 깜짝 공개된 HOME(홈) 포스터와 티저 […]",
+            "en": "Actress Kim Ji-won will hold her first solo fan meeting in two years. Kim Ji-won will meet fans at her second solo fan meeting 'WONEDERLAND' on October 24 and 25 at the Unjeong Green Campus Auditorium of Sungshin Women's University. The title 'WONEDERLAND' means 'a space filled with all the big and small happiness that makes up Kim Ji-won'. In particular, her greatest happiness, 'WONEDAY (the name of actress Kim Ji-won's fandom)', is also incorporated into the title, adding special meaning. The HOME poster and teaser, surprise-released alongside the fan meeting announcement..."
           },
           "media": [
-            {
-              "url": "https://www.youtube.com/watch?v=Rr-U5jraIyU",
-              "embed": "https://www.youtube.com/embed/Rr-U5jraIyU?cc_load_policy=1",
-              "poster": "https://img.youtube.com/vi/Rr-U5jraIyU/sddefault.jpg",
-              "duration": "00:00:21"
-            }
+            "https://www.highziumstudio.com/wp-content/uploads/2026/08/poster2-scaled.jpg"
           ]
         },
         {
-          "sourceUrl": "https://www.youtube.com/watch?v=HrWvEUJUA8Y",
-          "tags": [],
+          "sourceUrl": "https://www.highziumstudio.com/어노운스/김지원-2026-팬미팅-wonederland-아시아-투어로-7개-도시-출격-하/",
+          "tags": [
+            "fan-interaction"
+          ],
           "description": {
-            "zh": "金智媛❤️You’re Under Arrest Dance Challenge可爱到犯规\n我要逮捕你挑战~太可爱了 不用智媛逮捕~我们可以自己投降❤️",
-            "en": "Kim Ji-won❤️ 'You're Under Arrest' Dance Challenge is criminally cute\n'You're Under Arrest' challenge~ so cute. No need for Ji-won to arrest us~ we'll surrender ourselves❤️",
-            "ko": "김지원❤️ You're Under Arrest 댄스 챌린지 반칙급 귀여움\n체포하겠어 챌린지~ 너무 귀여워. 지원이가 체포할 필요 없어~ 우리가 자수할게❤️"
+            "zh": "演员金智媛再次与全球粉丝见面。所属公司HighZium Studio今天（7日）通过官方SNS频道公开2026金智媛粉丝见面会'WONEDERLAND'的'SWEET'版本海报，并宣布亚洲巡演举办消息。公开海报中金智媛营造可爱又神秘氛围，吸引视线。时隔约两年传来的粉丝见面会举办消息，以及同时公布的亚洲巡演消息，进一步提升了对见面会的期待……",
+            "ko": "배우 김지원이 다시 한번 글로벌 팬들과 만난다. 소속사 하이지음스튜디오는 오늘(7일) 공식 SNS 채널을 통해 2026 김지원 팬미팅 ‘WONEDERLAND(원더랜드)’의 ‘SWEET(스위트)’ 버전 포스터와 함께 아시아 투어 개최 소식을 전했다. 공개된 포스터 속 김지원은 러블리하면서도 비밀스러운 무드를 자아내며 시선을 사로잡는다. 약 2년 만에 전해진 팬미팅 개최 소식과 함께 발표된 이번 아시아 투어 소식은 팬미팅에 대한 기대를 한층 더 […]",
+            "en": "Actress Kim Ji-won meets global fans once again. Her agency HighZium Studio today (7th) unveiled the 'SWEET' version poster for the 2026 Kim Ji-won Fan Meeting 'WONEDERLAND' through official SNS channels and announced the Asia tour. In the released poster, Kim Ji-won creates a cute yet mysterious atmosphere, drawing attention. News of the fan meeting after about two years, together with the Asia tour announcement, further raised anticipation for the meeting..."
           },
           "media": [
-            {
-              "url": "https://www.youtube.com/watch?v=HrWvEUJUA8Y",
-              "embed": "https://www.youtube.com/embed/HrWvEUJUA8Y?cc_load_policy=1",
-              "poster": "https://img.youtube.com/vi/HrWvEUJUA8Y/sddefault.jpg",
-              "duration": "00:00:43"
-            }
-          ]
-        },
-        {
-          "sourceUrl": "https://www.youtube.com/watch?v=BIRC8lkqjHg",
-          "tags": [],
-          "description": {
-            "zh": "🥐WONEDAYNGI 是可颂还是盐可颂?还是???\nWONEDAYNGI是可颂🥐吗？ 其实尖尖的是智媛的……？ 赶快来看看智媛介绍吧💛",
-            "en": "🥐 Is WONEDAYNGI a croissant or a salted croissant? Or???\nIs WONEDAYNGI a croissant🥐? Actually the pointy one is Ji-won's...? Come check out Ji-won's introduction💛",
-            "ko": "🥐 WONEDAYNGI는 크루아상일까 소금빵일까? 아니면???\nWONEDAYNGI는 크루아상🥐일까요? 사실 뾰족한 건 지원이의…? 어서 지원이의 소개를 보세요💛"
-          },
-          "media": [
-            {
-              "url": "https://www.youtube.com/watch?v=BIRC8lkqjHg",
-              "embed": "https://www.youtube.com/embed/BIRC8lkqjHg?cc_load_policy=1",
-              "poster": "https://img.youtube.com/vi/BIRC8lkqjHg/sddefault.jpg",
-              "duration": "00:01:45"
-            }
-          ]
-        },
-        {
-          "sourceUrl": "https://www.youtube.com/watch?v=683X7xpE0Ak",
-          "tags": [],
-          "description": {
-            "zh": "如果你这样做，我就会一直感到困惑......金智媛有罪的调情💘",
-            "en": "If you do that, I'll keep getting flustered... Kim Ji-won's guilty flirting💘",
-            "ko": "그렇게 하면 계속 설레잖아… 김지원의 유죄 플러팅💘"
-          },
-          "media": [
-            {
-              "url": "https://www.youtube.com/watch?v=683X7xpE0Ak",
-              "embed": "https://www.youtube.com/embed/683X7xpE0Ak?cc_load_policy=1",
-              "poster": "https://img.youtube.com/vi/683X7xpE0Ak/sddefault.jpg",
-              "duration": "00:00:17"
-            }
-          ]
-        },
-        {
-          "sourceUrl": "https://www.youtube.com/watch?v=_657f0oQv2I",
-          "tags": [],
-          "description": {
-            "zh": "嘿，把它打开！有了这样的精灵，你就不用许愿了🎤",
-            "en": "Hey, open it! With a genie like this, you don't need to make a wish🎤",
-            "ko": "헤이, 열어봐! 이런 지니가 있으면 소원은 필요 없어🎤"
-          },
-          "media": [
-            {
-              "url": "https://www.youtube.com/watch?v=_657f0oQv2I",
-              "embed": "https://www.youtube.com/embed/_657f0oQv2I?cc_load_policy=1",
-              "poster": "https://img.youtube.com/vi/_657f0oQv2I/sddefault.jpg",
-              "duration": "00:00:28"
-            }
+            "https://www.highziumstudio.com/wp-content/uploads/2026/09/하이지음스튜디오-김지원-2026-팬미팅-WONEDERLAND-아시아-투어로-7개-도시-출격..-하반기-꽉-채운다_260907-scaled.jpg"
           ]
         }
       ]

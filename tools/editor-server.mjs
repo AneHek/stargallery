@@ -1,5 +1,5 @@
 /**
- * 本地填写服务（仅 Node 内置模块，v4.30）：
+ * 本地填写服务（仅 Node 内置模块，v4.32）：
  *   npm run editor → 浏览器打开 http://127.0.0.1:4329
  *   npm run dev / npm run preview → 由 scripts/with-editor.mjs 自动拉起本服务
  *
@@ -21,6 +21,9 @@
  *   POST /api/edit/move       跨分类 / 跨区块迁移并按目标结构映射字段
  *   POST /api/edit/region     修改区块三语标题与日期；同名同时间先返回 409，merge:true 合并
  *   POST /api/edit/item       修改扁平条目（路人照 / 日常照）三语标题与日期（v4.29）
+ *   POST /api/edit/poster     dev 模式下回写失效的 YouTube 封面地址（v4.32）
+ *   POST /api/edit/batch-delete 事务批量删除所选卡片（v4.32）
+ *   POST /api/edit/batch-move   事务批量修改所选卡片分类（v4.32）
  *   （v4.30：/api/edit/source|delete|move 同时支持 category=works 的作品花絮来源）
  *
  * 安全：只监听 127.0.0.1；POST 校验 Origin 仅允许本机来源（任意端口）；请求体上限 5MB。
@@ -316,15 +319,11 @@ function persistWorks(entries) {
   return writeCollection('works', buckets);
 }
 
-/** 定位卡片（sourceId 与 src/lib/data.ts 生成规则一致：区域 `${key}:${b}-${s}`，扁平 `${key}:f-${i}`） */
-function locateSource(category, sourceId) {
-  if (!TIMELINE_CATEGORIES.includes(category) && category !== 'works') {
-    throw new HttpError(400, '仅六个时间线分类与作品花絮卡片支持编辑');
-  }
+/** 在已加载条目中定位卡片（sourceId 与 src/lib/data.ts 生成规则一致：区域 `${key}:${b}-${s}`，扁平 `${key}:f-${i}`） */
+function locateSourceIn(category, entries, sourceId) {
   if (typeof sourceId !== 'string' || !sourceId) throw new HttpError(400, '缺少 sourceId');
   if (category === 'works') {
     // 作品花絮 key 与 data.ts 序列化一致：`${slug}-b${原始数组下标}`
-    const entries = loadEntries('works');
     for (const entry of entries) {
       for (const work of entry.items) {
         const sources = Array.isArray(work?.behindSources) ? work.behindSources : [];
@@ -346,7 +345,6 @@ function locateSource(category, sourceId) {
     }
     throw new HttpError(404, '未找到目标花絮卡片（数据可能已更新，请刷新页面后重试）');
   }
-  const entries = loadEntries(category);
   if (BLOCK_CATEGORIES.includes(category)) {
     for (const entry of entries) {
       for (let blockIndex = 0; blockIndex < entry.items.length; blockIndex += 1) {
@@ -390,6 +388,15 @@ function locateSource(category, sourceId) {
     }
   }
   throw new HttpError(404, '未找到目标卡片（数据可能已更新，请刷新页面后重试）');
+}
+
+/** 定位卡片（单卡删除 / 修改分类 / 修改条目共用；批量操作使用 locateSourceIn 复用内存数据） */
+function locateSource(category, sourceId) {
+  if (!TIMELINE_CATEGORIES.includes(category) && category !== 'works') {
+    throw new HttpError(400, '仅六个时间线分类与作品花絮卡片支持编辑');
+  }
+  if (typeof sourceId !== 'string' || !sourceId) throw new HttpError(400, '缺少 sourceId');
+  return locateSourceIn(category, loadEntries(category), sourceId);
 }
 
 /** 定位区域型分类的区块（entryId + 文件内区块下标） */
@@ -756,6 +763,273 @@ function handleEditRegion(body) {
   return { ok: true };
 }
 
+/** 规范化批量 sourceIds：必须为非空数组，去重并保留传入顺序 */
+function normalizeBatchIds(input) {
+  if (!Array.isArray(input)) throw new HttpError(400, '缺少 sourceIds 数组');
+  const ids = [];
+  const seen = new Set();
+  for (const id of input) {
+    if (typeof id !== 'string' || !id) throw new HttpError(400, 'sourceIds 含非法项');
+    if (!seen.has(id)) {
+      seen.add(id);
+      ids.push(id);
+    }
+  }
+  if (!ids.length) throw new HttpError(400, '至少选择一张卡片');
+  return ids;
+}
+
+/** 按初始内存数据一次性解析批量卡片定位信息（任一不存在即 404，不改盘） */
+function locateSourcesInBatch(category, entries, sourceIds) {
+  return normalizeBatchIds(sourceIds).map((id) => locateSourceIn(category, entries, id));
+}
+
+/**
+ * 事务批量删除：按初始引用一次性移除所选卡片。
+ * 时间线来源删空后清理空区块；作品花絮删完保留空 behindSources；全部校验通过后才落盘。
+ */
+function handleEditBatchDelete(body) {
+  const { category } = body ?? {};
+  if (!TIMELINE_CATEGORIES.includes(category) && category !== 'works') {
+    throw new HttpError(400, '仅六个时间线分类与作品花絮卡片支持批量删除');
+  }
+  const entries = loadEntries(category);
+  const locs = locateSourcesInBatch(category, entries, body?.sourceIds);
+  for (const loc of locs) {
+    if (loc.kind === 'behind') {
+      const arr = loc.work.behindSources;
+      const at = Array.isArray(arr) ? arr.indexOf(loc.source) : -1;
+      if (at >= 0) arr.splice(at, 1);
+    } else if (loc.kind === 'source') {
+      const arr = loc.block.sources;
+      const at = Array.isArray(arr) ? arr.indexOf(loc.source) : -1;
+      if (at >= 0) arr.splice(at, 1);
+    } else {
+      const at = loc.entry.items.indexOf(loc.source);
+      if (at >= 0) loc.entry.items.splice(at, 1);
+    }
+  }
+  // 区域型来源全部移除后移除空区块，避免留下无来源的空区域卡片
+  if (BLOCK_CATEGORIES.includes(category)) {
+    for (const entry of entries) {
+      entry.items = entry.items.filter(
+        (block) => !block || !Array.isArray(block.sources) || block.sources.length > 0,
+      );
+    }
+  }
+  if (category === 'works') {
+    validateWorks(entries);
+    persistWorks(entries);
+  } else {
+    validateTimeline(category, entries);
+    persistTimeline(category, entries);
+  }
+  return { ok: true, removed: locs.length };
+}
+
+/**
+ * 事务批量修改分类：按 sourceIds 顺序把全部所选卡片迁往同一目标（区域已有 / 新建、作品花絮 / 海报、扁平分类）。
+ * 先在内存中完成目标追加与原位移除，全部校验通过后才统一落盘；任一条件不满足则不改动磁盘。
+ */
+function handleEditBatchMove(body) {
+  const { category, targetCategory } = body ?? {};
+  const target = body?.target && typeof body.target === 'object' ? body.target : {};
+  if (!TIMELINE_CATEGORIES.includes(category) && category !== 'works') {
+    throw new HttpError(400, '仅六个时间线分类与作品花絮卡片支持批量修改分类');
+  }
+  if (!CATEGORIES.includes(targetCategory)) throw new HttpError(400, '未知目标分类');
+  if (targetCategory === category && FLAT_CATEGORIES.includes(category)) {
+    throw new HttpError(400, '目标分类与当前分类相同');
+  }
+
+  const sourceEntries = loadEntries(category);
+  const locs = locateSourcesInBatch(category, sourceEntries, body?.sourceIds);
+  // 在移除 / 追加前快照每项来源的日期、标题、字段与媒体，保证按传入顺序稳定迁移
+  const items = locs.map((loc) => ({
+    loc,
+    kind: loc.kind,
+    date: loc.date,
+    title: loc.title,
+    src: loc.source,
+    media: clone(Array.isArray(loc.source.media) ? loc.source.media : []),
+  }));
+
+  let targetEntries = null;
+  let worksEntries = null;
+  let targetBlockRef = null;
+  let newRegion = null;
+
+  // 1) 解析目标并写入目标结构（失败时抛错，磁盘不变）
+  if (targetCategory === 'works') {
+    worksEntries = category === 'works' ? sourceEntries : loadEntries('works');
+    const slug = typeof target.slug === 'string' ? target.slug : '';
+    let targetWork = null;
+    for (const entry of worksEntries) {
+      targetWork = entry.items.find((item) => item && item.slug === slug);
+      if (targetWork) break;
+    }
+    if (!targetWork) throw new HttpError(400, `未找到作品：${slug || '(空)'}`);
+
+    if (target.purpose === 'poster') {
+      const posterLists = items.map((item) =>
+        item.media.filter((entry) => typeof entry === 'string' && entry.trim()),
+      );
+      if (posterLists.some((list) => list.length === 0)) {
+        throw new HttpError(
+          400,
+          '所选卡片中存在没有可用海报图片 URL 的项（视频 / IG 帖子对象不支持作为海报）',
+        );
+      }
+      if (!Array.isArray(targetWork.poster)) targetWork.poster = [];
+      for (const list of posterLists) {
+        targetWork.poster.push(...list.map((entry) => entry.trim()));
+      }
+    } else if (target.purpose === 'behind') {
+      if (!Array.isArray(targetWork.behindSources)) targetWork.behindSources = [];
+      for (const item of items) {
+        const moved = {};
+        if (item.date !== undefined) moved.date = clone(item.date);
+        if (item.title !== undefined) moved.title = clone(item.title);
+        if (item.src.sourceUrl !== undefined) moved.sourceUrl = clone(item.src.sourceUrl);
+        if (item.src.description !== undefined) moved.description = clone(item.src.description);
+        moved.media = clone(item.media);
+        targetWork.behindSources.push(moved);
+      }
+    } else {
+      throw new HttpError(400, '作品用途需为 behind（花絮）或 poster（海报）');
+    }
+  } else if (BLOCK_CATEGORIES.includes(targetCategory)) {
+    targetEntries = targetCategory === category ? sourceEntries : loadEntries(targetCategory);
+    if (target.mode === 'existing') {
+      const entry = targetEntries.find((candidate) => candidate.id === target.entryId);
+      const blockIndex = Number(target.blockIndex);
+      const block =
+        entry && Number.isInteger(blockIndex) && blockIndex >= 0
+          ? entry.items[blockIndex]
+          : undefined;
+      if (!block) throw new HttpError(400, '未找到目标区域，请刷新后重试');
+      // 同分类迁移：仅当所选卡片全部来自该区域时视为原地迁移并拒绝
+      if (
+        targetCategory === category &&
+        items.every((item) => item.loc.kind === 'source' && item.loc.block === block)
+      ) {
+        throw new HttpError(400, '目标区域与当前区域相同');
+      }
+      targetBlockRef = block;
+    } else if (target.mode === 'new') {
+      const date = typeof target.date === 'string' ? target.date.trim() : '';
+      if (!editorCore.isValidDate(date)) {
+        throw new HttpError(400, '新建区域的日期需为 YYYY-MM-DD、YYYY-MM 或 YYYY 且真实存在');
+      }
+      newRegion = { date, title: normalizeTitle(target.title), sources: [] };
+    } else {
+      throw new HttpError(400, '区域目标模式需为 existing 或 new');
+    }
+  } else {
+    targetEntries = loadEntries(targetCategory);
+  }
+
+  // 2) 构建并追加迁移后的来源（目标为区域 / 扁平；目标作品已在上方追加）
+  if (targetCategory === 'works') {
+    // 作品目标已在上方按原顺序追加花絮或海报 URL
+  } else if (BLOCK_CATEGORIES.includes(targetCategory)) {
+    const movedSources = items.map((item) => {
+      const moved = {};
+      if (item.src.sourceUrl !== undefined) moved.sourceUrl = clone(item.src.sourceUrl);
+      if (Array.isArray(item.src.tags)) moved.tags = clone(item.src.tags);
+      let description = item.src.description;
+      // 扁平条目 / 作品花絮移入已有区域时，各自原标题并入描述首行
+      if (
+        target.mode === 'existing' &&
+        (item.kind === 'flat' || item.kind === 'behind') &&
+        item.title !== undefined
+      ) {
+        description = mergeTitleIntoDescription(description, item.title);
+      }
+      if (description !== undefined) moved.description = clone(description);
+      moved.media = clone(item.media);
+      return moved;
+    });
+    if (targetBlockRef) {
+      if (!Array.isArray(targetBlockRef.sources)) targetBlockRef.sources = [];
+      targetBlockRef.sources.push(...movedSources);
+    } else {
+      newRegion.sources.push(...movedSources);
+      if (!targetEntries.length) targetEntries.push({ id: '', key: '', file: '', items: [] });
+      targetEntries[targetEntries.length - 1].items.push(newRegion);
+    }
+  } else {
+    // 扁平分类：每张卡片必须同时具备 date 与 title，否则整批拒绝
+    const flatItems = items.map((item) => {
+      if (
+        item.date === undefined ||
+        item.date === null ||
+        item.date === '' ||
+        item.title === undefined
+      ) {
+        throw new HttpError(400, '所选卡片中存在缺少日期或标题的项，无法移入扁平分类');
+      }
+      const flatItem = { date: clone(item.date), title: clone(item.title) };
+      if (Array.isArray(item.src.tags)) flatItem.tags = clone(item.src.tags);
+      if (item.src.description !== undefined) flatItem.description = clone(item.src.description);
+      if (item.src.sourceUrl !== undefined) flatItem.sourceUrl = clone(item.src.sourceUrl);
+      flatItem.media = clone(item.media);
+      return flatItem;
+    });
+    if (!targetEntries.length) targetEntries.push({ id: '', key: '', file: '', items: [] });
+    targetEntries[targetEntries.length - 1].items.push(...flatItems);
+  }
+
+  // 3) 按对象引用移除原位置（同一集合内追加克隆后再删原对象，下标变化不影响）
+  for (const item of items) {
+    const loc = item.loc;
+    if (loc.kind === 'behind') {
+      const arr = loc.work.behindSources;
+      const at = Array.isArray(arr) ? arr.indexOf(item.src) : -1;
+      if (at >= 0) arr.splice(at, 1);
+    } else if (loc.kind === 'source') {
+      const arr = loc.block.sources;
+      const at = Array.isArray(arr) ? arr.indexOf(item.src) : -1;
+      if (at >= 0) arr.splice(at, 1);
+    } else {
+      const at = loc.entry.items.indexOf(item.src);
+      if (at >= 0) loc.entry.items.splice(at, 1);
+    }
+  }
+  // 区域型来源删空后清理空区块（源分类与同分类目标共用 entries）
+  if (BLOCK_CATEGORIES.includes(category)) {
+    for (const entry of sourceEntries) {
+      entry.items = entry.items.filter(
+        (block) => !block || !Array.isArray(block.sources) || block.sources.length > 0,
+      );
+    }
+  }
+
+  // 4) 全部校验通过后再落盘
+  if (targetCategory === 'works') {
+    validateWorks(worksEntries);
+    if (category !== 'works') {
+      validateTimeline(category, sourceEntries);
+      persistTimeline(category, sourceEntries);
+    }
+    persistWorks(worksEntries);
+  } else if (category === 'works') {
+    validateTimeline(targetCategory, targetEntries);
+    validateWorks(sourceEntries);
+    persistWorks(sourceEntries);
+    persistTimeline(targetCategory, targetEntries);
+  } else if (targetCategory === category) {
+    validateTimeline(category, sourceEntries);
+    persistTimeline(category, sourceEntries);
+  } else {
+    validateTimeline(targetCategory, targetEntries);
+    validateTimeline(category, sourceEntries);
+    persistTimeline(category, sourceEntries);
+    persistTimeline(targetCategory, targetEntries);
+  }
+  return { ok: true, moved: items.length, from: category, to: targetCategory };
+}
+
 /**
  * 修改扁平条目（路人照 / 日常照）标题与日期；其余字段保留。
  * 日期跨年时由 persistTimeline 按新日期重新分桶并清理空年份文件 / 空目录；
@@ -800,7 +1074,7 @@ function findRegionConflict(loc, date, title) {
 /** 处理 /api/edit/* GET 查询 */
 function handleEditGet(url) {
   const path = url.pathname;
-  if (path === '/api/edit/health') return { ok: true, service: 'stargallery-editor', version: '4.30' };
+  if (path === '/api/edit/health') return { ok: true, service: 'stargallery-editor', version: '4.32' };
   if (path === '/api/edit/works') {
     const rawLang = url.searchParams.get('lang') ?? 'zh';
     const lang = LANGUAGES.includes(rawLang) ? rawLang : 'zh';
@@ -863,6 +1137,79 @@ function handleEditGet(url) {
     return { ok: true, region: { date: loc.block.date, title: loc.block.title } };
   }
   throw new HttpError(404, '未知接口');
+}
+
+/** 允许回写的 YouTube 封面地址形态（img.youtube.com / i.ytimg.com） */
+const YT_POSTER_RE =
+  /^https?:\/\/(?:img\.youtube\.com|i\.ytimg\.com)\/vi\/([^/?#]+)\/([a-z0-9]+)\.jpg$/i;
+
+/**
+ * 回写 YouTube 封面地址（v4.32，dev 模式自动调用）：
+ * 把全部内容 JSON 中 `poster === from` 替换为 `to`（同一视频 ID、仅允许降级到
+ * hqdefault / maxresdefault）。写前保留 .bak 备份并原子写回。
+ * @param {{ from?: string, to?: string }} body 原封面与目标封面地址
+ * @returns {{ ok: true, updated: number, files: string[] }}
+ */
+function handleEditPoster(body) {
+  const { from, to } = body ?? {};
+  if (typeof from !== 'string' || typeof to !== 'string') {
+    throw new HttpError(400, '缺少 from / to');
+  }
+  const fromMatch = from.match(YT_POSTER_RE);
+  const toMatch = to.match(YT_POSTER_RE);
+  if (!fromMatch || !toMatch) throw new HttpError(400, '封面地址不是 YouTube 封面');
+  if (fromMatch[1] !== toMatch[1]) throw new HttpError(400, '视频 ID 不一致');
+  if (!['hqdefault', 'maxresdefault'].includes(toMatch[2].toLowerCase())) {
+    throw new HttpError(400, '只允许回写 hqdefault 或 maxresdefault');
+  }
+  if (from === to) return { ok: true, updated: 0, files: [] };
+
+  let updated = 0;
+  const files = [];
+  for (const file of CATEGORIES.flatMap((category) => listFiles(category))) {
+    const raw = readFileSync(file, 'utf8');
+    const updatedBefore = updated;
+    let changed = false;
+    let next = raw;
+    try {
+      const data = JSON.parse(raw);
+      /** 递归替换对象中的 poster 字段 */
+      const walk = (node) => {
+        if (Array.isArray(node)) {
+          node.forEach(walk);
+          return;
+        }
+        if (!node || typeof node !== 'object') return;
+        if (node.poster === from) {
+          node.poster = to;
+          changed = true;
+          updated += 1;
+        }
+        Object.values(node).forEach(walk);
+      };
+      walk(data);
+      if (!changed) continue;
+      next = JSON.stringify(data, null, 2) + '\n';
+      // 非标准格式文件退回纯文本替换，避免重写整份缩进
+      if (JSON.stringify(JSON.parse(raw), null, 2) + '\n' !== raw) {
+        const matches = raw.split(`"${from}"`).length - 1;
+        if (!matches) {
+          updated = updatedBefore;
+          continue;
+        }
+        updated = updatedBefore + matches;
+        next = raw.split(`"${from}"`).join(`"${to}"`);
+      }
+    } catch {
+      updated = updatedBefore;
+      continue;
+    }
+    if (!changed) continue;
+    backup(file);
+    atomicWrite(file, next);
+    files.push(relative(root, file));
+  }
+  return { ok: true, updated, files };
 }
 
 const server = createServer(async (req, res) => {
@@ -992,6 +1339,33 @@ const server = createServer(async (req, res) => {
     try {
       const body = await readJsonBody(req);
       return sendJson(res, 200, handleEditItem(body));
+    } catch (error) {
+      const { status, body } = errorBody(error);
+      return sendJson(res, status, body);
+    }
+  }
+  if (req.method === 'POST' && url.pathname === '/api/edit/batch-delete') {
+    try {
+      const body = await readJsonBody(req);
+      return sendJson(res, 200, handleEditBatchDelete(body));
+    } catch (error) {
+      const { status, body } = errorBody(error);
+      return sendJson(res, status, body);
+    }
+  }
+  if (req.method === 'POST' && url.pathname === '/api/edit/batch-move') {
+    try {
+      const body = await readJsonBody(req);
+      return sendJson(res, 200, handleEditBatchMove(body));
+    } catch (error) {
+      const { status, body } = errorBody(error);
+      return sendJson(res, status, body);
+    }
+  }
+  if (req.method === 'POST' && url.pathname === '/api/edit/poster') {
+    try {
+      const body = await readJsonBody(req);
+      return sendJson(res, 200, handleEditPoster(body));
     } catch (error) {
       const { status, body } = errorBody(error);
       return sendJson(res, status, body);

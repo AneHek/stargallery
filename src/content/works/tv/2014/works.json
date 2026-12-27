@@ -90,7 +90,224 @@
       ],
       "characterPhoto": "/images/works/role.svg",
       "spineImage": "/images/works/09.png",
-      "behindSources": []
+      "behindSources": [
+        {
+          "date": "2014-06-27",
+          "title": {
+            "zh": "《岬童夷》追踪日志：机智的 NG 合集"
+          },
+          "sourceUrl": "https://www.youtube.com/watch?v=9ljl2cV3Kzw",
+          "description": {
+            "zh": "tvN 悬疑感性追踪剧《岬童夷》特辑：至今未公开的 NG 合集，看演员们机智的应对方式。"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=9ljl2cV3Kzw",
+              "embed": "https://www.youtube.com/embed/9ljl2cV3Kzw?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/9ljl2cV3Kzw/sddefault.jpg",
+              "duration": "00:02:43"
+            }
+          ]
+        },
+        {
+          "date": "2014-06-27",
+          "title": {
+            "zh": "《岬童夷》追踪日志：演员们选出的最佳名场面"
+          },
+          "sourceUrl": "https://www.youtube.com/watch?v=BUQC8Kfkka4",
+          "description": {
+            "zh": "tvN 悬疑感性追踪剧《岬童夷》特辑：留下无数名场面与名台词的《岬童夷》，演员与导演选出的最佳名场面是？"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=BUQC8Kfkka4",
+              "embed": "https://www.youtube.com/embed/BUQC8Kfkka4?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/BUQC8Kfkka4/sddefault.jpg",
+              "duration": "00:03:40"
+            }
+          ]
+        },
+        {
+          "date": "2014-06-27",
+          "title": {
+            "zh": "《岬童夷》追踪日志：尹相铉与两个女人的真实关系"
+          },
+          "sourceUrl": "https://www.youtube.com/watch?v=bR6jia8q_n4",
+          "description": {
+            "zh": "tvN 悬疑感性追踪剧《岬童夷》特辑：有时刻薄、内心却温暖的男人——饰演하무염的尹相铉！剧中让玛丽亚与 Mathilda 的心七上八下，现实中的他又是怎样呢……"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=bR6jia8q_n4",
+              "embed": "https://www.youtube.com/embed/bR6jia8q_n4?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/bR6jia8q_n4/sddefault.jpg",
+              "duration": "00:02:32"
+            }
+          ]
+        },
+        {
+          "date": "2014-06-10",
+          "title": {
+            "zh": "tvN 新金土剧《岬童夷》拍摄花絮：俱乐部里的危险邂逅"
+          },
+          "sourceUrl": "https://www.youtube.com/watch?v=ZCIJ_ISyTlo",
+          "description": {
+            "zh": "tvN 金土剧《岬童夷》拍摄花絮：俱乐部里的危险邂逅。每周五、六晚 8 点 40 分在 tvN 播出。"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=ZCIJ_ISyTlo",
+              "embed": "https://www.youtube.com/embed/ZCIJ_ISyTlo?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/ZCIJ_ISyTlo/sddefault.jpg",
+              "duration": "00:01:31"
+            }
+          ]
+        },
+        {
+          "date": "2014-06-04",
+          "title": {
+            "zh": "tvN 新金土剧《岬童夷》拍摄花絮：造作者的诅咒"
+          },
+          "sourceUrl": "https://www.youtube.com/watch?v=lQmKJ0pVH74",
+          "description": {
+            "zh": "tvN 金土剧《岬童夷》拍摄花絮：造作者的诅咒。每周五、六晚 8 点 40 分播出。"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=lQmKJ0pVH74",
+              "embed": "https://www.youtube.com/embed/lQmKJ0pVH74?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/lQmKJ0pVH74/sddefault.jpg",
+              "duration": "00:01:31"
+            }
+          ]
+        },
+        {
+          "date": "2014-05-28",
+          "title": {
+            "zh": "tvN 新金土剧《岬童夷》拍摄花絮：危机的 Mathilda"
+          },
+          "sourceUrl": "https://www.youtube.com/watch?v=_pXhC9mynB0",
+          "description": {
+            "zh": "tvN 金土剧《岬童夷》拍摄花絮：危机的 Mathilda。每周五、六晚 8 点 40 分播出。"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=_pXhC9mynB0",
+              "embed": "https://www.youtube.com/embed/_pXhC9mynB0?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/_pXhC9mynB0/sddefault.jpg",
+              "duration": "00:01:31"
+            }
+          ]
+        },
+        {
+          "date": "2014-05-21",
+          "title": {
+            "zh": "tvN 新金土剧《岬童夷》拍摄花絮：两个男人的俄罗斯轮盘"
+          },
+          "sourceUrl": "https://www.youtube.com/watch?v=HSVZg4pbvfU",
+          "description": {
+            "zh": "tvN 金土剧《岬童夷》拍摄花絮：两个男人的危险俄罗斯轮盘。每周五、六晚 8 点 40 分播出。"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=HSVZg4pbvfU",
+              "embed": "https://www.youtube.com/embed/HSVZg4pbvfU?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/HSVZg4pbvfU/sddefault.jpg",
+              "duration": "00:01:31"
+            }
+          ]
+        },
+        {
+          "date": "2014-05-14",
+          "title": {
+            "zh": "tvN 新金土剧《岬童夷》拍摄花絮：하무염 第二次现场袭击"
+          },
+          "sourceUrl": "https://www.youtube.com/watch?v=jh8RrqYklRo",
+          "description": {
+            "zh": "tvN 金土剧《岬童夷》拍摄花絮：하무염 第二次现场袭击。每周五、六晚 8 点 40 分播出。"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=jh8RrqYklRo",
+              "embed": "https://www.youtube.com/embed/jh8RrqYklRo?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/jh8RrqYklRo/sddefault.jpg",
+              "duration": "00:01:31"
+            }
+          ]
+        },
+        {
+          "date": "2014-05-07",
+          "title": {
+            "zh": "tvN 新金土剧《岬童夷》拍摄花絮：하무염 VS 양철곤"
+          },
+          "sourceUrl": "https://www.youtube.com/watch?v=NpPjb9ffOzU",
+          "description": {
+            "zh": "tvN 金土剧《岬童夷》拍摄花絮：하무염 VS 양철곤。每周五、六晚 8 点 40 分播出。"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=NpPjb9ffOzU",
+              "embed": "https://www.youtube.com/embed/NpPjb9ffOzU?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/NpPjb9ffOzU/sddefault.jpg",
+              "duration": "00:01:31"
+            }
+          ]
+        },
+        {
+          "date": "2014-04-11",
+          "title": {
+            "zh": "tvN 新金土剧《岬童夷》制作发布会精华"
+          },
+          "sourceUrl": "https://www.youtube.com/watch?v=vbGakR9v-10",
+          "description": {
+            "zh": "tvN 金土剧悬疑感性追踪剧《岬童夷》制作发布会精华。4 月 11 日周五晚 8 点 40 分首播。"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=vbGakR9v-10",
+              "embed": "https://www.youtube.com/embed/vbGakR9v-10?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/vbGakR9v-10/sddefault.jpg",
+              "duration": "00:05:05"
+            }
+          ]
+        },
+        {
+          "date": "2014-03-28",
+          "title": {
+            "zh": "tvN 新金土剧《岬童夷》拍摄花絮：预告片拍摄现场"
+          },
+          "sourceUrl": "https://www.youtube.com/watch?v=0VeAPcyJndw",
+          "description": {
+            "zh": "tvN 金土剧《岬童夷》拍摄花絮：预告片拍摄现场。4 月 11 日周五晚 8 点 40 分首播。"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=0VeAPcyJndw",
+              "embed": "https://www.youtube.com/embed/0VeAPcyJndw?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/0VeAPcyJndw/sddefault.jpg",
+              "duration": "00:01:30"
+            }
+          ]
+        },
+        {
+          "date": "2014-03-20",
+          "title": {
+            "zh": "tvN 新金土剧《岬童夷》拍摄花絮：海报拍摄现场"
+          },
+          "sourceUrl": "https://www.youtube.com/watch?v=RStsSWKj2-w",
+          "description": {
+            "zh": "tvN 金土剧《岬童夷》拍摄花絮：海报拍摄现场。4 月 11 日周五晚 8 点 40 分首播。"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=RStsSWKj2-w",
+              "embed": "https://www.youtube.com/embed/RStsSWKj2-w?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/RStsSWKj2-w/sddefault.jpg",
+              "duration": "00:01:27"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

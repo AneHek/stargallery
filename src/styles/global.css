@@ -437,6 +437,13 @@ body.is-filtering .category-view__groups .date-group.is-lazy {
   scrollbar-color: var(--color-border) transparent;
 }
 
+/* IG 内嵌：iframe 高度由官方脚本动态回填，常远高于 62vh。
+   取消 aside 的 62vh 限高，让它随栅格行拉伸铺满整行，
+   保证左侧分割线与右侧信息列和 iframe 等高（文本仍顶部对齐） */
+.modal__dialog:has(.modal__ig) .modal__aside {
+  max-height: none;
+}
+
 /* 长文本与长链接在信息栏内自动换行，不允许撑开网格列 */
 .modal__aside > * {
   min-width: 0;
@@ -510,10 +517,18 @@ body.is-filtering .category-view__groups .date-group.is-lazy {
   overflow-wrap: anywhere;
 }
 
+/* 关闭按钮：跨满整个栅格并 sticky 吸顶，固定在弹窗右上角，不随内容滚动。
+   sticky 偏移以栅格内容盒（已扣掉 dialog padding）为基准，top:0 即贴内容盒顶部；
+   再用 transform 平移进 padding 带得到 16px 视觉内距，未滚动与吸顶位置完全一致 */
 .modal__close {
-  position: absolute;
-  top: 16px;
-  right: 16px;
+  position: sticky;
+  top: 0;
+  grid-column: 1 / -1;
+  grid-row: 1 / -1;
+  align-self: start;
+  justify-self: end;
+  margin: 0;
+  transform: translate(12px, -12px);
   z-index: 3;
   width: 40px;
   height: 40px;
@@ -553,6 +568,11 @@ body.is-filtering .category-view__groups .date-group.is-lazy {
       'aside';
     max-height: calc(100dvh - 32px);
     padding: 20px;
+  }
+
+  /* 窄屏 padding 20：吸顶基准同为 top:0，仅调整视觉平移量，保持距边缘 16px */
+  .modal__close {
+    transform: translate(4px, -4px);
   }
 
   /* 窄屏：aside 取消限高与自身滚动，只留 .modal__dialog 一层滚动，右侧留白归零 */
@@ -692,6 +712,152 @@ body.admin-edit-open {
   .admin-edit__region-btn:hover {
     border-color: var(--color-accent);
     background: var(--color-accent-soft);
+  }
+}
+
+.admin-edit-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+/* ── v4.32 批量操作模式 ── */
+.admin-batch-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding-inline: 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-accent);
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  flex: none;
+  transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .admin-batch-toggle:hover {
+    border-color: var(--color-accent);
+    background: var(--color-accent-soft);
+  }
+}
+
+.admin-batch-toggle.is-active {
+  border-color: var(--color-accent);
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.admin-batch-check {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 6;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--surface-glass);
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .admin-batch-check:hover {
+    border-color: var(--color-accent);
+    background: var(--color-surface);
+  }
+}
+
+.admin-batch__checkbox {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--color-accent);
+  cursor: pointer;
+}
+
+body.admin-batch-open .admin-batch-check {
+  display: inline-flex;
+}
+
+/* 批量模式下隐藏单卡操作与区域修改按钮，避免与勾选混淆 */
+body.admin-batch-open .admin-edit__actions,
+body.admin-batch-open .admin-edit__region-btn {
+  display: none;
+}
+
+/* 已勾选卡片橙色描边 */
+body.admin-batch-open .media-grid__cell.is-batch-selected,
+body.admin-batch-open .behind-cell.is-batch-selected {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-card);
+}
+
+body.admin-batch-open {
+  padding-bottom: 76px;
+}
+
+body.admin-batch-open .admin-edit-toast {
+  bottom: 88px;
+}
+
+.admin-batch-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  z-index: calc(var(--z-modal) - 10);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  max-width: calc(100vw - 24px);
+  padding: 10px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-overlay);
+  transform: translateX(-50%);
+}
+
+.admin-batch-bar[hidden] {
+  display: none;
+}
+
+.admin-batch-bar__count {
+  color: var(--color-text);
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.admin-batch-btn {
+  padding: 7px 14px;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+  .admin-batch-bar {
+    width: calc(100vw - 24px);
+    gap: 8px;
+    padding: 8px 10px;
+  }
+
+  .admin-batch-bar__count {
+    width: 100%;
+    text-align: center;
   }
 }
 

@@ -26,6 +26,24 @@
               "duration": "00:00:46"
             }
           ]
+        },
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=MYY-AGxOuw8",
+          "tags": [
+            "sbs-drama-awards",
+            "teaser"
+          ],
+          "description": {
+            "zh": "[第二支预告] 林智妍×苏志燮×金智媛×张娜拉，大赏花落谁家？🏆 | 2026 SBS 演技大赏 | SBS\n「2026 SBS 演技大赏」12 月 31 日（周四）播出。"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=MYY-AGxOuw8",
+              "embed": "https://www.youtube.com/embed/MYY-AGxOuw8?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/MYY-AGxOuw8/sddefault.jpg",
+              "duration": "00:01:09"
+            }
+          ]
         }
       ]
     },

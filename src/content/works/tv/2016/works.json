@@ -381,6 +381,78 @@
               "poster": "/images/ig/2016-02/ig_geewonii_2016-02-17_BB4qnFbvQGQ_0.jpg"
             }
           ]
+        },
+        {
+          "date": "2016-07-11",
+          "title": {
+            "zh": "KBS World《娱乐周刊》金智媛特别专访"
+          },
+          "sourceUrl": "https://www.youtube.com/watch?v=DHhHoKGxOHw",
+          "description": {
+            "zh": "KBS World《娱乐周刊》演员金智媛特别专访（2016 年 7 月 11 日播出）。"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=DHhHoKGxOHw",
+              "embed": "https://www.youtube.com/embed/DHhHoKGxOHw?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/DHhHoKGxOHw/sddefault.jpg",
+              "duration": "00:05:57"
+            }
+          ]
+        },
+        {
+          "date": "2016-04-08",
+          "title": {
+            "zh": "KBS World《娱乐周刊》金智媛专访"
+          },
+          "sourceUrl": "https://www.youtube.com/watch?v=FVDXpOLMGDg",
+          "description": {
+            "zh": "KBS World《娱乐周刊》金智媛专访（2016 年 4 月 8 日播出）。"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=FVDXpOLMGDg",
+              "embed": "https://www.youtube.com/embed/FVDXpOLMGDg?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/FVDXpOLMGDg/sddefault.jpg",
+              "duration": "00:07:07"
+            }
+          ]
+        },
+        {
+          "date": "2016-04-02",
+          "title": {
+            "zh": "《演艺家中介》金智媛谈《太阳的后裔》救援情侣结局"
+          },
+          "sourceUrl": "https://www.youtube.com/watch?v=CoDDaBniPQ8",
+          "description": {
+            "zh": "金智媛谈《太阳的后裔》救援情侣结局：「又甜又咸」。\nKBS2《演艺家中介》每周一晚 9 点 15 分播出。"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=CoDDaBniPQ8",
+              "embed": "https://www.youtube.com/embed/CoDDaBniPQ8?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/CoDDaBniPQ8/sddefault.jpg",
+              "duration": "00:03:21"
+            }
+          ]
+        },
+        {
+          "date": "2016-02-27",
+          "title": {
+            "zh": "《演艺家中介》《太阳的后裔》宋仲基、宋慧乔、晋久、金智媛、温流访谈"
+          },
+          "sourceUrl": "https://www.youtube.com/watch?v=0AvrYx_TSMQ",
+          "description": {
+            "zh": "电视剧《太阳的后裔》宋仲基、宋慧乔、晋久、金智媛、温流访谈！"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=0AvrYx_TSMQ",
+              "embed": "https://www.youtube.com/embed/0AvrYx_TSMQ?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/0AvrYx_TSMQ/sddefault.jpg",
+              "duration": "00:02:49"
+            }
+          ]
         }
       ]
     }

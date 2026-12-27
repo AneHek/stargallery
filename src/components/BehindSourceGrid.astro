@@ -65,8 +65,10 @@ function cardLabel(source: BehindSourceItem): string {
         {t('works.sourceSummary', { n: sources.length, m: totalMedia })}
       </span>
     </div>
-    {/* 排序固定日期倒序（数据层已完成），这里只做静态说明，不提供控件 */}
-    <span class="behind__sort">{t('sort.newestFirst')}</span>
+    {/* 排序固定日期倒序（数据层已完成），这里只做静态说明；.behind__tools 供本机批量操作按钮注入 */}
+    <div class="behind__tools">
+      <span class="behind__sort">{t('sort.newestFirst')}</span>
+    </div>
   </div>
 
   <div class="behind-grid" data-behind-grid>
@@ -171,6 +173,13 @@ function cardLabel(source: BehindSourceItem): string {
   }
 
   .behind__sort {
+    flex: none;
+  }
+
+  .behind__tools {
+    display: flex;
+    align-items: center;
+    gap: 8px;
     flex: none;
   }
 

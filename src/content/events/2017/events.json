@@ -62,6 +62,69 @@
       ]
     },
     {
+      "date": "2017-12",
+      "title": {
+        "zh": "KBS 演技大赏",
+        "en": "KBS Drama Awards",
+        "ko": "KBS 연기대상"
+      },
+      "sources": [
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=9Eeh_pJR68k",
+          "tags": [
+            "kbs-drama-awards"
+          ],
+          "description": {
+            "zh": "[LIVE] 2017 年 KBS 演技大赏颁奖礼\nKBS 演技大赏是每年 12 月 31 日晚直播、表彰当年 KBS 电视剧演员的颁奖典礼。"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=9Eeh_pJR68k",
+              "embed": "https://www.youtube.com/embed/9Eeh_pJR68k?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/9Eeh_pJR68k/sddefault.jpg",
+              "duration": "04:55:13"
+            }
+          ]
+        },
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=pEzCVjoV5BA",
+          "tags": [
+            "kbs-drama-awards",
+            "red-carpet"
+          ],
+          "description": {
+            "zh": "2017 KBS 演技大赏金智媛合集\n2017 KBS 演技大赏（2017 年 12 月 31 日播出）金智媛片段合集：红毯与反应集锦、网民奖获奖感言、最佳情侣奖候选、优秀奖获奖感言等。"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=pEzCVjoV5BA",
+              "embed": "https://www.youtube.com/embed/pEzCVjoV5BA?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/pEzCVjoV5BA/sddefault.jpg",
+              "duration": "00:12:13"
+            }
+          ]
+        },
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=TFMexGhNlw4",
+          "tags": [
+            "kbs-drama-awards",
+            "behind-scenes"
+          ],
+          "description": {
+            "zh": "《演艺家中介》娱乐圈 HOT CLICK——2017 演技大赏幕后故事\n娱乐圈 HOT CLICK——2017 演技大赏幕后故事！"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=TFMexGhNlw4",
+              "embed": "https://www.youtube.com/embed/TFMexGhNlw4?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/TFMexGhNlw4/sddefault.jpg",
+              "duration": "00:02:47"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "date": "2017-09",
       "title": {
         "zh": "J.Estina广告拍摄",
@@ -307,6 +370,34 @@
               "poster": "https://img.youtube.com/vi/mWw3-VSQxVM/sddefault.jpg",
               "embed": "https://www.youtube.com/embed/mWw3-VSQxVM?cc_load_policy=1",
               "duration": "00:00:41"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2017-07",
+      "title": {
+        "zh": "《三流之路》收官宴",
+        "en": "Fight for My Way wrap party",
+        "ko": "쌈 마이웨이 종방연"
+      },
+      "sources": [
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=v4dUJvcRgfg",
+          "tags": [
+            "wrap-party",
+            "party"
+          ],
+          "description": {
+            "zh": "电视剧《三流之路》收官宴 [娱乐周刊 / 2017.07.17]\nKBS World《娱乐周刊》探访《三流之路》收官宴（2017 年 7 月 17 日播出）。"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=v4dUJvcRgfg",
+              "embed": "https://www.youtube.com/embed/v4dUJvcRgfg?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/v4dUJvcRgfg/sddefault.jpg",
+              "duration": "00:09:15"
             }
           ]
         }

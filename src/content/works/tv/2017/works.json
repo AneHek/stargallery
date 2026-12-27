@@ -293,28 +293,6 @@
           ]
         },
         {
-          "date": "2017-06-11",
-          "title": {
-            "zh": "《三流之路》幕后花絮（金智媛 × 崔宇植）",
-            "en": "'Fight for My Way' behind-the-scenes (Kim Ji-won × Choi Woo-shik)",
-            "ko": "《쌈 마이웨이》 비하인드 (김지원 × 최우식)"
-          },
-          "sourceUrl": "https://www.youtube.com/watch?v=uCnEm3xJToQ",
-          "description": {
-            "zh": "金智媛与崔宇植的《三流之路》幕后花絮片段。",
-            "en": "Kim Ji-won and Choi Woo-shik's 'Fight for My Way' behind-the-scenes clip.",
-            "ko": "김지원과 최우식의 《쌈 마이웨이》 비하인드 클립."
-          },
-          "media": [
-            {
-              "url": "https://www.youtube.com/watch?v=uCnEm3xJToQ",
-              "embed": "https://www.youtube.com/embed/uCnEm3xJToQ?cc_load_policy=1",
-              "poster": "https://img.youtube.com/vi/uCnEm3xJToQ/sddefault.jpg",
-              "duration": "00:02:11"
-            }
-          ]
-        },
-        {
           "date": "2017-06-09",
           "title": {
             "zh": "医……医院里……爱罗呀？！爱罗呀！！！！！",
@@ -397,67 +375,6 @@
               "embed": "https://www.youtube.com/embed/BgItfPKiYho?cc_load_policy=1",
               "poster": "https://img.youtube.com/vi/BgItfPKiYho/sddefault.jpg",
               "duration": "00:01:30"
-            }
-          ]
-        },
-        {
-          "date": "2017-05-31",
-          "title": {
-            "zh": "金智媛《三流之路》幕后花絮",
-            "en": "Kim Ji-won 'Fight for My Way' behind-the-scenes",
-            "ko": "김지원 《쌈 마이웨이》 비하인드"
-          },
-          "sourceUrl": "https://www.youtube.com/watch?v=D9d6DacURZI",
-          "description": {
-            "zh": "金智媛主演的《三流之路》幕后花絮。",
-            "en": "Behind-the-scenes of 'Fight for My Way' starring Kim Ji-won.",
-            "ko": "김지원 주연 《쌈 마이웨이》 비하인드."
-          },
-          "media": [
-            {
-              "url": "https://www.youtube.com/watch?v=D9d6DacURZI",
-              "embed": "https://www.youtube.com/embed/D9d6DacURZI?cc_load_policy=1",
-              "poster": "https://img.youtube.com/vi/D9d6DacURZI/sddefault.jpg",
-              "duration": "00:01:30"
-            }
-          ]
-        },
-        {
-          "date": "2017-05-29",
-          "title": {
-            "zh": "[배우 김지원] 친구 결혼식 간 애라의 대美친 활약!",
-            "en": "[Actress Kim Ji-won] Aera's crazy-gorgeous performance at her friend's wedding!",
-            "ko": "[배우 김지원] 친구 결혼식 간 애라의 대美친 활약!"
-          },
-          "sourceUrl": "https://www.youtube.com/watch?v=AOL296Yq6mE",
-          "media": [
-            {
-              "url": "https://www.youtube.com/watch?v=AOL296Yq6mE",
-              "embed": "https://www.youtube.com/embed/AOL296Yq6mE?cc_load_policy=1",
-              "poster": "https://img.youtube.com/vi/AOL296Yq6mE/sddefault.jpg",
-              "duration": "00:03:31"
-            }
-          ]
-        },
-        {
-          "date": "2017-05-28",
-          "title": {
-            "zh": "《三流之路》幕后花絮 Clip 1",
-            "en": "'Fight for My Way' behind-the-scenes Clip 1",
-            "ko": "《쌈 마이웨이》 비하인드 Clip 1"
-          },
-          "sourceUrl": "https://www.youtube.com/watch?v=y7P3DKoGCxk",
-          "description": {
-            "zh": "金智媛主演的《三流之路》首支幕后花絮。",
-            "en": "First behind-the-scenes clip of 'Fight for My Way' starring Kim Ji-won.",
-            "ko": "김지원 주연 《쌈 마이웨이》 첫 번째 비하인드 클립."
-          },
-          "media": [
-            {
-              "url": "https://www.youtube.com/watch?v=y7P3DKoGCxk",
-              "embed": "https://www.youtube.com/embed/y7P3DKoGCxk?cc_load_policy=1",
-              "poster": "https://img.youtube.com/vi/y7P3DKoGCxk/sddefault.jpg",
-              "duration": "00:01:06"
             }
           ]
         },
@@ -586,7 +503,7 @@
             {
               "url": "https://www.youtube.com/watch?v=5mpdRf90CGA",
               "embed": "https://www.youtube.com/embed/5mpdRf90CGA?cc_load_policy=1",
-              "poster": "https://img.youtube.com/vi/5mpdRf90CGA/sddefault.jpg",
+              "poster": "https://img.youtube.com/vi/5mpdRf90CGA/hqdefault.jpg",
               "duration": "00:01:46"
             }
           ]
@@ -608,7 +525,7 @@
             {
               "url": "https://www.youtube.com/watch?v=A4u54yPdmQU",
               "embed": "https://www.youtube.com/embed/A4u54yPdmQU?cc_load_policy=1",
-              "poster": "https://img.youtube.com/vi/A4u54yPdmQU/sddefault.jpg",
+              "poster": "https://img.youtube.com/vi/A4u54yPdmQU/hqdefault.jpg",
               "duration": "00:00:18"
             }
           ]
@@ -632,6 +549,150 @@
               "embed": "https://www.youtube.com/embed/BkmxXpMqfAU?cc_load_policy=1",
               "poster": "https://img.youtube.com/vi/BkmxXpMqfAU/sddefault.jpg",
               "duration": "00:00:12"
+            }
+          ]
+        },
+        {
+          "date": "2017-07-10",
+          "title": {
+            "zh": "KBS World《娱乐周刊》《三流之路》观剧指南"
+          },
+          "sourceUrl": "https://www.youtube.com/watch?v=4OEowrQUDt8",
+          "description": {
+            "zh": "KBS World《娱乐周刊》《三流之路》青春使用说明书特辑（2017 年 7 月 10 日播出）。"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=4OEowrQUDt8",
+              "embed": "https://www.youtube.com/embed/4OEowrQUDt8?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/4OEowrQUDt8/sddefault.jpg",
+              "duration": "00:09:34"
+            }
+          ]
+        },
+        {
+          "date": "2017-06-22",
+          "title": {
+            "zh": "KBS World《三流之路》拍摄花絮 Making Film Ver.4"
+          },
+          "sourceUrl": "https://www.youtube.com/watch?v=zg4422xk_YE",
+          "description": {
+            "zh": "KBS World《三流之路》拍摄花絮第四弹。剧集每周二、三 21:50（首尔时间）播出，主演朴叙俊、金智媛、宋昰昀、安宰弘。"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=zg4422xk_YE",
+              "embed": "https://www.youtube.com/embed/zg4422xk_YE?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/zg4422xk_YE/sddefault.jpg",
+              "duration": "00:02:57"
+            }
+          ]
+        },
+        {
+          "date": "2017-06-15",
+          "title": {
+            "zh": "KBS World《三流之路》拍摄花絮 Making Film Ver.3"
+          },
+          "sourceUrl": "https://www.youtube.com/watch?v=r8pmgrykcyg",
+          "description": {
+            "zh": "KBS World《三流之路》拍摄花絮第三弹。剧集每周二、三 21:50（首尔时间）播出，主演朴叙俊、金智媛、宋昰昀、安宰弘。"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=r8pmgrykcyg",
+              "embed": "https://www.youtube.com/embed/r8pmgrykcyg?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/r8pmgrykcyg/sddefault.jpg",
+              "duration": "00:03:14"
+            }
+          ]
+        },
+        {
+          "date": "2017-06-08",
+          "title": {
+            "zh": "KBS World《三流之路》拍摄花絮 Making Film Ver.2"
+          },
+          "sourceUrl": "https://www.youtube.com/watch?v=Bsk-eDYMKqw",
+          "description": {
+            "zh": "KBS World《三流之路》拍摄花絮第二弹。剧集每周二、三 21:50（首尔时间）播出，主演朴叙俊、金智媛、宋昰昀、安宰弘。"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=Bsk-eDYMKqw",
+              "embed": "https://www.youtube.com/embed/Bsk-eDYMKqw?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/Bsk-eDYMKqw/sddefault.jpg",
+              "duration": "00:02:46"
+            }
+          ]
+        },
+        {
+          "date": "2017-06-02",
+          "title": {
+            "zh": "KBS World《三流之路》拍摄花絮 Making Film Ver.1"
+          },
+          "sourceUrl": "https://www.youtube.com/watch?v=YHlwu5lu5uQ",
+          "description": {
+            "zh": "KBS World《三流之路》拍摄花絮第一弹。剧集每周二、三 21:50（首尔时间）播出，主演朴叙俊、金智媛、宋昰昀、安宰弘。"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=YHlwu5lu5uQ",
+              "embed": "https://www.youtube.com/embed/YHlwu5lu5uQ?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/YHlwu5lu5uQ/sddefault.jpg",
+              "duration": "00:02:41"
+            }
+          ]
+        },
+        {
+          "date": "2017-05-24",
+          "title": {
+            "zh": "KBS World《三流之路》制作发布会"
+          },
+          "sourceUrl": "https://www.youtube.com/watch?v=nG6ckimEVMM",
+          "description": {
+            "zh": "KBS World《三流之路》制作发布会片段。剧集每周二、三 21:50（首尔时间）播出，主演朴叙俊、金智媛、宋昰昀、安宰弘。"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=nG6ckimEVMM",
+              "embed": "https://www.youtube.com/embed/nG6ckimEVMM?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/nG6ckimEVMM/sddefault.jpg",
+              "duration": "00:02:10"
+            }
+          ]
+        },
+        {
+          "date": "2017-05-22",
+          "title": {
+            "zh": "KBS World《娱乐周刊》《三流之路》制作发布会采访：朴叙俊、金智媛"
+          },
+          "sourceUrl": "https://www.youtube.com/watch?v=5FJq4noqDFo",
+          "description": {
+            "zh": "新月火剧《三流之路》制作发布会采访：朴叙俊、金智媛、安宰弘、宋昰昀、金盛吴。"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=5FJq4noqDFo",
+              "embed": "https://www.youtube.com/embed/5FJq4noqDFo?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/5FJq4noqDFo/sddefault.jpg",
+              "duration": "00:05:03"
+            }
+          ]
+        },
+        {
+          "date": "2017-05-20",
+          "title": {
+            "zh": "《演艺家中介》朴叙俊：「喜欢对的人？！」"
+          },
+          "sourceUrl": "https://www.youtube.com/watch?v=JpMXSGmhfwo",
+          "description": {
+            "zh": "《演艺家中介》朴叙俊采访片段（2017 年 5 月 20 日播出）。"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=JpMXSGmhfwo",
+              "embed": "https://www.youtube.com/embed/JpMXSGmhfwo?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/JpMXSGmhfwo/sddefault.jpg",
+              "duration": "00:03:18"
             }
           ]
         }
