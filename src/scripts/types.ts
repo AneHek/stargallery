@@ -7,6 +7,17 @@ export interface MediaItem {
   poster?: string;
   embed?: string;
   duration?: string;
+  /** IG 帖子内图片个数（v4.33） */
+  imageCount?: number;
+  /** IG 帖子内视频个数（v4.33） */
+  videoCount?: number;
+}
+
+/** 来源媒体汇总（v4.33） */
+export interface MediaSummary {
+  imageCount: number;
+  videoCount: number;
+  total: number;
 }
 
 /** 客户端来源条目：四类=区块来源，两类=扁平条目 */
@@ -26,6 +37,8 @@ export interface ClientItem {
   sourceUrl?: string;
   platform: string;
   media: MediaItem[];
+  /** 图片 / 视频 / 总媒体数汇总（v4.33） */
+  mediaSummary: MediaSummary;
   thumbnail: string;
 }
 

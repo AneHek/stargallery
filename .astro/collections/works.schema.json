@@ -255,6 +255,16 @@
                                     "format": "uri"
                                   }
                                 ]
+                              },
+                              "imageCount": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              },
+                              "videoCount": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
                               }
                             },
                             "required": [
@@ -543,6 +553,16 @@
                                     "format": "uri"
                                   }
                                 ]
+                              },
+                              "imageCount": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              },
+                              "videoCount": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
                               }
                             },
                             "required": [

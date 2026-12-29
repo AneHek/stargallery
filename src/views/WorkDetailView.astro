@@ -92,6 +92,7 @@ const behindItems: ClientItem[] = work.behindSources.map((source, index) => ({
   ...(source.sourceUrl ? { sourceUrl: source.sourceUrl } : {}),
   platform: derivePlatform(source.sourceUrl ?? source.media[0]?.url),
   media: source.media,
+  mediaSummary: source.mediaSummary,
   thumbnail: source.thumbnail,
 }));
 

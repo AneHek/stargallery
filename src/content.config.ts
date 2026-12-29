@@ -59,6 +59,7 @@ const videoItem = z
 /**
  * Instagram 帖子项（v4.24）：类似视频项但**无 embed**。
  * url 必须是 IG 帖子链接；poster 可选（本地路径或 https），供卡片首图使用；strict 拒绝 embed / duration。
+ * v4.33：imageCount / videoCount 可选入参（非负整数），用于统计帖子内图片 / 视频个数。
  */
 const instagramItem = z
   .object({
@@ -66,8 +67,17 @@ const instagramItem = z
       .url()
       .refine(isInstagramPost, '需为 Instagram 帖子链接（/p/、/reel/、/tv/）'),
     poster: localOrRemoteImage.optional(),
+    imageCount: z.number().int().min(0, '图片个数需为非负整数').optional(),
+    videoCount: z.number().int().min(0, '视频个数需为非负整数').optional(),
   })
-  .strict();
+  .strict()
+  .refine(
+    (item) =>
+      item.imageCount === undefined && item.videoCount === undefined
+        ? true
+        : (item.imageCount ?? 0) + (item.videoCount ?? 0) > 0,
+    '图片个数与视频个数不能同时为 0',
+  );
 
 /** 媒体项：字符串为图片直链，对象为 IG 帖子项或视频项 */
 const mediaItem = z.union([localOrRemoteImage, instagramItem, videoItem]);

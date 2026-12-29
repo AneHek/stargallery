@@ -111,6 +111,17 @@ export function validateMediaEntry(entry, label) {
     if (entry.duration !== undefined) {
       errors.push(`${label}：IG 帖子项不接受 duration`);
     }
+    for (const field of ['imageCount', 'videoCount']) {
+      const value = entry[field];
+      if (value === undefined) continue;
+      if (!Number.isInteger(value) || value < 0) {
+        errors.push(`${label}：${field} 需为非负整数`);
+      }
+    }
+    if (entry.imageCount !== undefined || entry.videoCount !== undefined) {
+      const total = (entry.imageCount ?? 0) + (entry.videoCount ?? 0);
+      if (!(total > 0)) errors.push(`${label}：imageCount 与 videoCount 不能同时为 0`);
+    }
     return errors;
   }
   if (!isValidVideoUrl(entry.url)) {

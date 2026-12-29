@@ -41,7 +41,7 @@
   }
   .source > h4 { margin: 0 0 10px; font-size: 0.9rem; color: var(--accent); display: flex; justify-content: space-between; align-items: center; }
   .media-row {
-    display: grid; grid-template-columns: 90px 1fr 1fr 1fr 1fr 36px;
+    display: grid; grid-template-columns: 90px 1fr 1fr 1fr 1fr 0.6fr 0.6fr 36px;
     gap: 8px; align-items: end; margin-bottom: 8px;
   }
   .media-row input { margin: 0; font-size: 0.82rem; }
@@ -247,6 +247,8 @@ function mediaRowHtml(entry) {
       <input data-m-poster value="${escapeHtml(v.poster || '')}" placeholder="poster(视频/IG)" />
       <input data-m-embed value="${escapeHtml(v.embed || '')}" placeholder="embed(视频，IG 不填)" />
       <input data-m-duration value="${escapeHtml(v.duration || '')}" placeholder="时长" />
+      <input data-m-image-count value="${escapeHtml(v.imageCount ?? '')}" placeholder="图片数(IG)" />
+      <input data-m-video-count value="${escapeHtml(v.videoCount ?? '')}" placeholder="视频数(IG)" />
       <button class="danger small" data-media-remove title="删除">×</button>
     </div>`;
 }
@@ -260,7 +262,7 @@ function sourceFields(source, path, { withTags = true } = {}) {
     <div class="row">${localizedFields('description', source.description, path + '.description')}</div>
     <label>原始链接 sourceUrl</label>
     <input data-path="${path}.sourceUrl" value="${escapeHtml(source.sourceUrl || '')}" />
-    <label>媒体（image 字符串 / ig 对象 {url, poster} / video 对象）</label>
+    <label>媒体（image 字符串 / ig 对象 {url, poster, imageCount, videoCount} / video 对象）</label>
     <div data-media-list="${path}.media">${(source.media || []).map(mediaRowHtml).join('')}</div>
     <button class="small" data-media-add="${path}.media">+ 媒体</button>
   `;
@@ -461,6 +463,8 @@ function readMediaIn(root, listName) {
       const poster = row.querySelector('[data-m-poster]').value.trim();
       const embed = row.querySelector('[data-m-embed]').value.trim();
       const duration = row.querySelector('[data-m-duration]').value.trim();
+      const imageCount = row.querySelector('[data-m-image-count]')?.value.trim() ?? '';
+      const videoCount = row.querySelector('[data-m-video-count]')?.value.trim() ?? '';
       if (kind === 'video') {
         const out = { url };
         if (poster) out.poster = poster;
@@ -468,10 +472,12 @@ function readMediaIn(root, listName) {
         if (duration) out.duration = duration;
         return out;
       }
-      // v4.24：IG 帖子对象 { url, poster? }，无 embed / duration
+      // v4.24/4.33：IG 帖子对象 { url, poster?, imageCount?, videoCount? }，无 embed / duration
       if (kind === 'ig') {
         const out = { url };
         if (poster) out.poster = poster;
+        if (imageCount !== '') out.imageCount = Number(imageCount);
+        if (videoCount !== '') out.videoCount = Number(videoCount);
         return out;
       }
       return url;

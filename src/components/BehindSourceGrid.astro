@@ -25,7 +25,7 @@ interface Props {
 
 const { lang, sources, workTitle } = Astro.props;
 const t = createT(lang);
-const totalMedia = sources.reduce((sum, source) => sum + source.media.length, 0);
+const totalMedia = sources.reduce((sum, source) => sum + source.mediaSummary.total, 0);
 const placeholder = EMPTY_IMAGE;
 const failedPlaceholder = assetPath('/images/placeholder-failed.webp');
 
@@ -43,16 +43,22 @@ function cardDate(source: BehindSourceItem): string {
   return source.date ? formatFullDate(source.date, lang) : '';
 }
 
+/** 卡片角标文案：总媒体数 > 1 显示「N 张」（多帖子按汇总）；单视频保留时长；无则空 */
+function cardBadge(source: BehindSourceItem): string {
+  if (source.mediaSummary.total > 1) {
+    return t('card.photoCount', { n: source.mediaSummary.total });
+  }
+  if (source.isVideoFirst && source.media[0]?.duration) {
+    return source.media[0].duration;
+  }
+  return '';
+}
+
 /** 卡片标题：日期 + 标题，作为整卡可读文本 */
 function cardLabel(source: BehindSourceItem): string {
   const title = source.title || workTitle;
   const date = cardDate(source);
-  const first = source.media[0];
-  const badge = source.isVideoFirst
-    ? first?.duration ?? t('card.video')
-    : source.mediaCount > 1
-      ? t('card.photoCount', { n: source.mediaCount })
-      : '';
+  const badge = cardBadge(source) || (source.isVideoFirst ? t('card.video') : '');
   return [date, title, badge].filter(Boolean).join(' · ');
 }
 ---
@@ -82,6 +88,7 @@ function cardLabel(source: BehindSourceItem): string {
             class:list={['behind-card', pending && 'is-pending']}
             type="button"
             data-behind-id={source.key}
+            aria-label={cardLabel(source)}
           >
           <span class="behind-card__cover">
             {/* 整卡已具名，封面图 alt 置空并标 aria-hidden，避免读屏重复播报 */}
@@ -108,13 +115,9 @@ function cardLabel(source: BehindSourceItem): string {
             {source.isVideoFirst && (
               <span class="behind-card__type">{t('card.video')}</span>
             )}
-            {source.isVideoFirst && source.media[0]?.duration ? (
-              <span class="behind-card__badge">{source.media[0].duration}</span>
-            ) : source.mediaCount > 1 ? (
-              <span class="behind-card__badge">
-                {t('card.photoCount', { n: source.mediaCount })}
-              </span>
-            ) : null}
+            {cardBadge(source) && (
+              <span class="behind-card__badge">{cardBadge(source)}</span>
+            )}
           </span>
             {source.date && <span class="behind-card__date">{cardDate(source)}</span>}
             <span class="behind-card__title line-clamp-2">{source.title || workTitle}</span>

@@ -149,7 +149,7 @@ astro.config.mjs                site / base / i18n 配置
 - `date` 支持 `YYYY-MM-DD`、`YYYY-MM` 与 `YYYY`（仅知年份）；排序时 `YYYY-MM` 归一为当月 1 日、`YYYY` 归一为当年 1 月 1 日，展示对应年月 / 年份精度。
 - 媒体统一走 `media` 数组，至少 1 项：
   - 图片：直接写 URL 字符串；本地路径以 `/` 开头且文件存在于 `public/`，或 `https://` 外链。
-  - **Instagram 帖子**：图片位置可填 `https://www.instagram.com/p/<短码>/`（兼容 `/reel/`、`/reels/`、`/tv/`），或对象 `{ "url": "https://www.instagram.com/p/<短码>/", "poster": "/images/..." }`（`poster` 可本地或 https，**无 `embed` / `duration`**）。弹窗自动换成官方 embed 并裁顶栏、回填高度；卡片首图取 `poster`，首项无 `poster` 时显示三语提示图 `placeholder-ig-post.webp`（点击查看IG帖子详情）；IG 不在数组首项时可省略 `poster` 只填帖子链接。
+  - **Instagram 帖子**：图片位置可填 `https://www.instagram.com/p/<短码>/`（兼容 `/reel/`、`/reels/`、`/tv/`），或对象 `{ "url": "https://www.instagram.com/p/<短码>/", "poster": "/images/...", "imageCount": 4, "videoCount": 1 }`（`poster` 可本地或 https；`imageCount` / `videoCount` 可选、非负整数，填了不能同时为 0；**无 `embed` / `duration`**）。同一来源 `media` 可放多个 IG 帖子，共用一个弹窗左右切换（一次只渲染一个 embed）；卡片 / 花絮卡角标按总媒体数显示（普通图片、视频各计 1，IG 帖子按 `imageCount + videoCount` 累加、多帖子求和），总数大于 1 时沿用「N 张」，单媒体不显示角标。弹窗自动换成官方 embed 并裁顶栏、回填高度；卡片首图取 `poster`，首项无 `poster` 时显示三语提示图 `placeholder-ig-post.webp`（点击查看IG帖子详情）；IG 不在数组首项时可省略 `poster` 只填帖子链接。
   - 视频：对象 `{ "url": "...", "poster": "...", "embed": "...", "duration": "03:25" }`；`url` 是来源页（用于匹配播放器与原始来源）或 `/videos/` 下的本地 mp4 / webm（直接播放），`poster` 封面，`embed` 手动指定播放器（优先级最高），`duration` 卡片角标。
   - **YouTube 封面自动补充**：视频对象 `url` 为 YouTube 来源页且未填 `poster` 时，自动补 `https://img.youtube.com/vi/<id>/sddefault.jpg`（`sddefault` 体积更小、加载更快，不再使用 `maxresdefault`）；显式 `poster` 仍优先。部分视频缺 `sddefault` 时 YouTube 会返回 120×90 占位图（并非 404），dev 模式下卡片图片加载后按实际像素尺寸识别到该占位图，会立即改用 `hqdefault` 并调用本地编辑服务回写所在内容 JSON（生产环境无此逻辑）。
   - `media[0]` 自动作卡片首图：图片取 URL，视频取 `poster`；无 poster 用失败占位图。

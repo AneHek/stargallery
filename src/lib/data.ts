@@ -24,6 +24,48 @@ export interface MediaItem {
   poster?: string;
   embed?: string;
   duration?: string;
+  /** IG 帖子内图片个数（v4.33，仅 IG 项） */
+  imageCount?: number;
+  /** IG 帖子内视频个数（v4.33，仅 IG 项） */
+  videoCount?: number;
+}
+
+/** 来源媒体汇总（v4.33）：图片 / 视频个数与总媒体数；多帖子按帖子入参累加 */
+export interface MediaSummary {
+  imageCount: number;
+  videoCount: number;
+  /** 总媒体数 = imageCount + videoCount */
+  total: number;
+}
+
+/**
+ * 汇总 media[] 的真实媒体数。
+ * - 普通图片字符串 / 视频对象各计 1；
+ * - IG 帖子项按 imageCount / videoCount 入参累加，两者均缺省时按 1 计（兼容旧数据）；
+ * - 同一来源内多个帖子自动求和。
+ * @param media 已序列化的媒体项
+ * @returns 图片数、视频数与总媒体数
+ */
+export function summarizeMedia(media: MediaItem[]): MediaSummary {
+  let imageCount = 0;
+  let videoCount = 0;
+  for (const item of media) {
+    if (item.kind === 'video') {
+      videoCount += 1;
+      continue;
+    }
+    if (isInstagramPost(item.url)) {
+      if (item.imageCount !== undefined || item.videoCount !== undefined) {
+        imageCount += item.imageCount ?? 0;
+        videoCount += item.videoCount ?? 0;
+      } else {
+        imageCount += 1;
+      }
+      continue;
+    }
+    imageCount += 1;
+  }
+  return { imageCount, videoCount, total: imageCount + videoCount };
 }
 
 /* ── 目录分层（v4.20）辅助 ─────────────────────────────────────── */
@@ -81,7 +123,10 @@ export interface BehindSourceItem {
   media: MediaItem[];
   /** 封面：取 media[0]，IG 帖子链接会跳过，失败时为 '' */
   thumbnail: string;
+  /** 总媒体数（含 IG 帖子入参，v4.33） */
   mediaCount: number;
+  /** 图片 / 视频 / 总数汇总（v4.33） */
+  mediaSummary: MediaSummary;
   /** media[0] 是否为视频（卡片左上角「视频」角标） */
   isVideoFirst: boolean;
   /** 归一化日期（YYYY-MM-DD）；无日期为 ''，排序时排最后 */
@@ -146,6 +191,8 @@ export interface ClientItem {
   sourceUrl?: string;
   platform: string;
   media: MediaItem[];
+  /** 图片 / 视频 / 总媒体数汇总（v4.33；卡片角标按 total 显示） */
+  mediaSummary: MediaSummary;
   thumbnail: string;
 }
 
@@ -237,10 +284,12 @@ interface RawVideo {
   embed?: string;
   duration?: string;
 }
-/** IG 帖子项：url 为帖子链接，poster 可选（无 embed / duration） */
+/** IG 帖子项：url 为帖子链接，poster 可选，imageCount / videoCount 可选（无 embed / duration） */
 interface RawInstagram {
   url: string;
   poster?: string;
+  imageCount?: number;
+  videoCount?: number;
 }
 type RawMedia = string | RawInstagram | RawVideo;
 
@@ -346,13 +395,15 @@ function serializeMedia(raw: RawMedia): MediaItem {
   if (typeof raw === 'string') {
     return { kind: 'image', url: assetPath(raw) };
   }
-  // v4.24：IG 帖子对象 { url, poster? } → 图片类媒体项，poster 仅用于卡片封面
+  // v4.24：IG 帖子对象 { url, poster?, imageCount?, videoCount? } → 图片类媒体项，poster 仅用于卡片首图
   if (isInstagramPost(raw.url)) {
     const ig = raw as RawInstagram;
     return {
       kind: 'image',
       url: ig.url,
       ...(ig.poster ? { poster: assetPath(ig.poster) } : {}),
+      ...(ig.imageCount !== undefined ? { imageCount: ig.imageCount } : {}),
+      ...(ig.videoCount !== undefined ? { videoCount: ig.videoCount } : {}),
     };
   }
   const video = raw as RawVideo;
@@ -400,6 +451,7 @@ function serializeBehindSources(
   return (raw ?? [])
     .map((source, index) => {
       const media = source.media.map(serializeMedia);
+      const mediaSummary = summarizeMedia(media);
       const date = source.date;
       const description = source.description ? pickText(source.description, lang) : '';
       return {
@@ -410,7 +462,8 @@ function serializeBehindSources(
         ...(source.sourceUrl ? { sourceUrl: source.sourceUrl } : {}),
         media,
         thumbnail: deriveThumbnail(media),
-        mediaCount: media.length,
+        mediaCount: mediaSummary.total,
+        mediaSummary,
         isVideoFirst: media[0]?.kind === 'video',
         sortKey: date ? normalizeDateKey(date) : '',
       };
@@ -436,6 +489,7 @@ function serializeSource(
   },
 ): ClientItem {
   const media = source.media.map(serializeMedia);
+  const mediaSummary = summarizeMedia(media);
   const sortKey = normalizeDateKey(meta.date);
   const { year, month } = toYearMonth(meta.date);
   const firstVideo = media.find((m) => m.kind === 'video');
@@ -454,6 +508,7 @@ function serializeSource(
     ...(source.sourceUrl ? { sourceUrl: source.sourceUrl } : {}),
     platform: derivePlatform(platformSource),
     media,
+    mediaSummary,
     thumbnail: deriveThumbnail(media),
   };
 }

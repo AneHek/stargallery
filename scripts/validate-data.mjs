@@ -255,17 +255,33 @@ function checkMedia(media, label, field = 'media') {
       errors.push(`${itemLabel} 必须是图片字符串、IG 帖子对象或视频对象`);
       return;
     }
-    // v4.24：IG 帖子对象 { url, poster? }，只允许 url + 可选 poster（无 embed / duration）
+    // v4.24/4.33：IG 帖子对象 { url, poster?, imageCount?, videoCount? }，不接受 embed / duration
     if (isInstagramPostUrl(entry.url)) {
       checkSourceUrl(entry.url, itemLabel, 'url');
       if (entry.poster !== undefined) {
         checkImage(entry.poster, itemLabel, 'poster', { allowRemote: true });
       }
-      if (entry.embed !== undefined) {
-        errors.push(`${itemLabel} 为 IG 帖子项，不接受 embed（应使用 { url, poster }）`);
-      }
-      if (entry.duration !== undefined) {
-        errors.push(`${itemLabel} 为 IG 帖子项，不接受 duration`);
+      const allowedKeys = ['url', 'poster', 'imageCount', 'videoCount'];
+      Object.keys(entry).forEach((key) => {
+        if (allowedKeys.includes(key)) return;
+        if (key === 'embed' || key === 'duration') {
+          errors.push(`${itemLabel} 为 IG 帖子项，不接受 ${key}（应使用 { url, poster?, imageCount?, videoCount? }）`);
+        } else {
+          errors.push(`${itemLabel} 为 IG 帖子项，含不支持的字段 ${key}`);
+        }
+      });
+      ['imageCount', 'videoCount'].forEach((field) => {
+        const value = entry[field];
+        if (value === undefined) return;
+        if (!Number.isInteger(value) || value < 0) {
+          errors.push(`${itemLabel} 的 ${field} 需为非负整数：${value}`);
+        }
+      });
+      if (entry.imageCount !== undefined || entry.videoCount !== undefined) {
+        const total = (entry.imageCount ?? 0) + (entry.videoCount ?? 0);
+        if (!(total > 0)) {
+          errors.push(`${itemLabel} 的 imageCount 与 videoCount 不能同时为 0`);
+        }
       }
       return;
     }

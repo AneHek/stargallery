@@ -17,6 +17,14 @@ const { item, tagLabels, lang, layout = 'simple' } = Astro.props;
 const t = createT(lang);
 const first = item.media[0];
 const isVideo = first?.kind === 'video';
+const totalMedia = item.mediaSummary?.total ?? item.media.length;
+// 卡片角标：总媒体数 > 1 时显示「N 张」（多帖子按汇总）；单视频保留时长
+const badgeText =
+  totalMedia > 1
+    ? t('card.photoCount', { n: totalMedia })
+    : isVideo && first?.duration
+      ? first.duration
+      : '';
 const searchText = [
   item.title,
   item.description ?? '',
@@ -48,14 +56,7 @@ const searchText = [
       referrerpolicy="no-referrer"
     />
     {isVideo && <span class="media-card__type">{t('card.video')}</span>}
-    {isVideo && first?.duration && (
-      <span class="media-card__badge">{first.duration}</span>
-    )}
-    {!isVideo && item.media.length > 1 && (
-      <span class="media-card__badge">
-        {t('card.photoCount', { n: item.media.length })}
-      </span>
-    )}
+    {badgeText && <span class="media-card__badge">{badgeText}</span>}
   </span>
   {layout === 'detail' && (
     <>
