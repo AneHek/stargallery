@@ -61,7 +61,7 @@
 npm install
 
 npm run dev       # 开发服务器（http://localhost:4321/Wiki/stargallery_geewonii/，路径带 base）；自动拉起本地编辑服务
-npm run build     # 类型检查 + 校验数据 + 重建分片 + 输出静态站点到 dist/
+npm run build     # 类型检查 + 校验数据 + 输出静态站点到 dist/
 npm run preview   # 预览 dist/ 产物（http://localhost:4321/Wiki/stargallery_geewonii/）；自动拉起本地编辑服务
 ```
 
@@ -74,8 +74,7 @@ npm run preview   # 预览 dist/ 产物（http://localhost:4321/Wiki/stargallery
 | `npm run validate` | 校验目录层级与年份一致性、日期（真实日历）、视频对象、图片存在性、作品必填项（`slug` 跨目录唯一、类型目录与形态匹配、不得含 `kind`）、`watchLinks` 平台枚举、`tags` 三语格式、外链协议等 |
 | `npm run check` | Astro / TypeScript 类型检查 |
 | `npm run i18n:report` | 三语翻译覆盖率与缺失清单（按年份目录展开；缺失按回退链处理，不阻塞构建） |
-| `npm run build:chunks` | 生成静态 JSON 分片到 `public/data/`（页面已不 fetch，`dev` / `build` 自动执行；构建后断言 `sourceId` 同分类唯一） |
-| `npm run build` | `check` + `validate` + `build:chunks` + `astro build` |
+| `npm run build` | `check` + `validate` + `astro build` |
 | `npm run editor` | 本地填写服务，浏览器打开 `http://127.0.0.1:4329`（仅本机可访问；按「类型 + 年份」读写目录；`dev` / `preview` 会自动启动同一服务，也可单独运行） |
 | `npm run fetch-media` | 递归扫描全部年份目录，外链图片（含作品 `behindSources[].media`）下载为本地 WebP 并改写 JSON（先加 `-- --dry-run` 只看改动） |
 
@@ -102,7 +101,6 @@ npm run preview   # 预览 dist/ 产物（http://localhost:4321/Wiki/stargallery
 2. 执行 `npm run build`，确认 `dist/` 生成成功（当前 97 个 HTML）。
 3. 整个 `dist/` 部署到静态托管。数据里的本地图片仍写以 `/` 开头的路径，渲染时由 `assetPath()` 补 `base`。
 4. GitHub Pages 必须把 `dist/.nojekyll` 放到**发布源根目录**（如 `Wiki` 仓库根），否则 `_astro/` 会被 Jekyll 忽略导致 CSS/JS 404。
-5. `public/data/` 是构建产物，不要手改；页面加载不依赖它。
 
 ---
 
@@ -114,7 +112,6 @@ public/
   images/placeholder-failed.webp        图片失败占位图（三语）
   images/placeholder-video-failed.webp  视频失败占位图（三语）
   images/placeholder-ig-post.webp       首项 IG 帖子无 poster 的三语提示图（点击查看IG帖子详情）
-  data/                         构建生成的分片（勿手改，页面不 fetch）
   scripts/embed-min.js          Instagram 官方 embed 高度回填脚本（原样放置；改后先 node --check）
   fonts/                        自托管子集字体（正文零 Web Font，仅书名使用）
   videos/                       本地视频（/videos/ 路径）
@@ -132,7 +129,7 @@ src/
   components/                   Header、抽屉、书脊卡、海报轮播、花絮卡、弹窗、返回顶部、进度线…
   scripts/                      原生 TS 交互（筛选排序、分组加载、弹窗、海报轮播、拖拽、视频、懒加载与图片并发队列、头像随机/轮播、本地编辑 admin-edit）
   styles/global.css             全局样式、断点、层级与色板令牌
-scripts/                        数据校验、分片构建、三语覆盖率报告、外链本地化、with-editor（dev / preview 自动拉起编辑服务）
+scripts/                        数据校验、三语覆盖率报告、外链本地化、with-editor（dev / preview 自动拉起编辑服务）
 tools/                          本地填写表单与编辑服务（editor-server / editor-core / editor.html）
 astro.config.mjs                site / base / i18n 配置
 ```
@@ -395,7 +392,7 @@ astro.config.mjs                site / base / i18n 配置
 5. 新增 `public/images/icons/interview.svg`（24×24 线性）。
 6. 三个 `i18n/*.ts` 的 `nav` 段增加 `interview`。
 7. 路由薄壳：新建 `src/pages/interview/index.astro` 与 `src/pages/[lang]/interview/index.astro`，复制 `events` 对应文件改 `category`。
-8. 同步脚本里的分类清单：`scripts/validate-data.mjs`、`scripts/i18n-coverage.mjs`、`scripts/build-chunks.mjs`、`tools/editor-server.mjs`。
+8. 同步脚本里的分类清单：`scripts/validate-data.mjs`、`scripts/i18n-coverage.mjs`、`tools/editor-server.mjs`。
 9. 需要专用布局时新建 `src/views/InterviewView.astro`，让路由薄壳指向它。
 10. 验证：`npm run check && npm run validate && npm run build`，确认三语目录都已生成。
 

@@ -369,7 +369,7 @@ function serializeMedia(raw: RawMedia): MediaItem {
 }
 
 /**
- * 卡片首图推导（与 build-chunks.mjs 保持一致）。
+ * 卡片首图推导。
  * - 视频取 poster；
  * - 首项为 IG 帖子：有 poster 用 poster，无 poster 用三语提示图（不再向后找普通图片）；
  * - 其余图片取自身 url。
