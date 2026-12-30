@@ -804,6 +804,78 @@ body.admin-batch-open .behind-cell.is-batch-selected {
   border-radius: var(--radius-card);
 }
 
+/* 卡片拖拽合入（v4.34）：拖拽期间禁选中、源卡半透明、候选目标 2px 橙描边、跟随浮层 */
+body.admin-drag-active {
+  user-select: none;
+  cursor: grabbing;
+}
+
+.media-grid__cell.is-dragging,
+.behind-cell.is-dragging {
+  opacity: 0.45;
+}
+
+/* 目标高亮用内缩 outline：画在图片上层且位于元素边界内侧，不被 viewport overflow 裁切、不被相邻卡遮挡、不叠双框 */
+body.admin-drag-active .is-drop-target .media-card .media-card__media,
+body.admin-drag-active .is-drop-target .media-card:hover .media-card__media {
+  border-color: var(--color-accent);
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
+  border-radius: var(--radius-card);
+}
+
+body.admin-drag-active .is-drop-target .behind-card,
+body.admin-drag-active .is-drop-target .behind-card:hover {
+  border-color: var(--color-accent);
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
+  border-radius: var(--radius-card);
+}
+
+/* 拖拽期间隐藏单卡操作按钮并临时收起卡片焦点环，避免悬浮按钮与黑色默认焦点框干扰落点判断 */
+body.admin-drag-active .admin-edit__actions {
+  display: none;
+}
+
+body.admin-drag-active .media-card:focus,
+body.admin-drag-active .behind-card:focus {
+  outline: none;
+}
+
+.admin-drag-ghost {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: calc(var(--z-modal) - 1);
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-overlay);
+  opacity: 0.92;
+  transform: rotate(-1.5deg);
+  -webkit-user-drag: none;
+}
+
+.admin-drag-ghost__img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.admin-drag-ghost__badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 2px 8px;
+  border-radius: var(--radius-card);
+  background: var(--surface-glass);
+  color: var(--color-text);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
 body.admin-batch-open {
   padding-bottom: 76px;
 }

@@ -29,14 +29,37 @@
         "ko": "SBS 예능 프로그램, 방송일: 2011-03-21, 2011-03-28."
       },
       "cover": "/images/works/Night_After_Night_Logo.jpg",
-      "behindSources": []
+      "behindSources": [
+        {
+          "date": "2024",
+          "title": {
+            "zh": "金智媛自弹自唱",
+            "en": "Kim Ji-won playing and singing",
+            "ko": "김지원 직접 반주하며 노래"
+          },
+          "sourceUrl": "https://www.youtube.com/watch?v=1YgEPkJGmIM",
+          "description": {
+            "zh": "海豹媛清澈又有穿透力的声音，让在场的每一个人都沉醉，连刘在石都忍不住赞叹。已经开始期待二巡见面会的歌单了，希望那天，能再一次被你的歌声拥抱。",
+            "en": "Sealy-won's clear, powerful voice captivated everyone present — even Yoo Jae-suk couldn't help praising it. I'm already looking forward to the setlist for the second tour fan meeting, and hope that day I can once again be embraced by your singing.",
+            "ko": "물범지원의 맑고 울림 있는 목소리에 현장의 모든 사람이 취했고, 유재석도 감탄을 금치 못했어요. 벌써 2회 투어 팬미팅의 셋리스트가 기대돼요. 그날 다시 한번 당신의 노래에 안기고 싶어요."
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=1YgEPkJGmIM",
+              "embed": "https://www.youtube.com/embed/1YgEPkJGmIM?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/1YgEPkJGmIM/sddefault.jpg",
+              "duration": "00:00:55"
+            }
+          ]
+        }
+      ]
     },
     {
       "date": "2011-09-05",
       "title": {
         "zh": "来玩吧",
         "en": "Come to Play",
-        "ko": "공감토크쇼놀러와"
+        "ko": "공감토크쇼 놀러와"
       },
       "slug": "come-to-play",
       "tags": [],
@@ -60,15 +83,15 @@
         {
           "date": "2011",
           "title": {
-            "zh": "2011年韩综来玩吧片段",
+            "zh": "2011 年韩综《来玩吧》片段",
             "en": "2011 Korean variety 'Come to Play' clip",
             "ko": "2011년 한국 예능 《놀러와》 클립"
           },
           "sourceUrl": "https://www.youtube.com/watch?v=VOC0zCww_dQ",
           "description": {
-            "zh": "精致媛新人时期立体的五官就精致到被认为是外国人 魅力无限无法掩盖😍 看着恳切解释的心可以感觉到智媛的可爱那面 相信这独特的光芒永远都会闪耀着✨",
-            "en": "Refined Ji-won's three-dimensional features in her rookie days were so refined she was thought to be a foreigner. Endless charm can't be hidden😍 Watching her earnestly explain you can feel Ji-won's cute side. Believe this unique light will always shine✨",
-            "ko": "신인 시절 입체적인 이목구비가 정교해 외국인으로 오해받았던 우아한 지원이. 끝없는 매력은 감출 수 없어😍 진지하게 설명하는 모습에서 지원이의 귀여운 면이 느껴진다. 이 독특한 빛은 언제나 빛날 거라고 믿어✨"
+            "zh": "精致媛在新人时期五官就立体精致到被认为是外国人，魅力无限无法掩盖😍 看她恳切解释的模样，可以感受到智媛可爱的一面。相信这独特的光芒永远都会闪耀✨",
+            "en": "Refined Ji-won already had such well-defined features in her rookie days that she was thought to be a foreigner. Endless charm that can't be hidden😍 Watching her explain so earnestly, you can feel Ji-won's cute side. We believe this unique light will always shine✨",
+            "ko": "신인 시절 입체적인 이목구비가 너무 뛰어나 외국인으로 오해받았던 우아한 지원이. 끝없는 매력은 감출 수 없어😍 진지하게 설명하는 모습에서 지원이의 귀여운 면이 느껴진다. 이 독특한 빛은 언제나 빛날 거라고 믿어✨"
           },
           "media": [
             {

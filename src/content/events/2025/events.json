@@ -184,8 +184,8 @@
             "marie-claire"
           ],
           "description": {
-            "zh": "如果玛丽这么漂亮的话就会有麻烦了..💜\n宝格丽 (Bulgari) 在现代百货店板桥店一楼中央广场开设 Divas Dream 快闪店庆祝节日。现场不仅有造型美感出众的《Divas Dream Collection》，还有与韩国邮政合作的限量版邮票。现在就来看看视频中品牌大使金智媛的快闪场景吧。BVLGARI 假日女主角的梦想快闪店",
-            "en": "If Marie is this pretty, there'll be trouble..💜\nBulgari opened the Divas' Dream pop-up store on the first floor central plaza of Hyundai Department Store Pangyo to celebrate the holiday. Not only the exquisitely designed Divas' Dream Collection but also limited-edition stamps made with Korea Post are there. Check out brand ambassador Kim Ji-won at the pop-up in the video. BVLGARI Holiday Divas' Dream pop-up",
+            "zh": "这么漂亮的话，Marie（玛丽克莱尔）可就招架不住了..💜\n宝格丽（BVLGARI）在现代百货板桥店一楼中央广场开设 Divas' Dream 快闪店以庆祝假日季。现场不仅有造型美感出众的 Divas' Dream 系列珠宝，还有与韩国邮政合作的限量版邮票。现在就来看看视频中品牌大使金智媛的快闪店现场吧。BVLGARI 假日 Divas' Dream 快闪店",
+            "en": "If she's this pretty, Marie is in trouble..💜\nBulgari opened the Divas' Dream pop-up store on the first-floor central plaza of Hyundai Department Store Pangyo to celebrate the holiday season. Not only the exquisitely designed Divas' Dream Collection, but also limited-edition stamps made with Korea Post are there. Check out brand ambassador Kim Ji-won at the pop-up in the video. BVLGARI Holiday Divas' Dream Pop-up Store",
             "ko": "마리가 이렇게 예쁘면 곤란해지는데..💜\n불가리가 홀리데이를 맞아 현대백화점 판교점 1층 중앙광장에 디바스 드림 팝업스토어를 열었습니다. 뛰어난 조형미의 디바스 드림 컬렉션뿐 아니라 한국우정과 협업한 한정판 우표까지. 지금 영상에서 브랜드 앰버서더 김지원의 팝업 현장을 만나보세요. BVLGARI 홀리데이 디바스 드림 팝업스토어"
           },
           "media": [
@@ -211,6 +211,39 @@
             {
               "url": "https://www.instagram.com/p/DQ6foYekteF/",
               "poster": "/images/ig/2025-11/ig_geewonii_2025-11-11_DQ6foYekteF_0.jpg"
+            }
+          ]
+        },
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=UHkGyCV3Jrg",
+          "tags": [],
+          "description": {
+            "zh": "因为太喜欢智媛姐姐，所以除了“我喜欢智媛姐姐”以外的话都讲不出口\n智媛真的很贴心，把生咖面包纸条（留言）全都带回家了～🥹 还有那个警戒小表情也太太太可爱了吧（那表情小编可以重播1019次哈哈哈）🩷 怎么有人可以这么温柔又这么可爱啦",
+            "en": "I like Ji-won unnie so much that I can't say anything except \"I like Ji-won unnie\"\nJi-won is so sweet — she took all the message notes from the birthday cafe (the bread notes) home with her~🥹 And that little guarded expression is just way too cute (I could replay it 1019 times, hahaha)🩷 How can someone be this gentle and this cute at once?",
+            "ko": "지원 언니가 너무 좋아서 '지원 언니 좋아' 말고는 아무 말도 못 하겠어요\n지원이는 정말 세심해요. 생일 카페 빵 쪽지(메시지)를 전부 집에 가져갔어요~🥹 그리고 그 경계하는 표정 너무너무 귀여워요 (그 표정 1019번 반복 재생 가능ㅋㅋㅋ)🩷 어떻게 이렇게 다정하고 이렇게 귀여울 수 있어요"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=UHkGyCV3Jrg",
+              "embed": "https://www.youtube.com/embed/UHkGyCV3Jrg?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/UHkGyCV3Jrg/sddefault.jpg",
+              "duration": "00:01:10"
+            }
+          ]
+        },
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=zHeBnUPnsl4",
+          "description": {
+            "zh": "金智媛的美貌，这是人类吗\n现代百货 Pangyo 店出没的智媛，这美貌真是人类能拥有的吗？！💖 回头一笑，我的心直接报修🫠💘",
+            "en": "Kim Ji-won's beauty — is this human?\nJi-won spotted at Hyundai Department Store Pangyo Branch. Can a human really possess such beauty?!💖 One smile back at us and my heart goes straight in for repairs🫠💘",
+            "ko": "김지원의 미모, 이게 사람이야?\n현대백화점 판교점에 출몰한 지원. 이 미모가 정말 인간의 것이라고?!💖 돌아보며 웃는 순간 내 마음은 바로 수리 요청🫠💘"
+          },
+          "media": [
+            {
+              "url": "https://www.youtube.com/watch?v=zHeBnUPnsl4",
+              "embed": "https://www.youtube.com/embed/zHeBnUPnsl4?cc_load_policy=1",
+              "poster": "https://img.youtube.com/vi/zHeBnUPnsl4/sddefault.jpg",
+              "duration": "00:00:11"
             }
           ]
         }
@@ -477,64 +510,6 @@
           ],
           "tags": [
             "bvlgari"
-          ]
-        }
-      ]
-    },
-    {
-      "date": "2025-06",
-      "title": {
-        "zh": "BVLGARI 品牌活动",
-        "en": "BVLGARI brand event",
-        "ko": "불가리 브랜드 행사"
-      },
-      "sources": [
-        {
-          "sourceUrl": "https://www.youtube.com/watch?v=fMi6N1H7D9Y",
-          "description": {
-            "zh": "在粉丝面前是可爱小猫的演员\n帅气姐姐×可爱小猫＝金智媛💖 走路超帅，看到粉丝秒变小猫媛从头到尾都在当宠粉媛，你怎么能不爱她呢😍",
-            "en": "An actress who is a cute kitten in front of fans\nCool unnie × cute kitten = Kim Ji-won💖 Super cool walk, turns into a kitten Ji-won the moment she sees fans—fan-service Ji-won from start to finish. How could you not love her😍",
-            "ko": "팬들 앞에서는 귀여운 고양이인 배우\n멋진 언니 × 귀여운 고양이 = 김지원💖 걸음걸이는 너무 멋지고, 팬을 보는 순간 고양이 지원으로 변신, 처음부터 끝까지 팬사랑 지원. 사랑하지 않을 수 없어요😍"
-          },
-          "media": [
-            {
-              "url": "https://www.youtube.com/watch?v=fMi6N1H7D9Y",
-              "poster": "https://img.youtube.com/vi/fMi6N1H7D9Y/sddefault.jpg",
-              "embed": "https://www.youtube.com/embed/fMi6N1H7D9Y?cc_load_policy=1",
-              "duration": "00:00:54"
-            }
-          ]
-        },
-        {
-          "sourceUrl": "https://www.youtube.com/watch?v=qH2QhlmzKJ0",
-          "description": {
-            "zh": "参加明洞宝格丽香水活动的精致媛\n宠粉媛一登场就送上脸颊爱心💗 提问却让她自己“搞不清楚自己是谁”😂",
-            "en": "Refined Ji-won at the Myeongdong Bvlgari fragrance event\nFan-service Ji-won greets with a cheek heart the moment she appears💗 When asked a question she's like \"I don't even know who I am\"😂",
-            "ko": "명동 불가리 향수 행사에 참석한 정제된 지원\n팬사랑 지원은 등장하자마자 볼하트를 날려요💗 질문을 받자 \"내가 누군지도 모르겠다\"는 표정😂"
-          },
-          "media": [
-            {
-              "url": "https://www.youtube.com/watch?v=qH2QhlmzKJ0",
-              "poster": "https://img.youtube.com/vi/qH2QhlmzKJ0/sddefault.jpg",
-              "embed": "https://www.youtube.com/embed/qH2QhlmzKJ0?cc_load_policy=1",
-              "duration": "00:00:33"
-            }
-          ]
-        },
-        {
-          "sourceUrl": "https://www.youtube.com/watch?v=zHeBnUPnsl4",
-          "description": {
-            "zh": "金智媛的美貌，这是人类吗\n现代百货Pangyo店出没的智媛 这美貌真的人类能拥有吗？！💖 回头一笑，我的心直接报修🫠💘",
-            "en": "Kim Ji-won's beauty—is this human?\nJi-won spotted at Hyundai Department Store Pangyo. Can this beauty really belong to a human?!💖 One look back and my heart needs repairs🫠💘",
-            "ko": "김지원의 미모, 이게 사람이야?\n현대백화점 판교점에 출몰한 지원. 이 미모가 정말 인간의 것이라고?!💖 돌아보며 웃는 순간 내 마음은 바로 수리 요청🫠💘"
-          },
-          "media": [
-            {
-              "url": "https://www.youtube.com/watch?v=zHeBnUPnsl4",
-              "embed": "https://www.youtube.com/embed/zHeBnUPnsl4?cc_load_policy=1",
-              "poster": "https://img.youtube.com/vi/zHeBnUPnsl4/sddefault.jpg",
-              "duration": "00:00:11"
-            }
           ]
         }
       ]

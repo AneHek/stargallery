@@ -24,6 +24,7 @@
  *   POST /api/edit/poster     dev 模式下回写失效的 YouTube 封面地址（v4.32）
  *   POST /api/edit/batch-delete 事务批量删除所选卡片（v4.32）
  *   POST /api/edit/batch-move   事务批量修改所选卡片分类（v4.32）
+ *   POST /api/edit/merge        同分类 / 同作品小卡片拖拽合入（媒体追加、源卡移除、元数据丢弃，v4.34）
  *   （v4.30：/api/edit/source|delete|move 同时支持 category=works 的作品花絮来源）
  *
  * 安全：只监听 127.0.0.1；POST 校验 Origin 仅允许本机来源（任意端口）；请求体上限 5MB。
@@ -1031,6 +1032,82 @@ function handleEditBatchMove(body) {
 }
 
 /**
+ * 卡片拖拽合入（v4.34）：源卡 media 原顺序追加到目标卡 media 末尾并移除源卡（元数据全部丢弃）。
+ * 仅允许同分类内合并（works 额外要求同一作品）；全部校验通过后再统一落盘，失败磁盘不变。
+ * @param {{ category?: string, sourceId?: string, targetId?: string }} body 合并请求体
+ * @returns {{ ok: true, added: number }} 追加的媒体项数量
+ */
+function handleEditMerge(body) {
+  const { category, sourceId, targetId } = body ?? {};
+  if (!TIMELINE_CATEGORIES.includes(category) && category !== 'works') {
+    throw new HttpError(400, '仅六个时间线分类与作品花絮卡片支持拖拽合入');
+  }
+  if (typeof sourceId !== 'string' || !sourceId) throw new HttpError(400, '缺少 sourceId');
+  if (typeof targetId !== 'string' || !targetId) throw new HttpError(400, '缺少 targetId');
+  if (sourceId === targetId) throw new HttpError(400, '不能将卡片合并到自身');
+
+  // 单次全量读入该分类所有年份分支，源卡与目标卡在同一份内存数据中定位
+  const entries = loadEntries(category);
+  const notFoundMessage = '未找到目标卡片（数据可能已更新，请刷新页面后重试）';
+  const findInMemory = (id) => {
+    try {
+      return locateSourceIn(category, entries, id);
+    } catch (error) {
+      // 统一按契约返回 404 文案（含作品花絮未命中的情况）
+      if (error instanceof HttpError && error.status === 404) {
+        throw new HttpError(404, notFoundMessage);
+      }
+      throw error;
+    }
+  };
+  const sourceLoc = findInMemory(sourceId);
+  const targetLoc = findInMemory(targetId);
+
+  if (category === 'works' && sourceLoc.work.slug !== targetLoc.work.slug) {
+    throw new HttpError(400, '仅支持同一作品内的花絮卡片合并');
+  }
+  if (!Array.isArray(sourceLoc.source.media) || !sourceLoc.source.media.length) {
+    throw new HttpError(400, '源卡片缺少可合并的媒体项（防御性校验）');
+  }
+  if (!Array.isArray(targetLoc.source.media)) {
+    throw new HttpError(400, '目标卡片媒体字段非法');
+  }
+
+  // 1) 媒体按引用末尾追加（不去重、不转换），源卡元数据不写入目标
+  const sourceMedia = sourceLoc.source.media;
+  const added = sourceMedia.length;
+  targetLoc.source.media.push(...sourceMedia);
+
+  // 2) 按引用移除源卡；区域来源删空则移除区块，作品 behindSources 允许保留空数组
+  if (sourceLoc.kind === 'behind') {
+    const arr = sourceLoc.work.behindSources;
+    const at = arr.indexOf(sourceLoc.source);
+    if (at >= 0) arr.splice(at, 1);
+  } else if (sourceLoc.kind === 'source') {
+    const arr = sourceLoc.block.sources;
+    const at = arr.indexOf(sourceLoc.source);
+    if (at >= 0) arr.splice(at, 1);
+    if (!arr.length) {
+      const blockAt = sourceLoc.entry.items.indexOf(sourceLoc.block);
+      if (blockAt >= 0) sourceLoc.entry.items.splice(blockAt, 1);
+    }
+  } else {
+    const at = sourceLoc.entry.items.indexOf(sourceLoc.source);
+    if (at >= 0) sourceLoc.entry.items.splice(at, 1);
+  }
+
+  // 3) 全量校验通过后才落盘（失败抛 400，磁盘保持原样）
+  if (category === 'works') {
+    validateWorks(entries);
+    persistWorks(entries);
+  } else {
+    validateTimeline(category, entries);
+    persistTimeline(category, entries);
+  }
+  return { ok: true, added };
+}
+
+/**
  * 修改扁平条目（路人照 / 日常照）标题与日期；其余字段保留。
  * 日期跨年时由 persistTimeline 按新日期重新分桶并清理空年份文件 / 空目录；
  * 扁平条目允许同标题同时间并存，不做同名冲突合并。
@@ -1074,7 +1151,7 @@ function findRegionConflict(loc, date, title) {
 /** 处理 /api/edit/* GET 查询 */
 function handleEditGet(url) {
   const path = url.pathname;
-  if (path === '/api/edit/health') return { ok: true, service: 'stargallery-editor', version: '4.32' };
+  if (path === '/api/edit/health') return { ok: true, service: 'stargallery-editor', version: '4.34' };
   if (path === '/api/edit/works') {
     const rawLang = url.searchParams.get('lang') ?? 'zh';
     const lang = LANGUAGES.includes(rawLang) ? rawLang : 'zh';
@@ -1366,6 +1443,15 @@ const server = createServer(async (req, res) => {
     try {
       const body = await readJsonBody(req);
       return sendJson(res, 200, handleEditPoster(body));
+    } catch (error) {
+      const { status, body } = errorBody(error);
+      return sendJson(res, status, body);
+    }
+  }
+  if (req.method === 'POST' && url.pathname === '/api/edit/merge') {
+    try {
+      const body = await readJsonBody(req);
+      return sendJson(res, 200, handleEditMerge(body));
     } catch (error) {
       const { status, body } = errorBody(error);
       return sendJson(res, status, body);

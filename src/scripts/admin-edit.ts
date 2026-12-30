@@ -7,6 +7,7 @@
  *  - 区域卡片（.date-group[data-entry-id]，仅活动/杂志/粉丝见面会/机场照）标题旁注入「修改」按钮；
  *  - 作品详情页花絮卡片（.behind-cell[data-behind-cell]）右上角注入「删除」「改分类」按钮（v4.30）；
  *  - 分类页标题右侧 / 作品花絮区工具区注入「批量操作」切换：进入后卡片可勾选并批量删除 / 改分类（v4.32）；
+ *  - 小卡片整卡拖拽到同分类 / 同作品另一张小卡片：确认后媒体追加到目标末尾、源卡移除（v4.34）；
  *  - 弹窗通过 tools/editor-server.mjs（127.0.0.1:4329）读写 src/content JSON。
  * 生产部署（非本机域名）不会加载本模块。
  */
@@ -176,10 +177,15 @@ const UI_TEXT: Record<Lang, Record<string, string>> = {
     editItem: '改其他',
     itemTitle: '修改标题与时间',
     itemHint: '标题至少填写一种语言；日期支持 YYYY-MM-DD / YYYY-MM / YYYY 且真实存在。',
-    mergeTitle: '合并区域？',
+    regionMergeTitle: '合并区域？',
     mergePrompt: '已存在同名同时间的区域，是否合并？',
     mergeHint: '确认后当前区域的 {n} 个来源将追加到已有区域，当前区域卡片会被移除；已有区域的标题与日期保持不变。',
     mergeConfirm: '确认合并',
+    mergeTitle: '合并卡片',
+    mergeBody:
+      '将把被拖拽卡片的 {n} 项媒体追加到「{target}」末尾。被拖拽卡片的来源、标题和描述将被丢弃，原卡片从列表移除。',
+    mergeButton: '确认合并',
+    mergeTargetFallback: '目标卡片',
     loading: '加载中…',
     confirm: '确认',
     cancel: '取消',
@@ -251,10 +257,15 @@ const UI_TEXT: Record<Lang, Record<string, string>> = {
     editItem: 'Edit info',
     itemTitle: 'Edit title & date',
     itemHint: 'At least one language is required; date supports YYYY-MM-DD / YYYY-MM / YYYY and must exist.',
-    mergeTitle: 'Merge region?',
+    regionMergeTitle: 'Merge region?',
     mergePrompt: 'A region with the same title and date already exists. Merge into it?',
     mergeHint: 'After confirming, the {n} sources of the current region will be appended to the existing region and the current region card will be removed; the existing title and date stay unchanged.',
     mergeConfirm: 'Merge',
+    mergeTitle: 'Merge cards',
+    mergeBody:
+      '{n} media item(s) from the dragged card will be appended to the end of "{target}". The dragged card\'s source, title and description will be discarded, and the card will be removed from the list.',
+    mergeButton: 'Merge',
+    mergeTargetFallback: 'target card',
     loading: 'Loading…',
     confirm: 'Confirm',
     cancel: 'Cancel',
@@ -326,10 +337,15 @@ const UI_TEXT: Record<Lang, Record<string, string>> = {
     editItem: '기타 수정',
     itemTitle: '제목 및 날짜 수정',
     itemHint: '제목은 한 가지 언어 이상 필요하며, 날짜는 YYYY-MM-DD / YYYY-MM / YYYY 형식의 실제 날짜여야 합니다.',
-    mergeTitle: '영역 병합?',
+    regionMergeTitle: '영역 병합?',
     mergePrompt: '제목과 날짜가 같은 영역이 이미 있습니다. 병합할까요?',
     mergeHint: '확인하면 현재 영역의 출처 {n}개가 기존 영역에 추가되고 현재 영역 카드는 제거됩니다. 기존 영역의 제목과 날짜는 유지됩니다.',
     mergeConfirm: '병합',
+    mergeTitle: '카드 합치기',
+    mergeBody:
+      '끌어온 카드의 미디어 {n}개를 "{target}" 끝에 추가합니다. 끌어온 카드의 출처·제목·설명은 버려지며 카드는 목록에서 제거됩니다.',
+    mergeButton: '병합',
+    mergeTargetFallback: '대상 카드',
     loading: '불러오는 중…',
     confirm: '확인',
     cancel: '취소',
@@ -1044,7 +1060,7 @@ export function initAdminEdit(): void {
     const showMergePrompt = (payload: RegionPayload, data: RegionConflictData): void => {
       const target = data.target;
       const targetText = [target.date, pickRawTitle(target.title, lang)].filter(Boolean).join(' · ');
-      modal.setTitle(L.mergeTitle);
+      modal.setTitle(L.regionMergeTitle);
       modal.setBody(
         el('p', 'admin-edit-conflict-lead', L.mergePrompt),
         el('p', 'admin-edit-summary', targetText),
@@ -1147,6 +1163,7 @@ export function initAdminEdit(): void {
 
   /** 进入 / 退出批量操作模式；退出时清空选择并恢复单卡按钮 */
   const setBatchMode = (open: boolean): void => {
+    if (open) cleanupDragSession();
     batchOpen = open;
     document.body.classList.toggle('admin-batch-open', open);
     if (batchToggleBtn) {
@@ -1610,6 +1627,322 @@ export function initAdminEdit(): void {
     document.body.append(batchBarNode);
     syncBatchBar();
   }
+
+  // ---------- 卡片拖拽合入（v4.34）：Pointer Events 整卡拖拽 + 确认后调用 /api/edit/merge ----------
+  const DRAG_THRESHOLD = 6;
+  const CLICK_SUPPRESS_MS = 300;
+  const AUTO_SCROLL_EDGE = 80;
+  const AUTO_SCROLL_MAX = 12;
+
+  interface DragSession {
+    pointerId: number;
+    startX: number;
+    startY: number;
+    lastX: number;
+    lastY: number;
+    sourceCell: HTMLElement;
+    sourceId: string;
+    sourceBadge: string;
+    dragging: boolean;
+  }
+
+  let dragSession: DragSession | null = null;
+  let dropTargetCell: HTMLElement | null = null;
+  let ghostNode: HTMLDivElement | null = null;
+  let dragRafId = 0;
+  let suppressClickUntil = 0;
+
+  /** 判断单元格当前是否可见且非待加载态（筛选 / 懒加载隐藏卡片不可作为落点） */
+  const isCellVisible = (cell: HTMLElement): boolean =>
+    cell.isConnected &&
+    !cell.hidden &&
+    !cell.classList.contains('is-pending') &&
+    cell.getClientRects().length > 0;
+
+  /** 按落点单元格推导确认弹窗展示的目标名称（区块标题 / 扁平标题 / 花絮日期·标题） */
+  const getMergeTargetName = (cell: HTMLElement): string => {
+    let text = '';
+    if (category === 'works') {
+      const dateText = cell.querySelector('.behind-card__date')?.textContent?.trim() ?? '';
+      const titleText = cell.querySelector('.behind-card__title')?.textContent?.trim() ?? '';
+      text = [dateText, titleText].filter(Boolean).join(' · ');
+    } else {
+      const group = cell.closest('.date-group');
+      const groupTitle = group?.querySelector('.date-group__title');
+      if (groupTitle) {
+        // 克隆后剔除注入的「修改」按钮文字，避免污染区块标题
+        const clone = groupTitle.cloneNode(true) as HTMLElement;
+        clone.querySelectorAll('.admin-edit__region-btn').forEach((node) => node.remove());
+        text = clone.textContent?.trim() ?? '';
+      } else {
+        text = cell.querySelector('.media-card__title')?.textContent?.trim() ?? '';
+      }
+    }
+    return text || L.mergeTargetFallback;
+  };
+
+  /** 打开卡片合并确认弹窗：确认后 POST /api/edit/merge 并走 afterSaved() 收尾 */
+  const openMergeConfirm = (
+    sourceId: string,
+    sourceBadge: string,
+    targetCell: HTMLElement,
+  ): void => {
+    const targetId = cellSourceId(targetCell);
+    if (!sourceId || !targetId || sourceId === targetId) return;
+    const currentToken = ++modalToken;
+    const targetName = getMergeTargetName(targetCell);
+    const renderBody = (count: number): void => {
+      modal.setBody(
+        el('p', 'admin-edit-hint', L.mergeBody.replace('{n}', String(count)).replace('{target}', targetName)),
+      );
+    };
+    // 先用卡片角标估算，随后从服务端取精确 media.length 刷新正文（多帖 IG 汇总角标可能大于 media.length）
+    const badgeMatch = /\d+/.exec(sourceBadge);
+    const estimatedCount = badgeMatch ? Math.max(1, Number(badgeMatch[0])) : 1;
+    modal.open(L.mergeTitle);
+    modal.setConfirmLabel(L.mergeButton, true);
+    renderBody(estimatedCount);
+    modal.setConfirm(async () => {
+      await apiPost('/api/edit/merge', { category, sourceId, targetId });
+      afterSaved();
+    }, true);
+
+    void (async () => {
+      try {
+        const result = await apiGet<{ source: SourceInfo }>(
+          `/api/edit/source?category=${encodeURIComponent(category)}&sourceId=${encodeURIComponent(sourceId)}`,
+        );
+        if (currentToken === modalToken && result.source?.mediaCount > 0) {
+          renderBody(result.source.mediaCount);
+        }
+      } catch {
+        // 预估数量兜底即可；过期数据由提交合并时服务端 404 / 校验拦截并在弹窗内报错
+      }
+    })();
+  };
+
+  /** 清理拖拽浮层、高亮类、body 状态类与 rAF（不触发任何请求或弹窗） */
+  function cleanupDragSession(): void {
+    if (ghostNode) {
+      ghostNode.remove();
+      ghostNode = null;
+    }
+    if (dropTargetCell) {
+      dropTargetCell.classList.remove('is-drop-target');
+      dropTargetCell = null;
+    }
+    if (dragSession) {
+      dragSession.sourceCell.classList.remove('is-dragging');
+    }
+    dragSession = null;
+    document.body.classList.remove('admin-drag-active');
+    if (dragRafId) {
+      window.cancelAnimationFrame(dragRafId);
+      dragRafId = 0;
+    }
+  }
+
+  /** 创建源卡缩略图 + 角标的跟随浮层并立即放置到指针处 */
+  const buildDragGhost = (session: DragSession): void => {
+    const rect = session.sourceCell.getBoundingClientRect();
+    ghostNode = el('div', 'admin-drag-ghost');
+    // 浮层缩至源卡宽度的 70%，居中跟随鼠标时保留目标卡四周完整高亮描边可见
+    ghostNode.style.width = `${Math.max(96, Math.round(rect.width * 0.7))}px`;
+    const img = el('img', 'admin-drag-ghost__img');
+    img.alt = '';
+    img.draggable = false;
+    img.referrerPolicy = 'no-referrer';
+    const sourceImg = session.sourceCell.querySelector('img');
+    const thumb =
+      sourceImg && sourceImg.src && !sourceImg.src.startsWith('data:')
+        ? sourceImg.src
+        : (sourceImg?.dataset.src ?? sourceImg?.src ?? '');
+    if (thumb) img.src = thumb;
+    ghostNode.append(img);
+    if (session.sourceBadge) {
+      ghostNode.append(el('span', 'admin-drag-ghost__badge', session.sourceBadge));
+    }
+    document.body.append(ghostNode);
+    // 创建当帧立即定位到鼠标中心，避免首帧停留在 (0,0) 左上角闪现
+    placeDragGhost(session.lastX, session.lastY);
+  };
+
+  /** 将 ghost 几何中心对齐鼠标指针（距视口四边至少 8px 内收敛），保持抓取锚点在卡片中心 */
+  const placeDragGhost = (x: number, y: number): void => {
+    if (!ghostNode) return;
+    const width = ghostNode.offsetWidth || 200;
+    const height = ghostNode.offsetHeight || Math.round(width * 0.625);
+    const left = Math.min(
+      Math.max(8, window.innerWidth - width - 8),
+      Math.max(8, x - width / 2),
+    );
+    const top = Math.min(
+      Math.max(8, window.innerHeight - height - 8),
+      Math.max(8, y - height / 2),
+    );
+    ghostNode.style.left = `${Math.round(left)}px`;
+    ghostNode.style.top = `${Math.round(top)}px`;
+  };
+
+  /** 在指针位置更新唯一 .is-drop-target 候选（排除自身、隐藏卡片与懒加载待解锁卡片） */
+  const updateDropTarget = (x: number, y: number): void => {
+    const session = dragSession;
+    if (!session) return;
+    const hit = document.elementFromPoint(x, y) as HTMLElement | null;
+    const candidate = hit?.closest<HTMLElement>(batchCellSelector) ?? null;
+    let next: HTMLElement | null = null;
+    if (
+      candidate &&
+      root.contains(candidate) &&
+      candidate !== session.sourceCell &&
+      isCellVisible(candidate) &&
+      cellSourceId(candidate) !== session.sourceId
+    ) {
+      next = candidate;
+    }
+    if (next !== dropTargetCell) {
+      dropTargetCell?.classList.remove('is-drop-target');
+      dropTargetCell = next;
+      dropTargetCell?.classList.add('is-drop-target');
+    }
+  };
+
+  /** 根据指针到视口上下边缘距离计算逐帧自动滚动步长（最大约 12px/帧） */
+  const computeAutoScrollStep = (y: number): number => {
+    const vh = window.innerHeight;
+    if (y <= AUTO_SCROLL_EDGE) {
+      const ratio = Math.min(1, Math.max(0.2, (AUTO_SCROLL_EDGE - y) / AUTO_SCROLL_EDGE + 0.2));
+      return window.scrollY > 0 ? -Math.ceil(AUTO_SCROLL_MAX * ratio) : 0;
+    }
+    if (y >= vh - AUTO_SCROLL_EDGE) {
+      const maxScroll = document.documentElement.scrollHeight - vh;
+      const ratio = Math.min(
+        1,
+        Math.max(0.2, (y - (vh - AUTO_SCROLL_EDGE)) / AUTO_SCROLL_EDGE + 0.2),
+      );
+      return window.scrollY < maxScroll ? Math.ceil(AUTO_SCROLL_MAX * ratio) : 0;
+    }
+    return 0;
+  };
+
+  /** 逐帧刷新 ghost 位置、边缘自动滚动与落点命中（rAF 节流，退出拖拽即停止自调度） */
+  const tickDrag = (): void => {
+    dragRafId = 0;
+    const session = dragSession;
+    if (!session || !session.dragging) return;
+    placeDragGhost(session.lastX, session.lastY);
+    const step = computeAutoScrollStep(session.lastY);
+    if (step !== 0) window.scrollBy(0, step);
+    updateDropTarget(session.lastX, session.lastY);
+    dragRafId = window.requestAnimationFrame(tickDrag);
+  };
+
+  /** root 捕获阶段 pointerdown：记录拖拽候选（批量模式、修饰键、操作按钮、非鼠标一律忽略） */
+  const onDragPointerDown = (event: PointerEvent): void => {
+    if (
+      event.button !== 0 ||
+      event.altKey ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.shiftKey ||
+      event.pointerType !== 'mouse'
+    ) {
+      return;
+    }
+    if (batchOpen || dragSession) return;
+    const target = event.target as HTMLElement | null;
+    if (!target || target.closest('.admin-edit__actions, .admin-batch-check, a')) return;
+    const cell = target.closest<HTMLElement>(batchCellSelector);
+    if (!cell || !root.contains(cell) || !isCellVisible(cell)) return;
+    const sourceId = cellSourceId(cell);
+    if (!sourceId) return;
+    dragSession = {
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startY: event.clientY,
+      lastX: event.clientX,
+      lastY: event.clientY,
+      sourceCell: cell,
+      sourceId,
+      sourceBadge:
+        cell.querySelector('.media-card__badge, .behind-card__badge')?.textContent?.trim() ?? '',
+      dragging: false,
+    };
+  };
+
+  /** window pointermove：位移 > 6px 才进入拖拽态，随后由 rAF 接管浮层与命中更新 */
+  const onDragPointerMove = (event: PointerEvent): void => {
+    const session = dragSession;
+    if (!session || event.pointerId !== session.pointerId) return;
+    // 鼠标在窗口外松开等导致 pointerup 丢失时，buttons 不含主键即立即清理会话
+    if (!(event.buttons & 1)) {
+      cleanupDragSession();
+      return;
+    }
+    session.lastX = event.clientX;
+    session.lastY = event.clientY;
+    if (!session.dragging) {
+      if (Math.hypot(event.clientX - session.startX, event.clientY - session.startY) <= DRAG_THRESHOLD) {
+        return;
+      }
+      session.dragging = true;
+      document.body.classList.add('admin-drag-active');
+      session.sourceCell.classList.add('is-dragging');
+      buildDragGhost(session);
+      updateDropTarget(event.clientX, event.clientY);
+      dragRafId = window.requestAnimationFrame(tickDrag);
+    }
+  };
+
+  /** window pointerup：未进入拖拽按普通点击放行；已进入拖拽则取消或弹确认框，并抑制 300ms 内 click */
+  const onDragPointerUp = (event: PointerEvent): void => {
+    const session = dragSession;
+    if (!session || event.pointerId !== session.pointerId) return;
+    const wasDragging = session.dragging;
+    const targetCell = wasDragging ? dropTargetCell : null;
+    const { sourceId, sourceBadge } = session;
+    cleanupDragSession();
+    if (!wasDragging) return;
+    suppressClickUntil = performance.now() + CLICK_SUPPRESS_MS;
+    if (targetCell && root.contains(targetCell) && isCellVisible(targetCell)) {
+      openMergeConfirm(sourceId, sourceBadge, targetCell);
+    }
+  };
+
+  /** pointercancel / window 失焦统一取消拖拽，不发起请求 */
+  const onDragAbort = (): void => {
+    cleanupDragSession();
+  };
+
+  /** 拖拽过程中按 Escape 取消（捕获阶段拦截，避免与页面其他 Esc 行为叠加） */
+  const onDragKeyDown = (event: KeyboardEvent): void => {
+    if (event.key === 'Escape' && dragSession) {
+      event.preventDefault();
+      event.stopPropagation();
+      cleanupDragSession();
+    }
+  };
+
+  /** root 捕获阶段 click 抑制：拖拽松手后 300ms 内阻止打开媒体弹窗或触发卡片点击委托 */
+  const onDragSuppressClick = (event: MouseEvent): void => {
+    if (performance.now() < suppressClickUntil) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    }
+  };
+
+  root.addEventListener('pointerdown', onDragPointerDown, true);
+  window.addEventListener('pointermove', onDragPointerMove);
+  window.addEventListener('pointerup', onDragPointerUp, true);
+  window.addEventListener('pointercancel', onDragAbort);
+  window.addEventListener('blur', onDragAbort);
+  window.addEventListener('keydown', onDragKeyDown, true);
+  root.addEventListener('click', onDragSuppressClick, true);
+  // 原生图片拖影拦截：卡片候选或拖拽态下一律阻止 HTML5 原生拖拽，避免浏览器接管后续 pointermove
+  root.addEventListener('dragstart', (event) => {
+    const target = event.target as HTMLElement | null;
+    if (dragSession || target?.closest(batchCellSelector)) event.preventDefault();
+  });
 
   // 批量模式下点击卡片切换勾选并拦截媒体弹窗（捕获阶段先于卡片 / 文档点击委托）
   root.addEventListener(
